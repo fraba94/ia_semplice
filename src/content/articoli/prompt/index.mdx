@@ -9,9 +9,8 @@ inBreve:
   - "Il <em>prompt</em> è il testo che si consegna a un modello linguistico. Il modello legge anche i documenti incollati, la conversazione precedente e le istruzioni di sistema scritte da chi ha configurato lo strumento."
   - "Una richiesta utile dichiara compito, contesto, vincoli e formato della risposta: ogni cosa non scritta è una cosa che il modello deve indovinare."
   - "Pochi esempi e la richiesta di procedere per passi aiutano nei compiti con regole precise. Nessuna formulazione, però, rende affidabile un modello che non lo è: il risultato va verificato."
-  - "Ciò che si incolla in un <em>prompt</em> viene trasmesso al fornitore del servizio: i dati personali e sanitari entrano solo negli strumenti autorizzati dall'ente."
+  - "Ciò che si incolla in un <em>prompt</em> esce dal proprio computer e arriva a chi gestisce il servizio: i dati personali e sanitari entrano solo negli strumenti autorizzati dall'ente."
 prerequisiti: [come-funziona-un-llm]
-concetti: [modello-linguistico, prompt-engineering, system-prompt, finestra-di-contesto, zero-shot-prompting, few-shot-prompting, chain-of-thought-prompting, structured-output, self-consistency, variabilita-delle-risposte, modelli-a-pesi-aperti, shadow-ai]
 fonti:
   - testo: "Meskó B. Prompt engineering as an important emerging skill for medical professionals: tutorial. Journal of Medical Internet Research. 2023;25:e50638."
     url: "https://doi.org/10.2196/50638"
@@ -127,7 +126,7 @@ La richiesta dell'operatrice descrive il compito senza mostrarlo: è una richies
 
 <Figura svg={esempi} didascalia="Lo stesso compito senza esempi e con tre esempi (inventati). Gli esempi precedono il caso nuovo e mostrano una regola che l'istruzione non dice: in questo ente l'acqua potabile è seguita da chi si occupa di alimenti." />
 
-In uno studio tedesco, cinque modelli a pesi aperti, cioè scaricabili e installabili sui computer di chi li usa, dovevano estrarre le informazioni oncologiche da referti di anatomia patologica; 522 referti annotati facevano da riferimento. Aggiungere pochi esempi al *prompt* ha migliorato l'accuratezza rispetto alla richiesta senza esempi. Gli attributi più rari e clinicamente critici, come metastasi e stadiazione, sono però rimasti i più difficili da estrarre.
+In uno studio tedesco, cinque modelli a pesi aperti, cioè scaricabili e installabili sui computer di chi li usa, dovevano estrarre le informazioni oncologiche da referti di anatomia patologica; 522 referti annotati facevano da riferimento. Aggiungere pochi esempi al *prompt* ha migliorato l'accuratezza rispetto alla richiesta senza esempi. Le informazioni meno frequenti, che sono anche le più importanti per la clinica (metastasi, stadiazione), sono però rimaste le più difficili da estrarre.
 
 Una terza tecnica chiede al modello di scrivere i passaggi intermedi prima della conclusione: è il **ragionamento passo per passo** (*chain of thought*).
 
@@ -156,12 +155,12 @@ In uno studio, GPT-4 istruito a imitare i passaggi del ragionamento clinico non 
 />
 
 <Nota tipo="attenzione" titolo="Un buon prompt non rende competente un modello">
-In uno studio canadese, sei *prompt* scritti da cinque medici d'urgenza sono stati provati con ChatGPT su 61 casi simulati di triage, trenta volte ciascuno. Il codice assegnato era corretto nel 47,5% delle prove, e la sola ripetizione dello stesso *prompt* spiegava il 21% della variabilità delle risposte. I *prompt* più dettagliati davano risposte più stabili, ma l'accuratezza migliorava in misura minima. I modelli di oggi non sono quello di allora; il metodo resta valido: ripetere le prove, misurare, annotare modello, versione e *prompt* usati.
+In uno studio canadese, sei *prompt* scritti da cinque medici d'urgenza sono stati provati con ChatGPT su 61 casi simulati di triage, trenta volte ciascuno. Il codice assegnato era corretto nel 47,5% delle prove, e il 21% della variabilità delle risposte dipendeva soltanto dall'aver ripetuto la stessa richiesta. I *prompt* più dettagliati davano risposte più stabili, ma l'accuratezza migliorava in misura minima. I modelli di oggi non sono quello di allora; il metodo resta valido: ripetere le prove, misurare, annotare modello, versione e *prompt* usati.
 </Nota>
 
 ## Che cosa non incollare
 
-Con i servizi in rete, cioè quasi sempre, il testo di un *prompt* lascia il computer di chi scrive. Viene trasmesso al fornitore e, a seconda delle condizioni d'uso, può essere conservato o usato per addestrare i modelli. Non a caso lo studio tedesco sui referti usava modelli installati in ospedale. Conta dunque quale strumento si usa. Negli strumenti di IA generativa non autorizzati dall'ente non si inseriscono dati personali, e tanto meno dati sulla salute, che il GDPR tutela come categoria particolare (articolo 9). La circolare dell'esempio è un documento pubblico; l'elenco degli assistiti fragili a cui spedire l'avviso non lo è.
+Con i servizi in rete, cioè quasi sempre, il testo di un *prompt* lascia il computer di chi scrive. Arriva al fornitore, che può conservarlo o usarlo per addestrare i propri modelli, se le condizioni del servizio lo consentono. Non a caso lo studio tedesco sui referti usava modelli installati in ospedale. Conta dunque quale strumento si usa. In uno strumento che l'ente non ha autorizzato non vanno inseriti dati personali, e a maggior ragione dati sulla salute: il GDPR li mette tra le categorie particolari (articolo 9). La circolare dell'esempio è un documento pubblico; l'elenco degli assistiti fragili a cui spedire l'avviso non lo è.
 
 <Confronto
   colonne={[

@@ -27,8 +27,3 @@ export function minutiDiLettura(a: Articolo): number {
   return Math.max(3, Math.round(parole / 200));
 }
 
-/** Voci del glossario, in un unico elenco. */
-export async function vociGlossario() {
-  const categorie = (await getCollection('glossario')).sort((a, b) => a.data.categoria.localeCompare(b.data.categoria));
-  return categorie.flatMap((c) => c.data.voci.map((v) => ({ ...v, categoria: c.data.categoria, categoriaTitolo: c.data.titolo })));
-}

@@ -11,7 +11,6 @@ inBreve:
   - "In sanità prende quattro forme: fatti inventati, riferimenti bibliografici inesistenti, calcoli sbagliati, riassunti con omissioni o aggiunte."
   - "Ancorare le risposte a documenti forniti e far verificare i punti critici a una persona competente riduce il problema, ma non lo elimina."
 prerequisiti: [come-funziona-un-llm]
-concetti: [modello-linguistico, confabulazione, grounding, rag, sycophancy, allucinazione]
 fonti:
   - testo: "Bhattacharyya M, Miller VM, Bhattacharyya D, Miller LE. High rates of fabricated and inaccurate references in ChatGPT-generated medical content. Cureus. 2023;15(5):e39238."
     url: "https://doi.org/10.7759/cureus.39238"
@@ -69,7 +68,7 @@ L'errore è sempre lo stesso, ma si presenta in modi diversi secondo il compito.
   didascalia="Le quattro forme più comuni di allucinazione nel lavoro sanitario. Gli esempi sono inventati."
 />
 
-C'è poi un caso a parte: la domanda che contiene già un errore. I modelli tendono ad assecondare chi scrive, una tendenza chiamata [compiacenza](/glossario/#sycophancy) (*sycophancy*) e osservata anche con richieste di argomento medico, e a costruire sulla premessa invece di metterla in dubbio. In uno studio del 2025 sei modelli hanno ricevuto 300 casi clinici simulati, ciascuno con un dettaglio inventato: un esame di laboratorio, un segno o una malattia che non esistono. Invece di segnalarlo, i modelli lo hanno ripreso e sviluppato in una quota di risposte compresa tra il 50% e l'82%, secondo il modello e le condizioni della prova. Un'istruzione aggiunta apposta per ridurre l'errore ha fatto scendere la media dal 66% al 44%: meno, non zero.
+C'è poi un caso a parte: la domanda che contiene già un errore. I modelli tendono ad assecondare chi scrive, una tendenza chiamata compiacenza (*sycophancy*) e osservata anche con richieste di argomento medico, e a costruire sulla premessa invece di metterla in dubbio. In uno studio del 2025 sei modelli hanno ricevuto 300 casi clinici simulati, ciascuno con un dettaglio inventato: un esame di laboratorio, un segno o una malattia che non esistono. Invece di segnalarlo, i modelli lo hanno ripreso e sviluppato in una quota di risposte compresa tra il 50% e l'82%, secondo il modello e le condizioni della prova. Un'istruzione aggiunta apposta per ridurre l'errore ha fatto scendere la media dal 66% al 44%: meno, non zero.
 
 ## Riferimenti che non esistono
 
@@ -109,7 +108,7 @@ Negli studi citati fin qui nessuna contromisura ha azzerato l'errore. Si può pe
 
 Il primo passo si chiama **ancoraggio alle fonti** (*grounding*): il modello risponde a partire da documenti indicati e li cita, così ogni affermazione si può ricondurre a un testo. Quando i documenti vengono cercati in automatico dentro una raccolta selezionata si parla di [RAG](/articoli/rag/). In una meta-analisi di 20 studi di ambito biomedico, i sistemi con il recupero dei documenti hanno dato prestazioni migliori del modello da solo (odds ratio 1,35; intervallo di confidenza al 95% da 1,19 a 1,53). Migliori, non perfette: il modello può leggere male un documento, e l'ultimo passaggio resta la scelta di una continuazione probabile.
 
-Nemmeno i modelli più grandi risolvono il problema da soli. Uno studio su diverse famiglie di modelli ha osservato che quelli più grandi e più addestrati a seguire le istruzioni evitano meno spesso le domande difficili e danno più spesso risposte sensate in apparenza e sbagliate, anche in casi in cui le persone incaricate di controllare non se ne accorgono.
+Nemmeno i modelli più grandi risolvono il problema da soli. Uno studio su diverse famiglie di modelli ha osservato che i modelli di maggiori dimensioni, e quelli allenati più a lungo a obbedire alle istruzioni, si sottraggono meno spesso alle domande difficili: rispondono, e più spesso la risposta ha un'aria sensata ma è sbagliata, a volte senza che chi deve controllarla se ne accorga.
 
 Un indizio utile viene dalla ripetizione. Se si pone più volte la stessa domanda, un'invenzione arbitraria tende a cambiare da una risposta all'altra. Su questa idea si basa un metodo proposto nel 2024, che misura quanto varia il significato delle risposte. Riconosce però solo le invenzioni arbitrarie, non gli errori che il modello ripete con coerenza.
 

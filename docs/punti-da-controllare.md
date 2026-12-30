@@ -61,7 +61,7 @@ Le figure usano nomi di riviste vere (Vaccine, Eurosurveillance, Annali di Igien
 ### B5 · Il prompt: come si parla a un modello
 `src/content/articoli/prompt/`
 
-1) Guida PAHO: verificata solo sul riassunto del deposito, non sul PDF (il sito ha rifiutato lo scaricamento automatico). 2) «Può essere conservato o usato per addestrare i modelli», i testi «anonimi» riconoscibili da età, comune e date, e il consiglio di rivolgersi al responsabile della protezione dei dati sono indicazioni generali senza fonte specifica. 3) Le righe «risposta strutturata» e «più risposte a confronto» della tabella non hanno una fonte tra quelle elencate (poggiano solo sulle voci di glossario). 4) Turpin 2023 è un preprint su modelli del 2023; la sintesi corrisponde all'abstract noto, che non ho riscaricato. 5) La regola «acqua potabile = alimentare» della figura è inventata (dichiarato in didascalia): un igienista dovrebbe confermare che non confonda. 6) Quattro collegamenti interni, uno più dei «due o tre» della guida. 7) EUR-Lex ha risposto 202 anziché 200 al controllo automatico del nuovo indirizzo (è lo stesso usato in altri due articoli).
+1) Guida PAHO: verificata solo sul riassunto del deposito, non sul PDF (il sito ha rifiutato lo scaricamento automatico). 2) «Può essere conservato o usato per addestrare i modelli», i testi «anonimi» riconoscibili da età, comune e date, e il consiglio di rivolgersi al responsabile della protezione dei dati sono indicazioni generali senza fonte specifica. 3) Le righe «risposta strutturata» e «più risposte a confronto» della tabella non hanno una fonte tra quelle elencate. 4) Turpin 2023 è un preprint su modelli del 2023; la sintesi corrisponde all'abstract noto, che non ho riscaricato. 5) La regola «acqua potabile = alimentare» della figura è inventata (dichiarato in didascalia): un igienista dovrebbe confermare che non confonda. 6) Quattro collegamenti interni, uno più dei «due o tre» della guida. 7) EUR-Lex ha risposto 202 anziché 200 al controllo automatico del nuovo indirizzo (è lo stesso usato in altri due articoli).
 
 ### B6 · RAG: rispondere con le linee guida in mano
 `src/content/articoli/rag/`
@@ -127,7 +127,7 @@ Per Bean 2026 esiste un'errata corrige (maggio 2026) non letta. Lo schema finale
 ### E1 · Bias: quando l'algoritmo è ingiusto
 `src/content/articoli/bias-ed-equita/`
 
-Di Obermeyer 2019 ho potuto rileggere solo il riassunto: i numeri che stanno nel testo completo (4,8 contro 3,8 malattie croniche, circa 1.800 dollari l'anno, riduzione dell'84%) coincidono con quanto riportato dall'autore, che aveva letto un PDF, ma non li ho ricontrollati su Science. L'errata corrige di Sjoding (NEJM 2021;385:2496) non è stata letta. Tra i concetti c'è «datasheet», che l'articolo non nomina: è pertinente come voce vicina, valutare se tenerlo.
+Di Obermeyer 2019 ho potuto rileggere solo il riassunto: i numeri che stanno nel testo completo (4,8 contro 3,8 malattie croniche, circa 1.800 dollari l'anno, riduzione dell'84%) coincidono con quanto riportato dall'autore, che aveva letto un PDF, ma non li ho ricontrollati su Science. L'errata corrige di Sjoding (NEJM 2021;385:2496) non è stata letta.
 
 ### E2 · Automation bias: fidarsi troppo, o troppo poco
 `src/content/articoli/automation-bias/`

@@ -11,7 +11,6 @@ inBreve:
   - "Quando una decisione scatta sopra una soglia di rischio, un modello che sovrastima fa trattare troppe persone e uno che sottostima troppo poche."
   - "La calibrazione si perde cambiando popolazione o con il passare degli anni: va misurata sui propri pazienti, ricontrollata e, se serve, corretta."
 prerequisiti: [curva-roc-e-auc]
-concetti: [calibrazione, validazione-esterna, deriva-del-modello, sovradattamento, monitoraggio-dopo-l-introduzione]
 fonti:
   - testo: "Van Calster B, McLernon DJ, van Smeden M, Wynants L, Steyerberg EW. Calibration: the Achilles heel of predictive analytics. BMC Medicine. 2019;17:230."
     url: "https://doi.org/10.1186/s12916-019-1466-7"
@@ -36,7 +35,7 @@ Per quel paziente il numero non si potrà mai verificare. Tra dieci anni l'event
 
 ## Cento persone alla volta
 
-Prendiamo cento persone a cui il modello ha assegnato lo stesso rischio, 30%, e aspettiamo. Se il modello è [**calibrato**](/glossario/#calibrazione), cioè se le probabilità che dichiara corrispondono alle frequenze che poi si osservano, circa trenta di loro avranno l'evento. Il modello non sa quali trenta: sa quanti. Lo stesso deve valere per chi ha ricevuto il 5%, il 10% o il 60%.
+Prendiamo cento persone a cui il modello ha assegnato lo stesso rischio, 30%, e aspettiamo. Se il modello è **calibrato**, cioè se le probabilità che dichiara corrispondono alle frequenze che poi si osservano, circa trenta di loro avranno l'evento. Il modello non sa quali trenta: sa quanti. Lo stesso deve valere per chi ha ricevuto il 5%, il 10% o il 60%.
 
 <Figura svg={centoPersone} didascalia="Cento persone, tutte con un rischio previsto del 30%. Con il modello calibrato gli eventi sono quanti ci si aspettava; gli altri due modelli sbagliano in direzioni opposte." />
 

@@ -20,7 +20,6 @@ const qui = Astro.url.pathname;
 const voci = [
   { href: url('/articoli/'), testo: 'Articoli' },
   { href: url('/percorsi/'), testo: 'Percorsi' },
-  { href: url('/glossario/'), testo: 'Glossario' },
   { href: url('/informazioni/'), testo: 'Informazioni' },
 ];
 ---
@@ -90,7 +89,7 @@ const voci = [
           <h2>Il sito</h2>
           <ul>
             <li><a href={url('/articoli/')}>Tutti gli articoli</a></li>
-            <li><a href={url('/glossario/')}>Glossario</a></li>
+            <li><a href={url('/cerca/')}>Cerca</a></li>
             <li><a href={url('/informazioni/')}>Informazioni e fonti</a></li>
             <li><a href={url('/rss.xml')}>Feed RSS</a></li>
             <li><a href={SITO.repo}>Codice su GitHub</a></li>

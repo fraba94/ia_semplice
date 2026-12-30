@@ -44,12 +44,6 @@ function senzaComponenti(t) {
   return out;
 }
 
-// voci del glossario
-const dirGlossario = join(radice, 'src/content/glossario');
-const idVoci = new Set(
-  readdirSync(dirGlossario).filter((f) => f.endsWith('.yaml')).flatMap((f) => (yaml.load(readFileSync(join(dirGlossario, f), 'utf8'))?.voci ?? []).map((v) => v.id)),
-);
-
 const PERCORSI = ['fondamenta', 'linguaggio', 'valutazione', 'pratica', 'regole'];
 let totErrori = 0;
 
@@ -93,9 +87,8 @@ for (const id of elenco) {
     if (!f?.testo) errori.push('una fonte non ha «testo»');
     if (f?.url && !/^https?:\/\/\S+$/.test(f.url)) errori.push(`url della fonte non valido: ${f.url}`);
   }
-  for (const k of Object.keys(d)) if (!['titolo', 'sottotitolo', 'percorso', 'ordine', 'livello', 'data', 'inBreve', 'prerequisiti', 'concetti', 'fonti', 'bozza'].includes(k)) errori.push(`campo sconosciuto nell'intestazione: «${k}»`);
+  for (const k of Object.keys(d)) if (!['titolo', 'sottotitolo', 'percorso', 'ordine', 'livello', 'data', 'inBreve', 'prerequisiti', 'fonti', 'bozza'].includes(k)) errori.push(`campo sconosciuto nell'intestazione: «${k}»`);
   for (const p of d.prerequisiti ?? []) if (!slugNoti.has(p)) errori.push(`prerequisito sconosciuto: ${p}`);
-  for (const c of d.concetti ?? []) if (!idVoci.has(c)) errori.push(`voce di glossario sconosciuta in «concetti»: ${c}`);
   const previsto = piano.find((p) => p.id === id);
   if (previsto && (previsto.percorso !== d.percorso || previsto.ordine !== d.ordine)) errori.push(`percorso e ordine devono essere ${previsto.percorso} / ${previsto.ordine} (vedi scripts/piano.json)`);
 
@@ -125,10 +118,8 @@ for (const id of elenco) {
   else if (parole > 1900) avvisi.push(`il testo ha ${parole} parole: oltre 1.900 conviene tagliare`);
   for (const l of corpo.matchAll(/\]\((\/[^)\s]*)\)/g)) {
     const a = l[1].match(/^\/articoli\/([\w-]+)\/(#[\w-]+)?$/);
-    const g = l[1].match(/^\/glossario\/(#([\w-]+))?$/);
     if (a) { if (!slugNoti.has(a[1])) errori.push(`collegamento a un articolo che non esiste: ${l[1]}`); }
-    else if (g) { if (g[2] && !idVoci.has(g[2])) errori.push(`collegamento a una voce di glossario che non esiste: ${l[1]}`); }
-    else if (!/^\/(percorsi|informazioni|articoli)\/(#[\w-]+)?$/.test(l[1])) errori.push(`collegamento interno non riconosciuto: ${l[1]} (forma: /articoli/<id>/ o /glossario/#<voce>)`);
+    else if (!/^\/(percorsi|informazioni|articoli)\/(#[\w-]+)?$/.test(l[1])) errori.push(`collegamento interno non riconosciuto: ${l[1]} (forma: /articoli/<id>/)`);
   }
   if (/[^!]\[[^\]]+\]\((?!https?:|\/|#)/.test(corpo)) avvisi.push('c\'è un collegamento relativo: usare /articoli/<id>/ oppure un indirizzo completo');
   if (/ — | – /.test(prosa)) avvisi.push('ci sono trattini lunghi usati come inciso: preferire virgole, due punti o parentesi');

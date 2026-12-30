@@ -11,7 +11,6 @@ inBreve:
   - "TRIPOD+AI, STARD-AI, DECIDE-AI, SPIRIT-AI e CONSORT-AI indicano che cosa uno studio deve riportare, gradino per gradino: garantiscono trasparenza, non qualità."
   - "Per i modelli linguistici un punteggio alto in un <em>benchmark</em> non dice come andrà con utenti reali, e può essere gonfiato dalla contaminazione dei dati di valutazione."
 prerequisiti: [curva-roc-e-auc, validazione-e-deriva]
-concetti: [benchmark, contaminazione-dei-dati-di-valutazione, linee-guida-per-la-pubblicazione-degli-studi-sull-ia, hta-dell-ia, validazione-esterna, monitoraggio-dopo-l-introduzione, modello-linguistico]
 fonti:
   - testo: "Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ. 2024;385:e078378."
     url: "https://doi.org/10.1136/bmj-2023-078378"
@@ -50,7 +49,7 @@ Le prove a sostegno di un sistema di IA si possono ordinare come i gradini di un
 
 Sui primi due gradini il modello è messo alla prova dei dati: prima quelli storici, spesso della stessa fonte da cui è nato, poi quelli di pazienti nuovi, confrontando le sue risposte con un esame di riferimento. Per i modelli che stimano un rischio il secondo gradino è la [validazione esterna](/articoli/validazione-e-deriva/). Qui si impara se il modello è corretto, non se è utile.
 
-Il terzo gradino porta il sistema tra le persone: un reparto, pochi pazienti, un uso sorvegliato. Si osserva se gli operatori lo capiscono, se lo usano come previsto, quali errori compaiono. Sul quarto si formano a caso due gruppi di pazienti, uno seguito con il sistema e uno senza, e si contano gli **esiti clinici**: complicanze, ricoveri, decessi. Il quinto allarga lo sguardo al servizio sanitario con la **valutazione delle tecnologie sanitarie** ([HTA](/glossario/#hta-dell-ia), *health technology assessment*), che pesa insieme efficacia, sicurezza, costi, organizzazione ed equità.
+Il terzo gradino porta il sistema tra le persone: un reparto, pochi pazienti, un uso sorvegliato. Si osserva se gli operatori lo capiscono, se lo usano come previsto, quali errori compaiono. Sul quarto si formano a caso due gruppi di pazienti, uno seguito con il sistema e uno senza, e si contano gli **esiti clinici**: complicanze, ricoveri, decessi. Il quinto allarga lo sguardo al servizio sanitario con la **valutazione delle tecnologie sanitarie** (HTA, *health technology assessment*), che pesa insieme efficacia, sicurezza, costi, organizzazione ed equità.
 
 La scala non finisce con l'adozione. Uno strumento in uso va sorvegliato nel tempo, perché le sue prestazioni possono cambiare.
 
@@ -96,7 +95,7 @@ Due avvertenze. Una lista di controllo dice che cosa scrivere, non come condurre
 
 ## Superare un esame non è fare il medico
 
-Con i modelli linguistici il primo gradino ha preso la forma del [*benchmark*](/glossario/#benchmark): una raccolta standard di domande, per esempio quelle degli esami di abilitazione medica, su cui si confrontano i modelli. I più recenti ottengono punteggi vicini al massimo.
+Con i modelli linguistici il primo gradino ha preso la forma del *benchmark*: una raccolta standard di domande, per esempio quelle degli esami di abilitazione medica, su cui si confrontano i modelli. I più recenti ottengono punteggi vicini al massimo.
 
 Quel punteggio va letto con due cautele. La prima è la **contaminazione dei dati di valutazione**: se le domande, in rete da anni, sono finite tra i testi di addestramento, il modello può averle in parte memorizzate, e il punteggio misura la memoria più che il ragionamento. Per questo servono domande nuove o riformulate. La seconda è che una domanda d'esame arriva già ordinata, con tutti i dati che servono. In ambulatorio le informazioni vanno cercate, e a fornirle è una persona.
 

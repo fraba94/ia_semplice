@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Scheda from '../components/Scheda.astro';
 import eroe from '../components/eroe.svg?raw';
-import { articoliOrdinati, vociGlossario } from '../lib/articoli';
+import { articoliOrdinati } from '../lib/articoli';
 import { SITO, PERCORSI, url } from '../lib/sito';
 
 const articoli = await articoliOrdinati();
-const voci = await vociGlossario();
+const schemi = Object.keys(import.meta.glob('../content/articoli/*/*.svg')).filter((f) => !f.endsWith('copertina.svg')).length;
 const primo = articoli[0];
 const perPercorso = PERCORSI.map((p) => ({ ...p, articoli: articoli.filter((a) => a.data.percorso === p.id) }));
 // In evidenza: sei articoli scelti come porte d'ingresso, uno o due per percorso.
@@ -29,7 +29,7 @@ const recenti = inEvidenza.length >= 3 ? inEvidenza : articoli.slice(0, 6);
         <dl class="eroe-numeri">
           <div><dt>{articoli.length}</dt><dd>articoli illustrati</dd></div>
           <div><dt>{PERCORSI.length}</dt><dd>percorsi di lettura</dd></div>
-          <div><dt>{voci.length}</dt><dd>voci di glossario</dd></div>
+          <div><dt>{schemi}</dt><dd>disegni originali</dd></div>
         </dl>
       </div>
       <div class="eroe-figura" aria-hidden="true"><Fragment set:html={eroe} /></div>
@@ -56,10 +56,10 @@ const recenti = inEvidenza.length >= 3 ? inEvidenza : articoli.slice(0, 6);
 
     <section class="fascia">
       <div>
-        <span class="mono">Glossario</span>
-        <h2>{voci.length} parole dell’IA, in una frase ciascuna</h2>
-        <p>Da <em>token</em> a <em>automation bias</em>: definizioni brevi, un esempio sanitario e il rimando all’articolo che spiega il concetto.</p>
-        <a class="bottone secondario" href={url('/glossario/')}>Apri il glossario</a>
+        <span class="mono">Ricerca</span>
+        <h2>Una parola, e gli articoli che la spiegano</h2>
+        <p>Da <em>token</em> a <em>automation bias</em>: la ricerca attraversa il testo di tutti gli articoli e porta al punto in cui il termine viene spiegato.</p>
+        <a class="bottone secondario" href={url('/cerca/')}>Cerca nel sito</a>
       </div>
       <div>
         <span class="mono">Come lavoriamo</span>

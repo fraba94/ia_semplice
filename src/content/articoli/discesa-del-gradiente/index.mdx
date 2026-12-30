@@ -11,7 +11,6 @@ inBreve:
   - "La retropropagazione ripartisce l'errore all'indietro, strato dopo strato, e stabilisce di quanto deve cambiare ogni peso."
   - "Tasso di apprendimento, lotti ed epoche non si imparano dai dati: sono iperparametri, scelti da chi addestra e messi a punto su dati tenuti da parte."
 prerequisiti: [rete-neurale]
-concetti: [parametri-del-modello, iperparametri, rete-neurale-artificiale, sovradattamento]
 fonti:
   - testo: "Rumelhart DE, Hinton GE, Williams RJ. Learning representations by back-propagating errors. Nature. 1986;323:533-536."
     url: "https://doi.org/10.1038/323533a0"
@@ -93,7 +92,7 @@ Con 1.000 radiografie e lotti da 100, un'epoca comprende 10 correzioni; venti ep
 
 <Figura svg={epoche} didascalia="Un addestramento simulato su dati inventati: 1.000 esempi, lotti da 100, venti epoche. La perdita cala in fretta, poi si assesta. Non arriva a zero, anche perché nei dati c'è una parte di caso che nessun peso può spiegare." />
 
-Quando la curva si appiattisce, proseguire rende poco. Può anche nuocere: la perdita sugli esempi di addestramento cala ancora un po', ma a spese della capacità di rispondere bene su casi nuovi. È il [sovradattamento](/glossario/#sovradattamento).
+Quando la curva si appiattisce, proseguire rende poco. Può anche nuocere: la perdita sugli esempi di addestramento cala ancora un po', ma a spese della capacità di rispondere bene su casi nuovi. È il sovradattamento.
 
 ## Che cosa decide chi addestra
 

@@ -34,7 +34,6 @@ data: 2026-12-29
 inBreve:                                      # 3 o 4 frasi complete: l'articolo in mezzo minuto
   - "…"
 prerequisiti: [rete-neurale]                  # id di articoli da leggere prima (anche nessuno)
-concetti: [token, embedding]                  # id di voci del glossario (vedi src/content/glossario/)
 fonti:
   - testo: "Autori. Titolo. Rivista. Anno;volume:pagine."
     url: "https://doi.org/…"
@@ -77,7 +76,6 @@ Il sito parla di medicina: **un numero sbagliato o una citazione inventata sono 
 ### Collegamenti
 
 - Ad altri articoli: `[curva ROC](/articoli/curva-roc-e-auc/)`. Solo verso articoli che esistono: il controllo segnala i collegamenti interrotti.
-- Al glossario: `[token](/glossario/#token)`, con gli id di `src/content/glossario/*.yaml`.
 - Due o tre collegamenti interni per articolo, dove aiutano davvero.
 
 ## 3. Gli schemi
@@ -169,6 +167,3 @@ node scripts/schermata.mjs /articoli/<id>/ --telefono # la stessa pagina su un t
 
 `rendi-figure` segnala testo che esce dai riquadri, testi sovrapposti e caratteri troppo piccoli, ma non vede tutto. **Ogni PNG va aperto e guardato**: allineamenti, spazi, frecce che arrivano dove devono, equilibrio dell'insieme. Uno schema si considera finito quando lo si mostrerebbe in un'aula senza scusarsi.
 
-## 4. Glossario
-
-`src/content/glossario/<lettera>.yaml`, una categoria per file. Ogni voce ha `id` (non si cambia: è l'ancora dei collegamenti), `termine`, `inglese` (se utile), `definizione` (una frase, due al massimo, comprensibile da sola), `esempio` (facoltativo, sanitario) e `articolo` (facoltativo: l'id dell'articolo che spiega il concetto).

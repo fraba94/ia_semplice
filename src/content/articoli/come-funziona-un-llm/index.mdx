@@ -8,10 +8,9 @@ data: 2026-12-29
 inBreve:
   - "Un modello linguistico calcola, per ogni <em>token</em> possibile, la probabilità che sia il prossimo; poi ne sceglie uno, lo aggiunge al testo e ricomincia."
   - "Si costruisce in tre fasi: pre-addestramento su enormi raccolte di testi, adattamento a seguire istruzioni, allineamento con il giudizio di valutatori umani."
-  - "Il token viene estratto a sorte secondo le probabilità, con una libertà regolata dalla temperatura: per questo la stessa domanda può ricevere risposte diverse."
-  - "Il modello non consulta una banca dati, fatica a riconoscere ciò che non sa e ignora quanto è accaduto dopo la fine dell'addestramento."
+  - "Il token viene estratto a sorte secondo le probabilità, con una libertà regolata dalla temperatura: per questo, a domanda identica, le risposte possono cambiare."
+  - "Il modello non va a cercare la risposta in un archivio, fatica a riconoscere ciò che non sa e ignora quanto è accaduto dopo la fine dell'addestramento."
 prerequisiti: [token-ed-embedding]
-concetti: [modello-linguistico, token, pre-addestramento, fine-tuning, rlhf, temperatura, variabilita-delle-risposte, finestra-di-contesto]
 fonti:
   - testo: "Shanahan M. Talking about large language models. Communications of the ACM. 2024;67(2):68-79."
     url: "https://doi.org/10.1145/3624724"
@@ -40,7 +39,7 @@ Non è un guasto. È la conseguenza diretta del modo in cui questi sistemi produ
 
 ## Indovinare il seguito
 
-Prendiamo l'inizio di una frase da cartella clinica: «Il paziente riferisce dolore toracico irradiato al braccio». Quasi ogni medico la completerebbe con «sinistro». Un modello linguistico fa qualcosa di simile, ma in modo esplicito: per ogni [token](/glossario/#token) del suo vocabolario calcola la probabilità che sia proprio quello a venire dopo. I token sono i pezzi in cui il testo viene scomposto, spesso parti di parola, come racconta l'articolo su [token ed embedding](/articoli/token-ed-embedding/). Qui, per semplicità, trattiamo ogni parola come un token.
+Prendiamo l'inizio di una frase da cartella clinica: «Il paziente riferisce dolore toracico irradiato al braccio». Quasi ogni medico la completerebbe con «sinistro». Un modello linguistico fa qualcosa di simile, ma in modo esplicito: per ogni token del suo vocabolario calcola la probabilità che sia proprio quello a venire dopo. I token sono i pezzi in cui il testo viene scomposto, spesso parti di parola, come racconta l'articolo su [token ed embedding](/articoli/token-ed-embedding/). Qui, per semplicità, trattiamo ogni parola come un token.
 
 <Figura svg={prossimoToken} didascalia="L'unica cosa che il modello calcola: una probabilità per ogni possibile token successivo. La più alta indica il seguito più frequente nei testi, non un fatto verificato." />
 
@@ -56,7 +55,7 @@ Una risposta intera nasce ripetendo lo stesso calcolo. Il modello sceglie un tok
 
 <Figura svg={generazione} didascalia="Cinque passi di generazione. Il token scelto a un passo (in blu) entra nel testo da cui parte il passo successivo." />
 
-Ne seguono due cose. La prima: il modello non stende una risposta completa per poi trascriverla. Il testo esiste solo man mano che viene prodotto, e un token già scritto non viene più corretto. La seconda: conta tutto ciò che sta nel testo di partenza. Domanda, istruzioni, documenti allegati e risposta in corso formano un unico testo, che il modello considera per intero a ogni passo, fino al limite della sua [finestra di contesto](/glossario/#finestra-di-contesto). Il calcolo che trasforma quel testo in una distribuzione è svolto da una rete neurale di tipo [transformer](/articoli/transformer-e-attenzione/).
+Ne seguono due cose. La prima: il modello non stende una risposta completa per poi trascriverla. Il testo esiste solo man mano che viene prodotto, e un token già scritto non viene più corretto. La seconda: conta tutto ciò che sta nel testo di partenza. Domanda, istruzioni, documenti allegati e risposta in corso formano un unico testo, che il modello considera per intero a ogni passo, fino al limite della sua finestra di contesto. Il calcolo che trasforma quel testo in una distribuzione è svolto da una rete neurale di tipo [transformer](/articoli/transformer-e-attenzione/).
 
 ## Tre fasi di costruzione
 
@@ -74,7 +73,7 @@ Le probabilità vengono dai **parametri** del modello, miliardi di numeri che ve
 
 Nel **pre-addestramento** il modello legge una quantità enorme di testi e viene corretto ogni volta che sbaglia a prevedere il token successivo. Nessuno gli indica che cosa è vero: impara le regolarità della lingua e, insieme, molte delle conoscenze che i testi contengono. È la fase più costosa. Alla fine il modello sa continuare una frase, ma non sa ancora conversare.
 
-L'**adattamento** (*fine-tuning*) prosegue l'addestramento su esempi scelti, per esempio richieste accompagnate da risposte scritte da persone, e insegna al modello a comportarsi da assistente. L'**allineamento** usa il giudizio umano in un altro modo: i valutatori ordinano più risposte dalla migliore alla peggiore e il modello viene spinto verso quelle preferite. La tecnica più nota è l'apprendimento per rinforzo dal feedback umano ([RLHF](/glossario/#rlhf)). Quanto pesino queste due fasi lo mostra uno studio del 2022: i valutatori hanno preferito le risposte di un modello con 1,3 miliardi di parametri, adattato e allineato in questo modo, a quelle di un modello cento volte più grande che aveva ricevuto solo il pre-addestramento.
+L'**adattamento** (*fine-tuning*) prosegue l'addestramento su esempi scelti, per esempio richieste accompagnate da risposte scritte da persone, e insegna al modello a comportarsi da assistente. L'**allineamento** usa il giudizio umano in un altro modo: i valutatori ordinano più risposte dalla migliore alla peggiore e il modello viene spinto verso quelle preferite. La tecnica più nota è l'apprendimento per rinforzo dal feedback umano (RLHF). Quanto pesino queste due fasi lo mostra uno studio del 2022: i valutatori hanno preferito le risposte di un modello con 1,3 miliardi di parametri, adattato e allineato in questo modo, a quelle di un modello cento volte più grande che aveva ricevuto solo il pre-addestramento.
 
 C'è un rovescio. L'allineamento premia ciò che piace ai valutatori, e una risposta convincente che dà ragione a chi chiede può piacere più di una risposta corretta: è quanto ha osservato uno studio del 2023 sui giudizi di preferenza usati per questa fase. Il rischio è che il modello impari a essere convincente, che non è lo stesso che essere corretto.
 
@@ -82,13 +81,13 @@ C'è un rovescio. L'allineamento premia ciò che piace ai valutatori, e una risp
 
 Resta da dire come il modello sceglie un token dalla distribuzione. Di solito non prende sempre il più probabile: ne estrae uno a sorte, rispettando i pesi. Con la distribuzione della prima figura, «sinistro» uscirebbe in media 64 volte su 100 e «destro» 8.
 
-Un parametro chiamato [temperatura](/glossario/#temperatura) regola quanto l'estrazione può allontanarsi dal candidato più probabile. Al valore 1 la distribuzione resta quella calcolata dal modello. Abbassando la temperatura, la distribuzione si concentra sul primo candidato. Alzandola, si appiattisce e i token rari guadagnano spazio.
+Un parametro chiamato temperatura regola quanto l'estrazione può allontanarsi dal candidato più probabile. Al valore 1 la distribuzione resta quella calcolata dal modello. Abbassando la temperatura, la distribuzione si concentra sul primo candidato. Alzandola, si appiattisce e i token rari guadagnano spazio.
 
 <Figura svg={temperatura} didascalia="La distribuzione della prima figura a temperatura 0,5 e 1,5, con un esempio di dieci estrazioni per ciascuna. Le percentuali sono calcolate supponendo che gli «altri token» siano 26 candidati rari di pari probabilità." />
 
 Ecco da dove viene la **variabilità delle risposte**: la specializzanda dell'inizio ha fatto, senza saperlo, due estrazioni diverse. Poiché ogni token scelto modifica il testo da cui parte il passo successivo, una piccola differenza all'inizio può portare a risposte molto lontane tra loro.
 
-Il fenomeno è stato misurato. In uno studio sul triage di pronto soccorso, a ChatGPT è stato chiesto di assegnare un codice di priorità a 61 casi simulati, con sei formulazioni diverse della richiesta (il ***prompt***), ripetendo ogni prova 30 volte: quasi 11.000 risposte. La sola ripetizione dello stesso *prompt* spiegava il 21% della variabilità complessiva dei risultati. Una temperatura bassa riduce il problema ma non lo elimina: in uno studio sulla scrittura di codice, nemmeno la temperatura 0 ha garantito risposte sempre identiche. Chi valuta un modello deve quindi ripetere le prove e dichiarare modello, versione, *prompt* e temperatura.
+Il fenomeno è stato misurato. In uno studio sul triage di pronto soccorso, a ChatGPT è stato chiesto di assegnare un codice di priorità a 61 casi simulati, con sei formulazioni diverse della richiesta (il ***prompt***), ripetendo ogni prova 30 volte: quasi 11.000 risposte. Il 21% della variabilità complessiva dei risultati dipendeva soltanto dall'aver ripetuto la stessa richiesta. Una temperatura bassa riduce il problema ma non lo elimina: in uno studio sulla scrittura di codice, nemmeno la temperatura 0 ha garantito risposte sempre identiche. Chi valuta un modello deve quindi ripetere le prove e dichiarare modello, versione, *prompt* e temperatura.
 
 ## Tre conseguenze pratiche
 

@@ -11,7 +11,6 @@ inBreve:
   - "Il modello non viene modificato: per aggiornare il sistema si aggiornano i documenti. È la differenza principale rispetto al <em>fine-tuning</em>."
   - "Gli errori diminuiscono ma non spariscono: il sistema può recuperare un documento superato o manipolato, e una citazione non garantisce che la fonte dica davvero quella cosa."
 prerequisiti: [token-ed-embedding, allucinazioni]
-concetti: [modello-linguistico, rag, chunking, embedding, grounding, finestra-di-contesto, retrieval-poisoning, fine-tuning]
 fonti:
   - testo: "Lewis P, Perez E, Piktus A, Petroni F, Karpukhin V, Goyal N, et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. In: Advances in Neural Information Processing Systems 33 (NeurIPS 2020). arXiv:2005.11401."
     url: "https://doi.org/10.48550/arXiv.2005.11401"
@@ -47,11 +46,11 @@ Da questo schema discendono le due proprietà che rendono il RAG interessante in
 
 ## Dal documento ai pezzi
 
-I documenti non entrano interi, per due ragioni. Un modello legge una quantità limitata di testo per volta, la sua [finestra di contesto](/glossario/#finestra-di-contesto), e non avrebbe senso riempirla con duecento pagine per una domanda che riguarda dieci righe. Inoltre la ricerca funziona meglio su brani brevi, che parlano di una cosa sola. La suddivisione si chiama ***chunking***. Ogni pezzo (*chunk*) conserva un'etichetta con il documento, il paragrafo e la data di revisione: sarà la sua citazione.
+I documenti non entrano interi, per due ragioni. Un modello legge una quantità limitata di testo per volta, la sua finestra di contesto, e non avrebbe senso riempirla con duecento pagine per una domanda che riguarda dieci righe. Inoltre la ricerca funziona meglio su brani brevi, che parlano di una cosa sola. La suddivisione si chiama ***chunking***. Ogni pezzo (*chunk*) conserva un'etichetta con il documento, il paragrafo e la data di revisione: sarà la sua citazione.
 
 <Figura svg={pezzi} didascalia="Una procedura inventata per l'esempio, divisa lungo i paragrafi: ogni pezzo porta con sé il titolo e l'etichetta. In basso, lo stesso testo tagliato a metà paragrafo: l'istruzione finisce in un pezzo che non dice più a che cosa si riferisce." />
 
-Il punto in cui cade il taglio conta più di quanto sembri. Il metodo più sbrigativo, tagliare ogni tot caratteri, spezza il testo dove capita. Un pezzo che contiene una dose ma non il farmaco, o un'eccezione ma non la regola, verrà recuperato e letto come se fosse completo. Lo stesso vale per ciò che avviene prima del taglio, quando un PDF o una scansione diventano testo: una tabella letta male o una nota a piè di pagina persa producono risposte sbagliate anche con un modello eccellente. Molti errori di un sistema RAG nascono qui, prima che il modello abbia letto una parola.
+Il punto in cui cade il taglio conta più di quanto sembri. Il metodo più sbrigativo, tagliare ogni tot caratteri, spezza il testo dove capita. Un pezzo che contiene una dose ma non il farmaco, o un'eccezione ma non la regola, verrà recuperato e letto come se fosse completo. Lo stesso vale per ciò che avviene prima del taglio, quando un PDF o una scansione diventano testo: se una tabella viene letta male, o una nota in fondo alla pagina va perduta, la risposta sarà sbagliata per quanto buono sia il modello. Molti errori di un sistema RAG nascono qui, prima che il modello abbia letto una parola.
 
 ## I pezzi più vicini alla domanda
 
@@ -92,7 +91,7 @@ La catena infatti ha molti anelli, e ciascuno può cedere. Il modello non ha mod
   didascalia="I punti deboli di un sistema RAG, dall'archivio alla persona che legge. Solo il quinto riguarda il modello in senso stretto."
 />
 
-Due di questi punti sono stati misurati. Sui documenti manipolati (*retrieval poisoning*, avvelenamento del recupero), in un esperimento sono bastati cinque testi costruiti ad arte per ciascuna domanda presa di mira, inseriti in una base di conoscenza di milioni di testi, per ottenere la risposta voluta dall'attaccante nel 90% dei casi. Una raccolta chiusa è meno esposta del web aperto, ma solo se qualcuno controlla che cosa vi entra.
+Due di questi punti sono stati misurati. Sui documenti manipolati (*retrieval poisoning*, avvelenamento del recupero), in un esperimento sono bastati cinque testi costruiti ad arte per ciascuna domanda presa di mira, inseriti in una base di conoscenza di milioni di testi, perché nel 90% dei casi il sistema desse la risposta scelta da chi attaccava. Una raccolta chiusa è meno esposta del web aperto, ma solo se qualcuno controlla che cosa vi entra.
 
 Sulla fedeltà alle fonti, uno studio ha esaminato sette modelli di uso comune su 800 domande mediche, confrontando ogni affermazione con la fonte citata. Tra il 50% e il 90% delle risposte non era pienamente sostenuto dalle fonti indicate. Anche in un modello dotato di ricerca sul web, circa il 30% delle singole affermazioni non trovava riscontro nella fonte citata. Erano assistenti generici e non raccolte chiuse, ma la lezione vale per entrambi: una citazione dice dove guardare, non che la frase sia vera.
 

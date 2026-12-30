@@ -11,7 +11,6 @@ inBreve:
   - "Durante l'addestramento l'errore sui dati già visti scende sempre; quello sui dati di validazione a un certo punto risale. Lì conviene fermarsi."
   - "La fuga di informazione (<em>data leakage</em>) rende inutile anche il test: basta lo stesso paziente da entrambe le parti, o una variabile che contiene già l'esito."
 prerequisiti: [come-impara-una-macchina]
-concetti: [sovradattamento, parametri-del-modello, iperparametri, validazione-interna]
 fonti:
   - testo: "Andaur Navarro CL, Damen JAA, Takada T, Nijman SWJ, Dhiman P, Ma J, et al. Risk of bias in studies on prediction models developed using supervised machine learning techniques: systematic review. BMJ. 2021;375:n2281."
     url: "https://doi.org/10.1136/bmj.n2281"
@@ -49,13 +48,13 @@ Il segnale da cercare è lo scarto tra i due numeri. Un errore basso sui dati gi
 
 Da qui viene la regola di base dell'apprendimento automatico: un modello si giudica su dati che non ha mai incontrato. Per questo l'archivio si divide prima di cominciare.
 
-La parte più grande serve per l'**addestramento**. Una seconda parte, la **validazione**, serve a scegliere: quale dei tre modelli della figura tenere, quante variabili usare, quando fermarsi. Le scelte di questo tipo, fatte da chi sviluppa e non imparate dai dati, si chiamano [iperparametri](/glossario/#iperparametri).
+La parte più grande serve per l'**addestramento**. Una seconda parte, la **validazione**, serve a scegliere: quale dei tre modelli della figura tenere, quante variabili usare, quando fermarsi. Le scelte di questo tipo, fatte da chi sviluppa e non imparate dai dati, si chiamano iperparametri.
 
 C'è però un'insidia. Se si provano cento varianti e si tiene quella che va meglio sulla validazione, la vincitrice ha vinto anche per fortuna: un poco si è adattata pure a quei dati. Serve allora una terza parte, il **test**, che resta chiusa fino alla fine e si usa una volta sola, per misurare il risultato da dichiarare.
 
 <Figura svg={divisione} didascalia="Le proporzioni sono un esempio e cambiano da uno studio all'altro. Conta la regola: il test non partecipa a nessuna scelta." />
 
-Quando i pazienti sono pochi, tenerne fuori tre su dieci costa caro. Si ricorre allora alla **validazione incrociata** (*cross-validation*): l'archivio si divide in cinque o dieci parti e ciascuna, a turno, fa da validazione mentre le altre addestrano. Tutte queste verifiche usano dati della stessa fonte e vanno sotto il nome di [validazione interna](/glossario/#validazione-interna).
+Quando i pazienti sono pochi, tenerne fuori tre su dieci costa caro. Si ricorre allora alla **validazione incrociata** (*cross-validation*): l'archivio si divide in cinque o dieci parti e ciascuna, a turno, fa da validazione mentre le altre addestrano. Tutte queste verifiche usano dati della stessa fonte e vanno sotto il nome di validazione interna.
 
 ## Due curve e un punto in cui fermarsi
 

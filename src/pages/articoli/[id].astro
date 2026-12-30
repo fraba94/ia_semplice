@@ -7,7 +7,7 @@ import Confronto from '../../components/Confronto.astro';
 import Tabella from '../../components/Tabella.astro';
 import Nota from '../../components/Nota.astro';
 import Formula from '../../components/Formula.astro';
-import { articoliOrdinati, minutiDiLettura, vociGlossario } from '../../lib/articoli';
+import { articoliOrdinati, minutiDiLettura } from '../../lib/articoli';
 import { percorso, LIVELLI, url, dataEstesa } from '../../lib/sito';
 
 export async function getStaticPaths() {
@@ -27,8 +27,6 @@ const i = delPercorso.findIndex((a) => a.id === articolo.id);
 const prima = delPercorso[i - 1];
 const dopo = delPercorso[i + 1] ?? tutti[tutti.findIndex((a) => a.id === articolo.id) + 1];
 const prerequisiti = d.prerequisiti.map((id) => tutti.find((a) => a.id === id)).filter(Boolean);
-const voci = await vociGlossario();
-const concetti = d.concetti.map((id) => voci.find((v) => v.id === id)).filter(Boolean);
 ---
 <Base titolo={d.titolo} descrizione={d.sottotitolo} tipo="article">
   <article data-colore={p.colore} data-pagefind-body>
@@ -65,12 +63,6 @@ const concetti = d.concetti.map((id) => voci.find((v) => v.id === id)).filter(Bo
           <>
             <h2>Utile aver letto prima</h2>
             <ul class="pillole">{prerequisiti.map((a) => <li><a class="pillola" href={url(`/articoli/${a!.id}/`)}>{a!.data.titolo}</a></li>)}</ul>
-          </>
-        )}
-        {concetti.length > 0 && (
-          <>
-            <h2>Voci del glossario</h2>
-            <ul class="pillole">{concetti.map((v) => <li><a class="pillola" href={url(`/glossario/#${v!.id}`)}>{v!.termine}</a></li>)}</ul>
           </>
         )}
         <h2>Fonti e letture</h2>

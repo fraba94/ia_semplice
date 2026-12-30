@@ -11,7 +11,6 @@ inBreve:
   - "Il <em>transformer</em> alterna l'attenzione a una piccola rete e ripete il blocco molte volte; più «teste» in parallelo seguono relazioni diverse."
   - "Collega direttamente parole lontane e si addestra in parallelo; in cambio il calcolo cresce con il quadrato della lunghezza del testo."
 prerequisiti: [token-ed-embedding, rete-neurale]
-concetti: [transformer, meccanismo-di-attenzione, modello-linguistico, token, embedding, finestra-di-contesto]
 fonti:
   - testo: "Vaswani A, Shazeer N, Parmar N, Uszkoreit J, Jones L, Gomez AN, Kaiser Ł, Polosukhin I. Attention is all you need. Advances in Neural Information Processing Systems 30 (NIPS 2017). 2017. arXiv:1706.03762."
     url: "https://doi.org/10.48550/arXiv.1706.03762"
@@ -34,7 +33,7 @@ import filaOInsieme from './fila-o-insieme.svg?raw';
 
 Il problema è noto da tempo. Nel 2001 un gruppo dell'Università di Pittsburgh propose NegEx, un algoritmo fatto di regole scritte a mano: un elenco di espressioni che indicano una negazione e un limite a quanto lontano arriva il loro effetto. Provato su 1.000 frasi tratte da lettere di dimissione, riconosceva il 77,8% dei reperti negati, e quando segnalava una negazione aveva ragione nell'84,5% dei casi. È molto per un metodo così semplice, ma non è tutto: la lingua ha troppi modi di negare, rimandare e precisare perché un elenco li contenga.
 
-I modelli linguistici di oggi seguono un'altra strada. Non hanno regole sulla negazione: per interpretare una parola guardano tutte le altre e decidono quali contano. Questa operazione si chiama **attenzione** ed è il cuore del *transformer*, l'architettura di rete neurale presentata nel 2017 su cui si basano quasi tutti i modelli linguistici di grandi dimensioni.
+I modelli linguistici di oggi seguono un'altra strada. Non hanno regole sulla negazione: per interpretare una parola guardano tutte le altre e decidono quali contano. Questa operazione si chiama **attenzione** ed è il cuore del *transformer*, un tipo di rete neurale proposto nel 2017, che oggi fa da base alla quasi totalità dei grandi modelli linguistici.
 
 ## Ogni parola guarda le altre
 
@@ -60,7 +59,7 @@ Quello che abbiamo visto per due parole avviene per tutte, nello stesso momento.
 
 La tabella fa vedere due cose. La prima è che l'attenzione non è simmetrica: «toracico» guarda molto «dolore», la parola a cui si riferisce, più di quanto «dolore» guardi «toracico».
 
-La seconda riguarda il costo. Con 8 token i pesi sono 64. Con 1.000 token sono un milione, con 10.000 sono cento milioni: il numero cresce con il quadrato della lunghezza del testo. È una delle ragioni per cui ogni modello ha una [finestra di contesto](/glossario/#finestra-di-contesto) limitata, cioè un numero massimo di token che può considerare insieme.
+La seconda riguarda il costo. Con 8 token i pesi sono 64. Con 1.000 token sono un milione, con 10.000 sono cento milioni: il numero cresce con il quadrato della lunghezza del testo. È una delle ragioni per cui ogni modello ha una finestra di contesto limitata, cioè un numero massimo di token che può considerare insieme.
 
 Un'avvertenza. Nelle nostre figure ogni parola guarda sia a sinistra sia a destra, come nei modelli costruiti per analizzare un testo già scritto. Nei modelli che generano testo ogni token può guardare solo quelli che lo precedono, perché gli altri non esistono ancora: della tabella resterebbe piena solo la metà in basso a sinistra.
 
@@ -104,7 +103,7 @@ Prima del transformer i modelli per tradurre e generare testo si basavano soprat
 
 Gli autori del transformer indicano due limiti di questa lettura in fila. Il primo: più due parole sono lontane, più passaggi le separano, e più è difficile per il modello imparare a collegarle. Il secondo è pratico: il sesto passo non può cominciare prima che finisca il quinto, quindi il calcolo su una frase non si può dividere tra molti processori.
 
-Il transformer toglie la fila. Ogni token raggiunge qualunque altro in un solo passaggio e i pesi di tutte le coppie si calcolano insieme. Nell'articolo del 2017 il modello più grande fu addestrato in tre giorni e mezzo su otto schede grafiche e, nella traduzione dall'inglese al tedesco, ottenne un punteggio migliore di tutti i sistemi pubblicati fino ad allora. La possibilità di lavorare in parallelo ha poi permesso di addestrare modelli molto più grandi su quantità enormi di testo.
+Il transformer toglie la fila. Ogni token raggiunge qualunque altro in un solo passaggio e i pesi di tutte le coppie si calcolano insieme. Nell'articolo del 2017 il modello più grande fu addestrato in tre giorni e mezzo su otto schede grafiche e, nella traduzione dall'inglese al tedesco, ottenne un punteggio migliore di tutti i sistemi pubblicati fino ad allora. La possibilità di lavorare in parallelo ha poi reso praticabile l'addestramento di modelli assai più grandi, su quantità enormi di testo.
 
 <Confronto
   colonne={[

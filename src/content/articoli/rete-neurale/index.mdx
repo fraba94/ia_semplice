@@ -11,7 +11,6 @@ inBreve:
   - "Una rete è fatta di molti neuroni disposti a strati e si dice <em>profonda</em> quando gli strati intermedi sono molti. I suoi parametri sono i pesi: possono essere poche decine o molti miliardi."
   - "Il nome viene da un'analogia con il sistema nervoso, ma una rete neurale è una funzione matematica fatta di moltiplicazioni e somme: non è un cervello."
 prerequisiti: []
-concetti: [rete-neurale-artificiale, apprendimento-profondo, parametri-del-modello, iperparametri, antropomorfismo]
 fonti:
   - testo: "LeCun Y, Bengio Y, Hinton G. Deep learning. Nature. 2015;521:436–444."
     url: "https://doi.org/10.1038/nature14539"
@@ -94,11 +93,11 @@ Una revisione sistematica di 71 studi sui modelli di previsione clinica ha confr
 
 ## Tanti neuroni, a strati
 
-La forza delle reti viene dal numero. I neuroni si dispongono in **strati**: lo strato di ingresso riceve i dati, uno o più **strati nascosti** li trasformano, lo strato di uscita produce il risultato. «Nascosto» significa soltanto che lo strato non è né l'ingresso né l'uscita. Nella forma più semplice ogni neurone riceve le uscite di tutti i neuroni dello strato precedente, ciascuna con il suo peso, e passa la propria uscita allo strato successivo.
+La forza delle reti viene dal numero. I neuroni si dispongono in **strati**: il primo, di ingresso, riceve i dati; l'ultimo, di uscita, dà il risultato; in mezzo stanno uno o più **strati nascosti**, dove avviene la trasformazione. «Nascosto» significa soltanto che lo strato non è né l'ingresso né l'uscita. Nella forma più semplice ogni neurone riceve le uscite di tutti i neuroni dello strato precedente, ciascuna con il suo peso, e passa la propria uscita allo strato successivo.
 
 <Figura svg={rete} didascalia="Una piccola rete con gli stessi tre ingressi. Ogni cerchio è un neurone come quello della prima figura, ogni linea è un peso. In blu, i quattro pesi che entrano in un solo neurone." />
 
-La rete della figura è minuscola, eppure i pesi sono già 32; con i 9 termini fissi fanno 41 numeri da regolare. Quanti strati usare e quanti neuroni mettere in ciascuno sono scelte di chi progetta la rete, dette [iperparametri](/glossario/#iperparametri).
+La rete della figura è minuscola, eppure i pesi sono già 32; con i 9 termini fissi fanno 41 numeri da regolare. Quanti strati usare e quanti neuroni mettere in ciascuno sono scelte di chi progetta la rete, dette iperparametri.
 
 Una rete si dice **profonda** quando gli strati nascosti sono molti; non c'è un numero ufficiale oltre il quale lo diventa. Da qui viene il nome *deep learning*. La profondità serve perché ogni strato lavora sul risultato del precedente e può costruire descrizioni via via più astratte. L'esempio classico sono le immagini.
 
@@ -129,7 +128,7 @@ Quando si legge che un modello ha «miliardi di parametri» si legge dunque ques
 
 Il nome fa pensare a un cervello in miniatura, e l'origine è quella. Già nel 1943 McCulloch e Pitts proposero di descrivere l'attività dei neuroni con gli strumenti della logica, e le reti artificiali sono nate come modelli molto semplificati del sistema nervoso. La somiglianza, però, si ferma all'ispirazione.
 
-Un neurone biologico è una cellula viva, che scambia segnali chimici ed elettrici e si modifica nel tempo. Un neurone artificiale è il calcolo della prima figura: tre moltiplicazioni, una somma e una curva. Una rete neurale è quindi una funzione matematica, anche enorme, ma fatta solo di operazioni come queste. Parlarne come di qualcosa che «pensa» o «capisce» alla maniera di una persona è una forma di [antropomorfismo](/glossario/#antropomorfismo), e porta a fidarsi per le ragioni sbagliate.
+Un neurone biologico è una cellula viva, che scambia segnali chimici ed elettrici e si modifica nel tempo. Un neurone artificiale è il calcolo della prima figura: tre moltiplicazioni, una somma e una curva. Una rete neurale è quindi una funzione matematica, anche enorme, ma fatta solo di operazioni come queste. Parlarne come di qualcosa che «pensa» o «capisce» alla maniera di una persona è una forma di antropomorfismo, e porta a fidarsi per le ragioni sbagliate.
 
 C'è poi una differenza pratica. Di norma, finito l'addestramento, i pesi restano fermi: la rete che legge la millesima radiografia è la stessa che ha letto la prima, e nel frattempo non ha imparato nulla, a meno che qualcuno non la addestri di nuovo.
 

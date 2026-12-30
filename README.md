@@ -9,17 +9,16 @@ Il sito è statico, costruito con [Astro](https://astro.build). Gli articoli son
 | Percorso | Contenuto |
 |---|---|
 | `src/content/articoli/<id>/` | un articolo: `index.mdx`, `copertina.svg`, un file SVG per ogni disegno |
-| `src/content/glossario/*.yaml` | le voci del glossario, una categoria per file |
 | `src/components/` | componenti per gli schemi (`Figura`, `Flusso`, `Confronto`, `Tabella`, `Nota`, `Formula`) e parti del sito |
 | `src/styles/` | `tokens.css` (colori e caratteri), `schemi.css` (classi degli schemi), `base.css` (pagine) |
-| `src/pages/` | pagina iniziale, archivio, percorsi, glossario, ricerca, informazioni, feed RSS |
+| `src/pages/` | pagina iniziale, archivio, percorsi, ricerca, informazioni, feed RSS |
 | `scripts/` | controlli per chi scrive |
 | `docs/guida-redazionale.md` | come si scrive un articolo e come si disegna uno schema |
 | `docs/punti-da-controllare.md` | ciò che la revisione non ha potuto verificare fino in fondo, articolo per articolo |
 
 ## Contenuti
 
-26 articoli in cinque percorsi di lettura (le fondamenta, i modelli linguistici, la valutazione, le applicazioni in corsia e sul territorio, rischi e regole) e un glossario di 157 voci. Ogni articolo ha da tre a cinque disegni originali e un elenco di fonti verificate.
+26 articoli in cinque percorsi di lettura (le fondamenta, i modelli linguistici, la valutazione, le applicazioni in corsia e sul territorio, rischi e regole). Ogni articolo ha da tre a cinque disegni originali e un elenco di fonti verificate.
 
 ## Lavorare al sito
 

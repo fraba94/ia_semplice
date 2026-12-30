@@ -11,7 +11,6 @@ inBreve:
   - "Per la cura, la sanità pubblica e la ricerca la base giuridica spesso non è il consenso, ma una norma che autorizza il trattamento e ne fissa le garanzie."
   - "Apprendimento federato, dati sintetici e ambienti di trattamento sicuri riducono il rischio, non lo azzerano: anche un modello può ricordare i dati su cui è stato addestrato."
 prerequisiti: []
-concetti: [apprendimento-federato, dati-sintetici, ambiente-di-trattamento-sicuro, memorizzazione-dei-dati-di-addestramento, shadow-ai, modello-linguistico, pseudonimizzazione, anonimizzazione, reidentificazione, uso-secondario-dei-dati]
 fonti:
   - testo: "Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio, del 27 aprile 2016, relativo alla protezione delle persone fisiche con riguardo al trattamento dei dati personali, nonché alla libera circolazione di tali dati e che abroga la direttiva 95/46/CE (regolamento generale sulla protezione dei dati), considerando 26 e articoli 4, 9 e 28. Gazzetta ufficiale dell'Unione europea, L 119, 4 maggio 2016."
     url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
@@ -63,7 +62,7 @@ Una cartella clinica è più ricca di un'anagrafe: date di ricovero, diagnosi ra
 
 ## Che cosa non incollare in un chatbot
 
-Incollare un testo in un servizio in rete significa trasmetterlo a un'altra organizzazione, e trasmettere è già un «trattamento» nel senso del GDPR. Quando lo strumento è stato scelto dall'ente, un contratto stabilisce che cosa il fornitore può fare con quei dati: il regolamento lo impone ogni volta che qualcuno tratta dati per conto del titolare. Se lo strumento è un chatbot aperto con un account personale, quel contratto non c'è, e il testo, a seconda delle condizioni del servizio, può essere conservato e riutilizzato. L'uso di strumenti di IA non autorizzati dall'organizzazione ha un nome, [*shadow AI*](/glossario/#shadow-ai).
+Incollare un testo in un servizio in rete significa trasmetterlo a un'altra organizzazione, e trasmettere è già un «trattamento» nel senso del GDPR. Quando lo strumento è stato scelto dall'ente, un contratto stabilisce che cosa il fornitore può fare con quei dati: il regolamento lo impone ogni volta che qualcuno tratta dati per conto del titolare. Se lo strumento è un chatbot aperto con un account personale, quel contratto non c'è, e il testo, a seconda delle condizioni del servizio, può essere conservato e riutilizzato. L'uso di strumenti di IA non autorizzati dall'organizzazione ha un nome, *shadow AI*.
 
 <Tabella
   colonne={['Che cosa', 'Chatbot non autorizzato dall’ente', 'Strumento autorizzato dall’ente']}
@@ -85,7 +84,7 @@ Per addestrare un modello che funzioni in ospedali diversi servono dati di osped
 
 <Figura svg={federato} didascalia="Tre ospedali, due modi di addestrare. A sinistra viaggiano i dati dei pazienti, a destra soltanto i parametri del modello." />
 
-Durante la pandemia venti centri di diversi Paesi hanno addestrato così un modello che prevede il fabbisogno di ossigeno dei pazienti con COVID-19. Rispetto ai modelli che ogni centro aveva addestrato da solo, l'[AUC](/articoli/curva-roc-e-auc/) media è migliorata del 16%, senza scambio di dati.
+Durante la pandemia venti centri di diversi Paesi hanno addestrato così un modello che stima di quanto ossigeno avrà bisogno un paziente con COVID-19. Rispetto ai modelli che ogni centro aveva addestrato da solo, l'[AUC](/articoli/curva-roc-e-auc/) media è migliorata del 16%, senza scambio di dati.
 
 Federato non vuol dire sicuro per definizione, perché anche i parametri raccontano qualcosa dei dati che li hanno prodotti. In un esperimento del 2026 su referti radiologici e altri testi clinici, nello scenario peggiore (server malevolo, aggiornamenti non protetti) è stato possibile ricostruire parola per parola dal 27% al 75% delle brevi sequenze di testo, a seconda delle condizioni. Anche gli aggiornamenti, quindi, vanno protetti.
 
@@ -101,7 +100,7 @@ L'apprendimento federato non è l'unica strada.
 />
 
 <Nota tipo="attenzione" titolo="Anche il modello ricorda">
-Una rete di grandi dimensioni può memorizzare parti dei dati di addestramento e restituirle: è un fenomeno parente dell'[overfitting](/articoli/overfitting/). Uno studio del 2026 su modelli linguistici adattati a testi medici, tra cui oltre 13.000 cartelle di ricovero, ha trovato che la memorizzazione è frequente, più che nei testi generali, e che può riguardare contenuti clinici sensibili. Un modello addestrato su dati sanitari va custodito come i dati da cui deriva.
+Una rete di grandi dimensioni può trattenere interi frammenti dei dati su cui è stata addestrata e riprodurli a richiesta: è un fenomeno parente dell'[overfitting](/articoli/overfitting/). Uno studio del 2026 su modelli linguistici adattati a testi medici, tra cui oltre 13.000 cartelle di ricovero, ha trovato che la memorizzazione è frequente, più che nei testi generali, e che può riguardare contenuti clinici sensibili. Un modello addestrato su dati sanitari va custodito come i dati da cui deriva.
 </Nota>
 
 ## Riusare i dati: il consenso non è l'unica strada
