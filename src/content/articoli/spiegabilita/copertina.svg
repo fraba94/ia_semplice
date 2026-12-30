@@ -1,0 +1,17 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="box-verde" x="40" y="48" width="104" height="104" rx="6"/>
+  <rect class="pieno-verde" x="60" y="74" width="64" height="10" rx="2"/>
+  <rect class="pieno-verde" x="60" y="96" width="44" height="10" rx="2"/>
+  <rect class="pieno-verde" x="60" y="118" width="28" height="10" rx="2"/>
+  <rect class="pieno" x="176" y="48" width="104" height="104" rx="6"/>
+  <rect class="pieno-ambra" opacity="0.95" x="202" y="100" width="26" height="26"/>
+  <rect class="pieno-ambra" opacity="0.6" x="176" y="100" width="26" height="26"/>
+  <rect class="pieno-ambra" opacity="0.6" x="202" y="74" width="26" height="26"/>
+  <rect class="pieno-ambra" opacity="0.6" x="228" y="100" width="26" height="26"/>
+  <rect class="pieno-ambra" opacity="0.6" x="202" y="126" width="26" height="26"/>
+  <rect class="pieno-ambra" opacity="0.3" x="176" y="74" width="26" height="26"/>
+  <rect class="pieno-ambra" opacity="0.3" x="228" y="74" width="26" height="26"/>
+  <rect class="pieno-ambra" opacity="0.3" x="176" y="126" width="26" height="26"/>
+  <rect class="pieno-ambra" opacity="0.3" x="228" y="126" width="26" height="26"/>
+  <rect class="linea vuoto" x="176" y="48" width="104" height="104" rx="6"/>
+</svg>

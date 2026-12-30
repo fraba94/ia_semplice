@@ -1,0 +1,142 @@
+<svg class="schema" viewBox="0 0 760 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ms-t ms-d">
+  <title id="ms-t">Tre mappe di salienza sulla stessa radiografia del torace</title>
+  <desc id="ms-d">Disegno illustrativo. La stessa radiografia stilizzata, con un addensamento alla base del polmone destro e la sigla del lato in alto, è coperta da una griglia. Nel primo riquadro le caselle colorate cadono sull’addensamento: la mappa dice dove, non che cosa. Nel secondo cadono sulla sigla del lato: una scorciatoia. Nel terzo la rete ha i pesi rimescolati a caso, eppure la mappa è quasi uguale alla prima.</desc>
+
+  <text class="t-mono" x="24" y="26">Rete A · polmonite 87%</text>
+  <rect class="sfondo" x="24" y="40" width="224" height="224" rx="4"/>
+  <path class="box" d="M 124,86 C 98,82 70,112 64,166 C 61,196 61,218 66,234 L 122,226 C 125,190 126,140 124,86 Z"/>
+  <path class="box" d="M 148,86 C 174,82 202,112 208,166 C 211,196 211,218 206,234 L 174,230 C 180,208 174,182 158,168 C 151,150 148,120 148,86 Z"/>
+  <path class="pieno-tenue" opacity="0.55" d="M 128,162 C 122,190 124,218 134,230 L 174,230 C 180,208 174,182 158,168 C 150,158 136,156 128,162 Z"/>
+  <line class="linea-tenue" x1="136" y1="56" x2="136" y2="152"/>
+  <path class="linea-tenue" d="M 132,80 C 108,70 84,70 58,78"/>
+  <path class="linea-tenue" d="M 140,80 C 164,70 188,70 214,78"/>
+  <path class="linea-tenue sottile" d="M 122,118 C 104,110 84,114 70,130"/>
+  <path class="linea-tenue sottile" d="M 150,118 C 168,110 188,114 202,130"/>
+  <path class="linea-tenue sottile" d="M 122,146 C 104,138 84,142 70,158"/>
+  <path class="linea-tenue sottile" d="M 150,146 C 168,138 188,142 202,158"/>
+  <path class="linea-tenue sottile" d="M 122,174 C 104,166 84,170 70,186"/>
+  <path class="linea-tenue sottile" d="M 150,174 C 168,166 188,170 202,186"/>
+  <ellipse class="pieno-tenue" cx="92" cy="196" rx="19" ry="15"/>
+  <rect class="box" x="186" y="48" width="40" height="24" rx="3"/>
+  <text class="t-mono centro" x="206" y="65">SX</text>
+  <rect class="pieno-ambra" opacity="0.66" x="80" y="180" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.42" x="52" y="180" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.42" x="80" y="152" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.42" x="108" y="180" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.42" x="80" y="208" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.2" x="52" y="152" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.2" x="108" y="152" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.2" x="52" y="208" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.2" x="108" y="208" width="28" height="28"/>
+  <line class="griglia" x1="52" y1="40" x2="52" y2="264"/>
+  <line class="griglia" x1="24" y1="68" x2="248" y2="68"/>
+  <line class="griglia" x1="80" y1="40" x2="80" y2="264"/>
+  <line class="griglia" x1="24" y1="96" x2="248" y2="96"/>
+  <line class="griglia" x1="108" y1="40" x2="108" y2="264"/>
+  <line class="griglia" x1="24" y1="124" x2="248" y2="124"/>
+  <line class="griglia" x1="136" y1="40" x2="136" y2="264"/>
+  <line class="griglia" x1="24" y1="152" x2="248" y2="152"/>
+  <line class="griglia" x1="164" y1="40" x2="164" y2="264"/>
+  <line class="griglia" x1="24" y1="180" x2="248" y2="180"/>
+  <line class="griglia" x1="192" y1="40" x2="192" y2="264"/>
+  <line class="griglia" x1="24" y1="208" x2="248" y2="208"/>
+  <line class="griglia" x1="220" y1="40" x2="220" y2="264"/>
+  <line class="griglia" x1="24" y1="236" x2="248" y2="236"/>
+  <rect class="linea-tenue vuoto" x="24" y="40" width="224" height="224" rx="4"/>
+  <text class="t-forte" x="24" y="292">Sull’addensamento</text>
+  <text class="t-piccolo t-tenue" x="24" y="313">Rassicura. Ma indica dove, non</text>
+  <text class="t-piccolo t-tenue" x="24" y="331">che cosa la rete ha trovato lì.</text>
+  <text class="t-mono" x="268" y="26">Rete B · polmonite 87%</text>
+  <rect class="sfondo" x="268" y="40" width="224" height="224" rx="4"/>
+  <path class="box" d="M 368,86 C 342,82 314,112 308,166 C 305,196 305,218 310,234 L 366,226 C 369,190 370,140 368,86 Z"/>
+  <path class="box" d="M 392,86 C 418,82 446,112 452,166 C 455,196 455,218 450,234 L 418,230 C 424,208 418,182 402,168 C 395,150 392,120 392,86 Z"/>
+  <path class="pieno-tenue" opacity="0.55" d="M 372,162 C 366,190 368,218 378,230 L 418,230 C 424,208 418,182 402,168 C 394,158 380,156 372,162 Z"/>
+  <line class="linea-tenue" x1="380" y1="56" x2="380" y2="152"/>
+  <path class="linea-tenue" d="M 376,80 C 352,70 328,70 302,78"/>
+  <path class="linea-tenue" d="M 384,80 C 408,70 432,70 458,78"/>
+  <path class="linea-tenue sottile" d="M 366,118 C 348,110 328,114 314,130"/>
+  <path class="linea-tenue sottile" d="M 394,118 C 412,110 432,114 446,130"/>
+  <path class="linea-tenue sottile" d="M 366,146 C 348,138 328,142 314,158"/>
+  <path class="linea-tenue sottile" d="M 394,146 C 412,138 432,142 446,158"/>
+  <path class="linea-tenue sottile" d="M 366,174 C 348,166 328,170 314,186"/>
+  <path class="linea-tenue sottile" d="M 394,174 C 412,166 432,170 446,186"/>
+  <ellipse class="pieno-tenue" cx="336" cy="196" rx="19" ry="15"/>
+  <rect class="box" x="430" y="48" width="40" height="24" rx="3"/>
+  <text class="t-mono centro" x="450" y="65">SX</text>
+  <rect class="pieno-ambra" opacity="0.66" x="436" y="40" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.42" x="408" y="40" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.42" x="464" y="40" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.42" x="436" y="68" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.2" x="408" y="68" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.2" x="464" y="68" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.2" x="380" y="40" width="28" height="28"/>
+  <line class="griglia" x1="296" y1="40" x2="296" y2="264"/>
+  <line class="griglia" x1="268" y1="68" x2="492" y2="68"/>
+  <line class="griglia" x1="324" y1="40" x2="324" y2="264"/>
+  <line class="griglia" x1="268" y1="96" x2="492" y2="96"/>
+  <line class="griglia" x1="352" y1="40" x2="352" y2="264"/>
+  <line class="griglia" x1="268" y1="124" x2="492" y2="124"/>
+  <line class="griglia" x1="380" y1="40" x2="380" y2="264"/>
+  <line class="griglia" x1="268" y1="152" x2="492" y2="152"/>
+  <line class="griglia" x1="408" y1="40" x2="408" y2="264"/>
+  <line class="griglia" x1="268" y1="180" x2="492" y2="180"/>
+  <line class="griglia" x1="436" y1="40" x2="436" y2="264"/>
+  <line class="griglia" x1="268" y1="208" x2="492" y2="208"/>
+  <line class="griglia" x1="464" y1="40" x2="464" y2="264"/>
+  <line class="griglia" x1="268" y1="236" x2="492" y2="236"/>
+  <rect class="linea-tenue vuoto" x="268" y="40" width="224" height="224" rx="4"/>
+  <text class="t-forte t-rosso" x="268" y="292">Sulla sigla del lato</text>
+  <text class="t-piccolo t-tenue" x="268" y="313">Una scorciatoia: la sigla cambia</text>
+  <text class="t-piccolo t-tenue" x="268" y="331">da un ospedale all’altro.</text>
+  <text class="t-mono" x="512" y="26">Rete A con pesi a caso</text>
+  <rect class="sfondo" x="512" y="40" width="224" height="224" rx="4"/>
+  <path class="box" d="M 612,86 C 586,82 558,112 552,166 C 549,196 549,218 554,234 L 610,226 C 613,190 614,140 612,86 Z"/>
+  <path class="box" d="M 636,86 C 662,82 690,112 696,166 C 699,196 699,218 694,234 L 662,230 C 668,208 662,182 646,168 C 639,150 636,120 636,86 Z"/>
+  <path class="pieno-tenue" opacity="0.55" d="M 616,162 C 610,190 612,218 622,230 L 662,230 C 668,208 662,182 646,168 C 638,158 624,156 616,162 Z"/>
+  <line class="linea-tenue" x1="624" y1="56" x2="624" y2="152"/>
+  <path class="linea-tenue" d="M 620,80 C 596,70 572,70 546,78"/>
+  <path class="linea-tenue" d="M 628,80 C 652,70 676,70 702,78"/>
+  <path class="linea-tenue sottile" d="M 610,118 C 592,110 572,114 558,130"/>
+  <path class="linea-tenue sottile" d="M 638,118 C 656,110 676,114 690,130"/>
+  <path class="linea-tenue sottile" d="M 610,146 C 592,138 572,142 558,158"/>
+  <path class="linea-tenue sottile" d="M 638,146 C 656,138 676,142 690,158"/>
+  <path class="linea-tenue sottile" d="M 610,174 C 592,166 572,170 558,186"/>
+  <path class="linea-tenue sottile" d="M 638,174 C 656,166 676,170 690,186"/>
+  <ellipse class="pieno-tenue" cx="580" cy="196" rx="19" ry="15"/>
+  <rect class="box" x="674" y="48" width="40" height="24" rx="3"/>
+  <text class="t-mono centro" x="694" y="65">SX</text>
+  <rect class="pieno-ambra" opacity="0.66" x="568" y="180" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.42" x="540" y="180" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.42" x="568" y="152" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.42" x="568" y="208" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.2" x="596" y="180" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.42" x="540" y="152" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.2" x="596" y="208" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.2" x="540" y="208" width="28" height="28"/>
+  <rect class="pieno-ambra" opacity="0.2" x="512" y="180" width="28" height="28"/>
+  <line class="griglia" x1="540" y1="40" x2="540" y2="264"/>
+  <line class="griglia" x1="512" y1="68" x2="736" y2="68"/>
+  <line class="griglia" x1="568" y1="40" x2="568" y2="264"/>
+  <line class="griglia" x1="512" y1="96" x2="736" y2="96"/>
+  <line class="griglia" x1="596" y1="40" x2="596" y2="264"/>
+  <line class="griglia" x1="512" y1="124" x2="736" y2="124"/>
+  <line class="griglia" x1="624" y1="40" x2="624" y2="264"/>
+  <line class="griglia" x1="512" y1="152" x2="736" y2="152"/>
+  <line class="griglia" x1="652" y1="40" x2="652" y2="264"/>
+  <line class="griglia" x1="512" y1="180" x2="736" y2="180"/>
+  <line class="griglia" x1="680" y1="40" x2="680" y2="264"/>
+  <line class="griglia" x1="512" y1="208" x2="736" y2="208"/>
+  <line class="griglia" x1="708" y1="40" x2="708" y2="264"/>
+  <line class="griglia" x1="512" y1="236" x2="736" y2="236"/>
+  <rect class="linea-tenue vuoto" x="512" y="40" width="224" height="224" rx="4"/>
+  <text class="t-forte t-rosso" x="512" y="292">Quasi la stessa mappa</text>
+  <text class="t-piccolo t-tenue" x="512" y="313">Con alcune tecniche non dipende</text>
+  <text class="t-piccolo t-tenue" x="512" y="331">da ciò che la rete ha imparato.</text>
+  <line class="griglia" x1="24" y1="348" x2="736" y2="348"/>
+  <text class="t-mono" x="24" y="374">Peso della zona nella risposta</text>
+  <text class="t-piccolo t-tenue fine" x="324" y="374">basso</text>
+  <rect class="pieno-ambra" opacity="0.2" x="332" y="362" width="24" height="16"/>
+  <rect class="pieno-ambra" opacity="0.42" x="356" y="362" width="24" height="16"/>
+  <rect class="pieno-ambra" opacity="0.66" x="380" y="362" width="24" height="16"/>
+  <text class="t-piccolo t-tenue" x="412" y="374">alto</text>
+</svg>

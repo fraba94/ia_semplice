@@ -1,0 +1,73 @@
+<svg class="schema" viewBox="0 0 760 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rp-t rp-d">
+  <title id="rp-t">Andata e ritorno: la previsione e la retropropagazione dell’errore</title>
+  <desc id="rp-d">Due copie della stessa piccola rete. In alto i dati attraversano la rete da sinistra a destra e producono la previsione 0,30, mentre la risposta giusta è 1. In basso l’errore torna indietro da destra a sinistra: i collegamenti che hanno contribuito di più all’errore sono disegnati più spessi e ricevono la correzione più grande.</desc>
+  <text class="t-mono" x="24" y="58">1 · Andata</text>
+  <text class="t-titolo" x="24" y="86">Dai dati</text>
+  <text class="t-titolo" x="24" y="108">alla previsione</text>
+  <text class="t-piccolo t-tenue" x="24" y="134">Ogni strato calcola</text>
+  <text class="t-piccolo t-tenue" x="24" y="152">e passa il risultato</text>
+  <text class="t-piccolo t-tenue" x="24" y="170">allo strato successivo.</text>
+  <line class="linea-tenue" x1="252" y1="52" x2="380" y2="52"/>
+  <line class="linea-tenue" x1="251.1" y1="57.3" x2="380.9" y2="102.7"/>
+  <line class="linea-tenue" x1="249.1" y1="61.2" x2="382.9" y2="154.8"/>
+  <line class="linea-tenue" x1="251.1" y1="102.7" x2="380.9" y2="57.3"/>
+  <line class="linea-tenue" x1="252" y1="108" x2="380" y2="108"/>
+  <line class="linea-tenue" x1="251.1" y1="113.3" x2="380.9" y2="158.7"/>
+  <line class="linea-tenue" x1="249.1" y1="154.8" x2="382.9" y2="61.2"/>
+  <line class="linea-tenue" x1="251.1" y1="158.7" x2="380.9" y2="113.3"/>
+  <line class="linea-tenue" x1="252" y1="164" x2="380" y2="164"/>
+  <line class="linea-tenue" x1="411.1" y1="57.3" x2="540.9" y2="102.7"/>
+  <line class="linea-tenue" x1="412" y1="108" x2="540" y2="108"/>
+  <line class="linea-tenue" x1="411.1" y1="158.7" x2="540.9" y2="113.3"/>
+  <circle class="box-blu" cx="236" cy="52" r="13"/>
+  <circle class="box-blu" cx="236" cy="108" r="13"/>
+  <circle class="box-blu" cx="236" cy="164" r="13"/>
+  <circle class="box-blu" cx="396" cy="52" r="13"/>
+  <circle class="box-blu" cx="396" cy="108" r="13"/>
+  <circle class="box-blu" cx="396" cy="164" r="13"/>
+  <circle class="box-blu" cx="556" cy="108" r="13"/>
+  <text class="t-mono centro" x="236" y="24">Ingresso</text>
+  <text class="t-mono centro" x="396" y="24">Strato nascosto</text>
+  <text class="t-mono centro" x="556" y="24">Uscita</text>
+  <line class="linea-blu" x1="236" y1="196" x2="550" y2="196" marker-end="url(#freccia-blu)"/>
+  <line class="linea-blu" x1="574" y1="108" x2="600" y2="108"/>
+  <text class="t-piccolo t-blu" x="610" y="92">previsione</text>
+  <text class="t-grande t-numero t-blu" x="610" y="122">0,30</text>
+  <line class="linea-ambra" x1="664" y1="136" x2="664" y2="184" marker-end="url(#freccia-ambra)"/>
+  <rect class="box-ambra" x="592" y="190" width="144" height="72" rx="6"/>
+  <text class="t-forte t-ambra centro" x="664" y="218">Errore</text>
+  <text class="t-piccolo centro" x="664" y="240">doveva essere 1</text>
+  <path class="linea-ambra" d="M664 266 V332 Q664 344 652 344 H578" marker-end="url(#freccia-ambra)"/>
+  <text class="t-mono" x="24" y="294">2 · Ritorno</text>
+  <text class="t-titolo" x="24" y="322">Dall’errore</text>
+  <text class="t-titolo" x="24" y="344">ai pesi</text>
+  <text class="t-piccolo t-tenue" x="24" y="370">L’errore si divide tra</text>
+  <text class="t-piccolo t-tenue" x="24" y="388">i collegamenti, in base</text>
+  <text class="t-piccolo t-tenue" x="24" y="406">a quanto hanno contribuito.</text>
+  <line class="linea-ambra" x1="380" y1="288" x2="252" y2="288"/>
+  <line class="linea-tenue sottile" x1="380.9" y1="293.3" x2="251.1" y2="338.7"/>
+  <line class="linea-ambra" x1="382.9" y1="297.2" x2="249.1" y2="390.8"/>
+  <line class="linea-tenue sottile" x1="380.9" y1="338.7" x2="251.1" y2="293.3"/>
+  <line class="linea-tenue sottile" x1="380" y1="344" x2="252" y2="344"/>
+  <line class="linea-tenue sottile" x1="380.9" y1="349.3" x2="251.1" y2="394.7"/>
+  <line class="linea-ambra spessa" x1="382.9" y1="390.8" x2="249.1" y2="297.2"/>
+  <line class="linea-ambra" x1="380.9" y1="394.7" x2="251.1" y2="349.3"/>
+  <line class="linea-ambra spessa" x1="380" y1="400" x2="252" y2="400"/>
+  <line class="linea-ambra" x1="540.9" y1="338.7" x2="411.1" y2="293.3"/>
+  <line class="linea-tenue sottile" x1="540" y1="344" x2="412" y2="344"/>
+  <line class="linea-ambra spessa" x1="540.9" y1="349.3" x2="411.1" y2="394.7"/>
+  <circle class="box" cx="236" cy="288" r="13"/>
+  <circle class="box" cx="236" cy="344" r="13"/>
+  <circle class="box" cx="236" cy="400" r="13"/>
+  <circle class="box" cx="396" cy="288" r="13"/>
+  <circle class="box" cx="396" cy="344" r="13"/>
+  <circle class="box" cx="396" cy="400" r="13"/>
+  <circle class="box" cx="556" cy="344" r="13"/>
+  <line class="linea-ambra" x1="556" y1="432" x2="242" y2="432" marker-end="url(#freccia-ambra)"/>
+  <line class="linea-ambra spessa" x1="592" y1="396" x2="620" y2="396"/>
+  <text class="t-piccolo" x="628" y="400">molta colpa</text>
+  <line class="linea-ambra" x1="592" y1="416" x2="620" y2="416"/>
+  <text class="t-piccolo" x="628" y="420">un po’</text>
+  <line class="linea-tenue sottile" x1="592" y1="436" x2="620" y2="436"/>
+  <text class="t-piccolo" x="628" y="440">quasi nessuna</text>
+</svg>

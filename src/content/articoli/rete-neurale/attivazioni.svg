@@ -1,0 +1,79 @@
+<svg class="schema" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="at-t at-d">
+  <title id="at-t">Tre funzioni di attivazione: gradino, sigmoide e ReLU</title>
+  <desc id="at-d">Tre grafici con la somma pesata in ascissa, da −4 a 4, e l'uscita in ordinata. Il gradino vale 0 sotto lo zero e 1 sopra. La sigmoide sale in modo graduale da 0 a 1 e vale 0,5 nello zero. La ReLU vale 0 per le somme negative e poi coincide con la somma. Per una somma pari a 2 le uscite sono 1, 0,88 e 2.</desc>
+  <text class="t-titolo" x="56" y="30">Gradino</text>
+  <text class="t-piccolo t-tenue" x="56" y="52">tutto o niente</text>
+  <text class="t-mono" x="56" y="88">uscita</text>
+  <line class="griglia" x1="56" y1="228" x2="232" y2="228"/>
+  <text class="t-piccolo t-tenue t-numero fine" x="48" y="232.5">0</text>
+  <line class="griglia" x1="56" y1="124" x2="232" y2="124"/>
+  <text class="t-piccolo t-tenue t-numero fine" x="48" y="128.5">1</text>
+  <line class="griglia" x1="144" y1="108" x2="144" y2="244"/>
+  <line class="asse" x1="56" y1="108" x2="56" y2="244"/>
+  <line class="asse" x1="56" y1="244" x2="232" y2="244"/>
+  <line class="asse sottile" x1="56" y1="244" x2="56" y2="249"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="56" y="265">−4</text>
+  <line class="asse sottile" x1="144" y1="244" x2="144" y2="249"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="144" y="265">0</text>
+  <line class="asse sottile" x1="232" y1="244" x2="232" y2="249"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="232" y="265">4</text>
+  <line class="linea-verde tratteggio sottile" x1="188" y1="244" x2="188" y2="131"/>
+  <line class="linea-verde sottile" x1="188" y1="244" x2="188" y2="249"/>
+  <text class="t-piccolo t-verde t-forte t-numero centro" x="188" y="265">2</text>
+  <line class="linea-tenue puntini" x1="144" y1="228" x2="144" y2="124"/>
+  <line class="linea-ambra spessa" x1="56" y1="228" x2="144" y2="228"/>
+  <line class="linea-ambra spessa" x1="144" y1="124" x2="232" y2="124"/>
+  <circle class="pieno-verde" cx="188" cy="124" r="5"/>
+  <text class="t-forte t-verde t-numero" x="198" y="146">1</text>
+  <text class="t-mono centro" x="144" y="288">somma pesata</text>
+  <text class="t-titolo" x="296" y="30">Sigmoide</text>
+  <text class="t-piccolo t-tenue" x="296" y="52">un valore tra 0 e 1</text>
+  <text class="t-mono" x="296" y="88">uscita</text>
+  <line class="griglia" x1="296" y1="228" x2="472" y2="228"/>
+  <text class="t-piccolo t-tenue t-numero fine" x="288" y="232.5">0</text>
+  <line class="griglia" x1="296" y1="176" x2="472" y2="176"/>
+  <text class="t-piccolo t-tenue t-numero fine" x="288" y="180.5">0,5</text>
+  <line class="griglia" x1="296" y1="124" x2="472" y2="124"/>
+  <text class="t-piccolo t-tenue t-numero fine" x="288" y="128.5">1</text>
+  <line class="griglia" x1="384" y1="108" x2="384" y2="244"/>
+  <line class="asse" x1="296" y1="108" x2="296" y2="244"/>
+  <line class="asse" x1="296" y1="244" x2="472" y2="244"/>
+  <line class="asse sottile" x1="296" y1="244" x2="296" y2="249"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="296" y="265">−4</text>
+  <line class="asse sottile" x1="384" y1="244" x2="384" y2="249"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="384" y="265">0</text>
+  <line class="asse sottile" x1="472" y1="244" x2="472" y2="249"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="472" y="265">4</text>
+  <line class="linea-verde tratteggio sottile" x1="428" y1="244" x2="428" y2="143.4"/>
+  <line class="linea-verde sottile" x1="428" y1="244" x2="428" y2="249"/>
+  <text class="t-piccolo t-verde t-forte t-numero centro" x="428" y="265">2</text>
+  <polyline class="linea-ambra spessa" points="296,226.1 298.2,225.9 300.4,225.7 302.6,225.5 304.8,225.2 307,225 309.2,224.6 311.4,224.3 313.6,223.9 315.8,223.5 318,223.1 320.2,222.6 322.4,222 324.6,221.5 326.8,220.8 329,220.1 331.2,219.4 333.4,218.5 335.6,217.6 337.8,216.7 340,215.6 342.2,214.5 344.4,213.2 346.6,211.9 348.8,210.5 351,209 353.2,207.4 355.4,205.7 357.6,203.9 359.8,202 362,200 364.2,197.9 366.4,195.8 368.6,193.5 370.8,191.1 373,188.7 375.2,186.3 377.4,183.7 379.6,181.2 381.8,178.6 384,176 386.2,173.4 388.4,170.8 390.6,168.3 392.8,165.7 395,163.3 397.2,160.9 399.4,158.5 401.6,156.2 403.8,154.1 406,152 408.2,150 410.4,148.1 412.6,146.3 414.8,144.6 417,143 419.2,141.5 421.4,140.1 423.6,138.8 425.8,137.5 428,136.4 430.2,135.3 432.4,134.4 434.6,133.5 436.8,132.6 439,131.9 441.2,131.2 443.4,130.5 445.6,130 447.8,129.4 450,128.9 452.2,128.5 454.4,128.1 456.6,127.7 458.8,127.4 461,127 463.2,126.8 465.4,126.5 467.6,126.3 469.8,126.1 472,125.9"/>
+  <circle class="pieno-verde" cx="428" cy="136.4" r="5"/>
+  <text class="t-forte t-verde t-numero" x="438" y="158.4">0,88</text>
+  <text class="t-mono centro" x="384" y="288">somma pesata</text>
+  <text class="t-titolo" x="536" y="30">ReLU</text>
+  <text class="t-piccolo t-tenue" x="536" y="52">zero, oppure la somma stessa</text>
+  <text class="t-mono" x="536" y="88">uscita</text>
+  <line class="griglia" x1="536" y1="228" x2="712" y2="228"/>
+  <text class="t-piccolo t-tenue t-numero fine" x="528" y="232.5">0</text>
+  <line class="griglia" x1="536" y1="176" x2="712" y2="176"/>
+  <text class="t-piccolo t-tenue t-numero fine" x="528" y="180.5">2</text>
+  <line class="griglia" x1="536" y1="124" x2="712" y2="124"/>
+  <text class="t-piccolo t-tenue t-numero fine" x="528" y="128.5">4</text>
+  <line class="griglia" x1="624" y1="108" x2="624" y2="244"/>
+  <line class="asse" x1="536" y1="108" x2="536" y2="244"/>
+  <line class="asse" x1="536" y1="244" x2="712" y2="244"/>
+  <line class="asse sottile" x1="536" y1="244" x2="536" y2="249"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="536" y="265">−4</text>
+  <line class="asse sottile" x1="624" y1="244" x2="624" y2="249"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="624" y="265">0</text>
+  <line class="asse sottile" x1="712" y1="244" x2="712" y2="249"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="712" y="265">4</text>
+  <line class="linea-verde tratteggio sottile" x1="668" y1="244" x2="668" y2="183"/>
+  <line class="linea-verde sottile" x1="668" y1="244" x2="668" y2="249"/>
+  <text class="t-piccolo t-verde t-forte t-numero centro" x="668" y="265">2</text>
+  <polyline class="linea-ambra spessa" points="536,228 624,228 712,124"/>
+  <circle class="pieno-verde" cx="668" cy="176" r="5"/>
+  <text class="t-forte t-verde t-numero" x="678" y="198">2</text>
+  <text class="t-mono centro" x="624" y="288">somma pesata</text>
+</svg>

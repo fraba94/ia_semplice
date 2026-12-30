@@ -1,0 +1,128 @@
+---
+titolo: "Spiegabilità: aprire la scatola nera"
+sottotitolo: "Un modello che si legge e una spiegazione aggiunta dopo a un modello opaco sono cose diverse. Che cosa mostrano davvero mappe colorate e grafici a barre, e perché una spiegazione convincente non è una prova."
+percorso: regole
+ordine: 3
+livello: intermedio
+data: 2026-12-29
+inBreve:
+  - "Un modello <em>interpretabile</em> si legge direttamente, come un punteggio a punti. Una <em>spiegazione a posteriori</em> è un secondo calcolo, applicato a un modello che resta opaco."
+  - "Una mappa di salienza indica dove il modello ha guardato, non che cosa ha visto. Il contributo delle variabili descrive il modello, non le cause della malattia."
+  - "Una spiegazione plausibile può accompagnare una previsione sbagliata: in uno studio randomizzato le mappe non hanno aiutato i clinici a riconoscere un modello distorto."
+  - "A chi usa un sistema servono soprattutto informazioni verificabili: per che cosa è stato costruito, su quali pazienti è stato provato, dove sbaglia."
+prerequisiti: [rete-neurale]
+fonti:
+  - testo: "Rudin C. Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence. 2019;1:206-215."
+    url: "https://doi.org/10.1038/s42256-019-0048-x"
+  - testo: "Ghassemi M, Oakden-Rayner L, Beam AL. The false hope of current approaches to explainable artificial intelligence in health care. The Lancet Digital Health. 2021;3:e745-e750."
+    url: "https://doi.org/10.1016/S2589-7500(21)00208-9"
+  - testo: "Lundberg SM, Erion G, Chen H, DeGrave A, Prutkin JM, Nair B, et al. From local explanations to global understanding with explainable AI for trees. Nature Machine Intelligence. 2020;2:56-67."
+    url: "https://doi.org/10.1038/s42256-019-0138-9"
+  - testo: "DeGrave AJ, Janizek JD, Lee SI. AI for radiographic COVID-19 detection selects shortcuts over signal. Nature Machine Intelligence. 2021;3:610-619."
+    url: "https://doi.org/10.1038/s42256-021-00338-7"
+  - testo: "Arun N, Gaw N, Singh P, Chang K, Aggarwal M, Chen B, et al. Assessing the trustworthiness of saliency maps for localizing abnormalities in medical imaging. Radiology: Artificial Intelligence. 2021;3(6):e200267."
+    url: "https://doi.org/10.1148/ryai.2021200267"
+  - testo: "Saporta A, Gui X, Agrawal A, Pareek A, Truong SQH, Nguyen CDT, et al. Benchmarking saliency methods for chest X-ray interpretation. Nature Machine Intelligence. 2022;4:867-878."
+    url: "https://doi.org/10.1038/s42256-022-00536-x"
+  - testo: "Jabbour S, Fouhey D, Shepard S, Valley TS, Kazerooni EA, Banovic N, et al. Measuring the impact of AI in the diagnosis of hospitalized patients: a randomized clinical vignette survey study. JAMA. 2023;330(23):2275-2284."
+    url: "https://doi.org/10.1001/jama.2023.22295"
+  - testo: "Regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio, del 13 giugno 2024, che stabilisce regole armonizzate sull'intelligenza artificiale (regolamento sull'intelligenza artificiale), articoli 13 e 14. Gazzetta ufficiale dell'Unione europea, serie L, 12 luglio 2024."
+    url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+---
+
+import dueStrade from './due-strade.svg?raw';
+import contributi from './contributi.svg?raw';
+import mappe from './mappe.svg?raw';
+import studio from './studio.svg?raw';
+
+Un medico di pronto soccorso apre la radiografia del torace di un paziente con febbre e fiato corto. Il sistema di supporto ha già risposto: «polmonite, probabilità 87%». Sull'immagine compare una macchia colorata alla base del polmone destro, proprio dove anche il medico vede un addensamento.
+
+La macchia rassicura: sembra dire «ho guardato qui, e per questo ho risposto così». In realtà dice molto meno. Indica che quella zona ha pesato nel calcolo; non dice che cosa il modello vi abbia trovato, né che la risposta sia giusta.
+
+Con la parola **spiegabilità** si indicano due cose diverse, che conviene tenere separate, e si promette più di quanto le tecniche di oggi mantengano.
+
+## Due strade diverse
+
+Molti strumenti usati in medicina si leggono senza aiuti: un punteggio a punti, un piccolo albero decisionale, una regressione logistica con poche variabili. Chi li usa vede quali dati entrano e quanto pesa ciascuno. Sono modelli **interpretabili per costruzione**: l'interpretabilità è la possibilità di seguire il calcolo dall'ingresso all'uscita. Leggibile non vuol dire giusto, perché anche un punteggio può poggiare su un'associazione ingannevole; ma chi lo usa ha il calcolo davanti.
+
+Una rete neurale profonda non si legge così. I suoi parametri sono milioni e nessuno, preso da solo, ha un significato clinico: è una **scatola nera**. Per modelli di questo tipo sono nate le **spiegazioni a posteriori** (*post-hoc*), tecniche che a modello già addestrato producono per ogni risposta una giustificazione leggibile, di solito una mappa o un grafico a barre. Quando si parla di spiegabilità (*explainability*) ci si riferisce di solito a queste, anche se i due termini non sono usati da tutti allo stesso modo.
+
+<Figura svg={dueStrade} didascalia="Gli stessi dati e la stessa risposta, per due strade. In alto il modello si legge; in basso resta chiuso, e la spiegazione è un secondo calcolo fatto dopo." />
+
+Nel primo caso la spiegazione è il modello. Nel secondo è un altro oggetto, prodotto da un altro metodo, che del modello offre un'approssimazione. Cynthia Rudin, in un articolo del 2019, ne ha tratto una conseguenza logica: una spiegazione del tutto fedele coinciderebbe con il modello, che allora non sarebbe una scatola nera; quindi ogni spiegazione a posteriori è infedele in qualche punto, e non si sa quale. Per le decisioni ad alto rischio Rudin raccomanda di partire da modelli interpretabili. Contesta anche l'idea che la leggibilità si paghi sempre in accuratezza: con dati strutturati e variabili dotate di significato, osserva, uno scambio di questo tipo non è la regola.
+
+Nella pratica, però, per immagini, testi e segnali si usano quasi sempre reti profonde, e le spiegazioni a posteriori sono lo strumento che si ha. Conviene sapere che cosa mostrano.
+
+## Il contributo delle variabili
+
+Con i dati in tabella (età, parametri vitali, esami) la spiegazione più diffusa assegna a ogni variabile un contributo. Il metodo più noto è **SHAP**, che prende dalla teoria dei giochi un criterio (i valori di Shapley) per dividere un risultato tra i giocatori che lo hanno ottenuto: qui il risultato è la previsione e i giocatori sono le variabili. Si parte dalla previsione media del modello e si calcola di quanto ciascun dato del paziente la sposta, in su o in giù.
+
+<Figura svg={contributi} didascalia="Un esempio inventato di spiegazione per contributi. Ogni barra parte dove finisce la precedente: sommate, portano dalla previsione media a quella del paziente." />
+
+Il grafico si legge in pochi secondi, ma va letto per quello che è. Descrive **il modello, non la malattia**: dice che il modello ha dato peso al lattato, non che il lattato sia la causa del rischio, né che correggendolo il rischio scenda. Quando due variabili sono legate tra loro, come frequenza respiratoria e saturazione, il metodo deve ripartire il merito tra le due, e il risultato dipende da come è impostato il calcolo. E il conto torna sempre: anche una previsione sbagliata ha le sue barre, altrettanto ordinate.
+
+## Dove ha guardato la rete
+
+Per le immagini lo strumento più comune è la **mappa di salienza** (*saliency map* o *heat map*): una colorazione sovrapposta all'immagine, che indica quanto ogni zona ha pesato nella risposta di una [rete convoluzionale](/articoli/reti-convoluzionali/).
+
+La mappa risponde alla domanda «dove?», non alla domanda «che cosa?». Se colora la base del polmone destro, chi guarda non può sapere se la rete ha usato l'addensamento, il profilo del cuore lì accanto o una caratteristica dell'immagine legata all'apparecchio più che alla malattia. Quel vuoto lo riempie chi guarda, di solito con l'ipotesi che gli sembra più sensata: è il **bias di conferma**, la tendenza a leggere un dato ambiguo come conferma di ciò che già si pensa.
+
+<Figura svg={mappe} didascalia="Disegno illustrativo: la stessa radiografia stilizzata e tre mappe. Solo la seconda dà un'informazione netta, ed è una cattiva notizia sul modello." />
+
+Quando la mappa cade nel posto sbagliato, è utile. Nel 2021 un gruppo dell'Università di Washington ha esaminato reti addestrate a riconoscere la COVID-19 dalle radiografie del torace. Le mappe evidenziavano spesso le sigle che indicano il lato, i bordi dell'immagine, la zona delle spalle. Le reti si appoggiavano alle differenze tra gli archivi da cui provenivano le immagini dei malati e quelle dei sani più che ai segni della malattia, e infatti fallivano in ospedali nuovi. Gli autori non si sono fermati alla mappa: hanno scambiato le sigle tra due radiografie, e la risposta della rete è cambiata. La mappa era un'ipotesi; la prova è stata l'esperimento.
+
+Quando la mappa cade nel posto giusto, prova poco. Uno studio su otto tecniche di salienza applicate a radiografie del torace ha verificato che cosa accade sostituendo i pesi della rete con valori casuali: una mappa fedele dovrebbe cambiare. Non hanno superato la prova cinque tecniche su otto in un archivio di immagini e due su otto in un altro, e nessuna ha superato tutti i controlli. In un altro confronto, sette tecniche hanno localizzato le alterazioni peggio dei radiologi.
+
+## Convincente non vuol dire vera
+
+Resta la domanda che conta in corsia: vedere la spiegazione aiuta ad accorgersi di quando il modello sbaglia? Uno studio randomizzato pubblicato su JAMA nel 2023 l'ha messa alla prova con 457 clinici ospedalieri statunitensi. Ciascuno valutava casi simulati di insufficienza respiratoria acuta, con dati clinici e radiografia, e stimava la probabilità di polmonite, scompenso cardiaco e BPCO. In alcuni casi riceveva la previsione di un modello addestrato normalmente, in altri quella di un modello distorto di proposito, per esempio portato a rispondere «polmonite» nei pazienti di 80 anni o più. Circa metà dei partecipanti vedeva anche la mappa di salienza.
+
+<Figura svg={studio} didascalia="I risultati dello studio di Jabbour e colleghi (JAMA, 2023). Il modello distorto toglie molto più di quanto quello non distorto aggiunga, e la mappa sposta poco in entrambi i casi." />
+
+Da soli, i clinici avevano un'accuratezza diagnostica del 73,0%. Con il modello non distorto guadagnavano qualche punto. Con il modello distorto perdevano 11,3 punti percentuali; con il modello distorto accompagnato dalla mappa, 9,1. La differenza tra le due perdite non è statisticamente significativa: la spiegazione non ha permesso di riconoscere l'errore.
+
+È un solo studio, su casi simulati e con un solo tipo di spiegazione. Va però nella direzione indicata nel 2021 da Ghassemi, Oakden-Rayner e Beam: le tecniche attuali possono descrivere a grandi linee come si comporta un modello nel suo insieme, ma è una «falsa speranza» attendersi che giustifichino la singola decisione sul singolo paziente. Il rischio è che una spiegazione ordinata aumenti la fiducia senza aumentare la correttezza, e si sommi all'[automation bias](/articoli/automation-bias/).
+
+<Tabella
+  colonne={['Che cosa si vede', 'Che cosa si è portati a concludere', 'Che cosa non è garantito']}
+  righe={[
+    ['La mappa cade sulla lesione', 'Il modello ha riconosciuto la lesione', 'La mappa indica una zona, non che cosa il modello vi ha trovato'],
+    ['Una barra lunga per una variabile', 'Quella variabile è una causa del rischio', 'È un peso dato dal modello: un’associazione, non un nesso causale'],
+    ['Una spiegazione chiara e ordinata', 'Descrive fedelmente il calcolo', 'È un’approssimazione fatta da un altro metodo; alcune mappe cambiano poco anche con pesi casuali'],
+    ['Una spiegazione plausibile', 'La previsione è corretta', 'Anche le previsioni sbagliate hanno spiegazioni plausibili'],
+    ['La spiegazione accanto al risultato', 'Aiuterà a scoprire gli errori del modello', 'Nello studio randomizzato citato non ha ridotto in modo significativo il danno di un modello distorto'],
+  ]}
+  didascalia="Che cosa una spiegazione a posteriori non garantisce."
+/>
+
+## Che cosa serve a chi lo usa
+
+Se la spiegazione del singolo caso è fragile, la fiducia va fondata su altro. Ghassemi e colleghi ricordano che la medicina usa da sempre scatole nere: del paracetamolo, dopo più di un secolo d'uso, il meccanismo d'azione è noto solo in parte, e lo si prescrive perché gli studi clinici ne hanno provato efficacia e sicurezza. Per un modello l'equivalente è la [validazione](/articoli/validazione-e-deriva/), interna ed esterna, e dove possibile lo studio randomizzato.
+
+Per chi lavora in corsia questo significa chiedere informazioni sul sistema, più che sul singolo risultato. È anche l'impostazione del regolamento europeo sull'IA, i cui obblighi per i sistemi ad alto rischio entreranno in applicazione nei prossimi anni. Per questi sistemi l'articolo 13 richiede che il funzionamento sia abbastanza trasparente da permettere a chi li impiega di interpretare il risultato e di usarlo in modo adeguato. Le istruzioni per l'uso devono riportare, tra l'altro, la finalità prevista, il livello di accuratezza atteso, le circostanze note che possono ridurlo e, dove opportuno, le prestazioni su gruppi specifici di persone. Il regolamento non impone una tecnica di spiegazione. L'articolo 14 aggiunge che chi sorveglia il sistema deve poterne comprendere capacità e limiti, e restare consapevole della tendenza ad affidarsi troppo al risultato.
+
+<Confronto
+  colonne={[
+    { etichetta: 'Sul singolo risultato', titolo: 'Spiegazione a posteriori', colore: 'ambra', punti: [
+      'Risponde a: perché questa risposta?',
+      'Ha la forma di una mappa o di barre accanto al risultato',
+      'Chi la guarda non può verificare se è fedele al modello',
+      'Serve soprattutto a chi sviluppa e verifica: fa emergere scorciatoie ed errori sistematici',
+    ] },
+    { etichetta: 'Sul sistema', titolo: 'Informazioni d’uso e prove', colore: 'verde', punti: [
+      'Rispondono a: quando ci si può fidare di questo strumento?',
+      'Hanno la forma di istruzioni per l’uso e di studi di validazione',
+      'Si verificano su pazienti reali, anche di altri centri',
+      'Servono a chi adotta lo strumento e a chi lo usa ogni giorno',
+    ] },
+  ]}
+  didascalia="Due tipi di trasparenza. Il primo aiuta a indagare un modello, il secondo a decidere se e quando usarlo."
+/>
+
+<Nota tipo="clinica" titolo="Davanti a una mappa o a un grafico a barre">
+La spiegazione è un'ipotesi su come ha lavorato il modello, non una conferma della risposta. Se evidenzia qualcosa di estraneo alla clinica (un bordo, una sigla, un dispositivo), è un segnale da riferire a chi gestisce lo strumento. Se cade dove ci si aspetta, aggiunge poco. Le domande utili sono altre: per quale uso è previsto lo strumento, su quali pazienti è stato provato, in quali situazioni si sa che sbaglia.
+</Nota>
+
+## In sintesi
+
+Un modello interpretabile si legge; a una scatola nera si può solo affiancare una spiegazione calcolata dopo, che è un'approssimazione. Mappe e barre servono soprattutto a chi sviluppa e verifica i modelli, perché fanno emergere scorciatoie ed errori sistematici. Al letto del paziente dicono dove il modello ha guardato o quali dati ha pesato, non se ha ragione. La fiducia in uno strumento si costruisce con la validazione e con informazioni chiare su uso previsto, popolazione e limiti: sono quelle che le regole europee chiedono a chi lo produce, come si vede nell'articolo su [AI Act, dispositivi medici e GDPR](/articoli/ai-act-e-regole/).

@@ -1,0 +1,59 @@
+<svg class="schema" viewBox="0 0 760 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="aut-t aut-d">
+  <title id="aut-t">Cinque livelli di autonomia di un agente</title>
+  <desc id="aut-d">Da sinistra a destra diminuisce ciò che decide la persona e aumenta ciò che decide l'agente. I livelli prendono il nome dal ruolo della persona: operatore, collaboratore, consulente, approvatore, osservatore. L'agente del bollettino dell'esempio lavora al quarto livello: fa da solo e chiede l'approvazione.</desc>
+  <text class="t-mono t-verde" x="24" y="26">Decide la persona</text>
+  <text class="t-mono t-blu fine" x="736" y="26">Decide l’agente</text>
+  <polygon class="pieno-verde" points="24,40 160,40 160,88.6 24,97"/>
+  <polygon class="pieno-blu" points="24,99 160,90.6 160,112 24,112"/>
+  <polygon class="pieno-verde" points="168,40 304,40 304,79.7 168,88.1"/>
+  <polygon class="pieno-blu" points="168,90.1 304,81.7 304,112 168,112"/>
+  <polygon class="pieno-verde" points="312,40 448,40 448,70.8 312,79.2"/>
+  <polygon class="pieno-blu" points="312,81.2 448,72.8 448,112 312,112"/>
+  <polygon class="pieno-verde" points="456,40 592,40 592,61.9 456,70.3"/>
+  <polygon class="pieno-blu" points="456,72.3 592,63.9 592,112 456,112"/>
+  <polygon class="pieno-verde" points="600,40 736,40 736,53 600,61.4"/>
+  <polygon class="pieno-blu" points="600,63.4 736,55 736,112 600,112"/>
+
+  <rect class="box" x="24" y="124" width="136" height="180" rx="6"/>
+  <text class="t-mono" x="36" y="150">Livello 1</text>
+  <text class="t-titolo" x="36" y="176">Operatore</text>
+  <text class="t-piccolo" x="36" y="202">Dirige e decide.</text>
+  <text class="t-piccolo" x="36" y="221">L’agente esegue</text>
+  <text class="t-piccolo" x="36" y="240">i singoli passi</text>
+  <text class="t-piccolo" x="36" y="259">che gli chiede.</text>
+  <rect class="box" x="168" y="124" width="136" height="180" rx="6"/>
+  <text class="t-mono" x="180" y="150">Livello 2</text>
+  <text class="t-titolo" x="180" y="176">Collaboratore</text>
+  <text class="t-piccolo" x="180" y="202">Pianifica e lavora</text>
+  <text class="t-piccolo" x="180" y="221">insieme all’agente;</text>
+  <text class="t-piccolo" x="180" y="240">può riprendere</text>
+  <text class="t-piccolo" x="180" y="259">la guida quando</text>
+  <text class="t-piccolo" x="180" y="278">vuole.</text>
+  <rect class="box" x="312" y="124" width="136" height="180" rx="6"/>
+  <text class="t-mono" x="324" y="150">Livello 3</text>
+  <text class="t-titolo" x="324" y="176">Consulente</text>
+  <text class="t-piccolo" x="324" y="202">L’agente conduce</text>
+  <text class="t-piccolo" x="324" y="221">il lavoro e chiede</text>
+  <text class="t-piccolo" x="324" y="240">alla persona</text>
+  <text class="t-piccolo" x="324" y="259">conoscenze</text>
+  <text class="t-piccolo" x="324" y="278">e preferenze.</text>
+  <rect class="box-ambra" x="456" y="124" width="136" height="180" rx="6"/>
+  <text class="t-mono" x="468" y="150">Livello 4</text>
+  <text class="t-titolo" x="468" y="176">Approvatore</text>
+  <text class="t-piccolo" x="468" y="202">L’agente lavora</text>
+  <text class="t-piccolo" x="468" y="221">da solo e chiede</text>
+  <text class="t-piccolo" x="468" y="240">l’approvazione</text>
+  <text class="t-piccolo" x="468" y="259">per le azioni</text>
+  <text class="t-piccolo" x="468" y="278">rischiose.</text>
+  <rect class="box" x="600" y="124" width="136" height="180" rx="6"/>
+  <text class="t-mono" x="612" y="150">Livello 5</text>
+  <text class="t-titolo" x="612" y="176">Osservatore</text>
+  <text class="t-piccolo" x="612" y="202">L’agente decide</text>
+  <text class="t-piccolo" x="612" y="221">tutto. Restano</text>
+  <text class="t-piccolo" x="612" y="240">il registro</text>
+  <text class="t-piccolo" x="612" y="259">delle azioni e il</text>
+  <text class="t-piccolo" x="612" y="278">tasto di arresto.</text>
+
+  <text class="t-piccolo t-ambra centro" x="524" y="330">l’agente del bollettino</text>
+  <text class="t-piccolo t-tenue" x="24" y="330">Il nome del livello è il ruolo della persona.</text>
+</svg>

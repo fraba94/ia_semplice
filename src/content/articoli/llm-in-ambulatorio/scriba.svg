@@ -1,0 +1,50 @@
+<svg class="schema" viewBox="0 0 760 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sv-t sv-d">
+  <title id="sv-t">La visita con lo scriba: chi fa che cosa, e in quale momento</title>
+  <desc id="sv-d">Linea del tempo su due corsie. Durante la visita il medico visita il paziente, dopo averlo informato, mentre lo scriba ascolta. Subito dopo lo scriba trascrive l’audio e scrive la bozza della nota: tre passaggi automatici in cui può entrare un errore. Prima della firma il medico legge e corregge la bozza: è l’unico controllo. La nota firmata entra in cartella e ne risponde chi firma.</desc>
+  <text class="t-mono" x="24" y="20">Durante la visita</text>
+  <text class="t-mono" x="206" y="20">Subito dopo</text>
+  <text class="t-mono" x="570" y="20">Prima della firma</text>
+  <line class="linea-tenue sottile" x1="24" y1="32" x2="730" y2="32" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue sottile" x1="24" y1="28" x2="24" y2="36"/>
+  <line class="linea-tenue sottile" x1="206" y1="28" x2="206" y2="36"/>
+  <line class="linea-tenue sottile" x1="570" y1="28" x2="570" y2="36"/>
+  <text class="t-mono t-verde" x="24" y="62">Il medico</text>
+  <rect class="box-verde" x="24" y="72" width="166" height="64" rx="6"/>
+  <text class="t-forte centro" x="107" y="99">Visita il paziente</text>
+  <text class="t-piccolo t-tenue centro" x="107" y="119">dopo averlo informato</text>
+  <rect class="pieno-verde" x="570" y="72" width="166" height="64" rx="6"/>
+  <text class="t-forte t-bianco centro" x="653" y="99">Legge e corregge</text>
+  <text class="t-piccolo t-bianco centro" x="653" y="119">è l’unico controllo</text>
+  <text class="t-piccolo t-tenue centro" x="289" y="99">Tre passaggi automatici:</text>
+  <text class="t-piccolo t-tenue centro" x="289" y="118">nessuno li guarda</text>
+  <text class="t-mono t-blu" x="24" y="178">Lo scriba</text>
+  <rect class="box-blu" x="24" y="188" width="166" height="64" rx="6"/>
+  <text class="t-forte centro" x="107" y="215">Ascolta</text>
+  <text class="t-piccolo t-tenue centro" x="107" y="235">registra la visita</text>
+  <rect class="box-blu" x="206" y="188" width="166" height="64" rx="6"/>
+  <text class="t-forte centro" x="289" y="215">Trascrive</text>
+  <text class="t-piccolo t-tenue centro" x="289" y="235">dall’audio al testo</text>
+  <rect class="box-blu" x="388" y="188" width="166" height="64" rx="6"/>
+  <text class="t-forte centro" x="471" y="215">Scrive la bozza</text>
+  <text class="t-piccolo t-tenue centro" x="471" y="235">riordina e riassume</text>
+  <rect class="box" x="570" y="188" width="166" height="64" rx="6"/>
+  <text class="t-forte centro" x="653" y="215">Cartella clinica</text>
+  <text class="t-piccolo t-tenue centro" x="653" y="235">risponde chi firma</text>
+  <line class="linea-blu" x1="192" y1="220" x2="202" y2="220" marker-end="url(#freccia-blu)"/>
+  <line class="linea-blu" x1="374" y1="220" x2="384" y2="220" marker-end="url(#freccia-blu)"/>
+  <path class="linea-blu" fill="none" d="M471 186 V112 Q471 104 479 104 H566" marker-end="url(#freccia-blu)"/>
+  <line class="linea-verde" x1="653" y1="138" x2="653" y2="184" marker-end="url(#freccia-verde)"/>
+  <rect class="box-rosso" x="24" y="272" width="530" height="72" rx="6"/>
+  <line class="linea-rosso puntini" x1="107" y1="254" x2="107" y2="270"/>
+  <line class="linea-rosso puntini" x1="289" y1="254" x2="289" y2="270"/>
+  <line class="linea-rosso puntini" x1="471" y1="254" x2="471" y2="270"/>
+  <text class="t-mono t-rosso" x="36" y="292">Dove può entrare un errore</text>
+  <text class="t-piccolo centro" x="107" y="314">Coglie solo ciò che</text>
+  <text class="t-piccolo centro" x="107" y="332">viene detto a voce</text>
+  <text class="t-piccolo centro" x="289" y="314">Può capire male</text>
+  <text class="t-piccolo centro" x="289" y="332">un nome o una dose</text>
+  <text class="t-piccolo centro" x="471" y="314">Può omettere un dato</text>
+  <text class="t-piccolo centro" x="471" y="332">o aggiungerne uno</text>
+  <text class="t-piccolo t-tenue centro" x="653" y="314">Un errore non corretto</text>
+  <text class="t-piccolo t-tenue centro" x="653" y="332">resta nella storia clinica</text>
+</svg>

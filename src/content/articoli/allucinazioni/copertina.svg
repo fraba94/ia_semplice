@@ -1,0 +1,9 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="pieno-tenue" x="48" y="34" width="224" height="20" rx="10"/>
+  <rect class="pieno-tenue" x="48" y="62" width="176" height="20" rx="10"/>
+  <rect class="pieno-tenue" x="48" y="90" width="64" height="20" rx="10"/>
+  <rect class="pieno-rosso" x="124" y="90" width="92" height="20" rx="10"/>
+  <rect class="pieno-tenue" x="228" y="90" width="44" height="20" rx="10"/>
+  <rect class="pieno-tenue" x="48" y="118" width="200" height="20" rx="10"/>
+  <rect class="pieno-tenue" x="48" y="146" width="120" height="20" rx="10"/>
+</svg>

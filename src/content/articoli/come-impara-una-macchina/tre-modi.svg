@@ -1,0 +1,92 @@
+<svg class="schema" viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tm-t tm-d">
+  <title id="tm-t">I tre modi di imparare di un algoritmo</title>
+  <desc id="tm-d">Tre pannelli. Supervisionato: punti di due classi, lesione e normale, separati da un confine; due punti cadono dal lato sbagliato. Non supervisionato: punti senza etichetta raccolti in tre gruppi, con un caso isolato. Per rinforzo: un agente compie un’azione sull’ambiente e riceve in cambio il nuovo stato e una ricompensa.</desc>
+  <text class="t-titolo centro" x="128" y="28">Supervisionato</text>
+  <rect class="sfondo" x="16" y="44" width="224" height="208" rx="6"/>
+  <text class="t-forte centro" x="128" y="280">Dati con la risposta</text>
+  <text class="t-piccolo t-tenue centro" x="128" y="301">Impara il confine tra le classi</text>
+  <text class="t-titolo centro" x="380" y="28">Non supervisionato</text>
+  <rect class="sfondo" x="268" y="44" width="224" height="208" rx="6"/>
+  <text class="t-forte centro" x="380" y="280">Dati senza risposta</text>
+  <text class="t-piccolo t-tenue centro" x="380" y="301">Cerca gruppi di casi simili</text>
+  <text class="t-titolo centro" x="632" y="28">Per rinforzo</text>
+  <rect class="sfondo" x="520" y="44" width="224" height="208" rx="6"/>
+  <text class="t-forte centro" x="632" y="280">Azioni e ricompense</text>
+  <text class="t-piccolo t-tenue centro" x="632" y="301">Cerca le azioni più premiate</text>
+  <path class="linea spessa" d="M134,58 C108,114 150,148 124,208"/>
+  <circle class="pieno-viola" cx="49" cy="145" r="5"/>
+  <circle class="pieno-viola" cx="102" cy="115" r="5"/>
+  <circle class="pieno-viola" cx="46" cy="130" r="5"/>
+  <circle class="pieno-viola" cx="89" cy="169" r="5"/>
+  <circle class="pieno-viola" cx="49" cy="88" r="5"/>
+  <circle class="pieno-viola" cx="95" cy="148" r="5"/>
+  <circle class="pieno-viola" cx="115" cy="165" r="5"/>
+  <circle class="pieno-viola" cx="76" cy="123" r="5"/>
+  <circle class="pieno-viola" cx="80" cy="137" r="5"/>
+  <circle class="pieno-viola" cx="98" cy="87" r="5"/>
+  <circle class="pieno-viola" cx="71" cy="155" r="5"/>
+  <circle class="pieno-viola" cx="80" cy="98" r="5"/>
+  <circle class="pieno-viola" cx="61" cy="199" r="5"/>
+  <rect class="pieno-blu" x="181" y="160" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="196" y="88" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="178" y="97" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="172" y="140" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="202" y="151" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="157" y="154" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="202" y="117" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="212" y="93" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="178" y="180" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="159" y="111" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="192" y="175" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="191" y="137" width="10" height="10" rx="1.5"/>
+  <rect class="pieno-blu" x="142" y="182" width="10" height="10" rx="1.5"/>
+  <circle class="pieno-viola" cx="148" cy="106" r="5"/>
+  <rect class="pieno-blu" x="105" y="179" width="10" height="10" rx="1.5"/>
+  <circle class="pieno-viola" cx="50" cy="228" r="5"/>
+  <text class="t-piccolo" x="62" y="232">lesione</text>
+  <rect class="pieno-blu" x="143" y="223" width="10" height="10" rx="1.5"/>
+  <text class="t-piccolo" x="160" y="232">normale</text>
+  <ellipse class="linea tratteggio vuoto" cx="326" cy="102" rx="36" ry="30"/>
+  <ellipse class="linea tratteggio vuoto" cx="434" cy="104" rx="36" ry="30"/>
+  <ellipse class="linea tratteggio vuoto" cx="376" cy="174" rx="40" ry="26"/>
+  <circle class="pieno-tenue" cx="310" cy="89" r="5"/>
+  <circle class="pieno-tenue" cx="333" cy="82" r="5"/>
+  <circle class="pieno-tenue" cx="343" cy="105" r="5"/>
+  <circle class="pieno-tenue" cx="313" cy="104" r="5"/>
+  <circle class="pieno-tenue" cx="321" cy="122" r="5"/>
+  <circle class="pieno-tenue" cx="327" cy="93" r="5"/>
+  <circle class="pieno-tenue" cx="329" cy="112" r="5"/>
+  <circle class="pieno-tenue" cx="308" cy="117" r="5"/>
+  <circle class="pieno-tenue" cx="343" cy="91" r="5"/>
+  <circle class="pieno-tenue" cx="435" cy="88" r="5"/>
+  <circle class="pieno-tenue" cx="412" cy="111" r="5"/>
+  <circle class="pieno-tenue" cx="420" cy="87" r="5"/>
+  <circle class="pieno-tenue" cx="431" cy="123" r="5"/>
+  <circle class="pieno-tenue" cx="427" cy="109" r="5"/>
+  <circle class="pieno-tenue" cx="444" cy="108" r="5"/>
+  <circle class="pieno-tenue" cx="450" cy="88" r="5"/>
+  <circle class="pieno-tenue" cx="458" cy="111" r="5"/>
+  <circle class="pieno-tenue" cx="412" cy="98" r="5"/>
+  <circle class="pieno-tenue" cx="387" cy="182" r="5"/>
+  <circle class="pieno-tenue" cx="354" cy="175" r="5"/>
+  <circle class="pieno-tenue" cx="370" cy="180" r="5"/>
+  <circle class="pieno-tenue" cx="375" cy="164" r="5"/>
+  <circle class="pieno-tenue" cx="390" cy="165" r="5"/>
+  <circle class="pieno-tenue" cx="403" cy="180" r="5"/>
+  <circle class="pieno-tenue" cx="362" cy="161" r="5"/>
+  <circle class="pieno-tenue" cx="357" cy="188" r="5"/>
+  <circle class="pieno-tenue" cx="377" cy="192" r="5"/>
+  <circle class="pieno-tenue" cx="462" cy="172" r="5"/>
+  <circle class="pieno-tenue" cx="324" cy="228" r="5"/>
+  <text class="t-piccolo" x="336" y="232">nessuna etichetta</text>
+  <rect class="box" x="528" y="126" width="88" height="40" rx="6"/>
+  <text class="t-forte centro" x="572" y="151">Agente</text>
+  <rect class="box" x="648" y="126" width="88" height="40" rx="6"/>
+  <text class="t-forte centro" x="692" y="151">Ambiente</text>
+  <path class="linea" d="M572,123 C572,84 692,84 692,122" marker-end="url(#freccia)"/>
+  <text class="t-piccolo centro" x="632" y="82">azione</text>
+  <path class="linea" d="M680,169 C680,196 584,196 584,170" marker-end="url(#freccia)"/>
+  <text class="t-piccolo centro" x="632" y="208">nuovo stato</text>
+  <path class="linea-verde" d="M708,169 C708,244 556,244 556,170" marker-end="url(#freccia-verde)"/>
+  <text class="t-piccolo t-forte t-verde centro" x="632" y="244">ricompensa</text>
+</svg>

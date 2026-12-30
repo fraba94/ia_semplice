@@ -1,0 +1,24 @@
+<svg class="schema" viewBox="0 0 760 516" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-t sc-d">
+  <title id="sc-t">IA, machine learning, deep learning e IA generativa come scatole una dentro l’altra</title>
+  <desc id="sc-d">Cinque riquadri annidati. Il più grande è l’intelligenza artificiale; dentro c’è il machine learning; dentro il machine learning il deep learning; dentro il deep learning l’IA generativa; dentro l’IA generativa i modelli linguistici. Ogni riquadro ha una definizione e un esempio sanitario.</desc>
+  <rect class="box" x="16" y="16" width="728" height="484" rx="8"/>
+  <text class="t-titolo" x="36" y="46">Intelligenza artificiale (IA)</text>
+  <text x="36" y="68">Programmi che svolgono compiti per i quali diremmo che serve intelligenza.</text>
+  <text class="t-piccolo t-tenue" x="36" y="88">Esempio: MYCIN, anni Settanta. Consigliava la terapia antibiotica applicando regole dettate dagli specialisti.</text>
+  <rect class="box-blu" x="40" y="100" width="680" height="384" rx="8"/>
+  <text class="t-titolo t-blu" x="60" y="130">Machine learning</text>
+  <text x="60" y="152">Le regole non si scrivono: l’algoritmo le ricava dai dati.</text>
+  <text class="t-piccolo t-tenue" x="60" y="172">Esempio: dai dati di migliaia di ricoveri, la stima del rischio di riammissione.</text>
+  <rect class="box-viola" x="64" y="184" width="632" height="284" rx="8"/>
+  <text class="t-titolo t-viola" x="84" y="214">Deep learning</text>
+  <text x="84" y="236">Machine learning fatto con reti neurali a molti strati, che partono dai dati grezzi.</text>
+  <text class="t-piccolo t-tenue" x="84" y="256">Esempio: una rete che cerca la retinopatia diabetica nelle fotografie del fondo oculare.</text>
+  <rect class="box-verde" x="88" y="268" width="584" height="184" rx="8"/>
+  <text class="t-titolo t-verde" x="108" y="298">IA generativa</text>
+  <text x="108" y="320">Reti profonde che producono contenuti nuovi: testi, immagini, suoni.</text>
+  <text class="t-piccolo t-tenue" x="108" y="340">Esempio: immagini mediche sintetiche, verosimili ma di nessun paziente.</text>
+  <rect class="pieno-verde" x="112" y="352" width="536" height="84" rx="8"/>
+  <text class="t-titolo t-bianco" x="132" y="382">Modelli linguistici (LLM)</text>
+  <text class="t-bianco" x="132" y="404">IA generativa per il testo: scrivono un frammento di parola alla volta.</text>
+  <text class="t-piccolo t-bianco" x="132" y="424">Esempio: la bozza di una lettera di dimissione, da rileggere e firmare.</text>
+</svg>

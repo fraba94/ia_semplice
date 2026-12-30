@@ -1,0 +1,127 @@
+---
+titolo: "Come si addestra una rete"
+sottotitolo: "Una rete neurale nasce con pesi scelti a caso e li corregge a piccoli passi, migliaia di volte. Perdita, discesa del gradiente, retropropagazione, epoche: che cosa vogliono dire e chi decide che cosa."
+percorso: fondamenta
+ordine: 4
+livello: intermedio
+data: 2026-12-29
+inBreve:
+  - "Addestrare una rete significa cercare i pesi che rendono minima la <em>perdita</em>, un numero che misura quanto le previsioni si allontanano dalle risposte giuste."
+  - "La discesa del gradiente procede per piccoli passi: a ogni passo ciascun peso si sposta un poco nel verso che fa calare la perdita."
+  - "La retropropagazione ripartisce l'errore all'indietro, strato dopo strato, e stabilisce di quanto deve cambiare ogni peso."
+  - "Tasso di apprendimento, lotti ed epoche non si imparano dai dati: sono iperparametri, scelti da chi addestra e messi a punto su dati tenuti da parte."
+prerequisiti: [rete-neurale]
+fonti:
+  - testo: "Rumelhart DE, Hinton GE, Williams RJ. Learning representations by back-propagating errors. Nature. 1986;323:533-536."
+    url: "https://doi.org/10.1038/323533a0"
+  - testo: "LeCun Y, Bengio Y, Hinton G. Deep learning. Nature. 2015;521:436-444."
+    url: "https://doi.org/10.1038/nature14539"
+  - testo: "Liu Y, Chen PHC, Krause J, Peng L. How to read articles that use machine learning: Users' Guides to the Medical Literature. JAMA. 2019;322:1806-1816."
+    url: "https://doi.org/10.1001/jama.2019.16489"
+  - testo: "Brown TB, Mann B, Ryder N, Subbiah M, et al. Language models are few-shot learners. arXiv:2005.14165. 2020."
+    url: "https://doi.org/10.48550/arXiv.2005.14165"
+---
+
+import discesa from './discesa.svg?raw';
+import treTassi from './tre-tassi.svg?raw';
+import colpa from './colpa.svg?raw';
+import epoche from './epoche.svg?raw';
+
+Chi ha regolato una terapia con warfarin conosce il metodo. Si misura l'INR, lo si confronta con l'intervallo desiderato, si ritocca la dose di poco e si ricontrolla. Nessuno calcola a tavolino la dose finale: ci si arriva per correzioni successive, guidate ogni volta dalla distanza dal bersaglio.
+
+Una rete neurale si addestra allo stesso modo, su un'altra scala. Le «manopole» da regolare non sono una ma moltissime: sono i **pesi**, cioè i numeri che stabiliscono quanto conta ogni collegamento tra un [neurone artificiale](/articoli/rete-neurale/) e l'altro. In un sistema di *deep learning* possono essere centinaia di milioni; in un grande modello linguistico, più di cento miliardi. All'inizio hanno valori casuali e la rete risponde a caso. L'addestramento è il procedimento che li porta, un ritocco alla volta, a valori utili.
+
+## Un numero per dire quanto si sbaglia
+
+Per correggere bisogna prima misurare. Prendiamo una rete che guarda una radiografia del torace e stima la probabilità di polmonite. Le mostriamo un'immagine in cui la polmonite c'è, quindi la risposta giusta è 1, e la rete risponde 0,30. Ha sbagliato, e di parecchio.
+
+La **funzione di perdita** (*loss function*) trasforma questo scarto in un numero: vale zero quando la previsione coincide con la risposta giusta e cresce quanto più se ne allontana. Calcolata in media su molti esempi, la perdita riassume in una sola cifra quanto sbaglia la rete con i pesi che ha in quel momento. Addestrare significa cercare i pesi che la rendono più piccola possibile.
+
+Il procedimento è un ciclo, ripetuto migliaia di volte. Richiede che per ogni esempio si conosca la risposta giusta, come nell'[apprendimento supervisionato](/articoli/come-impara-una-macchina/).
+
+<Flusso
+  passi={[
+    { titolo: 'Previsione', testo: 'La rete risponde con i pesi che ha ora.', colore: 'blu' },
+    { titolo: 'Perdita', testo: 'Si misura la distanza dalla risposta giusta.', colore: 'ambra' },
+    { titolo: 'Colpa', testo: 'Si calcola quanto ogni peso ha contribuito all’errore.', colore: 'ambra' },
+    { titolo: 'Correzione', testo: 'Ogni peso si sposta di poco, nel verso giusto.' },
+    { titolo: 'Da capo', testo: 'Altri esempi, finché la perdita smette di calare.' },
+  ]}
+  didascalia="Il ciclo dell'addestramento. I passi 3 e 4 sono il cuore del metodo: le prossime sezioni li spiegano, cominciando dalla correzione."
+/>
+
+## Scendere a valle
+
+Immaginiamo, per semplicità, che la rete abbia un solo peso. Per ogni valore del peso possiamo calcolare la perdita e disegnare una curva. Ha la forma di una valle: sui versanti la rete sbaglia molto, sul fondo sbaglia il meno possibile.
+
+Il programma che addestra non vede la valle intera. Conosce solo il punto in cui si trova e la **pendenza** in quel punto, cioè di quanto cambierebbe la perdita spostando il peso di pochissimo. Basta questo per sapere da che parte si scende. Come una pallina appoggiata su un pendio, il peso si muove verso il basso.
+
+<Figura svg={discesa} didascalia="La discesa del gradiente con un solo peso. I punti sono i valori successivi del peso, le frecce in basso mostrano di quanto si sposta a ogni passo. Vicino al fondo la curva è quasi piatta e i passi si accorciano." />
+
+<Formula tex="\text{nuovo peso} = \text{peso} - \text{tasso} \times \text{pendenza}" legenda="pendenza: di quanto cresce la perdita se il peso aumenta di poco; tasso: il tasso di apprendimento, un numero piccolo scelto da chi addestra, che regola la lunghezza del passo" />
+
+Il segno meno dice che si va contro la pendenza: se aumentando il peso la perdita cresce, il peso va diminuito, e viceversa. La regola resta la stessa quando i pesi sono milioni. La pendenza si calcola per ciascuno, e l'insieme di tutte le pendenze si chiama **gradiente**: da qui il nome, **discesa del gradiente** (*gradient descent*). La valle diventa un paesaggio con milioni di dimensioni, che nessuno può disegnare, ma il passo si calcola nello stesso modo.
+
+## Il passo giusto
+
+Il **tasso di apprendimento** (*learning rate*) decide quanto è lungo il passo, ed è una scelta delicata. Torniamo al warfarin: chi ritocca la dose di pochissimo impiega molto tempo ad arrivare al valore desiderato; chi la cambia troppo passa da un eccesso all'altro senza fermarsi.
+
+<Figura svg={treTassi} didascalia="Stessa curva, stesso punto di partenza, sei passi. Cambia solo il tasso di apprendimento." />
+
+Con un tasso troppo piccolo l'addestramento funziona, ma richiede moltissimi passi, cioè tempo ed energia di calcolo. Con un tasso troppo grande ogni passo scavalca il fondo della valle e atterra sul versante opposto, più in alto di prima: la perdita cresce invece di calare e l'addestramento fallisce.
+
+<Nota tipo="approfondimento" titolo="E se la pallina si ferma in una conca sbagliata?">
+Un paesaggio vero ha molte conche, e la discesa potrebbe fermarsi in una poco profonda, lontana dal punto migliore. È un timore che ha accompagnato a lungo le reti neurali. Secondo una rassegna pubblicata su *Nature* nel 2015, con le reti grandi in pratica accade di rado: partendo da pesi iniziali diversi si arriva quasi sempre a soluzioni di qualità simile.
+</Nota>
+
+## Distribuire la colpa all'indietro
+
+Resta il problema più difficile. La formula chiede la pendenza di ogni peso, ma in una rete a più strati i pesi dei primi strati agiscono sul risultato solo attraverso tutti gli strati che vengono dopo. Bisogna stabilire quanta parte dell'errore finale dipende da un collegamento lontano dall'uscita.
+
+Lo fa la **retropropagazione** dell'errore (*backpropagation*). Si parte dall'uscita, dove l'errore è noto, e si risale. Prima si calcola quanto ha contribuito ciascun collegamento dell'ultimo strato. Poi, con questa informazione, si passa allo strato precedente, e così via fino all'ingresso. Somiglia all'analisi di un evento avverso: si parte dall'esito e si ricostruisce all'indietro la catena dei passaggi, pesando il contributo di ciascuno.
+
+<Figura svg={colpa} didascalia="Una rete in miniatura, con valori calcolati davvero. All'andata produce la previsione; al ritorno l'errore viene ripartito tra i collegamenti. Più la linea è spessa, più quel peso ha contribuito all'errore e più sarà corretto." />
+
+Il vantaggio è pratico: un solo passaggio all'indietro fornisce la pendenza di tutti i pesi insieme, quanti che siano. Il metodo fu descritto su *Nature* nel 1986 da Rumelhart, Hinton e Williams; l'idea, ricorda la rassegna del 2015, era stata trovata in modo indipendente da più gruppi tra gli anni Settanta e Ottanta.
+
+## Lotti ed epoche
+
+Quando gli esempi sono molti, calcolare la perdita su tutti prima di ogni singolo passo sarebbe troppo lento. Si lavora allora a **lotti** (*batch*): si prende un piccolo gruppo di esempi, si calcola la perdita su quelli, si correggono i pesi e si passa al gruppo successivo. Quando tutti gli esempi sono stati usati una volta si è conclusa un'**epoca**, e si ricomincia.
+
+Con 1.000 radiografie e lotti da 100, un'epoca comprende 10 correzioni; venti epoche, 200. La pendenza calcolata su un lotto è una stima approssimata di quella vera, come una media calcolata su un campione: per questo la perdita non scende liscia ma a denti di sega. La variante si chiama discesa del gradiente *stocastica*, cioè affidata in parte al caso.
+
+<Figura svg={epoche} didascalia="Un addestramento simulato su dati inventati: 1.000 esempi, lotti da 100, venti epoche. La perdita cala in fretta, poi si assesta. Non arriva a zero, anche perché nei dati c'è una parte di caso che nessun peso può spiegare." />
+
+Quando la curva si appiattisce, proseguire rende poco. Può anche nuocere: la perdita sugli esempi di addestramento cala ancora un po', ma a spese della capacità di rispondere bene su casi nuovi. È il sovradattamento.
+
+## Che cosa decide chi addestra
+
+I pesi li trova la discesa del gradiente. Il tasso di apprendimento, la dimensione dei lotti, il numero di epoche e la forma stessa della rete (quanti strati, quanti neuroni) invece non escono dai dati: li fissa una persona prima di cominciare. Si chiamano **iperparametri**, per distinguerli dai **parametri**, che sono i pesi.
+
+<Confronto
+  colonne={[
+    { etichetta: 'Li trova l’addestramento', titolo: 'Parametri', colore: 'blu', punti: [
+      'Sono i pesi dei collegamenti tra i neuroni',
+      'Possono essere milioni o miliardi',
+      'Cambiano a ogni passo della discesa',
+      'Si regolano sui dati di addestramento',
+    ] },
+    { etichetta: 'Li sceglie chi addestra', titolo: 'Iperparametri', colore: 'viola', punti: [
+      'Sono le impostazioni: tasso di apprendimento, lotti, epoche, numero di strati',
+      'Sono pochi, e si possono elencare in una tabella',
+      'Si fissano prima di cominciare',
+      'Si scelgono provando più combinazioni su dati tenuti da parte',
+    ] },
+  ]}
+  didascalia="Due tipi di numeri in un modello. Solo i primi vengono «imparati»."
+/>
+
+Gli iperparametri si scelgono per tentativi: si addestra la rete più volte con combinazioni diverse e si tiene quella che funziona meglio su un gruppo di dati non usato per l'addestramento. Qui c'è un rischio che riguarda chi legge gli studi. Se le prestazioni dichiarate sono misurate sugli stessi dati serviti a scegliere gli iperparametri, possono risultare migliori del vero. Per questo la guida del *JAMA* alla lettura degli studi di *machine learning* chiede che la messa a punto avvenga su dati distinti da quelli della valutazione finale.
+
+<Nota tipo="clinica" titolo="Che cosa cercare nei metodi di uno studio">
+Tre gruppi di dati distinti: uno per addestrare, uno per scegliere gli iperparametri, uno per la valutazione finale, mai toccato prima. Se il terzo manca, o coincide con il secondo, i risultati vanno letti con prudenza.
+</Nota>
+
+## In sintesi
+
+Una rete si addestra per correzioni successive. La perdita misura l'errore, la retropropagazione dice a ogni peso quanta parte dell'errore gli spetta, la discesa del gradiente sposta ogni peso di un piccolo passo nel verso giusto, e il ciclo si ripete lotto dopo lotto, epoca dopo epoca. Nel procedimento non c'è altro: una grandezza da ridurre e un metodo paziente per ridurla. Proprio per questo la rete impara ciò che i dati contengono, difetti compresi, e una perdita bassa sugli esempi di addestramento non garantisce buone risposte sui pazienti di domani. È il tema dell'articolo sull'[overfitting](/articoli/overfitting/).

@@ -1,0 +1,8 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="velo-rosso" x="56" y="36" width="144" height="12"/>
+  <rect class="box-blu" x="56" y="48" width="144" height="116"/>
+  <rect class="box-rosso" x="212" y="36" width="52" height="52"/>
+  <rect class="box-blu" x="212" y="88" width="52" height="76"/>
+  <line class="linea tratteggio" x1="36" y1="60" x2="284" y2="60"/>
+  <line class="asse" x1="36" y1="164" x2="284" y2="164"/>
+</svg>

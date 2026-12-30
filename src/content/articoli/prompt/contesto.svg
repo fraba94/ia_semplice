@@ -1,0 +1,48 @@
+<svg class="schema" viewBox="0 0 760 428" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cx-t cx-d">
+  <title id="cx-t">Che cosa legge il modello quando riceve un prompt</title>
+  <desc id="cx-d">Quattro strati impilati: le istruzioni di sistema, scritte dall’ente o dal fornitore; la conversazione precedente; i documenti allegati o incollati e l’ultimo messaggio, scritti dall’utente. Il modello li legge come un unico testo e produce la risposta. Ciò che l’utente sa ma non ha scritto resta fuori.</desc>
+  <text class="t-mono" x="24" y="22">Chi scrive</text>
+  <text class="t-mono" x="224" y="22">Che cosa legge il modello</text>
+  <text class="t-mono" x="568" y="22">Che cosa produce</text>
+  <rect class="box-viola" x="224" y="36" width="296" height="68" rx="6"/>
+  <text class="t-forte" x="240" y="65">Istruzioni di sistema</text>
+  <text class="t-piccolo t-tenue" x="240" y="86">ruolo, tono e limiti dello strumento</text>
+  <rect class="box" x="224" y="112" width="296" height="68" rx="6"/>
+  <text class="t-forte" x="240" y="141">Conversazione precedente</text>
+  <text class="t-piccolo t-tenue" x="240" y="162">domande e risposte già scambiate</text>
+  <rect class="box-blu" x="224" y="188" width="296" height="68" rx="6"/>
+  <text class="t-forte" x="240" y="217">Documenti allegati o incollati</text>
+  <text class="t-piccolo t-tenue" x="240" y="238">una circolare, una tabella, un referto</text>
+  <rect class="box-blu" x="224" y="264" width="296" height="68" rx="6"/>
+  <text class="t-forte" x="240" y="293">Ultimo messaggio</text>
+  <text class="t-piccolo t-tenue" x="240" y="314">la richiesta appena scritta</text>
+  <text class="t-forte t-viola" x="24" y="60">Ente o fornitore</text>
+  <text class="t-piccolo t-tenue" x="24" y="79">l’utente di solito</text>
+  <text class="t-piccolo t-tenue" x="24" y="96">non le vede</text>
+  <line class="linea-viola" x1="164" y1="70" x2="218" y2="70" marker-end="url(#freccia-viola)"/>
+  <text class="t-forte" x="24" y="144">Utente e modello</text>
+  <text class="t-piccolo t-tenue" x="24" y="163">un turno ciascuno</text>
+  <line class="linea" x1="164" y1="146" x2="218" y2="146" marker-end="url(#freccia)"/>
+  <text class="t-forte t-blu" x="24" y="250">Utente</text>
+  <text class="t-piccolo t-tenue" x="24" y="269">sceglie che cosa</text>
+  <text class="t-piccolo t-tenue" x="24" y="286">far leggere</text>
+  <path class="linea-blu" d="M164 260 H192"/>
+  <path class="linea-blu" d="M192 222 V298"/>
+  <line class="linea-blu" x1="192" y1="222" x2="218" y2="222" marker-end="url(#freccia-blu)"/>
+  <line class="linea-blu" x1="192" y1="298" x2="218" y2="298" marker-end="url(#freccia-blu)"/>
+  <path class="linea" d="M526 42 H532 V326 H526"/>
+  <line class="linea" x1="532" y1="184" x2="564" y2="184" marker-end="url(#freccia)"/>
+  <rect class="pieno" x="568" y="148" width="168" height="72" rx="6"/>
+  <text class="t-titolo t-bianco centro" x="652" y="180">Modello</text>
+  <text class="t-piccolo t-bianco centro" x="652" y="201">legge un solo testo</text>
+  <line class="linea" x1="652" y1="220" x2="652" y2="260" marker-end="url(#freccia)"/>
+  <rect class="box" x="568" y="264" width="168" height="68" rx="6"/>
+  <text class="t-forte centro" x="652" y="293">Risposta</text>
+  <text class="t-piccolo t-tenue centro" x="652" y="314">un token alla volta</text>
+  <rect class="linea-tenue tratteggio vuoto" x="224" y="352" width="296" height="60" rx="6"/>
+  <text class="t-forte t-tenue" x="240" y="378">Fuori dalla finestra</text>
+  <text class="t-piccolo t-tenue" x="240" y="398">ciò che l’utente sa ma non ha scritto</text>
+  <text class="t-forte t-tenue" x="24" y="374">Nessuno</text>
+  <text class="t-piccolo t-tenue" x="24" y="393">resta nella testa</text>
+  <text class="t-piccolo t-tenue" x="24" y="410">di chi chiede</text>
+</svg>

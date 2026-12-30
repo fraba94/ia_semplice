@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Scheda from '../../components/Scheda.astro';
+import { articoliOrdinati } from '../../lib/articoli';
+import { PERCORSI, LIVELLI } from '../../lib/sito';
+const articoli = await articoliOrdinati();
+---
+<Base titolo="Tutti gli articoli" descrizione="L'elenco completo degli articoli di IA semplice, da filtrare per percorso e per livello.">
+  <div class="contenitore">
+    <header class="intestazione-pagina">
+      <span class="mono">Archivio</span>
+      <h1>Tutti gli articoli</h1>
+      <p>{articoli.length} spiegazioni illustrate, ordinate per percorso. Ogni articolo si legge in pochi minuti e sta in piedi da solo.</p>
+    </header>
+
+    <div class="filtri" role="group" aria-label="Filtra gli articoli">
+      <div class="filtro-gruppo">
+        <button class="filtro attivo" type="button" data-percorso="">Tutti</button>
+        {PERCORSI.map((p) => <button class="filtro" type="button" data-percorso={p.id} data-colore={p.colore}>{p.nome}</button>)}
+      </div>
+      <div class="filtro-gruppo">
+        <button class="filtro attivo" type="button" data-livello="">Ogni livello</button>
+        {Object.entries(LIVELLI).map(([id, nome]) => <button class="filtro" type="button" data-livello={id}>{nome}</button>)}
+      </div>
+    </div>
+
+    <ul class="griglia-schede" id="elenco">
+      {articoli.map((a) => <li data-percorso={a.data.percorso} data-livello={a.data.livello}><Scheda articolo={a} numero /></li>)}
+    </ul>
+    <p class="vuoto" id="vuoto" hidden>Nessun articolo con questi filtri.</p>
+  </div>
+</Base>
+
+<style>
+  .filtri { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 2rem 0 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--linea); }
+  .filtro-gruppo { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .filtro { appearance: none; font: inherit; font-size: 0.88rem; font-weight: 500; padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid var(--linea-forte); background: var(--superficie); color: var(--inchiostro-2); cursor: pointer; }
+  .filtro:hover { border-color: var(--inchiostro); color: var(--inchiostro); }
+  .filtro.attivo { background: var(--inchiostro); border-color: var(--inchiostro); color: var(--carta); }
+  .filtro.attivo[data-colore] { background: var(--p); border-color: var(--p); color: var(--su-pieno); }
+  .vuoto { color: var(--inchiostro-2); padding: 2rem 0; }
+</style>
+
+<script>
+  const stato = { percorso: '', livello: '' };
+  const voci = [...document.querySelectorAll<HTMLElement>('#elenco > li')];
+  const vuoto = document.getElementById('vuoto')!;
+  function applica() {
+    let visibili = 0;
+    for (const li of voci) {
+      const ok = (!stato.percorso || li.dataset.percorso === stato.percorso) && (!stato.livello || li.dataset.livello === stato.livello);
+      li.hidden = !ok;
+      if (ok) visibili++;
+    }
+    vuoto.hidden = visibili > 0;
+  }
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.filtro')) {
+    b.addEventListener('click', () => {
+      const chiave = 'percorso' in b.dataset ? 'percorso' : 'livello';
+      stato[chiave] = b.dataset[chiave] ?? '';
+      for (const altro of b.parentElement!.querySelectorAll('.filtro')) altro.classList.toggle('attivo', altro === b);
+      applica();
+    });
+  }
+  const iniziale = new URLSearchParams(location.search).get('percorso');
+  if (iniziale) document.querySelector<HTMLButtonElement>(`.filtro[data-percorso="${CSS.escape(iniziale)}"]`)?.click();
+</script>

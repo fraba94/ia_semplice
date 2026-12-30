@@ -1,0 +1,30 @@
+<svg class="schema" viewBox="0 0 760 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pf-t pf-d">
+  <title id="pf-t">Quattro profili di sepsi trovati da un algoritmo di raggruppamento</title>
+  <desc id="pf-d">Quattro colonne. Profilo alfa: 33% dei casi, mortalità a 28 giorni 5%. Profilo beta: 27% dei casi, mortalità 13%. Profilo gamma: 27% dei casi, mortalità 24%. Profilo delta: 13% dei casi, mortalità 40%.</desc>
+  <text class="t-mono" x="24" y="24">Mortalità a 28 giorni</text>
+  <line class="asse" x1="24" y1="196" x2="736" y2="196"/>
+  <rect class="pieno-tenue" x="77" y="180" width="72" height="16" rx="3"/>
+  <text class="t-grande t-numero centro" x="113" y="168">5%</text>
+  <text class="t-titolo centro" x="113" y="224">Profilo α</text>
+  <text class="t-piccolo t-tenue centro" x="113" y="244">33% dei casi</text>
+  <text class="t-piccolo centro" x="113" y="270">meno ricorso</text>
+  <text class="t-piccolo centro" x="113" y="289">ai vasopressori</text>
+  <rect class="pieno-tenue" x="255" y="154" width="72" height="42" rx="3"/>
+  <text class="t-grande t-numero centro" x="291" y="142">13%</text>
+  <text class="t-titolo centro" x="291" y="224">Profilo β</text>
+  <text class="t-piccolo t-tenue centro" x="291" y="244">27% dei casi</text>
+  <text class="t-piccolo centro" x="291" y="270">più anziani, più malattie</text>
+  <text class="t-piccolo centro" x="291" y="289">croniche e danno renale</text>
+  <rect class="pieno-tenue" x="433" y="119" width="72" height="77" rx="3"/>
+  <text class="t-grande t-numero centro" x="469" y="107">24%</text>
+  <text class="t-titolo centro" x="469" y="224">Profilo γ</text>
+  <text class="t-piccolo t-tenue centro" x="469" y="244">27% dei casi</text>
+  <text class="t-piccolo centro" x="469" y="270">più infiammazione</text>
+  <text class="t-piccolo centro" x="469" y="289">e danno polmonare</text>
+  <rect class="pieno-tenue" x="611" y="68" width="72" height="128" rx="3"/>
+  <text class="t-grande t-numero centro" x="647" y="56">40%</text>
+  <text class="t-titolo centro" x="647" y="224">Profilo δ</text>
+  <text class="t-piccolo t-tenue centro" x="647" y="244">13% dei casi</text>
+  <text class="t-piccolo centro" x="647" y="270">più danno epatico</text>
+  <text class="t-piccolo centro" x="647" y="289">e shock settico</text>
+</svg>

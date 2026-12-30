@@ -1,0 +1,60 @@
+<svg class="schema" viewBox="0 0 760 468" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lv-t lv-d">
+  <title id="lv-t">Tre forme di supervisione umana di un sistema di IA</title>
+  <desc id="lv-d">Tre righe. Persona nel ciclo: una persona può intervenire in ogni singola decisione; nel disegno ogni proposta del sistema passa da lei prima di avere effetto. Persona sul ciclo: il sistema decide da solo, una persona interviene nella progettazione, ne sorveglia il funzionamento e può intervenire. Persona al comando: una persona decide se, quando e come usare il sistema e può annullarne le decisioni.</desc>
+  <text class="t-mono" x="24" y="24">Forma di supervisione</text>
+  <text class="t-mono" x="320" y="24">Dove sta la persona</text>
+  <line class="griglia" x1="24" y1="178" x2="736" y2="178"/>
+  <line class="griglia" x1="24" y1="322" x2="736" y2="322"/>
+  <line class="griglia" x1="24" y1="34" x2="736" y2="34"/>
+  <text class="t-titolo" x="24" y="68">Persona nel ciclo</text>
+  <text class="t-piccolo t-corsivo t-tenue" x="24" y="88">human-in-the-loop</text>
+  <text class="t-piccolo" x="24" y="114">Può intervenire in ogni</text>
+  <text class="t-piccolo" x="24" y="133">singola decisione</text>
+  <text class="t-piccolo" x="24" y="152">del sistema.</text>
+  <text class="t-titolo" x="24" y="212">Persona sul ciclo</text>
+  <text class="t-piccolo t-corsivo t-tenue" x="24" y="232">human-on-the-loop</text>
+  <text class="t-piccolo" x="24" y="258">Interviene nella progettazione</text>
+  <text class="t-piccolo" x="24" y="277">e sorveglia il sistema mentre</text>
+  <text class="t-piccolo" x="24" y="296">funziona.</text>
+  <text class="t-titolo" x="24" y="356">Persona al comando</text>
+  <text class="t-piccolo t-corsivo t-tenue" x="24" y="376">human-in-command</text>
+  <text class="t-piccolo" x="24" y="402">Decide se, quando e come</text>
+  <text class="t-piccolo" x="24" y="421">usare il sistema, e può</text>
+  <text class="t-piccolo" x="24" y="440">annullarne le decisioni.</text>
+  <rect class="box" x="320" y="68" width="128" height="48" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="384" y="89">Sistema di IA</text>
+  <text class="t-piccolo t-tenue centro" x="384" y="107">propone</text>
+  <rect class="box" x="592" y="68" width="128" height="48" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="656" y="89">Decisione</text>
+  <text class="t-piccolo t-tenue centro" x="656" y="107">ha effetto</text>
+  <line class="linea" x1="452" y1="92" x2="492" y2="92" marker-end="url(#freccia)"/>
+  <circle class="box-blu" cx="520" cy="92" r="22"/>
+  <circle class="pieno-blu" cx="520" cy="86" r="6"/>
+  <path class="pieno-blu" d="M508 106 Q508 95 520 95 Q532 95 532 106 Z"/>
+  <line class="linea-blu" x1="546" y1="92" x2="587" y2="92" marker-end="url(#freccia-blu)"/>
+  <text class="t-piccolo t-blu centro" x="520" y="138">ogni proposta passa di qui</text>
+  <rect class="box" x="320" y="236" width="128" height="48" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="384" y="257">Sistema di IA</text>
+  <text class="t-piccolo t-tenue centro" x="384" y="275">decide</text>
+  <rect class="box" x="592" y="236" width="128" height="48" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="656" y="257">Decisione</text>
+  <text class="t-piccolo t-tenue centro" x="656" y="275">ha effetto</text>
+  <line class="linea" x1="452" y1="260" x2="587" y2="260" marker-end="url(#freccia)"/>
+  <circle class="box-blu" cx="520" cy="210" r="22"/>
+  <circle class="pieno-blu" cx="520" cy="204" r="6"/>
+  <path class="pieno-blu" d="M508 224 Q508 213 520 213 Q532 213 532 224 Z"/>
+  <line class="linea-blu tratteggio" x1="520" y1="236" x2="520" y2="252" marker-end="url(#freccia-blu)"/>
+  <text class="t-piccolo t-blu" x="552" y="215">sorveglia, può intervenire</text>
+  <rect class="linea-blu vuoto" x="304" y="360" width="432" height="88" rx="10"/>
+  <rect class="box" x="320" y="380" width="128" height="48" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="384" y="401">Sistema di IA</text>
+  <text class="t-piccolo t-tenue centro" x="384" y="419">propone o decide</text>
+  <rect class="box" x="592" y="380" width="128" height="48" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="656" y="401">Decisione</text>
+  <text class="t-piccolo t-tenue centro" x="656" y="419">ha effetto</text>
+  <line class="linea" x1="452" y1="404" x2="587" y2="404" marker-end="url(#freccia)"/>
+  <circle class="box-blu" cx="520" cy="360" r="22"/>
+  <circle class="pieno-blu" cx="520" cy="354" r="6"/>
+  <path class="pieno-blu" d="M508 374 Q508 363 520 363 Q532 363 532 374 Z"/>
+  <text class="t-piccolo t-blu" x="552" y="352">decide se e come usarlo</text>
+</svg>

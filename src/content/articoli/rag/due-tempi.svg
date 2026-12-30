@@ -1,0 +1,50 @@
+<svg class="schema" viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt-t dt-d">
+  <title id="dt-t">I due tempi di un sistema RAG</title>
+  <desc id="dt-d">Nel primo tempo i documenti autorizzati vengono divisi in pezzi, ogni pezzo è trasformato in un vettore e tutto è raccolto in un indice. Nel secondo tempo, a ogni domanda, il sistema recupera dall’indice i pezzi più vicini, il modello linguistico risponde su quei pezzi citandoli e una persona verifica le fonti. Il modello non viene modificato.</desc>
+  <text class="t-mono" x="24" y="22">Primo tempo · preparazione, da rifare quando i documenti cambiano</text>
+  <rect class="box" x="24" y="36" width="154" height="84" rx="6"/>
+  <text class="t-forte centro" x="101" y="66">Documenti</text>
+  <text class="t-piccolo t-tenue centro" x="101" y="88">linee guida, circolari</text>
+  <text class="t-piccolo t-tenue centro" x="101" y="106">e procedure in vigore</text>
+  <line class="linea" x1="182" y1="78" x2="205" y2="78" marker-end="url(#freccia)"/>
+  <rect class="box" x="210" y="36" width="154" height="84" rx="6"/>
+  <text class="t-forte centro" x="287" y="66">Pezzi</text>
+  <text class="t-piccolo t-tenue centro" x="287" y="88">ogni documento diviso</text>
+  <text class="t-piccolo t-tenue centro" x="287" y="106">in brani di poche righe</text>
+  <line class="linea" x1="368" y1="78" x2="391" y2="78" marker-end="url(#freccia)"/>
+  <rect class="box" x="396" y="36" width="154" height="84" rx="6"/>
+  <text class="t-forte centro" x="473" y="66">Vettori</text>
+  <text class="t-piccolo t-tenue centro" x="473" y="88">un embedding</text>
+  <text class="t-piccolo t-tenue centro" x="473" y="106">per ogni pezzo</text>
+  <rect class="sfondo" x="582" y="36" width="154" height="84" rx="6"/>
+  <text class="t-piccolo centro" x="659" y="59">Il modello linguistico</text>
+  <text class="t-piccolo centro" x="659" y="77">non viene modificato:</text>
+  <text class="t-piccolo t-tenue centro" x="659" y="95">la conoscenza resta</text>
+  <text class="t-piccolo t-tenue centro" x="659" y="113">nei documenti</text>
+  <line class="linea" x1="473" y1="124" x2="473" y2="151" marker-end="url(#freccia)"/>
+  <rect class="box-verde" x="24" y="156" width="712" height="44" rx="6"/>
+  <text class="t-forte" x="44" y="183">Indice</text>
+  <text class="t-piccolo t-tenue" x="104" y="183">ogni pezzo con il suo vettore e con il nome del documento da cui viene</text>
+  <line class="linea-verde" x1="287" y1="204" x2="287" y2="251" marker-end="url(#freccia-verde)"/>
+  <text class="t-piccolo t-verde" x="299" y="230">i pezzi trovati, con la loro etichetta</text>
+  <text class="t-mono" x="24" y="242">Secondo tempo · a ogni domanda</text>
+  <rect class="box-blu" x="24" y="256" width="154" height="84" rx="6"/>
+  <text class="t-forte centro" x="101" y="286">Domanda</text>
+  <text class="t-piccolo t-tenue centro" x="101" y="308">l’operatore scrive</text>
+  <text class="t-piccolo t-tenue centro" x="101" y="326">con parole sue</text>
+  <line class="linea" x1="182" y1="298" x2="205" y2="298" marker-end="url(#freccia)"/>
+  <rect class="box" x="210" y="256" width="154" height="84" rx="6"/>
+  <text class="t-forte centro" x="287" y="286">Recupero</text>
+  <text class="t-piccolo t-tenue centro" x="287" y="308">si cercano nell’indice</text>
+  <text class="t-piccolo t-tenue centro" x="287" y="326">i pezzi più vicini</text>
+  <line class="linea" x1="368" y1="298" x2="391" y2="298" marker-end="url(#freccia)"/>
+  <rect class="box-viola" x="396" y="256" width="154" height="84" rx="6"/>
+  <text class="t-forte centro" x="473" y="286">Generazione</text>
+  <text class="t-piccolo t-tenue centro" x="473" y="308">il modello risponde</text>
+  <text class="t-piccolo t-tenue centro" x="473" y="326">sui pezzi e li cita</text>
+  <line class="linea" x1="554" y1="298" x2="577" y2="298" marker-end="url(#freccia)"/>
+  <rect class="box" x="582" y="256" width="154" height="84" rx="6"/>
+  <text class="t-forte centro" x="659" y="286">Verifica</text>
+  <text class="t-piccolo t-tenue centro" x="659" y="308">una persona apre</text>
+  <text class="t-piccolo t-tenue centro" x="659" y="326">le fonti citate</text>
+</svg>

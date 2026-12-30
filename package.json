@@ -1,0 +1,28 @@
+{
+  "name": "ia-semplice",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "controlla": "node scripts/controlla.mjs",
+    "figure": "node scripts/rendi-figure.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/source-serif-4": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "astro": "^7.5.4",
+    "js-yaml": "^5.6.2",
+    "katex": "^0.19.4",
+    "pagefind": "^1.6.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  }
+}

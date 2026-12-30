@@ -1,0 +1,135 @@
+<svg class="schema" viewBox="0 0 760 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ca-t ca-d">
+  <title id="ca-t">Cento allarmi in un giorno: quanti sono veri</title>
+  <desc id="ca-d">Esempio inventato. Su 1.000 ricoverati, 20 peggioreranno entro 24 ore. Il modello dà l'allarme per 100 pazienti: 15 peggioreranno davvero, 85 no. Altri 5 pazienti peggioreranno senza che il modello li abbia segnalati. Il valore predittivo positivo è 15%.</desc>
+  <text class="t-mono" x="24" y="28">Un giorno in ospedale</text>
+  <text class="t-titolo" x="24" y="66">1.000 ricoverati</text>
+  <rect class="pieno-rosso" x="24" y="80" width="4" height="14"/>
+  <rect class="pieno-tenue" x="30" y="80" width="194" height="14"/>
+  <text class="t-piccolo t-rosso" x="24" y="116">20 peggioreranno</text>
+  <text class="t-piccolo t-rosso" x="24" y="134">entro 24 ore</text>
+  <text class="t-piccolo t-tenue fine" x="224" y="116">980 no</text>
+  <line class="griglia" x1="24" y1="156" x2="224" y2="156"/>
+  <text class="t-mono" x="24" y="186">Il modello</text>
+  <text class="t-piccolo" x="24" y="210">dà l'allarme per 100 pazienti:</text>
+  <text class="t-piccolo" x="24" y="230">15 dei 20 che peggioreranno</text>
+  <text class="t-piccolo" x="24" y="250">e 85 degli altri 980</text>
+  <line class="griglia" x1="24" y1="272" x2="224" y2="272"/>
+  <text class="t-mono" x="24" y="302">Valore predittivo positivo</text>
+  <text class="t-grande t-numero" x="24" y="334">15%</text>
+  <text class="t-piccolo t-tenue" x="88" y="334">15 allarmi veri su 100</text>
+  <text class="t-mono" x="268" y="28">I 100 allarmi della giornata</text>
+  <rect class="pieno-verde" x="268" y="48" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="292" y="48" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="316" y="48" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="340" y="48" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="364" y="48" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="388" y="48" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="412" y="48" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="436" y="48" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="460" y="48" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="484" y="48" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="268" y="72" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="292" y="72" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="316" y="72" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="340" y="72" width="20" height="20" rx="4"/>
+  <rect class="pieno-verde" x="364" y="72" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="388" y="72" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="412" y="72" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="436" y="72" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="460" y="72" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="484" y="72" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="268" y="96" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="292" y="96" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="316" y="96" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="340" y="96" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="364" y="96" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="388" y="96" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="412" y="96" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="436" y="96" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="460" y="96" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="484" y="96" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="268" y="120" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="292" y="120" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="316" y="120" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="340" y="120" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="364" y="120" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="388" y="120" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="412" y="120" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="436" y="120" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="460" y="120" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="484" y="120" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="268" y="144" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="292" y="144" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="316" y="144" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="340" y="144" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="364" y="144" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="388" y="144" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="412" y="144" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="436" y="144" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="460" y="144" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="484" y="144" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="268" y="168" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="292" y="168" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="316" y="168" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="340" y="168" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="364" y="168" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="388" y="168" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="412" y="168" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="436" y="168" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="460" y="168" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="484" y="168" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="268" y="192" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="292" y="192" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="316" y="192" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="340" y="192" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="364" y="192" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="388" y="192" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="412" y="192" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="436" y="192" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="460" y="192" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="484" y="192" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="268" y="216" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="292" y="216" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="316" y="216" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="340" y="216" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="364" y="216" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="388" y="216" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="412" y="216" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="436" y="216" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="460" y="216" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="484" y="216" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="268" y="240" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="292" y="240" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="316" y="240" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="340" y="240" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="364" y="240" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="388" y="240" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="412" y="240" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="436" y="240" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="460" y="240" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="484" y="240" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="268" y="264" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="292" y="264" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="316" y="264" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="340" y="264" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="364" y="264" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="388" y="264" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="412" y="264" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="436" y="264" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="460" y="264" width="20" height="20" rx="4"/>
+  <rect class="box-ambra" x="484" y="264" width="20" height="20" rx="4"/>
+  <rect class="box-rosso" x="268" y="308" width="20" height="20" rx="4"/>
+  <rect class="box-rosso" x="292" y="308" width="20" height="20" rx="4"/>
+  <rect class="box-rosso" x="316" y="308" width="20" height="20" rx="4"/>
+  <rect class="box-rosso" x="340" y="308" width="20" height="20" rx="4"/>
+  <rect class="box-rosso" x="364" y="308" width="20" height="20" rx="4"/>
+  <text class="t-grande t-numero t-verde" x="540" y="72">15</text>
+  <text class="t-forte" x="580" y="72">allarmi veri</text>
+  <text class="t-piccolo t-tenue" x="540" y="94">il paziente peggiorerà</text>
+  <text class="t-grande t-numero t-ambra" x="540" y="176">85</text>
+  <text class="t-forte" x="580" y="176">falsi allarmi</text>
+  <text class="t-piccolo t-tenue" x="540" y="198">il paziente resterà stabile</text>
+  <text class="t-grande t-numero t-rosso" x="540" y="328">5</text>
+  <text class="t-forte" x="580" y="328">senza allarme</text>
+  <text class="t-piccolo t-tenue" x="540" y="350">peggioreranno, e il modello tace</text>
+</svg>

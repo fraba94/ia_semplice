@@ -1,0 +1,137 @@
+<svg class="schema" viewBox="0 0 760 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fp-t fp-d">
+  <title id="fp-t">Fuga di informazione: dividere per immagine o dividere per paziente</title>
+  <desc id="fp-d">Schema con sei pazienti e otto sezioni di risonanza ciascuno. A sinistra le sezioni sono divise a caso tra addestramento e test: ogni paziente finisce da entrambe le parti. A destra si dividono i pazienti: quattro in addestramento e due nel test, ciascuno con tutte le sue sezioni. In uno studio su risonanze cerebrali con diagnosi assegnate a caso, la prima divisione dava circa il 95% di risposte giuste nel test, la seconda circa il 50%.</desc>
+  <text class="t-mono" x="24" y="24">Sbagliato</text>
+  <text class="t-titolo" x="24" y="50">Divisione per immagine</text>
+  <text class="t-piccolo t-tenue" x="24" y="70">Si mescolano tutte le sezioni, poi si divide.</text>
+  <text class="t-mono" x="124" y="108">Sezioni della sua risonanza</text>
+  <text class="t-piccolo" x="24" y="141">Paziente 1</text>
+  <rect class="box-blu" x="124" y="124" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="153" y="124" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="182" y="124" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="211" y="124" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="240" y="124" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="269" y="124" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="298" y="124" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="327" y="124" width="24" height="24" rx="4"/>
+  <text class="t-piccolo" x="24" y="173">Paziente 2</text>
+  <rect class="pieno-viola" x="124" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="153" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="182" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="211" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="240" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="269" y="156" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="298" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="327" y="156" width="24" height="24" rx="4"/>
+  <text class="t-piccolo" x="24" y="205">Paziente 3</text>
+  <rect class="box-blu" x="124" y="188" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="153" y="188" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="182" y="188" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="211" y="188" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="240" y="188" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="269" y="188" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="298" y="188" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="327" y="188" width="24" height="24" rx="4"/>
+  <text class="t-piccolo" x="24" y="237">Paziente 4</text>
+  <rect class="box-blu" x="124" y="220" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="153" y="220" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="182" y="220" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="211" y="220" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="240" y="220" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="269" y="220" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="298" y="220" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="327" y="220" width="24" height="24" rx="4"/>
+  <text class="t-piccolo" x="24" y="269">Paziente 5</text>
+  <rect class="pieno-viola" x="124" y="252" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="153" y="252" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="182" y="252" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="211" y="252" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="240" y="252" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="269" y="252" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="298" y="252" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="327" y="252" width="24" height="24" rx="4"/>
+  <text class="t-piccolo" x="24" y="301">Paziente 6</text>
+  <rect class="box-blu" x="124" y="284" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="153" y="284" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="182" y="284" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="211" y="284" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="240" y="284" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="269" y="284" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="298" y="284" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="327" y="284" width="24" height="24" rx="4"/>
+  <line class="griglia" x1="24" y1="324" x2="360" y2="324"/>
+  <text class="t-forte t-rosso" x="24" y="352">Ogni paziente sta da entrambe le parti</text>
+  <text class="t-mono" x="24" y="382">Prova con diagnosi assegnate a caso</text>
+  <text class="t-grande t-numero t-rosso" x="24" y="420">≈95%</text>
+  <text class="t-piccolo" x="108" y="408">di risposte «giuste» nel test,</text>
+  <text class="t-piccolo" x="108" y="426">dove non c’era nulla da imparare</text>
+  <text class="t-mono" x="400" y="24">Corretto</text>
+  <text class="t-titolo" x="400" y="50">Divisione per paziente</text>
+  <text class="t-piccolo t-tenue" x="400" y="70">Si dividono i pazienti, con tutte le loro sezioni.</text>
+  <text class="t-mono" x="500" y="108">Sezioni della sua risonanza</text>
+  <text class="t-piccolo" x="400" y="141">Paziente 1</text>
+  <rect class="box-blu" x="500" y="124" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="529" y="124" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="558" y="124" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="587" y="124" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="616" y="124" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="645" y="124" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="674" y="124" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="703" y="124" width="24" height="24" rx="4"/>
+  <text class="t-piccolo" x="400" y="173">Paziente 2</text>
+  <rect class="box-blu" x="500" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="529" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="558" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="587" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="616" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="645" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="674" y="156" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="703" y="156" width="24" height="24" rx="4"/>
+  <text class="t-piccolo" x="400" y="205">Paziente 3</text>
+  <rect class="box-blu" x="500" y="188" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="529" y="188" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="558" y="188" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="587" y="188" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="616" y="188" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="645" y="188" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="674" y="188" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="703" y="188" width="24" height="24" rx="4"/>
+  <text class="t-piccolo" x="400" y="237">Paziente 4</text>
+  <rect class="box-blu" x="500" y="220" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="529" y="220" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="558" y="220" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="587" y="220" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="616" y="220" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="645" y="220" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="674" y="220" width="24" height="24" rx="4"/>
+  <rect class="box-blu" x="703" y="220" width="24" height="24" rx="4"/>
+  <text class="t-piccolo" x="400" y="269">Paziente 5</text>
+  <rect class="pieno-viola" x="500" y="252" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="529" y="252" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="558" y="252" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="587" y="252" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="616" y="252" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="645" y="252" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="674" y="252" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="703" y="252" width="24" height="24" rx="4"/>
+  <text class="t-piccolo" x="400" y="301">Paziente 6</text>
+  <rect class="pieno-viola" x="500" y="284" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="529" y="284" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="558" y="284" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="587" y="284" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="616" y="284" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="645" y="284" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="674" y="284" width="24" height="24" rx="4"/>
+  <rect class="pieno-viola" x="703" y="284" width="24" height="24" rx="4"/>
+  <line class="griglia" x1="400" y1="324" x2="736" y2="324"/>
+  <text class="t-forte" x="400" y="352">Ogni paziente sta da una parte sola</text>
+  <text class="t-mono" x="400" y="382">Prova con diagnosi assegnate a caso</text>
+  <text class="t-grande t-numero" x="400" y="420">≈50%</text>
+  <text class="t-piccolo" x="484" y="408">di risposte giuste nel test:</text>
+  <text class="t-piccolo" x="484" y="426">come tirando una moneta</text>
+  <line class="griglia" x1="380" y1="16" x2="380" y2="428"/>
+  <rect class="box-blu" x="24" y="448" width="14" height="14" rx="3"/>
+  <text class="t-piccolo" x="46" y="460">sezione usata per l’addestramento</text>
+  <rect class="pieno-viola" x="288" y="448" width="14" height="14" rx="3"/>
+  <text class="t-piccolo" x="310" y="460">sezione usata per il test</text>
+</svg>

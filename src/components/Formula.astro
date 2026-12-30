@@ -1,0 +1,11 @@
+---
+// Formula in evidenza. Il testo LaTeX va nell'attributo tex, senza raddoppiare le barre.
+import katex from 'katex';
+interface Props { tex: string; legenda?: string }
+const { tex, legenda } = Astro.props;
+const html = katex.renderToString(tex, { displayMode: true, throwOnError: true, output: 'htmlAndMathml' });
+---
+<div class="formula">
+  <Fragment set:html={html} />
+  {legenda && <p class="formula-legenda" set:html={legenda} />}
+</div>

@@ -1,0 +1,74 @@
+<svg class="schema" viewBox="0 0 760 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-t sc-d">
+  <title id="sc-t">La stessa riga di un archivio sanitario in tre stati: identificabile, pseudonimizzata, anonima</title>
+  <desc id="sc-d">Esempio inventato. Nella riga identificabile compare il nome. Nella riga pseudonimizzata il nome è sostituito da un codice, ma data di nascita, CAP e dati clinici restano, e una chiave custodita a parte permette di tornare al nome: è ancora un dato personale. Nella riga anonima il nome è tolto, la data di nascita diventa una fascia di età, il CAP una provincia, e non esiste una chiave: il GDPR non si applica più.</desc>
+  <text class="t-titolo centro" x="134" y="28">Identificabile</text>
+  <text class="t-piccolo t-tenue centro" x="134" y="50">la riga com’è in archivio</text>
+  <rect class="box" x="24" y="68" width="220" height="164" rx="6"/>
+  <text class="t-piccolo t-tenue" x="38" y="98">Nome</text>
+  <text class="t-forte t-rosso" x="106" y="98">Maria Rossi</text>
+  <line class="griglia" x1="38" y1="107" x2="230" y2="107"/>
+  <text class="t-piccolo t-tenue" x="38" y="126">Nascita</text>
+  <text x="106" y="126">12/03/1957</text>
+  <line class="griglia" x1="38" y1="135" x2="230" y2="135"/>
+  <text class="t-piccolo t-tenue" x="38" y="154">CAP</text>
+  <text x="106" y="154">56125</text>
+  <line class="griglia" x1="38" y1="163" x2="230" y2="163"/>
+  <text class="t-piccolo t-tenue" x="38" y="182">Diagnosi</text>
+  <text x="106" y="182">diabete tipo 2</text>
+  <line class="griglia" x1="38" y1="191" x2="230" y2="191"/>
+  <text class="t-piccolo t-tenue" x="38" y="210">HbA1c</text>
+  <text x="106" y="210">8,1%</text>
+
+  <text class="t-titolo centro" x="380" y="28">Pseudonimizzato</text>
+  <text class="t-piccolo t-tenue centro" x="380" y="50">il nome diventa un codice</text>
+  <rect class="box" x="270" y="68" width="220" height="164" rx="6"/>
+  <text class="t-piccolo t-tenue" x="284" y="98">Codice</text>
+  <text class="t-forte t-ambra" x="352" y="98">K7F-2291</text>
+  <line class="griglia" x1="284" y1="107" x2="476" y2="107"/>
+  <text class="t-piccolo t-tenue" x="284" y="126">Nascita</text>
+  <text x="352" y="126">12/03/1957</text>
+  <line class="griglia" x1="284" y1="135" x2="476" y2="135"/>
+  <text class="t-piccolo t-tenue" x="284" y="154">CAP</text>
+  <text x="352" y="154">56125</text>
+  <line class="griglia" x1="284" y1="163" x2="476" y2="163"/>
+  <text class="t-piccolo t-tenue" x="284" y="182">Diagnosi</text>
+  <text x="352" y="182">diabete tipo 2</text>
+  <line class="griglia" x1="284" y1="191" x2="476" y2="191"/>
+  <text class="t-piccolo t-tenue" x="284" y="210">HbA1c</text>
+  <text x="352" y="210">8,1%</text>
+
+  <text class="t-titolo centro" x="626" y="28">Anonimo</text>
+  <text class="t-piccolo t-tenue centro" x="626" y="50">dettagli sfumati, nessuna chiave</text>
+  <rect class="box" x="516" y="68" width="220" height="164" rx="6"/>
+  <text class="t-piccolo t-tenue" x="530" y="98">Nome</text>
+  <text class="t-tenue t-corsivo" x="598" y="98">tolto</text>
+  <line class="griglia" x1="530" y1="107" x2="722" y2="107"/>
+  <text class="t-piccolo t-tenue" x="530" y="126">Età</text>
+  <text class="t-forte t-verde" x="598" y="126">65–69 anni</text>
+  <line class="griglia" x1="530" y1="135" x2="722" y2="135"/>
+  <text class="t-piccolo t-tenue" x="530" y="154">Zona</text>
+  <text class="t-forte t-verde" x="598" y="154">provincia di Pisa</text>
+  <line class="griglia" x1="530" y1="163" x2="722" y2="163"/>
+  <text class="t-piccolo t-tenue" x="530" y="182">Diagnosi</text>
+  <text x="598" y="182">diabete tipo 2</text>
+  <line class="griglia" x1="530" y1="191" x2="722" y2="191"/>
+  <text class="t-piccolo t-tenue" x="530" y="210">HbA1c</text>
+  <text class="t-forte t-verde" x="598" y="210">tra 8 e 9%</text>
+
+  <line class="linea" x1="248" y1="150" x2="266" y2="150" marker-end="url(#freccia)"/>
+  <line class="linea" x1="494" y1="150" x2="512" y2="150" marker-end="url(#freccia)"/>
+
+  <text class="t-piccolo centro" x="134" y="260">Chi legge sa subito</text>
+  <text class="t-piccolo centro" x="134" y="279">di chi si parla.</text>
+  <line class="linea-ambra tratteggio" x1="380" y1="234" x2="380" y2="242"/>
+  <rect class="linea-ambra tratteggio vuoto" x="270" y="244" width="220" height="56" rx="6"/>
+  <text class="t-mono centro" x="380" y="266">Chiave, custodita a parte</text>
+  <text class="t-piccolo t-numero centro" x="380" y="287">K7F-2291 = Maria Rossi</text>
+  <text class="t-piccolo centro" x="626" y="260">Nessuna chiave: al nome</text>
+  <text class="t-piccolo centro" x="626" y="279">non si torna più.</text>
+
+  <rect class="box-ambra" x="24" y="320" width="466" height="40" rx="6"/>
+  <text class="t-forte centro" x="257" y="345">Dati personali: il GDPR si applica</text>
+  <rect class="box-verde" x="516" y="320" width="220" height="40" rx="6"/>
+  <text class="t-forte centro" x="626" y="345">Fuori dal GDPR</text>
+</svg>

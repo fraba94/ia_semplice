@@ -1,0 +1,49 @@
+<svg class="schema" viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sj-t sj-d">
+  <title id="sj-t">Accuratezza diagnostica dei clinici con e senza spiegazione del modello</title>
+  <desc id="sj-d">Dati di Jabbour e colleghi, JAMA 2023. Rispetto all’accuratezza dei clinici senza aiuti, 73,0%, un modello non distorto la aumenta di 2,9 punti percentuali senza spiegazione e di 4,4 con la spiegazione. Un modello distorto di proposito la riduce di 11,3 punti senza spiegazione e di 9,1 con la spiegazione; la differenza di 2,3 punti non è statisticamente significativa.</desc>
+
+  <text class="t-mono" x="24" y="24">Variazione dell’accuratezza diagnostica rispetto ai clinici da soli</text>
+  <line class="griglia" x1="308" y1="44" x2="308" y2="282"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="308" y="302">−15</text>
+  <line class="griglia" x1="388" y1="44" x2="388" y2="282"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="388" y="302">−10</text>
+  <line class="griglia" x1="468" y1="44" x2="468" y2="282"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="468" y="302">−5</text>
+  <line class="griglia" x1="628" y1="44" x2="628" y2="282"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="628" y="302">+5</text>
+  <line class="asse" x1="548" y1="44" x2="548" y2="282"/>
+  <text class="t-piccolo t-numero t-forte centro" x="548" y="302">0</text>
+  <text class="t-piccolo t-tenue centro" x="548" y="320">da soli: 73,0%</text>
+  <text class="t-mono" x="24" y="302">Punti percentuali</text>
+  <text class="t-forte" x="24" y="70">Con un modello non distorto</text>
+  <text class="t-piccolo" x="40" y="99">solo la previsione</text>
+  <rect class="pieno-tenue" x="548" y="84" width="46.4" height="22" rx="2"/>
+  <line class="linea" x1="556" y1="95" x2="631.2" y2="95"/>
+  <line class="linea" x1="556" y1="90" x2="556" y2="100"/>
+  <line class="linea" x1="631.2" y1="90" x2="631.2" y2="100"/>
+  <text class="t-numero t-forte" x="641.2" y="100">+2,9</text>
+  <text class="t-piccolo" x="40" y="133">previsione e mappa</text>
+  <rect class="pieno-ambra" x="548" y="118" width="70.4" height="22" rx="2"/>
+  <line class="linea" x1="580" y1="129" x2="658.4" y2="129"/>
+  <line class="linea" x1="580" y1="124" x2="580" y2="134"/>
+  <line class="linea" x1="658.4" y1="124" x2="658.4" y2="134"/>
+  <text class="t-numero t-forte" x="668.4" y="134">+4,4</text>
+  <text class="t-forte t-rosso" x="24" y="178">Con un modello distorto di proposito</text>
+  <text class="t-piccolo" x="40" y="207">solo la previsione</text>
+  <rect class="pieno-tenue" x="367.2" y="192" width="180.8" height="22" rx="2"/>
+  <line class="linea" x1="300" y1="203" x2="432.8" y2="203"/>
+  <line class="linea" x1="300" y1="198" x2="300" y2="208"/>
+  <line class="linea" x1="432.8" y1="198" x2="432.8" y2="208"/>
+  <text class="t-numero t-forte fine" x="290" y="208">−11,3</text>
+  <text class="t-piccolo" x="40" y="241">previsione e mappa</text>
+  <rect class="pieno-ambra" x="402.4" y="226" width="145.6" height="22" rx="2"/>
+  <line class="linea" x1="336.8" y1="237" x2="469.6" y2="237"/>
+  <line class="linea" x1="336.8" y1="232" x2="336.8" y2="242"/>
+  <line class="linea" x1="469.6" y1="232" x2="469.6" y2="242"/>
+  <text class="t-numero t-forte fine" x="326.8" y="242">−9,1</text>
+  <path class="linea-rosso vuoto" d="M 560 192 H 568 V 248 H 560"/>
+  <text class="t-piccolo t-rosso" x="578" y="208">Con la mappa il danno</text>
+  <text class="t-piccolo t-rosso" x="578" y="226">cala di 2,3 punti:</text>
+  <text class="t-piccolo t-rosso" x="578" y="244">non significativo</text>
+  <text class="t-piccolo t-tenue" x="24" y="320">Linee sottili: intervalli di confidenza al 95%.</text>
+</svg>

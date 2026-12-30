@@ -1,0 +1,34 @@
+<svg class="schema" viewBox="0 0 760 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fe-t fe-d">
+  <title id="fe-t">Fuga di informazione: una variabile che contiene già l'esito</title>
+  <desc id="fe-d">Linea del tempo. Prima del momento della previsione sono note età, peso e familiarità: sono le variabili legittime. La diagnosi di ipertensione e la terapia antipertensiva arrivano dopo. Se la terapia, registrata nello stesso archivio, viene data al modello, l'esito rientra tra le informazioni di partenza.</desc>
+  <text class="t-mono centro" x="204" y="24">Ciò che si sa quando serve la previsione</text>
+  <text class="t-mono centro" x="580" y="24">Ciò che accade dopo</text>
+  <line class="linea tratteggio" x1="404" y1="36" x2="404" y2="260"/>
+  <rect class="box" x="116" y="48" width="176" height="56" rx="6"/>
+  <text class="t-titolo centro" x="204" y="73">Modello</text>
+  <text class="t-piccolo t-tenue centro" x="204" y="92">prevede l’ipertensione</text>
+  <rect class="box-blu" x="24" y="168" width="112" height="44" rx="6"/>
+  <text class="centro" x="80" y="195">Età</text>
+  <rect class="box-blu" x="148" y="168" width="112" height="44" rx="6"/>
+  <text class="centro" x="204" y="195">Peso</text>
+  <rect class="box-blu" x="272" y="168" width="112" height="44" rx="6"/>
+  <text class="centro" x="328" y="195">Familiarità</text>
+  <path class="linea-blu" d="M80 164 V136 H168 V109" marker-end="url(#freccia-blu)"/>
+  <line class="linea-blu" x1="204" y1="164" x2="204" y2="109" marker-end="url(#freccia-blu)"/>
+  <path class="linea-blu" d="M328 164 V136 H240 V109" marker-end="url(#freccia-blu)"/>
+  <rect class="box" x="432" y="168" width="132" height="44" rx="6"/>
+  <text class="t-forte centro" x="498" y="195">Diagnosi</text>
+  <text class="t-piccolo t-tenue centro" x="498" y="230">l’esito da prevedere</text>
+  <line class="linea" x1="568" y1="190" x2="598" y2="190" marker-end="url(#freccia)"/>
+  <rect class="box-rosso" x="604" y="168" width="132" height="44" rx="6"/>
+  <text class="centro" x="670" y="195">Terapia</text>
+  <text class="t-piccolo t-tenue centro" x="670" y="230">antipertensivi prescritti</text>
+  <path class="linea-rosso tratteggio" d="M670 164 V76 H298" marker-end="url(#freccia-rosso)"/>
+  <text class="t-forte t-rosso" x="424" y="66">La fuga</text>
+  <text class="t-piccolo" x="424" y="100">La terapia è nello stesso archivio:</text>
+  <text class="t-piccolo" x="424" y="118">se entra nel modello,</text>
+  <text class="t-piccolo" x="424" y="136">porta con sé l’esito.</text>
+  <line class="asse" x1="24" y1="252" x2="728" y2="252" marker-end="url(#freccia)"/>
+  <text class="t-mono centro" x="404" y="282">Momento della previsione</text>
+  <text class="t-mono fine" x="736" y="282">Tempo</text>
+</svg>

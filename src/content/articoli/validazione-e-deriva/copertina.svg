@@ -1,0 +1,13 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="velo-rosso" x="32" y="128" width="256" height="44"/>
+  <line class="linea-rosso tratteggio" x1="32" y1="128" x2="288" y2="128"/>
+  <polyline class="linea-blu spessa" points="40,60 84,62 128,66 172,78 212,102 248,136 280,150"/>
+  <circle class="pieno-blu" cx="40" cy="60" r="6"/>
+  <circle class="pieno-blu" cx="84" cy="62" r="6"/>
+  <circle class="pieno-blu" cx="128" cy="66" r="6"/>
+  <circle class="pieno-blu" cx="172" cy="78" r="6"/>
+  <circle class="pieno-blu" cx="212" cy="102" r="6"/>
+  <circle class="pieno-rosso" cx="248" cy="136" r="6"/>
+  <circle class="pieno-rosso" cx="280" cy="150" r="6"/>
+  <line class="asse" x1="32" y1="172" x2="288" y2="172"/>
+</svg>

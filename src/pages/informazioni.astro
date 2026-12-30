@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITO, url } from '../lib/sito';
+---
+<Base titolo="Informazioni e fonti" descrizione="Che cos'è IA semplice, a chi si rivolge, da dove vengono i contenuti e come vengono scritti.">
+  <div class="contenitore">
+    <header class="intestazione-pagina">
+      <span class="mono">Informazioni</span>
+      <h1>Che cos’è IA semplice</h1>
+      <p>Un sito che spiega l’intelligenza artificiale a chi lavora in sanità: un concetto per volta, con uno schema accanto a ogni idea.</p>
+    </header>
+
+    <div class="prosa info">
+      <h2>A chi si rivolge</h2>
+      <p>A medici, professionisti sanitari, operatori di sanità pubblica e studenti. Non serve saper programmare né ricordare l’analisi matematica: serve la curiosità di capire che cosa fa davvero uno strumento prima di usarlo o di giudicarlo.</p>
+
+      <h2>Come sono fatti gli articoli</h2>
+      <p>Ogni articolo affronta un solo concetto e si legge in pochi minuti. Comincia da una situazione concreta, spiega il meccanismo con gli schemi, dice che cosa è dimostrato e che cosa no, e si chiude con una sintesi. Gli articoli sono raccolti in <a href={url('/percorsi/')}>cinque percorsi</a>; ogni termine tecnico è spiegato la prima volta che compare.</p>
+      <p>Abbiamo scelto un tono sobrio. L’IA in medicina è un campo in cui l’entusiasmo corre più veloce delle prove: qui si distingue ciò che un modello sa fare in uno studio da ciò che cambia per i pazienti.</p>
+
+      <h2>Da dove vengono i contenuti</h2>
+      <p>Ogni articolo elenca in fondo le proprie fonti: studi pubblicati, documenti di istituzioni sanitarie e regolatorie, testi normativi. I dati numerici citati nel testo provengono da quelle fonti; gli esempi con numeri tondi («immaginiamo 1.000 persone…») sono costruiti per spiegare e sono presentati come tali.</p>
+
+      <h2>Che cosa il sito non è</h2>
+      <p>I contenuti hanno scopo divulgativo e formativo. Non sono linee guida, non sostituiscono il giudizio clinico e non danno indicazioni per il singolo paziente. I sistemi commerciali sono nominati solo quando sono oggetto di studi pubblicati, senza alcuna raccomandazione d’uso. Le norme citate sono riassunte per orientare: per le decisioni valgono i testi ufficiali.</p>
+
+      <h2>Uso dell’intelligenza artificiale</h2>
+      <p>Testi e schemi sono stati preparati con l’aiuto di strumenti di IA generativa, a partire dalle fonti indicate, e sono soggetti alla revisione dei curatori. Segnalazioni di errori e imprecisioni sono benvenute.</p>
+
+      <h2>Segnalazioni e codice</h2>
+      <p>Il sito è costruito con <a href="https://astro.build">Astro</a> e il codice è pubblico: per segnalare un errore o proporre una correzione si può aprire una <em>issue</em> nel <a href={SITO.repo}>repository su GitHub</a>. La <a href={`${SITO.repo}/blob/main/docs/guida-redazionale.md`}>guida redazionale</a> descrive come si scrive un articolo e come si disegna uno schema.</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .info { padding-top: 0.5rem; }
+  .info > * { margin-inline: 0; }
+</style>

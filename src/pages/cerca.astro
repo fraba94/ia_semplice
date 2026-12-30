@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/sito';
+---
+<Base titolo="Cerca" descrizione="Cerca negli articoli di IA semplice.">
+  <div class="contenitore">
+    <header class="intestazione-pagina">
+      <span class="mono">Ricerca</span>
+      <h1>Cerca nel sito</h1>
+      <p>La ricerca guarda nel testo di tutti gli articoli.</p>
+    </header>
+    <div id="ricerca" data-base={url('/pagefind/')}></div>
+    <noscript><p>La ricerca richiede JavaScript. In alternativa si può sfogliare l’<a href={url('/articoli/')}>elenco degli articoli</a>.</p></noscript>
+  </div>
+</Base>
+
+<style is:global>
+  #ricerca { max-width: 46rem; margin-top: 2rem; --pagefind-ui-primary: var(--blu-testo); --pagefind-ui-text: var(--inchiostro); --pagefind-ui-background: var(--superficie); --pagefind-ui-border: var(--linea-forte); --pagefind-ui-tag: var(--superficie-2); --pagefind-ui-border-width: 1.5px; --pagefind-ui-border-radius: 6px; --pagefind-ui-font: var(--font-sans); }
+  #ricerca .pagefind-ui__result-title { font-family: var(--font-serif); }
+</style>
+
+<script>
+  const contenitore = document.getElementById('ricerca')!;
+  const base = contenitore.dataset.base!;
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = base + 'pagefind-ui.css';
+  document.head.append(css);
+  const script = document.createElement('script');
+  script.src = base + 'pagefind-ui.js';
+  script.onload = () => {
+    // @ts-ignore: PagefindUI è definito dallo script appena caricato
+    new PagefindUI({
+      element: '#ricerca',
+      showSubResults: true,
+      showImages: false,
+      autofocus: true,
+      translations: { placeholder: 'Cerca: per esempio «sensibilità» o «allucinazioni»', zero_results: 'Nessun risultato per [SEARCH_TERM]' },
+    });
+  };
+  script.onerror = () => { contenitore.textContent = 'La ricerca è disponibile nella versione pubblicata del sito.'; };
+  document.head.append(script);
+</script>

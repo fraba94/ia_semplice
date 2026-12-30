@@ -1,0 +1,88 @@
+<svg class="schema" viewBox="0 0 760 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-t sc-d">
+  <title id="sc-t">Due modelli con la stessa classifica e la stessa AUC, ma decisioni diverse alla soglia del 20%</title>
+  <desc id="sc-d">Diciotto persone disposte su due assi del rischio stimato. Il modello A, calibrato, ne mette 8 sopra la soglia del 20%. Il modello B le ordina nello stesso identico modo ma assegna a tutte un rischio più alto, e ne mette 13 sopra la stessa soglia. Le linee che collegano la stessa persona nei due modelli non si incrociano mai: per questo l'AUC è uguale, 0,77.</desc>
+  <rect class="velo-ambra" x="316" y="52" width="420" height="238" rx="0"/>
+  <text class="t-mono" x="326" y="72">Sopra la soglia: si tratta</text>
+  <text class="t-mono fine" x="306" y="72">Sotto: non si tratta</text>
+  <line class="linea tratteggio" x1="316" y1="40" x2="316" y2="290"/>
+  <text class="t-forte centro" x="316" y="30">soglia 20%</text>
+  <line class="linea-tenue sottile" x1="183" y1="137" x2="192.8" y2="255"/>
+  <line class="linea-tenue sottile" x1="195.2" y1="137" x2="221" y2="255"/>
+  <line class="linea-tenue sottile" x1="207.5" y1="137" x2="247.9" y2="255"/>
+  <line class="linea-tenue sottile" x1="219.8" y1="137" x2="273.5" y2="255"/>
+  <line class="linea-tenue sottile" x1="232" y1="137" x2="298.1" y2="255"/>
+  <line class="linea-ambra sottile" x1="247.8" y1="137" x2="328" y2="255"/>
+  <line class="linea-ambra sottile" x1="260" y1="137" x2="350.1" y2="255"/>
+  <line class="linea-ambra sottile" x1="272.2" y1="137" x2="371.4" y2="255"/>
+  <line class="linea-ambra sottile" x1="284.5" y1="137" x2="391.7" y2="255"/>
+  <line class="linea-ambra sottile" x1="296.8" y1="137" x2="411.3" y2="255"/>
+  <line class="linea-tenue sottile" x1="330" y1="137" x2="460.6" y2="255"/>
+  <line class="linea-tenue sottile" x1="351" y1="137" x2="489.2" y2="255"/>
+  <line class="linea-tenue sottile" x1="372" y1="137" x2="516" y2="255"/>
+  <line class="linea-tenue sottile" x1="396.5" y1="137" x2="545.3" y2="255"/>
+  <line class="linea-tenue sottile" x1="424.5" y1="137" x2="576.4" y2="255"/>
+  <line class="linea-tenue sottile" x1="456" y1="137" x2="608.7" y2="255"/>
+  <line class="linea-tenue sottile" x1="494.5" y1="137" x2="644.8" y2="255"/>
+  <line class="linea-tenue sottile" x1="540" y1="137" x2="683.2" y2="255"/>
+  <line class="asse" x1="176" y1="128" x2="736" y2="128"/>
+  <line class="asse" x1="176" y1="264" x2="736" y2="264"/>
+  <circle class="box" cx="183" cy="128" r="4.75"/>
+  <circle class="box" cx="192.8" cy="264" r="4.75"/>
+  <circle class="box" cx="195.2" cy="128" r="4.75"/>
+  <circle class="box" cx="221" cy="264" r="4.75"/>
+  <circle class="box" cx="207.5" cy="128" r="4.75"/>
+  <circle class="box" cx="247.9" cy="264" r="4.75"/>
+  <circle class="box" cx="219.8" cy="128" r="4.75"/>
+  <circle class="box" cx="273.5" cy="264" r="4.75"/>
+  <circle class="box" cx="232" cy="128" r="4.75"/>
+  <circle class="box" cx="298.1" cy="264" r="4.75"/>
+  <circle class="box" cx="247.8" cy="128" r="4.75"/>
+  <circle class="box" cx="328" cy="264" r="4.75"/>
+  <circle class="box" cx="260" cy="128" r="4.75"/>
+  <circle class="box" cx="350.1" cy="264" r="4.75"/>
+  <circle class="pieno" cx="272.2" cy="128" r="5.5"/>
+  <circle class="pieno" cx="371.4" cy="264" r="5.5"/>
+  <circle class="box" cx="284.5" cy="128" r="4.75"/>
+  <circle class="box" cx="391.7" cy="264" r="4.75"/>
+  <circle class="box" cx="296.8" cy="128" r="4.75"/>
+  <circle class="box" cx="411.3" cy="264" r="4.75"/>
+  <circle class="box" cx="330" cy="128" r="4.75"/>
+  <circle class="box" cx="460.6" cy="264" r="4.75"/>
+  <circle class="pieno" cx="351" cy="128" r="5.5"/>
+  <circle class="pieno" cx="489.2" cy="264" r="5.5"/>
+  <circle class="box" cx="372" cy="128" r="4.75"/>
+  <circle class="box" cx="516" cy="264" r="4.75"/>
+  <circle class="box" cx="396.5" cy="128" r="4.75"/>
+  <circle class="box" cx="545.3" cy="264" r="4.75"/>
+  <circle class="pieno" cx="424.5" cy="128" r="5.5"/>
+  <circle class="pieno" cx="576.4" cy="264" r="5.5"/>
+  <circle class="box" cx="456" cy="128" r="4.75"/>
+  <circle class="box" cx="608.7" cy="264" r="4.75"/>
+  <circle class="box" cx="494.5" cy="128" r="4.75"/>
+  <circle class="box" cx="644.8" cy="264" r="4.75"/>
+  <circle class="pieno" cx="540" cy="128" r="5.5"/>
+  <circle class="pieno" cx="683.2" cy="264" r="5.5"/>
+  <text class="t-titolo" x="24" y="122">Modello A</text>
+  <text class="t-piccolo t-tenue" x="24" y="142">calibrato</text>
+  <text class="t-piccolo t-forte t-verde" x="24" y="162">8 trattati su 18</text>
+  <text class="t-titolo" x="24" y="258">Modello B</text>
+  <text class="t-piccolo t-tenue" x="24" y="278">gonfia ogni rischio</text>
+  <text class="t-piccolo t-forte t-ambra" x="24" y="298">13 trattati su 18</text>
+  <line class="griglia" x1="176" y1="290" x2="176" y2="296"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="176" y="312">0%</text>
+  <line class="griglia" x1="316" y1="290" x2="316" y2="296"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="316" y="312">20%</text>
+  <line class="griglia" x1="456" y1="290" x2="456" y2="296"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="456" y="312">40%</text>
+  <line class="griglia" x1="596" y1="290" x2="596" y2="296"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="596" y="312">60%</text>
+  <line class="griglia" x1="736" y1="290" x2="736" y2="296"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="736" y="312">80%</text>
+  <text class="t-mono fine" x="736" y="334">Rischio stimato dal modello</text>
+  <circle class="pieno" cx="30" cy="354" r="5.5"/>
+  <text class="t-piccolo" x="42" y="358">avrà l'evento</text>
+  <circle class="box" cx="150" cy="354" r="4.75"/>
+  <text class="t-piccolo" x="162" y="358">non lo avrà</text>
+  <line class="linea-ambra sottile" x1="256" y1="354" x2="284" y2="354"/>
+  <text class="t-piccolo" x="292" y="358">stessa persona: trattata solo secondo B</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg class="schema" viewBox="0 0 760 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="px-t px-d">
+  <title id="px-t">Due pazienti con lo stesso bisogno di cure e una spesa sanitaria diversa</title>
+  <desc id="px-d">Il paziente A e il paziente B hanno lo stesso bisogno di cure. Il paziente B incontra più ostacoli, riceve meno cure e genera una spesa più bassa. L’algoritmo prevede correttamente la spesa di entrambi e assegna a B un punteggio più basso: A supera la soglia ed entra nel programma, B resta fuori.</desc>
+  <text class="t-mono" x="24" y="104">Bisogno di cure</text>
+  <text class="t-piccolo t-tenue" x="24" y="123">ciò che interessa</text>
+  <text class="t-mono" x="24" y="212">Spesa sanitaria</text>
+  <text class="t-piccolo t-tenue" x="24" y="231">ciò che l’algoritmo</text>
+  <text class="t-piccolo t-tenue" x="24" y="249">impara a prevedere</text>
+  <text class="t-mono" x="24" y="320">Punteggio</text>
+  <text class="t-piccolo t-tenue" x="24" y="339">ciò che decide</text>
+  <text class="t-piccolo t-tenue" x="24" y="357">chi viene aiutato</text>
+  <rect class="sfondo" x="188" y="16" width="264" height="392" rx="6"/>
+  <text class="t-titolo" x="204" y="46">Paziente A</text>
+  <text class="t-piccolo t-tenue" x="204" y="66">accede alle cure senza ostacoli</text>
+  <rect class="pieno-verde" x="204" y="90" width="200" height="24" rx="4"/>
+  <text class="t-piccolo" x="204" y="134">cinque malattie croniche</text>
+  <line class="linea" x1="216" y1="146" x2="216" y2="186" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-tenue" x="232" y="171">riceve le cure che servono</text>
+  <rect class="pieno-blu" x="204" y="198" width="200" height="24" rx="4"/>
+  <text class="t-piccolo" x="204" y="242">spesa alta</text>
+  <line class="linea" x1="216" y1="254" x2="216" y2="294" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-tenue" x="232" y="279">previsione corretta</text>
+  <rect class="box" x="204" y="306" width="200" height="24" rx="4"/>
+  <rect class="box-blu" x="204" y="306" width="200" height="24" rx="4"/>
+  <line class="linea tratteggio" x1="364" y1="296" x2="364" y2="340"/>
+  <text class="t-mono centro" x="364" y="357">soglia</text>
+  <text class="t-forte t-verde" x="204" y="388">Entra nel programma</text>
+  <rect class="sfondo" x="472" y="16" width="264" height="392" rx="6"/>
+  <text class="t-titolo" x="488" y="46">Paziente B</text>
+  <text class="t-piccolo t-tenue" x="488" y="66">stesso bisogno, più ostacoli</text>
+  <rect class="pieno-verde" x="488" y="90" width="200" height="24" rx="4"/>
+  <text class="t-piccolo" x="488" y="134">cinque malattie croniche</text>
+  <line class="linea" x1="500" y1="146" x2="500" y2="186" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-rosso" x="516" y="171">rinuncia a visite ed esami</text>
+  <rect class="pieno-blu" x="488" y="198" width="120" height="24" rx="4"/>
+  <rect class="linea-rosso tratteggio vuoto" x="612" y="198" width="76" height="24" rx="4"/>
+  <text class="t-piccolo" x="488" y="242">spesa più bassa</text>
+  <text class="t-piccolo t-rosso fine" x="688" y="242">cure mancate</text>
+  <line class="linea" x1="500" y1="254" x2="500" y2="294" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-tenue" x="516" y="279">previsione corretta</text>
+  <rect class="box" x="488" y="306" width="200" height="24" rx="4"/>
+  <rect class="box-blu" x="488" y="306" width="120" height="24" rx="4"/>
+  <line class="linea tratteggio" x1="648" y1="296" x2="648" y2="340"/>
+  <text class="t-mono centro" x="648" y="357">soglia</text>
+  <text class="t-forte t-rosso" x="488" y="388">Resta fuori</text>
+  <text class="t-piccolo t-tenue" x="24" y="432">Schema illustrativo: le lunghezze delle barre non riproducono i dati dello studio.</text>
+</svg>

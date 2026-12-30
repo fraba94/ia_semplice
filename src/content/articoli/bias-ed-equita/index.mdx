@@ -1,0 +1,116 @@
+---
+titolo: "Bias: quando l'algoritmo è ingiusto"
+sottotitolo: "Un sistema di IA può sbagliare più spesso con alcuni gruppi di pazienti senza che nessuno lo abbia voluto. Da dove entra la distorsione, come si scopre e che cosa si può fare."
+percorso: regole
+ordine: 1
+livello: base
+data: 2026-12-29
+inBreve:
+  - "Nell'IA si chiama <em>bias</em> un errore sistematico che pesa su alcuni gruppi di persone più che su altri. Quasi mai è voluto: entra con le scelte fatte lungo la vita del sistema."
+  - "I punti d'ingresso sono l'obiettivo che si chiede di prevedere, i dati, le etichette di riferimento, il modo di addestrare e provare il modello, il contesto d'uso."
+  - "Un algoritmo statunitense che usava la spesa sanitaria come misura del bisogno di cure sottostimava il bisogno dei pazienti neri, pur non ricevendo alcuna informazione sull'origine etnica."
+  - "Il bias non si vede nelle prestazioni medie: si scopre misurando le prestazioni gruppo per gruppo, prima dell'adozione e durante l'uso."
+prerequisiti: [matrice-di-confusione]
+fonti:
+  - testo: "Obermeyer Z, Powers B, Vogeli C, Mullainathan S. Dissecting racial bias in an algorithm used to manage the health of populations. Science. 2019;366(6464):447-453."
+    url: "https://doi.org/10.1126/science.aax2342"
+  - testo: "Sjoding MW, Dickson RP, Iwashyna TJ, Gay SE, Valley TS. Racial bias in pulse oximetry measurement. New England Journal of Medicine. 2020;383(25):2477-2478."
+    url: "https://doi.org/10.1056/NEJMc2029240"
+  - testo: "Hasanzadeh F, Josephson CB, Waters G, Adedinsewo D, Azizi Z, White JA. Bias recognition and mitigation strategies in artificial intelligence healthcare applications. npj Digital Medicine. 2025;8:154."
+    url: "https://doi.org/10.1038/s41746-025-01503-7"
+  - testo: "Seyyed-Kalantari L, Zhang H, McDermott MBA, Chen IY, Ghassemi M. Underdiagnosis bias of artificial intelligence algorithms applied to chest radiographs in under-served patient populations. Nature Medicine. 2021;27(12):2176-2182."
+    url: "https://doi.org/10.1038/s41591-021-01595-0"
+  - testo: "Daneshjou R, Vodrahalli K, Novoa RA, Jenkins M, Liang W, Rotemberg V, et al. Disparities in dermatology AI performance on a diverse, curated clinical image set. Science Advances. 2022;8(32):eabq6147."
+    url: "https://doi.org/10.1126/sciadv.abq6147"
+  - testo: "Gichoya JW, Banerjee I, Bhimireddy AR, Burns JL, Celi LA, Chen LC, et al. AI recognition of patient race in medical imaging: a modelling study. The Lancet Digital Health. 2022;4(6):e406-e414."
+    url: "https://doi.org/10.1016/S2589-7500(22)00063-2"
+  - testo: "Regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio, del 13 giugno 2024, che stabilisce regole armonizzate sull'intelligenza artificiale (regolamento sull'intelligenza artificiale), articolo 10. Gazzetta ufficiale dell'Unione europea, serie L, 12 luglio 2024."
+    url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+---
+
+import ciclo from './ciclo.svg?raw';
+import proxy from './proxy.svg?raw';
+import saturimetro from './saturimetro.svg?raw';
+import sottogruppi from './sottogruppi.svg?raw';
+
+Un grande ospedale universitario degli Stati Uniti ha più malati cronici di quanti ne possa seguire da vicino. Per decidere a chi offrire un programma di assistenza rafforzata, con infermieri dedicati e visite in più, si affida a un algoritmo che assegna a ogni paziente un punteggio di rischio. Chi supera una soglia molto alta viene avviato d'ufficio al programma. Nessuno ha scritto regole a favore di qualcuno, e l'algoritmo non riceve alcuna informazione sull'origine etnica dei pazienti.
+
+Nel 2019 un gruppo di ricercatori ha guardato dentro quei punteggi. A parità di punteggio, i pazienti che si definivano neri erano più malati dei bianchi: al livello che faceva scattare l'ingresso automatico avevano in media 4,8 malattie croniche attive, contro 3,8.
+
+Chi lavora con i dati chiama **bias** una distorsione di questo tipo: un errore che non si distribuisce a caso, ma pesa su alcuni gruppi di persone più che su altri, e finisce per produrre cure diseguali. È parente stretto dell'errore sistematico che l'epidemiologia chiama con lo stesso nome. Non ha invece nulla a che fare con il «termine fisso» di una rete neurale, che in inglese si chiama anch'esso *bias*.
+
+## Cinque punti d'ingresso
+
+Si dice spesso che un algoritmo è distorto perché lo sono i suoi dati. È vero, ma è solo una parte della storia. Un sistema di IA nasce da una catena di scelte: che cosa prevedere, quali dati raccogliere, chi stabilisce le **etichette**, cioè le risposte corrette che il modello deve imparare a riprodurre, come misurare il risultato, dove usarlo. La distorsione può entrare in ciascun anello.
+
+<Figura svg={ciclo} didascalia="La vita di un sistema, dall'obiettivo all'uso. Le frecce color ambra segnano i punti in cui può entrare una distorsione. La linea tratteggiata ricorda che il percorso è un ciclo." />
+
+Due cose vanno notate. La prima: l'addestramento non corregge nulla. Il modello impara fedelmente ciò che riceve, disuguaglianze del passato comprese, e cura soprattutto l'errore medio. La seconda: il ciclo si chiude. Le decisioni prese seguendo il sistema finiscono nei dati su cui si addestrerà la versione successiva, e un errore che nessuno ha visto tende a rinforzarsi.
+
+## La spesa al posto del bisogno
+
+Torniamo all'ospedale. Lo scopo dichiarato era trovare i pazienti con i bisogni di salute più complessi. Ma il «bisogno» non è scritto in nessun archivio, mentre la spesa sì. L'algoritmo era stato quindi addestrato a prevedere quanto ogni paziente sarebbe costato l'anno seguente. Una variabile comoda usata al posto di un'altra che non si riesce a misurare si chiama **proxy**, o indicatore indiretto.
+
+La scelta sembrava ragionevole: chi è più malato, in media, costa di più. Ma spesa e bisogno non coincidono. A parità di malattie croniche, per un paziente nero si spendevano in media circa 1.800 dollari l'anno in meno. Gli autori indicano due spiegazioni plausibili: gli ostacoli all'accesso legati alla povertà, come i trasporti, il lavoro o la cura dei figli, e un rapporto più difficile con il sistema sanitario, fatto anche di minore fiducia.
+
+<Figura svg={proxy} didascalia="Il meccanismo ridotto a due pazienti. L'algoritmo non sbaglia la previsione: <strong>prevede bene la cosa sbagliata</strong>." />
+
+A parità di punteggio, in effetti, neri e bianchi generavano all'incirca la stessa spesa l'anno dopo. Giudicato su quel metro, l'algoritmo non aveva difetti. Giudicato sulla salute, sì: gli autori hanno calcolato che, senza la distorsione, tra i pazienti avviati d'ufficio al programma la quota di neri sarebbe salita dal 17,7% al 46,5%.
+
+Lo studio riguardava un solo ospedale, ma l'algoritmo era un prodotto commerciale diffuso, e il produttore ha ritrovato lo stesso difetto nei propri dati nazionali. In una prima prova fatta insieme al produttore è bastato cambiare l'obiettivo, addestrando il modello a prevedere insieme spesa e stato di salute, per ridurre la distorsione dell'84%.
+
+## Quando è lo strumento a misurare male
+
+Il secondo punto d'ingresso sono i dati, e un esempio istruttivo non riguarda un algoritmo ma uno strumento presente in ogni reparto: il pulsossimetro, una tecnologia messa a punto in origine su popolazioni poco varie per origine etnica.
+
+Nel 2020 un gruppo dell'Università del Michigan ha confrontato migliaia di letture del pulsossimetro con la saturazione arteriosa misurata all'emogasanalisi entro dieci minuti. Ha cercato i casi di «ipossiemia nascosta»: pulsossimetro tra 92% e 96%, saturazione arteriosa reale sotto l'88%.
+
+<Figura svg={saturimetro} didascalia="Ipossiemia nascosta in pazienti ricoverati che ricevevano ossigeno. Ogni pallino è una misurazione su cento; quelli rossi sono le letture rassicuranti smentite dall'emogasanalisi." />
+
+Nei pazienti neri l'ipossiemia nascosta era circa tre volte più frequente: 11,7% delle misurazioni contro 3,6%. Una seconda coorte, in terapie intensive di 178 ospedali, ha mostrato un divario simile (17% contro 6,2%).
+
+Per l'IA la lezione è diretta. Un modello che riceve in ingresso la saturazione, per stimare la gravità di una polmonite o l'urgenza in un triage, eredita l'errore dello strumento senza poterlo vedere: nei dati c'è scritto 94% per tutti. Raccogliere più dati dello stesso tipo non aiuta, perché la misura distorta resta distorta.
+
+## Guardare dentro la media
+
+Un bias non si scopre quasi mai dalle prestazioni complessive. Immaginiamo un algoritmo che riconosce i tumori della pelle dalle fotografie, provato su 1.000 persone con un tumore confermato dall'esame istologico. Ne trova 900: la [sensibilità](/articoli/matrice-di-confusione/) è del 90%. Ora dividiamo quei malati in due gruppi: 800 con la pelle chiara, numerosi anche tra le immagini di addestramento, e 200 con la pelle scura.
+
+<Figura svg={sottogruppi} didascalia="Esempio inventato. Il gruppo B è piccolo e sposta poco la media, ma è lì che si concentrano i tumori non visti." />
+
+Nel gruppo A sfugge un malato su venti, nel gruppo B tre su dieci. Il 90% era vero e non diceva nulla di tutto questo.
+
+L'esempio è inventato, il fenomeno no. Su un archivio di immagini dermatologiche con tonalità di pelle diverse e diagnosi confermate dall'istologia, modelli tra i più avanzati hanno mostrato limiti marcati proprio sulla pelle scura; e anche i dermatologi, che spesso preparano le etichette, sbagliavano di più su quelle immagini. In radiologia, classificatori addestrati su tre grandi archivi di radiografie del torace dichiaravano «nessun reperto» in persone malate più spesso nei gruppi meno serviti dal sistema sanitario, per esempio le donne, i pazienti neri e quelli con basso reddito.
+
+<Nota tipo="attenzione" titolo="Togliere la variabile non basta">
+L'algoritmo dell'ospedale non riceveva l'origine etnica, eppure la distorsione c'era: passava attraverso la spesa. I modelli, poi, ricostruiscono da soli ciò che nessuno ha fornito. Reti addestrate apposta riconoscono dalle radiografie l'origine etnica dichiarata dal paziente, con un'[AUC](/articoli/curva-roc-e-auc/) tra 0,91 e 0,99, cosa che di norma un radiologo non sa fare. Per verificare l'equità serve l'opposto dell'ignoranza: sapere a quale gruppo appartiene ciascun paziente, e contare.
+</Nota>
+
+Due cautele. Non ogni differenza tra gruppi è un'ingiustizia: se la prevalenza è diversa, il valore predittivo di un risultato cambia anche quando il test funziona allo stesso modo. E non esiste un'unica definizione di equità: uguale sensibilità, uguale specificità e uguale valore predittivo sono criteri diversi e, quando la prevalenza differisce tra i gruppi, nessun classificatore imperfetto li soddisfa tutti insieme. Quale conti di più dipende dall'uso, e va deciso prima.
+
+## Che cosa chiedere, che cosa fare
+
+Nessuna tecnica elimina il bias una volta per tutte. Lo si può però cercare dove entra, con domande che un clinico o una direzione sanitaria possono rivolgere a chi propone il sistema.
+
+<Tabella
+  colonne={['Punto d’ingresso', 'La domanda da fare', 'Che cosa si può fare']}
+  righe={[
+    ['<strong>Obiettivo</strong>', 'Che cosa prevede esattamente il modello? È ciò che interessa o un indicatore indiretto?', 'Scegliere un obiettivo più vicino alla salute; controllare che l’indicatore valga allo stesso modo in tutti i gruppi'],
+    ['<strong>Dati</strong>', 'Chi c’è nei dati di addestramento e chi manca? Gli strumenti misurano ugualmente bene in tutti?', 'Raccogliere dati dei gruppi poco presenti; documentare la composizione degli archivi'],
+    ['<strong>Etichette</strong>', 'Chi ha stabilito le diagnosi di riferimento, e con quale accuratezza nei diversi gruppi?', 'Usare un riferimento più solido, come l’istologia o l’esito clinico, e più valutatori'],
+    ['<strong>Addestramento e prova</strong>', 'Le prestazioni sono riportate per sesso, età, origine e altri gruppi rilevanti?', 'Chiedere i risultati per sottogruppi; riaddestrare o ricalibrare il modello dove il divario è ampio'],
+    ['<strong>Uso</strong>', 'I nostri pazienti somigliano a quelli degli studi? Chi controlla nel tempo?', 'Prova locale prima dell’adozione; controllo periodico delle prestazioni, gruppo per gruppo'],
+  ]}
+  didascalia="Per ogni punto d'ingresso, una domanda per chi propone il sistema e una contromisura."
+/>
+
+Dove si è misurato, correggere è stato possibile: nello studio di dermatologia, riaddestrare i modelli su immagini con tonalità diverse ha chiuso il divario tra pelle chiara e pelle scura. In Europa una parte di questo lavoro sta diventando un obbligo. Per i sistemi che classifica ad alto rischio, il regolamento europeo sull'IA chiede dati di addestramento e di prova sufficientemente rappresentativi, anche rispetto ai gruppi di persone su cui il sistema sarà usato. Chiede inoltre di esaminarli alla ricerca di possibili distorsioni e di adottare misure per individuarle, prevenirle e attenuarle (articolo 10). Questi obblighi non si applicano ancora: il calendario, con il quadro completo, è nell'articolo sulla [mappa delle regole](/articoli/ai-act-e-regole/).
+
+<Nota tipo="clinica" titolo="E fuori dagli Stati Uniti?">
+I casi più studiati sono americani e ragionano per categorie etniche. Il meccanismo però non ha confini: vale per il sesso, l'età, il paese di origine, la lingua, la condizione economica, la disabilità, il luogo in cui si vive. Vale anche per ogni stratificazione del rischio costruita sui consumi sanitari: chi rinuncia alle cure per le liste d'attesa o per la distanza consuma meno prestazioni, e nei dati sembra più sano.
+</Nota>
+
+## In sintesi
+
+Il bias di un algoritmo raramente nasce da un'intenzione: di solito è l'effetto di scelte ragionevoli, fatte senza controllare su chi ricadono. Entra con l'obiettivo, con i dati, con le etichette, con il modo di misurare le prestazioni e con il contesto d'uso. Non si vede nelle medie: si trova contando gruppo per gruppo, prima dell'adozione e poi nel tempo. Togliere dal modello le variabili sensibili non protegge; smettere di registrarle impedisce di accorgersi del problema.
+
+Resta l'ultimo anello, quello umano. Anche un sistema equo può fare danni se chi lo consulta si fida troppo, o troppo poco: è il tema dell'articolo sull'[automation bias](/articoli/automation-bias/).

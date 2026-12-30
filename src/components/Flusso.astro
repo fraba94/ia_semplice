@@ -1,0 +1,23 @@
+---
+// Sequenza di passi collegati da frecce: in riga su schermi larghi, in colonna su quelli stretti.
+interface Passo { titolo: string; testo?: string; colore?: 'blu' | 'viola' | 'verde' | 'ambra' | 'rosso'; etichetta?: string }
+interface Props { passi: Passo[]; didascalia?: string; verticale?: boolean; numeri?: boolean }
+const { passi, didascalia, verticale = false, numeri = true } = Astro.props;
+---
+<figure class="schema-html">
+  <ol class:list={['flusso', { verticale }]}>
+    {passi.map((p, i) => (
+      <li>
+        <div class="passo" data-colore={p.colore}>
+          {(p.etichetta || numeri) && <span class="passo-n">{p.etichetta ?? String(i + 1).padStart(2, '0')}</span>}
+          <span class="passo-titolo">{p.titolo}</span>
+          {p.testo && <p class="passo-testo">{p.testo}</p>}
+        </div>
+        <span class="freccia" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
+        </span>
+      </li>
+    ))}
+  </ol>
+  {didascalia && <figcaption><span class="n"></span><span set:html={didascalia} /></figcaption>}
+</figure>

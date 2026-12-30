@@ -1,0 +1,38 @@
+<svg class="schema" viewBox="0 0 760 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dv-t dv-d">
+  <title id="dv-t">Divisione dei dati in addestramento, validazione e test</title>
+  <desc id="dv-d">Esempio: un archivio di 1.000 pazienti diviso una volta sola in 700 per l'addestramento, 150 per la validazione e 150 per il test. Addestramento e validazione si alternano in un ciclo che si ripete molte volte. Il test si usa una volta sola, alla fine.</desc>
+  <text class="t-mono" x="24" y="24">Un archivio di 1.000 pazienti, diviso una volta sola prima di cominciare</text>
+  <rect class="box-blu" x="24" y="40" width="492.8" height="40" rx="6"/>
+  <text class="t-numero t-forte t-blu centro" x="270.4" y="65">700</text>
+  <rect class="box-ambra" x="520.8" y="40" width="105.6" height="40" rx="6"/>
+  <text class="t-numero t-forte t-ambra centro" x="573.6" y="65">150</text>
+  <rect class="box-viola" x="630.4" y="40" width="105.6" height="40" rx="6"/>
+  <text class="t-numero t-forte t-viola centro" x="683.2" y="65">150</text>
+  <line class="linea-tenue" x1="128" y1="84" x2="128" y2="124"/>
+  <path class="linea-tenue" d="M573.6 84 V104 H380 V124"/>
+  <line class="linea-tenue" x1="632" y1="84" x2="632" y2="124"/>
+  <rect class="box-blu" x="24" y="128" width="208" height="124" rx="6"/>
+  <text class="t-titolo" x="40" y="160">Addestramento</text>
+  <text class="t-piccolo" x="40" y="186">Il modello regola i suoi</text>
+  <text class="t-piccolo" x="40" y="205">parametri su questi pazienti.</text>
+  <text class="t-piccolo t-corsivo t-tenue" x="40" y="232">come gli esercizi svolti</text>
+  <rect class="box-ambra" x="276" y="128" width="208" height="124" rx="6"/>
+  <text class="t-titolo" x="292" y="160">Validazione</text>
+  <text class="t-piccolo" x="292" y="186">Si confrontano le varianti</text>
+  <text class="t-piccolo" x="292" y="205">e si decide quando fermarsi.</text>
+  <text class="t-piccolo t-corsivo t-tenue" x="292" y="232">come le simulazioni d’esame</text>
+  <rect class="box-viola" x="528" y="128" width="208" height="124" rx="6"/>
+  <text class="t-titolo" x="544" y="160">Test</text>
+  <text class="t-piccolo" x="544" y="186">Si misura il risultato finale,</text>
+  <text class="t-piccolo" x="544" y="205">senza più toccare il modello.</text>
+  <text class="t-piccolo t-corsivo t-tenue" x="544" y="232">come l’esame</text>
+  <line class="linea" x1="236" y1="176" x2="270" y2="176" marker-end="url(#freccia)"/>
+  <line class="linea" x1="272" y1="204" x2="238" y2="204" marker-end="url(#freccia)"/>
+  <line class="linea" x1="488" y1="190" x2="522" y2="190" marker-end="url(#freccia)"/>
+  <path class="linea sottile" d="M24 268 V276 H484 V268"/>
+  <text class="t-forte centro" x="254" y="300">Un ciclo che si ripete molte volte</text>
+  <text class="t-piccolo t-tenue centro" x="254" y="320">si addestra, si prova sulla validazione, si corregge</text>
+  <path class="linea sottile" d="M528 268 V276 H736 V268"/>
+  <text class="t-forte centro" x="632" y="300">Una volta sola</text>
+  <text class="t-piccolo t-tenue centro" x="632" y="320">alla fine, a modello chiuso</text>
+</svg>

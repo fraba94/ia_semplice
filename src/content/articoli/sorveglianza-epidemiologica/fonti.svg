@@ -1,0 +1,45 @@
+<svg class="schema" viewBox="0 0 760 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sf-t sf-d">
+  <title id="sf-t">Il momento in cui ciascuna fonte di sorveglianza può accorgersi di un caso</title>
+  <desc id="sf-d">Schema qualitativo. In alto il percorso di un caso: contagio, sintomi, visita, prelievo, referto, notifica. Sotto, una barra per ogni fonte, che parte dal momento in cui quella fonte può vedere il caso. La notifica di malattia parte per ultima e dice chi, dove e quando. Il laboratorio parte dal referto e dà una diagnosi certa. Il pronto soccorso parte dalla visita e conta sintomi senza conferma. Le acque reflue, con una barra tratteggiata che parte poco prima della visita, non dipendono da visite né da esami. Le ricerche e le notizie in rete possono muoversi dai primi sintomi, ma sono dati non raccolti per la sorveglianza.</desc>
+  <text class="t-mono" x="24" y="28">Il percorso di un caso</text>
+  <text class="t-mono fine" x="736" y="28">Schema qualitativo, non in scala</text>
+  <line class="griglia" x1="338" y1="72" x2="338" y2="307"/>
+  <line class="griglia" x1="424" y1="72" x2="424" y2="203"/>
+  <line class="griglia" x1="596" y1="72" x2="596" y2="151"/>
+  <line class="griglia" x1="682" y1="72" x2="682" y2="99"/>
+  <line class="linea" x1="236" y1="64" x2="730" y2="64" marker-end="url(#freccia)"/>
+  <circle class="pieno" cx="252" cy="64" r="4"/>
+  <text class="t-piccolo centro" x="252" y="50">Contagio</text>
+  <circle class="pieno" cx="338" cy="64" r="4"/>
+  <text class="t-piccolo centro" x="338" y="50">Sintomi</text>
+  <circle class="pieno" cx="424" cy="64" r="4"/>
+  <text class="t-piccolo centro" x="424" y="50">Visita</text>
+  <circle class="pieno" cx="510" cy="64" r="4"/>
+  <text class="t-piccolo centro" x="510" y="50">Prelievo</text>
+  <circle class="pieno" cx="596" cy="64" r="4"/>
+  <text class="t-piccolo centro" x="596" y="50">Referto</text>
+  <circle class="pieno" cx="682" cy="64" r="4"/>
+  <text class="t-piccolo centro" x="682" y="50">Notifica</text>
+  <text class="t-forte" x="24" y="111">Notifica di malattia</text>
+  <text class="t-piccolo t-tenue" x="24" y="129">chi, dove, quando</text>
+  <rect class="box-blu" x="682" y="102" width="54" height="24" rx="4"/>
+  <text class="t-forte" x="24" y="163">Laboratorio</text>
+  <text class="t-piccolo t-tenue" x="24" y="181">quale patogeno, in quanti</text>
+  <rect class="box-blu" x="596" y="154" width="140" height="24" rx="4"/>
+  <text class="t-piccolo t-blu" x="608" y="170.5">diagnosi certa</text>
+  <text class="t-forte" x="24" y="215">Pronto soccorso</text>
+  <text class="t-piccolo t-tenue" x="24" y="233">quanti accessi per sindrome</text>
+  <rect class="box-blu" x="424" y="206" width="312" height="24" rx="4"/>
+  <text class="t-piccolo t-blu" x="436" y="222.5">sintomi, senza conferma di laboratorio</text>
+  <text class="t-forte" x="24" y="267">Acque reflue</text>
+  <text class="t-piccolo t-tenue" x="24" y="285">quanto patogeno circola</text>
+  <rect class="velo-blu" x="381" y="258" width="355" height="24" rx="4"/>
+  <rect class="linea-blu tratteggio" x="381" y="258" width="355" height="24" rx="4"/>
+  <text class="t-piccolo t-blu" x="393" y="274.5">non richiede né visita né esame</text>
+  <text class="t-forte" x="24" y="319">Ricerche e notizie in rete</text>
+  <text class="t-piccolo t-tenue" x="24" y="337">quanti cercano o ne parlano</text>
+  <rect class="box-ambra" x="338" y="310" width="398" height="24" rx="4"/>
+  <text class="t-piccolo t-ambra" x="350" y="326.5">dati non raccolti per la sorveglianza</text>
+  <line class="griglia" x1="24" y1="348" x2="736" y2="348"/>
+  <text class="t-piccolo t-tenue" x="24" y="372">Più lunga è la barra, prima la fonte può accorgersi del caso.</text>
+</svg>

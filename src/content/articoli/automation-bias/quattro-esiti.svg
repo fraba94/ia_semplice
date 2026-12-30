@@ -1,0 +1,40 @@
+<svg class="schema" viewBox="0 0 760 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="qe-t qe-d">
+  <title id="qe-t">Quattro esiti possibili quando un medico riceve il suggerimento di un sistema di IA</title>
+  <desc id="qe-d">Griglia due per due. Se il sistema ha ragione e il medico lo segue, la decisione è giusta. Se il sistema ha torto e il medico lo segue, l’errore passa: quando è un’abitudine si chiama bias di automazione. Se il sistema ha ragione e il medico non lo segue, un aiuto valido viene scartato: quando è un’abitudine si chiama avversione all’algoritmo. Se il sistema ha torto e il medico non lo segue, l’errore viene fermato.</desc>
+  <text class="t-mono centro" x="460" y="22">Il sistema di IA</text>
+  <rect class="sfondo" x="184" y="34" width="272" height="40" rx="6"/>
+  <text class="t-titolo centro" x="320" y="60">ha ragione</text>
+  <rect class="sfondo" x="464" y="34" width="272" height="40" rx="6"/>
+  <text class="t-titolo centro" x="600" y="60">ha torto</text>
+  <text class="t-mono centro" x="100" y="60">Il medico</text>
+  <rect class="sfondo" x="24" y="84" width="152" height="120" rx="6"/>
+  <text class="t-titolo centro" x="100" y="140">lo segue</text>
+  <text class="t-piccolo t-tenue centro" x="100" y="162">accetta il consiglio</text>
+  <rect class="sfondo" x="24" y="216" width="152" height="120" rx="6"/>
+  <text class="t-titolo centro" x="100" y="272">non lo segue</text>
+  <text class="t-piccolo t-tenue centro" x="100" y="294">decide in altro modo</text>
+  <rect class="box-verde" x="184" y="84" width="272" height="120" rx="6"/>
+  <path class="linea-verde spessa" d="M205 114 L211 121 L224 106"/>
+  <text class="t-titolo" x="238" y="120">Fiducia ben riposta</text>
+  <text class="t-piccolo" x="204" y="148">La decisione è giusta</text>
+  <text class="t-piccolo" x="204" y="167">e costa meno fatica.</text>
+  <rect class="box-rosso" x="464" y="84" width="272" height="120" rx="6"/>
+  <path class="linea-rosso spessa" d="M486 106 L502 122 M502 106 L486 122"/>
+  <text class="t-titolo" x="518" y="120">Errore che passa</text>
+  <text class="t-piccolo" x="484" y="148">L’errore del sistema diventa</text>
+  <text class="t-piccolo" x="484" y="167">l’errore del medico.</text>
+  <text class="t-piccolo t-forte t-rosso" x="484" y="190">Per abitudine: bias di automazione</text>
+  <rect class="box-ambra" x="184" y="216" width="272" height="120" rx="6"/>
+  <path class="linea-ambra spessa" d="M206 238 L222 254 M222 238 L206 254"/>
+  <text class="t-titolo" x="238" y="252">Aiuto scartato</text>
+  <text class="t-piccolo" x="204" y="280">Un’indicazione valida</text>
+  <text class="t-piccolo" x="204" y="299">resta inascoltata.</text>
+  <text class="t-piccolo t-forte t-ambra" x="204" y="322">Per abitudine: avversione all’algoritmo</text>
+  <rect class="box-verde" x="464" y="216" width="272" height="120" rx="6"/>
+  <path class="linea-verde spessa" d="M485 246 L491 253 L504 238"/>
+  <text class="t-titolo" x="518" y="252">Errore fermato</text>
+  <text class="t-piccolo" x="484" y="280">La supervisione umana</text>
+  <text class="t-piccolo" x="484" y="299">esiste per questo caso.</text>
+  <line class="griglia" x1="24" y1="352" x2="736" y2="352"/>
+  <text class="t-piccolo t-tenue centro" x="380" y="374">Mentre decide, il medico non sa in quale colonna si trova: lo saprà dopo, se lo saprà.</text>
+</svg>

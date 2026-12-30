@@ -1,0 +1,137 @@
+<svg class="schema" viewBox="0 0 760 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cv-t cv-d">
+  <title id="cv-t">Un filtro tre per tre applicato a una piccola immagine</title>
+  <desc id="cv-d">Un’immagine di sei per sei pixel vale 1 quasi ovunque e 8 in un blocco in basso a destra. Il filtro ha tre colonne di pesi: meno uno, zero, più uno. Facendolo scorrere si ottiene una mappa di quattro per quattro risposte: zero dove l’immagine è uniforme, 7, 14 e 21 lungo il bordo verticale del blocco. Per la finestra evidenziata il calcolo è meno 3, più 0, più 24, uguale a 21.</desc>
+  <text class="t-mono centro" x="132" y="40">Immagine 6 × 6</text>
+  <text class="t-mono centro" x="376" y="40">Filtro 3 × 3</text>
+  <text class="t-mono centro" x="624" y="40">Mappa delle risposte 4 × 4</text>
+  <rect class="box" x="24" y="64" width="216" height="216"/>
+  <rect class="pieno" x="132" y="136" width="36" height="36" opacity="0.3"/>
+  <rect class="pieno" x="168" y="136" width="36" height="36" opacity="0.3"/>
+  <rect class="pieno" x="204" y="136" width="36" height="36" opacity="0.3"/>
+  <rect class="pieno" x="132" y="172" width="36" height="36" opacity="0.3"/>
+  <rect class="pieno" x="168" y="172" width="36" height="36" opacity="0.3"/>
+  <rect class="pieno" x="204" y="172" width="36" height="36" opacity="0.3"/>
+  <rect class="pieno" x="132" y="208" width="36" height="36" opacity="0.3"/>
+  <rect class="pieno" x="168" y="208" width="36" height="36" opacity="0.3"/>
+  <rect class="pieno" x="204" y="208" width="36" height="36" opacity="0.3"/>
+  <rect class="pieno" x="132" y="244" width="36" height="36" opacity="0.3"/>
+  <rect class="pieno" x="168" y="244" width="36" height="36" opacity="0.3"/>
+  <rect class="pieno" x="204" y="244" width="36" height="36" opacity="0.3"/>
+  <line class="griglia" x1="60" y1="64" x2="60" y2="280"/>
+  <line class="griglia" x1="96" y1="64" x2="96" y2="280"/>
+  <line class="griglia" x1="132" y1="64" x2="132" y2="280"/>
+  <line class="griglia" x1="168" y1="64" x2="168" y2="280"/>
+  <line class="griglia" x1="204" y1="64" x2="204" y2="280"/>
+  <line class="griglia" x1="24" y1="100" x2="240" y2="100"/>
+  <line class="griglia" x1="24" y1="136" x2="240" y2="136"/>
+  <line class="griglia" x1="24" y1="172" x2="240" y2="172"/>
+  <line class="griglia" x1="24" y1="208" x2="240" y2="208"/>
+  <line class="griglia" x1="24" y1="244" x2="240" y2="244"/>
+  <rect class="linea-tenue" x="24" y="64" width="216" height="216"/>
+  <text class="t-numero centro" x="42" y="87">1</text>
+  <text class="t-numero centro" x="78" y="87">1</text>
+  <text class="t-numero centro" x="114" y="87">1</text>
+  <text class="t-numero centro" x="150" y="87">1</text>
+  <text class="t-numero centro" x="186" y="87">1</text>
+  <text class="t-numero centro" x="222" y="87">1</text>
+  <text class="t-numero centro" x="42" y="123">1</text>
+  <text class="t-numero centro" x="78" y="123">1</text>
+  <text class="t-numero centro" x="114" y="123">1</text>
+  <text class="t-numero centro" x="150" y="123">1</text>
+  <text class="t-numero centro" x="186" y="123">1</text>
+  <text class="t-numero centro" x="222" y="123">1</text>
+  <text class="t-numero centro" x="42" y="159">1</text>
+  <text class="t-numero centro" x="78" y="159">1</text>
+  <text class="t-numero centro" x="114" y="159">1</text>
+  <text class="t-numero centro" x="150" y="159">8</text>
+  <text class="t-numero centro" x="186" y="159">8</text>
+  <text class="t-numero centro" x="222" y="159">8</text>
+  <text class="t-numero centro" x="42" y="195">1</text>
+  <text class="t-numero centro" x="78" y="195">1</text>
+  <text class="t-numero centro" x="114" y="195">1</text>
+  <text class="t-numero centro" x="150" y="195">8</text>
+  <text class="t-numero centro" x="186" y="195">8</text>
+  <text class="t-numero centro" x="222" y="195">8</text>
+  <text class="t-numero centro" x="42" y="231">1</text>
+  <text class="t-numero centro" x="78" y="231">1</text>
+  <text class="t-numero centro" x="114" y="231">1</text>
+  <text class="t-numero centro" x="150" y="231">8</text>
+  <text class="t-numero centro" x="186" y="231">8</text>
+  <text class="t-numero centro" x="222" y="231">8</text>
+  <text class="t-numero centro" x="42" y="267">1</text>
+  <text class="t-numero centro" x="78" y="267">1</text>
+  <text class="t-numero centro" x="114" y="267">1</text>
+  <text class="t-numero centro" x="150" y="267">8</text>
+  <text class="t-numero centro" x="186" y="267">8</text>
+  <text class="t-numero centro" x="222" y="267">8</text>
+  <rect class="linea-blu spessa" x="60" y="136" width="108" height="108" rx="3"/>
+  <rect class="box-blu" x="316" y="112" width="40" height="40"/>
+  <text class="t-numero t-blu centro" x="336" y="137">−1</text>
+  <rect class="box-blu" x="356" y="112" width="40" height="40"/>
+  <text class="t-numero t-blu centro" x="376" y="137">0</text>
+  <rect class="box-blu" x="396" y="112" width="40" height="40"/>
+  <text class="t-numero t-blu centro" x="416" y="137">+1</text>
+  <rect class="box-blu" x="316" y="152" width="40" height="40"/>
+  <text class="t-numero t-blu centro" x="336" y="177">−1</text>
+  <rect class="box-blu" x="356" y="152" width="40" height="40"/>
+  <text class="t-numero t-blu centro" x="376" y="177">0</text>
+  <rect class="box-blu" x="396" y="152" width="40" height="40"/>
+  <text class="t-numero t-blu centro" x="416" y="177">+1</text>
+  <rect class="box-blu" x="316" y="192" width="40" height="40"/>
+  <text class="t-numero t-blu centro" x="336" y="217">−1</text>
+  <rect class="box-blu" x="356" y="192" width="40" height="40"/>
+  <text class="t-numero t-blu centro" x="376" y="217">0</text>
+  <rect class="box-blu" x="396" y="192" width="40" height="40"/>
+  <text class="t-numero t-blu centro" x="416" y="217">+1</text>
+  <text class="t-piccolo t-tenue centro" x="376" y="256">nove pesi, gli stessi</text>
+  <text class="t-piccolo t-tenue centro" x="376" y="275">in ogni posizione</text>
+  <line class="linea-blu" x1="250" y1="172" x2="304" y2="172" marker-end="url(#freccia-blu)"/>
+  <line class="linea-verde" x1="446" y1="172" x2="524" y2="172" marker-end="url(#freccia-verde)"/>
+  <rect class="box" x="536" y="84" width="176" height="176"/>
+  <rect class="pieno-verde" x="580" y="84" width="44" height="44" opacity="0.14"/>
+  <rect class="pieno-verde" x="624" y="84" width="44" height="44" opacity="0.14"/>
+  <rect class="pieno-verde" x="580" y="128" width="44" height="44" opacity="0.28"/>
+  <rect class="pieno-verde" x="624" y="128" width="44" height="44" opacity="0.28"/>
+  <rect class="pieno-verde" x="580" y="172" width="44" height="44" opacity="0.42"/>
+  <rect class="pieno-verde" x="624" y="172" width="44" height="44" opacity="0.42"/>
+  <rect class="pieno-verde" x="580" y="216" width="44" height="44" opacity="0.42"/>
+  <rect class="pieno-verde" x="624" y="216" width="44" height="44" opacity="0.42"/>
+  <line class="griglia" x1="580" y1="84" x2="580" y2="260"/>
+  <line class="griglia" x1="624" y1="84" x2="624" y2="260"/>
+  <line class="griglia" x1="668" y1="84" x2="668" y2="260"/>
+  <line class="griglia" x1="536" y1="128" x2="712" y2="128"/>
+  <line class="griglia" x1="536" y1="172" x2="712" y2="172"/>
+  <line class="griglia" x1="536" y1="216" x2="712" y2="216"/>
+  <rect class="linea-tenue" x="536" y="84" width="176" height="176"/>
+  <text class="t-numero t-tenue centro" x="558" y="111">0</text>
+  <text class="t-numero centro" x="602" y="111">7</text>
+  <text class="t-numero centro" x="646" y="111">7</text>
+  <text class="t-numero t-tenue centro" x="690" y="111">0</text>
+  <text class="t-numero t-tenue centro" x="558" y="155">0</text>
+  <text class="t-numero centro" x="602" y="155">14</text>
+  <text class="t-numero centro" x="646" y="155">14</text>
+  <text class="t-numero t-tenue centro" x="690" y="155">0</text>
+  <text class="t-numero t-tenue centro" x="558" y="199">0</text>
+  <text class="t-numero t-forte centro" x="602" y="199">21</text>
+  <text class="t-numero centro" x="646" y="199">21</text>
+  <text class="t-numero t-tenue centro" x="690" y="199">0</text>
+  <text class="t-numero t-tenue centro" x="558" y="243">0</text>
+  <text class="t-numero centro" x="602" y="243">21</text>
+  <text class="t-numero centro" x="646" y="243">21</text>
+  <text class="t-numero t-tenue centro" x="690" y="243">0</text>
+  <rect class="linea-verde spessa" x="580" y="172" width="44" height="44" rx="3"/>
+  <text class="t-piccolo t-tenue centro" x="624" y="284">0 dove l’immagine è uniforme,</text>
+  <text class="t-piccolo t-tenue centro" x="624" y="303">alta sul bordo verticale</text>
+  <rect class="sfondo" x="24" y="320" width="712" height="80" rx="6"/>
+  <text class="t-mono" x="44" y="348">Il calcolo per la finestra blu</text>
+  <text class="t-piccolo t-tenue fine" x="716" y="348">ogni pixel per il peso che gli sta sopra, poi si somma</text>
+  <text class="t-piccolo t-numero" x="44" y="378">(1 + 1 + 1) × (−1)</text>
+  <text class="t-piccolo t-numero t-tenue" x="197.3" y="378">+</text>
+  <text class="t-piccolo t-numero" x="217.6" y="378">(1 + 1 + 1) × 0</text>
+  <text class="t-piccolo t-numero t-tenue" x="347.4" y="378">+</text>
+  <text class="t-piccolo t-numero" x="367.7" y="378">(8 + 8 + 8) × (+1)</text>
+  <text class="t-piccolo t-numero t-tenue" x="521" y="378">=</text>
+  <text class="t-piccolo t-numero" x="541.4" y="378">−3 + 0 + 24</text>
+  <text class="t-piccolo t-numero t-tenue" x="639.9" y="378">=</text>
+  <text class="t-titolo t-numero t-verde" x="660.2" y="379">21</text>
+</svg>

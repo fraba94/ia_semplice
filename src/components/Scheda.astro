@@ -1,0 +1,18 @@
+---
+import type { Articolo } from '../lib/articoli';
+import { copertina, minutiDiLettura } from '../lib/articoli';
+import { percorso, LIVELLI, url } from '../lib/sito';
+interface Props { articolo: Articolo; numero?: boolean }
+const { articolo: a, numero = false } = Astro.props;
+const p = percorso(a.data.percorso);
+const svg = copertina(a.id);
+---
+<a class="scheda" href={url(`/articoli/${a.id}/`)} data-colore={p.colore}>
+  <div class="scheda-copertina" aria-hidden="true">{svg && <Fragment set:html={svg} />}</div>
+  <div class="scheda-corpo">
+    <span class="etichetta">{numero ? `${p.sigla}${a.data.ordine} · ` : ''}{p.nome}</span>
+    <h3>{a.data.titolo}</h3>
+    <p>{a.data.sottotitolo}</p>
+    <span class="scheda-meta"><span>{LIVELLI[a.data.livello]}</span><span>{minutiDiLettura(a)} min</span></span>
+  </div>
+</a>

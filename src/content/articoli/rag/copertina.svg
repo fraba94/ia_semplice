@@ -1,0 +1,9 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="box" x="40" y="36" width="128" height="34" rx="6"/>
+  <rect class="pieno-verde" x="40" y="83" width="128" height="34" rx="6"/>
+  <rect class="box" x="40" y="130" width="128" height="34" rx="6"/>
+  <line class="linea-tenue tratteggio" x1="176" y1="56" x2="226" y2="88"/>
+  <line class="linea-verde spessa" x1="176" y1="100" x2="222" y2="100"/>
+  <line class="linea-tenue tratteggio" x1="176" y1="144" x2="226" y2="112"/>
+  <circle class="pieno-blu" cx="248" cy="100" r="24"/>
+</svg>

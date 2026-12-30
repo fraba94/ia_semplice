@@ -1,0 +1,49 @@
+<svg class="schema" viewBox="0 0 760 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ds-t ds-d">
+  <title id="ds-t">Modello interpretabile e scatola nera con spiegazione aggiunta dopo</title>
+  <desc id="ds-d">Due percorsi dagli stessi dati alla stessa risposta. Nel primo il modello è un punteggio a punti, inventato per l’esempio, le cui righe si leggono una per una: la spiegazione coincide con il modello. Nel secondo il modello è una rete neurale con milioni di parametri non leggibili; la spiegazione, una mappa o un grafico a barre, è calcolata dopo da un secondo metodo ed è un’approssimazione.</desc>
+
+  <text class="t-mono" x="24" y="24">1 · Interpretabile per costruzione (punteggio inventato)</text>
+  <rect class="box" x="24" y="64" width="132" height="60" rx="6"/>
+  <text class="centro" x="90" y="90">Dati del</text>
+  <text class="centro" x="90" y="110">paziente</text>
+  <line class="linea" x1="162" y1="94" x2="200" y2="94" marker-end="url(#freccia)"/>
+  <rect class="box-verde" x="206" y="40" width="348" height="108" rx="6"/>
+  <text class="t-piccolo" x="222" y="66">Età oltre 75 anni</text>
+  <text class="t-piccolo t-numero fine" x="538" y="66">+2</text>
+  <text class="t-piccolo" x="222" y="88">Saturazione sotto il 92%</text>
+  <text class="t-piccolo t-numero fine" x="538" y="88">+2</text>
+  <text class="t-piccolo" x="222" y="110">Più di 22 atti respiratori al minuto</text>
+  <text class="t-piccolo t-numero fine" x="538" y="110">+1</text>
+  <line class="linea-verde sottile" x1="222" y1="118" x2="538" y2="118"/>
+  <text class="t-piccolo t-forte" x="222" y="137">Totale</text>
+  <text class="t-piccolo t-forte t-numero fine" x="538" y="137">5</text>
+  <line class="linea" x1="560" y1="94" x2="598" y2="94" marker-end="url(#freccia)"/>
+  <rect class="box" x="604" y="64" width="132" height="60" rx="6"/>
+  <text class="centro" x="670" y="90">Rischio</text>
+  <text class="t-forte centro" x="670" y="110">alto</text>
+  <text class="t-piccolo t-verde centro" x="380" y="170">Il calcolo si legge riga per riga: la spiegazione è il modello.</text>
+  <line class="griglia" x1="24" y1="192" x2="736" y2="192"/>
+  <text class="t-mono" x="24" y="222">2 · Scatola nera, con spiegazione aggiunta dopo</text>
+  <rect class="box" x="24" y="246" width="132" height="60" rx="6"/>
+  <text class="centro" x="90" y="272">Dati del</text>
+  <text class="centro" x="90" y="292">paziente</text>
+  <line class="linea" x1="162" y1="276" x2="200" y2="276" marker-end="url(#freccia)"/>
+  <rect class="pieno" x="206" y="240" width="348" height="72" rx="6"/>
+  <text class="t-titolo t-bianco centro" x="380" y="272">Rete neurale</text>
+  <text class="t-piccolo t-bianco centro" x="380" y="294">milioni di parametri, non leggibili</text>
+  <line class="linea" x1="560" y1="276" x2="598" y2="276" marker-end="url(#freccia)"/>
+  <rect class="box" x="604" y="246" width="132" height="60" rx="6"/>
+  <text class="centro" x="670" y="272">Rischio</text>
+  <text class="t-forte centro" x="670" y="292">alto</text>
+  <line class="linea-ambra tratteggio" x1="380" y1="318" x2="380" y2="340" marker-end="url(#freccia-ambra)"/>
+  <text class="t-piccolo t-tenue" x="394" y="334">calcolata dopo, da un secondo metodo</text>
+  <rect class="box-ambra" x="206" y="346" width="348" height="50" rx="6"/>
+  <rect class="pieno-ambra" x="224" y="359" width="34" height="6" rx="1"/>
+  <rect class="pieno-ambra" x="224" y="368" width="22" height="6" rx="1"/>
+  <rect class="pieno-ambra" x="224" y="377" width="12" height="6" rx="1"/>
+  <text class="t-forte" x="274" y="368">Spiegazione</text>
+  <text class="t-piccolo" x="274" y="386">una mappa o un grafico a barre</text>
+  <text class="t-piccolo t-ambra" x="604" y="358">È un’approssimazione:</text>
+  <text class="t-piccolo t-ambra" x="604" y="376">può non coincidere</text>
+  <text class="t-piccolo t-ambra" x="604" y="394">con il calcolo.</text>
+</svg>

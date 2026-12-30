@@ -1,0 +1,10 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path class="pieno-tenue" d="M42 128 C42 75.52 78.26 32.98 123 32.98 C167.74 32.98 204 75.52 204 128 L200 128 C200 77.73 165.53 36.98 123 36.98 C80.47 36.98 46 77.73 46 128 Z"/>
+  <path class="pieno-blu" d="M95 128 C95 80.69 123.43 42.34 158.5 42.34 C193.57 42.34 222 80.69 222 128 L208 128 C208 88.42 185.84 56.34 158.5 56.34 C131.16 56.34 109 88.42 109 128 Z"/>
+  <path class="pieno-blu" d="M229 128 C229 98.99 240.42 75.47 254.5 75.47 C268.58 75.47 280 98.99 280 128 L272 128 C272 103.41 264.17 83.47 254.5 83.47 C244.83 83.47 237 103.41 237 128 Z"/>
+  <rect class="box" x="20" y="134" width="48" height="26" rx="6"/>
+  <rect class="box" x="78" y="134" width="48" height="26" rx="6"/>
+  <rect class="box" x="136" y="134" width="48" height="26" rx="6"/>
+  <rect class="pieno-blu" x="194" y="134" width="48" height="26" rx="6"/>
+  <rect class="box" x="252" y="134" width="48" height="26" rx="6"/>
+</svg>

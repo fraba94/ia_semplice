@@ -1,0 +1,8 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path class="linea spessa" d="M40 36 Q160 284 280 36"/>
+  <circle class="pieno-blu" cx="58" cy="70" r="10"/>
+  <circle class="pieno-blu" cx="100" cy="129" r="8"/>
+  <circle class="pieno-blu" cx="130" cy="152" r="6"/>
+  <circle class="pieno-verde" cx="160" cy="160" r="10"/>
+  <line class="linea tratteggio sottile" x1="24" y1="176" x2="296" y2="176"/>
+</svg>

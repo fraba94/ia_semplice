@@ -1,0 +1,21 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <line class="linea-tenue" x1="64" y1="48" x2="160" y2="48"/>
+  <line class="linea-tenue" x1="64" y1="48" x2="160" y2="152"/>
+  <line class="linea-tenue" x1="64" y1="100" x2="160" y2="48"/>
+  <line class="linea-tenue" x1="64" y1="100" x2="160" y2="152"/>
+  <line class="linea-tenue" x1="64" y1="152" x2="160" y2="48"/>
+  <line class="linea-tenue" x1="64" y1="152" x2="160" y2="152"/>
+  <line class="linea-tenue" x1="160" y1="48" x2="256" y2="100"/>
+  <line class="linea-tenue" x1="160" y1="100" x2="256" y2="100"/>
+  <line class="linea-tenue" x1="160" y1="152" x2="256" y2="100"/>
+  <line class="linea-blu spessa" x1="64" y1="48" x2="160" y2="100"/>
+  <line class="linea-blu spessa" x1="64" y1="100" x2="160" y2="100"/>
+  <line class="linea-blu spessa" x1="64" y1="152" x2="160" y2="100"/>
+  <rect class="box" x="50" y="34" width="28" height="28" rx="5"/>
+  <rect class="box" x="50" y="86" width="28" height="28" rx="5"/>
+  <rect class="box" x="50" y="138" width="28" height="28" rx="5"/>
+  <circle class="box" cx="160" cy="48" r="16"/>
+  <circle class="pieno-blu" cx="160" cy="100" r="16"/>
+  <circle class="box" cx="160" cy="152" r="16"/>
+  <circle class="box-verde" cx="256" cy="100" r="16"/>
+</svg>

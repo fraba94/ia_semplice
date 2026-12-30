@@ -1,0 +1,27 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="sfondo" x="54" y="30" width="32" height="32" rx="4"/>
+  <rect class="sfondo" x="90" y="30" width="32" height="32" rx="4"/>
+  <rect class="pieno-tenue" x="126" y="30" width="32" height="32" rx="4"/>
+  <rect class="pieno-tenue" x="162" y="30" width="32" height="32" rx="4"/>
+  <rect class="pieno-tenue" x="198" y="30" width="32" height="32" rx="4"/>
+  <rect class="sfondo" x="234" y="30" width="32" height="32" rx="4"/>
+  <rect class="sfondo" x="54" y="66" width="32" height="32" rx="4"/>
+  <rect class="pieno-tenue" x="90" y="66" width="32" height="32" rx="4"/>
+  <rect class="pieno" x="126" y="66" width="32" height="32" rx="4"/>
+  <rect class="pieno" x="162" y="66" width="32" height="32" rx="4"/>
+  <rect class="pieno-tenue" x="198" y="66" width="32" height="32" rx="4"/>
+  <rect class="sfondo" x="234" y="66" width="32" height="32" rx="4"/>
+  <rect class="pieno-tenue" x="54" y="102" width="32" height="32" rx="4"/>
+  <rect class="pieno" x="90" y="102" width="32" height="32" rx="4"/>
+  <rect class="pieno" x="126" y="102" width="32" height="32" rx="4"/>
+  <rect class="pieno" x="162" y="102" width="32" height="32" rx="4"/>
+  <rect class="pieno-tenue" x="198" y="102" width="32" height="32" rx="4"/>
+  <rect class="pieno-tenue" x="234" y="102" width="32" height="32" rx="4"/>
+  <rect class="sfondo" x="54" y="138" width="32" height="32" rx="4"/>
+  <rect class="pieno-tenue" x="90" y="138" width="32" height="32" rx="4"/>
+  <rect class="pieno" x="126" y="138" width="32" height="32" rx="4"/>
+  <rect class="pieno" x="162" y="138" width="32" height="32" rx="4"/>
+  <rect class="pieno-tenue" x="198" y="138" width="32" height="32" rx="4"/>
+  <rect class="sfondo" x="234" y="138" width="32" height="32" rx="4"/>
+  <rect class="linea-blu spessa" x="49" y="25" width="114" height="114" rx="7"/>
+</svg>

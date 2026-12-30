@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { articoliOrdinati, minutiDiLettura } from '../lib/articoli';
+import { PERCORSI, LIVELLI, url } from '../lib/sito';
+const articoli = await articoliOrdinati();
+const percorsi = PERCORSI.map((p) => ({ ...p, articoli: articoli.filter((a) => a.data.percorso === p.id) }));
+---
+<Base titolo="Percorsi di lettura" descrizione="Cinque percorsi per leggere gli articoli di IA semplice in ordine: fondamenta, modelli linguistici, valutazione, applicazioni, rischi e regole.">
+  <div class="contenitore">
+    <header class="intestazione-pagina">
+      <span class="mono">Percorsi</span>
+      <h1>Cinque percorsi di lettura</h1>
+      <p>Gli articoli sono indipendenti, ma letti in ordine costruiscono un discorso. Chi parte da zero può seguire i percorsi dalla A alla E; chi ha fretta può andare dritto a quello che gli serve.</p>
+    </header>
+
+    <nav class="salti" aria-label="Vai al percorso">
+      {percorsi.map((p) => <a href={`#${p.id}`} data-colore={p.colore}><span>{p.sigla}</span>{p.nome}</a>)}
+    </nav>
+
+    {percorsi.map((p) => (
+      <section class="percorso" id={p.id} data-colore={p.colore}>
+        <div class="percorso-testa">
+          <span class="percorso-lettera">{p.sigla}</span>
+          <div>
+            <h2>{p.nome}</h2>
+            <p>{p.descrizione}</p>
+          </div>
+        </div>
+        <ol class="tappe">
+          {p.articoli.map((a) => (
+            <li>
+              <a href={url(`/articoli/${a.id}/`)}>
+                <span class="tappa-n">{p.sigla}{a.data.ordine}</span>
+                <span class="tappa-testo"><strong>{a.data.titolo}</strong><span>{a.data.sottotitolo}</span></span>
+                <span class="tappa-meta">{LIVELLI[a.data.livello]} · {minutiDiLettura(a)} min</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .salti { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0 0; }
+  .salti a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem 0.35rem 0.4rem; border: 1px solid var(--linea-forte); border-radius: 999px; text-decoration: none; color: var(--inchiostro); font-size: 0.9rem; font-weight: 500; background: var(--superficie); }
+  .salti a:hover { border-color: var(--p); }
+  .salti span { font-family: var(--font-mono); font-size: 0.72rem; width: 1.35rem; height: 1.35rem; display: grid; place-items: center; border-radius: 999px; background: var(--p); color: var(--su-pieno); }
+  .percorso { margin-top: 4rem; }
+  .percorso-testa { display: flex; gap: 1.1rem; align-items: flex-start; padding-bottom: 1.25rem; border-bottom: 1.5px solid var(--p); }
+  .percorso-lettera { flex: none; width: 3rem; height: 3rem; border-radius: var(--raggio); background: var(--p); color: var(--su-pieno); display: grid; place-items: center; font-family: var(--font-mono); font-size: 1.3rem; font-weight: 500; }
+  .percorso-testa h2 { font-size: 1.75rem; }
+  .percorso-testa p { margin: 0.3rem 0 0; color: var(--inchiostro-2); max-width: 44rem; }
+  .tappe { list-style: none; margin: 0; padding: 0; position: relative; }
+  .tappe::before { content: ''; position: absolute; left: 1.5rem; top: 0; bottom: 1.9rem; width: 1.5px; background: var(--p); opacity: 0.45; }
+  .tappe li { margin: 0; }
+  .tappe a { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: 1.1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--linea); text-decoration: none; color: inherit; position: relative; }
+  .tappa-n { justify-self: center; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; background: var(--carta); color: var(--p-testo); border: 1.5px solid var(--p); border-radius: 999px; min-width: 2.3rem; padding: 0.25rem 0; text-align: center; }
+  .tappe a:hover .tappa-n { background: var(--p); color: var(--su-pieno); }
+  .tappa-testo strong { display: block; font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; line-height: 1.25; }
+  .tappa-testo span { display: block; font-size: 0.9rem; line-height: 1.45; color: var(--inchiostro-2); margin-top: 0.2rem; }
+  .tappe a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  .tappa-meta { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--inchiostro-3); white-space: nowrap; }
+  @media (max-width: 40rem) { .tappe a { grid-template-columns: 3rem minmax(0, 1fr); } .tappa-meta { grid-column: 2; } }
+</style>

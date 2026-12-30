@@ -1,0 +1,25 @@
+<svg class="schema" viewBox="0 0 760 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mp-t mp-d">
+  <title id="mp-t">Gli stessi modelli linguistici, da soli e usati da persone</title>
+  <desc id="mp-d">Studio randomizzato di Bean e colleghi, 2026. Su dieci scenari clinici, tre modelli linguistici interrogati direttamente con lo scenario completo indicano almeno una condizione pertinente nel 94,9% dei casi in media. Le persone che usano gli stessi modelli come assistenti ci riescono in meno del 34,5% dei casi.</desc>
+  <text class="t-mono" x="24" y="22">Chi risponde</text>
+  <text class="t-mono" x="280" y="22">Casi con una condizione pertinente indicata</text>
+  <line class="griglia" x1="24" y1="36" x2="736" y2="36"/>
+  <text class="t-forte" x="24" y="76">I modelli da soli</text>
+  <text class="t-piccolo t-tenue" x="24" y="98">ricevono lo scenario completo</text>
+  <rect class="sfondo" x="280" y="60" width="300" height="28" rx="3"/>
+  <rect class="pieno-blu" x="280" y="60" width="285" height="28" rx="3"/>
+  <text class="t-grande t-numero t-blu fine" x="736" y="83">94,9%</text>
+  <line class="griglia" x1="24" y1="126" x2="736" y2="126"/>
+  <text class="t-forte" x="24" y="166">Persone che usano i modelli</text>
+  <text class="t-piccolo t-tenue" x="24" y="188">descrivono il caso conversando</text>
+  <rect class="sfondo" x="280" y="150" width="300" height="28" rx="3"/>
+  <rect class="pieno-ambra" x="280" y="150" width="104" height="28" rx="3"/>
+  <text class="t-piccolo t-tenue fine" x="652" y="172">meno del</text>
+  <text class="t-grande t-numero t-ambra fine" x="736" y="173">34,5%</text>
+  <text class="t-piccolo t-tenue" x="280" y="200">0</text>
+  <text class="t-piccolo t-tenue centro" x="430" y="200">50%</text>
+  <text class="t-piccolo t-tenue fine" x="580" y="200">100%</text>
+  <line class="griglia" x1="24" y1="216" x2="736" y2="216"/>
+  <text class="t-piccolo t-tenue" x="24" y="240">Dieci scenari clinici scritti da medici, tre modelli linguistici, 1.298 partecipanti. La barra ambra</text>
+  <text class="t-piccolo t-tenue" x="24" y="259">segna il limite superiore riportato dallo studio. Dati: Bean e colleghi, Nature Medicine 2026.</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg class="schema" viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fd-t fd-d">
+  <title id="fd-t">Fiducia calibrata: la fiducia di chi usa un sistema confrontata con la sua affidabilità reale</title>
+  <desc id="fd-d">Grafico. In orizzontale l’affidabilità reale del sistema, in verticale la fiducia di chi lo usa. Sulla diagonale la fiducia è calibrata. Sopra la diagonale la fiducia è troppa, sotto è troppo poca. Tre punti alla stessa altezza mostrano che lo stesso livello di fiducia è eccessivo per un sistema poco affidabile, giusto per uno di affidabilità media e insufficiente per uno molto affidabile.</desc>
+  <text class="t-mono" x="24" y="26">Fiducia di chi usa il sistema</text>
+  <path class="velo-rosso" d="M72 352 L72 48 L376 48 Z"/>
+  <path class="velo-ambra" d="M72 352 L376 352 L376 48 Z"/>
+  <line class="asse" x1="72" y1="48" x2="72" y2="352"/>
+  <line class="asse" x1="72" y1="352" x2="376" y2="352"/>
+  <text class="t-piccolo t-tenue fine" x="62" y="58">alta</text>
+  <text class="t-piccolo t-tenue fine" x="62" y="350">bassa</text>
+  <text class="t-piccolo t-tenue" x="72" y="372">bassa</text>
+  <text class="t-piccolo t-tenue fine" x="376" y="372">alta</text>
+  <text class="t-mono centro" x="224" y="396">Affidabilità reale del sistema</text>
+  <text class="t-forte t-rosso" x="88" y="78">Troppa fiducia</text>
+  <text class="t-forte t-ambra fine" x="362" y="332">Troppo poca</text>
+  <line class="linea tratteggio sottile" x1="72" y1="181.8" x2="376" y2="181.8"/>
+  <line class="linea-verde spessa" x1="72" y1="352" x2="376" y2="48"/>
+  <circle class="pieno-rosso" cx="132.8" cy="181.8" r="11"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="132.8" y="186.3">A</text>
+  <circle class="pieno-verde" cx="242.2" cy="181.8" r="11"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="242.2" y="186.3">B</text>
+  <circle class="pieno-ambra" cx="345.6" cy="181.8" r="11"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="345.6" y="186.3">C</text>
+  <rect class="box-rosso" x="424" y="48" width="312" height="101" rx="6"/>
+  <circle class="pieno-rosso" cx="448" cy="72" r="11"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="448" y="76.5">A</text>
+  <text class="t-forte" x="468" y="77">Troppa fiducia</text>
+  <text class="t-piccolo" x="440" y="100">Il sistema è poco affidabile e viene</text>
+  <text class="t-piccolo" x="440" y="119">seguito lo stesso, errori compresi.</text>
+  <text class="t-piccolo" x="440" y="138">La favoriscono fretta e carico di lavoro.</text>
+  <rect class="box-verde" x="424" y="161" width="312" height="82" rx="6"/>
+  <circle class="pieno-verde" cx="448" cy="185" r="11"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="448" y="189.5">B</text>
+  <text class="t-forte" x="468" y="190">Fiducia calibrata</text>
+  <text class="t-piccolo" x="440" y="213">Ci si affida al sistema per quanto</text>
+  <text class="t-piccolo" x="440" y="232">merita, compito per compito.</text>
+  <rect class="box-ambra" x="424" y="255" width="312" height="101" rx="6"/>
+  <circle class="pieno-ambra" cx="448" cy="279" r="11"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="448" y="283.5">C</text>
+  <text class="t-forte" x="468" y="284">Troppo poca fiducia</text>
+  <text class="t-piccolo" x="440" y="307">Il sistema è affidabile, ma un aiuto</text>
+  <text class="t-piccolo" x="440" y="326">valido viene scartato. È più facile</text>
+  <text class="t-piccolo" x="440" y="345">dopo averlo visto sbagliare.</text>
+  <text class="t-piccolo t-tenue" x="424" y="382">La linea tratteggiata è un solo livello di fiducia,</text>
+  <text class="t-piccolo t-tenue" x="424" y="401">rivolto a tre sistemi diversi.</text>
+</svg>

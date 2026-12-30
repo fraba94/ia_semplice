@@ -1,0 +1,18 @@
+---
+// Riquadro nel testo. Il tipo decide etichetta e colore.
+const TIPI = {
+  clinica: { etichetta: 'In pratica', colore: 'ambra' },
+  esempio: { etichetta: 'Un esempio', colore: 'blu' },
+  definizione: { etichetta: 'In una frase', colore: 'verde' },
+  attenzione: { etichetta: 'Attenzione', colore: 'rosso' },
+  approfondimento: { etichetta: 'Per chi vuole approfondire', colore: 'viola' },
+} as const;
+interface Props { tipo?: keyof typeof TIPI; titolo?: string; etichetta?: string }
+const { tipo = 'esempio', titolo, etichetta } = Astro.props;
+const t = TIPI[tipo] ?? TIPI.esempio;
+---
+<aside class="nota" data-colore={t.colore}>
+  <span class="nota-etichetta">{etichetta ?? t.etichetta}</span>
+  {titolo && <strong class="nota-titolo">{titolo}</strong>}
+  <slot />
+</aside>

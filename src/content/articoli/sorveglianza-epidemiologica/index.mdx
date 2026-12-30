@@ -1,0 +1,139 @@
+---
+titolo: "L'IA nella sorveglianza epidemiologica"
+sottotitolo: "Notifiche, pronto soccorso, acque reflue, notizie in rete: come gli algoritmi cercano il segnale di un focolaio in mezzo al rumore, e perché la verifica resta un lavoro da epidemiologi."
+percorso: pratica
+ordine: 3
+livello: base
+data: 2026-12-29
+inBreve:
+  - "La sorveglianza basata su indicatori conta dati strutturati, come notifiche e accessi al pronto soccorso; quella basata su eventi cerca segnali in informazioni non strutturate, come le notizie in rete."
+  - "Un algoritmo confronta ciò che osserva con ciò che è atteso in quel periodo dell'anno e segnala gli scostamenti. Il <em>nowcasting</em> stima i casi recenti che i ritardi di notifica nascondono."
+  - "Google Flu Trends sovrastimò l'influenza in 100 settimane su 108: i dati della rete servono come complemento della sorveglianza tradizionale, non come sostituto."
+  - "Un'allerta automatica è un'ipotesi. In uno strumento dell'ECDC valutato nel 2020, circa 3 allerte su 100 corrispondevano a un evento confermato: la verifica resta alle persone."
+prerequisiti: [matrice-di-confusione, overfitting]
+fonti:
+  - testo: "World Health Organization. Early detection, assessment and response to acute public health events: implementation of early warning and response with a focus on event-based surveillance. Interim version. Geneva: WHO; 2014 (WHO/HSE/GCR/LYO/2014.4)."
+    url: "https://www.who.int/publications/i/item/WHO-HSE-GCR-LYO-2014.4"
+  - testo: "Peccia J, Zulli A, Brackney DE, et al. Measurement of SARS-CoV-2 RNA in wastewater tracks community infection dynamics. Nature Biotechnology. 2020;38(10):1164-1167."
+    url: "https://doi.org/10.1038/s41587-020-0684-z"
+  - testo: "Noufaily A, Enki DG, Farrington P, Garthwaite P, Andrews N, Charlett A. An improved algorithm for outbreak detection in multiple surveillance systems. Statistics in Medicine. 2013;32(7):1206-1222."
+    url: "https://doi.org/10.1002/sim.5595"
+  - testo: "McGough SF, Johansson MA, Lipsitch M, Menzies NA. Nowcasting by Bayesian Smoothing: a flexible, generalizable model for real-time epidemic tracking. PLoS Computational Biology. 2020;16(4):e1007735."
+    url: "https://doi.org/10.1371/journal.pcbi.1007735"
+  - testo: "Sherratt K, Gruson H, Grah R, et al. Predictive performance of multi-model ensemble forecasts of COVID-19 across European nations. eLife. 2023;12:e81916."
+    url: "https://doi.org/10.7554/eLife.81916"
+  - testo: "Lazer D, Kennedy R, King G, Vespignani A. The parable of Google Flu: traps in big data analysis. Science. 2014;343(6176):1203-1205."
+    url: "https://doi.org/10.1126/science.1248506"
+  - testo: "Williams GS, Koua EL, Abdelmalik P, et al. Evaluation of the epidemic intelligence from open sources (EIOS) system for the early detection of outbreaks and health emergencies in the African region. BMC Public Health. 2025;25(1):857."
+    url: "https://doi.org/10.1186/s12889-025-21998-9"
+  - testo: "Espinosa L, Wijermans A, Orchard F, et al. Epitweetr: early warning of public health threats using Twitter data. Eurosurveillance. 2022;27(39):2200177."
+    url: "https://doi.org/10.2807/1560-7917.ES.2022.27.39.2200177"
+---
+
+import fonti from './fonti.svg?raw';
+import anomalia from './anomalia.svg?raw';
+import nowcasting from './nowcasting.svg?raw';
+import imbuto from './imbuto.svg?raw';
+
+Agosto. In tre pronto soccorso della stessa provincia arrivano, nel giro di tre settimane, più persone del solito con la febbre alta. Ogni medico ne vede qualcuna e nessuno ha motivo di allarmarsi: la febbre è un motivo di accesso tra i più comuni. L'eccesso si vede soltanto guardando tutti gli accessi insieme, e sapendo quanti se ne aspettavano in quelle settimane dell'anno.
+
+La sorveglianza epidemiologica fa questo di mestiere: raccoglie dati in modo continuo, li confronta con l'atteso e avvisa chi deve intervenire. Gli algoritmi qui aiutano, perché i dati sono tanti e arrivano ogni giorno. Qui hanno anche già sbagliato, in un modo che insegna qualcosa.
+
+## Indicatori ed eventi
+
+L'Organizzazione mondiale della sanità (OMS) distingue due canali. La **sorveglianza basata su indicatori** raccoglie con regolarità dati strutturati da fonti sanitarie note: le notifiche di malattia, i referti dei laboratori, gli accessi al pronto soccorso. La **sorveglianza basata su eventi** cerca informazioni non strutturate, di qualunque provenienza, che possano indicare un rischio acuto: un articolo di giornale, la segnalazione di una scuola, una voce che circola in rete.
+
+<Confronto
+  colonne={[
+    { etichetta: 'Indicatori', titolo: 'Si contano i casi', colore: 'blu', punti: ['Dati strutturati: conteggi secondo una definizione di caso', 'Fonti formali, soprattutto sanitarie', 'Raccolta regolare, di routine', 'Analisi: confronto con valori attesi e soglie', 'Limite tipico: i ritardi'] },
+    { etichetta: 'Eventi', titolo: 'Si cercano le notizie', colore: 'ambra', punti: ['Informazioni non strutturate: testi, voci, segnalazioni', 'Fonti di ogni tipo, ufficiali e non', 'Ricerca attiva, organizzata apposta', 'Analisi: filtro, selezione, verifica', 'Limite tipico: voci false e doppioni'] },
+  ]}
+  didascalia="I due canali della sorveglianza secondo l'OMS. Non sono sistemi separati: insieme formano l'<em>epidemic intelligence</em>, la raccolta e l'analisi di ogni informazione utile a riconoscere presto un evento."
+/>
+
+Nei due canali gli algoritmi fanno mestieri diversi. Sui dati strutturati cercano l'anomalia in una serie di numeri. Sulle informazioni non strutturate leggono: l'**elaborazione del linguaggio naturale**, cioè l'insieme delle tecniche con cui un programma tratta il testo scritto, classifica migliaia di articoli per argomento, luogo e lingua e riconosce i doppioni.
+
+## Più presto, meno certezza
+
+Le fonti non si accorgono di un caso nello stesso momento. Seguiamo una persona che si infetta.
+
+<Figura svg={fonti} didascalia="Ogni fonte vede il caso in un punto diverso del suo percorso. Scendendo nella figura si guadagna tempo e si perde certezza. Le acque reflue (barra tratteggiata) non seguono il singolo malato: misurano il patogeno eliminato da un'intera comunità." />
+
+La notifica arriva per ultima, ma dice chi è malato, di che cosa e dove. Il laboratorio conferma il patogeno. La **sorveglianza sindromica** conta gli accessi per gruppi di sintomi, come la febbre con esantema o la diarrea acuta, senza aspettare la conferma di laboratorio: guadagna tempo, ma è meno specifica.
+
+Le **acque reflue** stanno a parte. Nei campioni prelevati ai depuratori si misura il materiale genetico di un patogeno, senza che nessuno debba farsi visitare. A New Haven, nella primavera del 2020, la concentrazione di RNA di SARS-CoV-2 nei fanghi di depurazione ha seguito la salita e la discesa dei casi. Ha anticipato di 6-8 giorni i test positivi contati per data del referto, ma solo di 0-2 giorni gli stessi test contati per data del prelievo. Buona parte del vantaggio, cioè, nasceva dal ritardo dei referti.
+
+Infine la rete: ricerche, messaggi, notizie. Possono muoversi ai primi sintomi, ma sono i dati meno affidabili, perché nessuno li ha raccolti per fare sorveglianza.
+
+## Che cosa vuol dire «anomalo»
+
+Torniamo ai pronto soccorso di agosto. Per dire che gli accessi sono «troppi» serve un termine di paragone. L'algoritmo lo ricava dagli anni precedenti: per ogni settimana stima quanti accessi sono **attesi**, tenendo conto della stagione e della tendenza di fondo, e disegna intorno una fascia di oscillazioni normali. Quando il conteggio osservato supera il bordo superiore della fascia, scatta un'allerta.
+
+<Figura svg={anomalia} didascalia="Un anno di accessi per febbre in una provincia immaginaria. A gennaio 131 accessi sono normali; ad agosto 91 sono un'anomalia, perché in quelle settimane se ne aspettano circa 40. A novembre la soglia è superata una volta sola, poi i conteggi rientrano." />
+
+Il metodo non è nuovo, e spesso non è apprendimento automatico in senso stretto: è statistica. In Inghilterra e Galles un sistema di questo tipo, basato su un modello di regressione, controllava i conteggi settimanali dei microrganismi isolati dai laboratori. Quando è stato rivisto, all'inizio degli anni 2010, funzionava da quasi vent'anni, e la revisione aveva uno scopo preciso: ridurre i falsi allarmi senza perdere i focolai veri.
+
+Il problema dei falsi allarmi è aritmetico. Mettiamo che la soglia sia scelta in modo che una serie tranquilla la superi per caso una settimana su cento. Se le serie sorvegliate sono 1.000 (cento sindromi o patogeni in dieci territori), ogni settimana ci si aspettano una decina di allerte anche quando non sta succedendo nulla. Alzare la soglia le riduce, ma fa riconoscere più tardi i focolai veri: sensibilità e specificità si scambiano, come in ogni test.
+
+## Stimare l'oggi, prevedere il domani
+
+I dati degli ultimi giorni sono sempre incompleti. Tra l'inizio dei sintomi e l'arrivo della notifica passa del tempo: chi guarda la curva vede la coda scendere e può credere che l'epidemia stia rallentando, mentre mancano soltanto le notifiche ancora in viaggio.
+
+Il ***nowcasting***, cioè la stima del presente, corregge questa distorsione. Il modello ricava dai dati passati con quale ritardo arrivano di solito le notifiche e calcola quanti casi mancano ancora all'appello per ciascuno dei giorni recenti.
+
+<Figura svg={nowcasting} didascalia="Le barre piene sono i casi già notificati, la parte tratteggiata è la stima di quelli che arriveranno. Il calo degli ultimi giorni è apparente. Più ci si avvicina a oggi, meno notifiche sono arrivate e più larga è l'incertezza." />
+
+Prevedere (*forecasting*) è un passo oltre: si stima ciò che deve ancora accadere. Qui le prove invitano alla prudenza. Tra marzo 2021 e marzo 2022 lo *European COVID-19 Forecast Hub* ha raccolto ogni settimana, per 32 Paesi, le previsioni a 1-4 settimane di 48 modelli. La previsione ottenuta combinandoli (*ensemble*) è stata più accurata dell'83% delle previsioni dei singoli modelli per i casi e del 91% per i decessi. Per i casi, però, l'accuratezza calava con l'allungarsi dell'orizzonte: oltre le due settimane gli autori consigliano di dare più peso alle previsioni dei decessi che a quelle dei casi.
+
+## La parabola di Google Flu Trends
+
+Google Flu Trends stimava la quota di visite mediche per sindrome simil-influenzale negli Stati Uniti a partire dalle ricerche fatte dagli utenti, in anticipo sui dati dei Centers for Disease Control and Prevention (CDC). Nel febbraio 2013 la rivista *Nature* riferì che stava stimando più del doppio delle visite rilevate dai CDC. Un anno dopo quattro ricercatori ricostruirono su *Science* che cosa era andato storto. L'errore non era un episodio: dall'agosto 2011 il sistema aveva sovrastimato in 100 settimane su 108.
+
+Le cause indicate sono due. La prima è la presunzione che i grandi dati possano sostituire, anziché affiancare, la raccolta tradizionale. La prima versione aveva cercato, tra 50 milioni di termini di ricerca, quelli che seguivano meglio 1.152 punti di dati dei CDC. Con tanti candidati e così pochi dati è facile trovare termini che seguono la stagione senza avere a che fare con l'influenza: è [overfitting](/articoli/overfitting/). Il sistema era in parte un rilevatore di influenza e in parte un rilevatore di inverno, e non vide la pandemia del 2009, che arrivò fuori stagione. Quell'anno l'algoritmo fu aggiornato.
+
+La seconda causa, la più probabile per gli errori degli anni successivi, è che lo strumento di misura cambiava mentre misurava. Il motore di ricerca veniva modificato di continuo per ragioni commerciali, per esempio suggerendo ricerche correlate, e questo cambiava il comportamento degli utenti e quindi i dati. È una forma di [deriva](/articoli/validazione-e-deriva/): il modello resta fermo, il mondo che lo alimenta no.
+
+<Tabella
+  colonne={['Modello', 'Che cosa usa', 'Errore medio assoluto']}
+  righe={[
+    ['Google Flu Trends da solo', 'Le ricerche in rete', '0,486'],
+    ['Solo dati dei CDC', 'I dati di sorveglianza delle settimane precedenti e la stagionalità', '0,311'],
+    ['I due insieme', 'Ricerche in rete, dati dei CDC precedenti, stagionalità ed errori recenti di Google Flu Trends', '0,232'],
+  ]}
+  didascalia="Errore delle stime delle visite per sindrome simil-influenzale nel confronto di Lazer e colleghi (2014): più basso è meglio. Un modello semplice, fatto solo di dati tradizionali in ritardo, batte Google Flu Trends; i due insieme battono entrambi."
+/>
+
+La conclusione degli autori non è che i dati della rete siano inutili: contengono un segnale, e uniti a quelli tradizionali migliorano la stima. È che vanno usati come complemento, ricalibrati di continuo e resi controllabili. All'epoca i termini di ricerca usati dal sistema non erano mai stati resi pubblici.
+
+## L'algoritmo segnala, le persone verificano
+
+Un'allerta, da qualunque fonte venga, è un'ipotesi. L'OMS chiama **segnale** l'informazione che potrebbe indicare un rischio acuto ed **evento** il segnale che ha superato la verifica.
+
+<Flusso
+  passi={[
+    { titolo: 'Raccolta', testo: 'Dati e notizie da tutte le fonti, indicatori ed eventi.' },
+    { titolo: 'Triage', testo: 'Via doppioni e informazioni non pertinenti: restano i segnali.', colore: 'ambra' },
+    { titolo: 'Verifica', testo: 'Controllo alla fonte: il segnale confermato diventa un evento.', colore: 'verde' },
+    { titolo: 'Valutazione del rischio', testo: 'Quanto è grave l’evento e quanto può estendersi.' },
+    { titolo: 'Comunicazione', testo: 'L’allerta arriva a chi deve indagare e intervenire.' },
+  ]}
+  didascalia="Le fasi dell'<em>epidemic intelligence</em> secondo l'OMS. Gli algoritmi lavorano soprattutto nelle prime due; dalla verifica in poi decidono le persone."
+/>
+
+La piattaforma EIOS (*Epidemic Intelligence from Open Sources*), sviluppata dal Centro comune di ricerca della Commissione europea insieme all'OMS, lavora sulle prime fasi. Raccoglie ogni giorno migliaia di articoli da pagine web, notiziari e reti di esperti, li classifica per lingua, argomento e Paese e riconosce i doppioni. Una valutazione, condotta in gran parte da personale dell'OMS, ha preso i 646 eventi notificati all'OMS dai 47 Paesi della regione africana tra il 2018 e il 2023 e ha cercato a ritroso i segnali corrispondenti. Per l'81% degli eventi il sistema conteneva un segnale; per il 47% il segnale era comparso prima della notifica ufficiale; per il 19% non c'era traccia. Lo studio non misura però quanti segnali senza seguito il sistema abbia prodotto, e ricorda che a selezionarli ogni giorno c'erano gli epidemiologi dell'ufficio regionale.
+
+Quanto rumore ci sia a monte lo mostra un altro strumento, epitweetr, sviluppato dal Centro europeo per la prevenzione e il controllo delle malattie (ECDC) per sorvegliare i messaggi pubblici di Twitter.
+
+<Figura svg={imbuto} didascalia="Dalle allerte agli eventi confermati nella valutazione di epitweetr (Espinosa e colleghi, 2022). Lo strumento era regolato apposta per essere molto sensibile: il prezzo è un valore predittivo positivo del 3%." />
+
+Non è un difetto di quello strumento. È ciò che accade quando si cercano eventi rari in un flusso enorme: lo stesso effetto della prevalenza descritto nella [matrice di confusione](/articoli/matrice-di-confusione/). Ma ogni allerta chiede il tempo di una persona, e troppe allerte sommergono chi deve verificarle.
+
+Resta la riservatezza. Notifiche e accessi al pronto soccorso sono dati sanitari di persone identificabili, e più un'analisi scende nel dettaglio (il quartiere, la scuola, il singolo giorno) più diventa facile risalire a chi sta dietro un numero. L'articolo su [dati sanitari e privacy](/articoli/privacy-e-dati/) spiega con quali regole si lavora.
+
+<Nota tipo="clinica" titolo="Che cosa c'entra chi lavora in corsia">
+Gli algoritmi vedono soltanto ciò che viene registrato. Una notifica inviata subito e un motivo di accesso scritto con cura al triage sono ciò che permette alla sorveglianza di accorgersi di un eccesso. E quando arriva la telefonata di chi sta verificando un segnale, la risposta del clinico è la verifica.
+</Nota>
+
+## In sintesi
+
+La sorveglianza tiene insieme fonti lente e certe e fonti rapide e rumorose. Gli algoritmi servono in tre punti: leggono grandi quantità di testo, confrontano i conteggi con l'atteso, stimano i casi che i ritardi di notifica nascondono. In nessuno dei tre producono certezze. Producono allerte, cioè ipotesi, con una quota di falsi allarmi che bisogna conoscere prima di fidarsi. Google Flu Trends ha mostrato che cosa succede a un modello costruito su dati nati per altro e lasciato senza controllo. I sistemi che funzionano uniscono dati nuovi, dati tradizionali e la verifica di un epidemiologo.

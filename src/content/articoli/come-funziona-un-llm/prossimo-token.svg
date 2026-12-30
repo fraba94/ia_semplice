@@ -1,0 +1,31 @@
+<svg class="schema" viewBox="0 0 760 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pt-t pt-d">
+  <title id="pt-t">Probabilità del token successivo dopo una frase clinica</title>
+  <desc id="pt-d">Dopo la frase «Il paziente riferisce dolore toracico irradiato al braccio» il modello assegna una probabilità a ogni token del vocabolario. Nell’esempio, con valori inventati: «sinistro» 64%, «destro» 8%, «e» 7%, la virgola 5%, «superiore» 3%, tutti gli altri token insieme 13%.</desc>
+  <text class="t-mono" x="24" y="22">Il testo finora</text>
+  <rect class="sfondo" x="24" y="34" width="712" height="56" rx="6"/>
+  <text class="t-titolo" x="44" y="68">Il paziente riferisce dolore toracico irradiato al braccio</text>
+  <rect class="linea-blu tratteggio vuoto" x="498" y="46" width="88" height="32" rx="4"/>
+  <text class="t-titolo t-blu centro" x="542" y="68">?</text>
+  <text class="t-mono" x="24" y="124">Probabilità di ciascun candidato a essere il token successivo</text>
+  <text class="t-forte fine" x="164" y="158">«sinistro»</text>
+  <rect class="pieno-blu" x="176" y="142" width="282" height="22" rx="3"/>
+  <text class="t-numero t-forte t-blu" x="468" y="158">64%</text>
+  <text class="fine" x="164" y="190">«destro»</text>
+  <rect class="pieno-tenue" x="176" y="174" width="35" height="22" rx="3"/>
+  <text class="t-numero" x="221" y="190">8%</text>
+  <text class="fine" x="164" y="222">«e»</text>
+  <rect class="pieno-tenue" x="176" y="206" width="31" height="22" rx="3"/>
+  <text class="t-numero" x="217" y="222">7%</text>
+  <text class="fine" x="164" y="254">«,»</text>
+  <rect class="pieno-tenue" x="176" y="238" width="22" height="22" rx="3"/>
+  <text class="t-numero" x="208" y="254">5%</text>
+  <text class="fine" x="164" y="286">«superiore»</text>
+  <rect class="pieno-tenue" x="176" y="270" width="13" height="22" rx="3"/>
+  <text class="t-numero" x="199" y="286">3%</text>
+  <text class="t-tenue fine" x="164" y="318">tutti gli altri token</text>
+  <rect class="box" x="176" y="302" width="57" height="22" rx="3"/>
+  <text class="t-numero t-tenue" x="243" y="318">13%</text>
+  <line class="asse" x1="176" y1="136" x2="176" y2="330"/>
+  <text class="t-piccolo t-blu" x="514" y="158">il seguito più plausibile</text>
+  <text class="t-piccolo t-tenue" x="24" y="356">Valori inventati per l’esempio. Le probabilità di tutti i token del vocabolario sommano sempre a 100%.</text>
+</svg>

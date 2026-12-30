@@ -1,0 +1,79 @@
+<svg class="schema" viewBox="0 0 760 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cl-t cl-d">
+  <title id="cl-t">Come due elenchi incrociati restituiscono il nome a un dato sanitario</title>
+  <desc id="cl-d">Esempio inventato. A sinistra un archivio sanitario senza nomi, con sesso, data di nascita, CAP e diagnosi. A destra un elenco con nomi, sesso, data di nascita e CAP. Una sola riga ha la stessa combinazione di sesso, data di nascita e CAP in entrambi gli elenchi: collegandole si ricava che Maria Rossi ha il diabete di tipo 2.</desc>
+  <text class="t-mono" x="24" y="24">Archivio sanitario, senza nomi</text>
+  <text class="t-mono" x="404" y="24">Un altro elenco, con i nomi</text>
+  <rect class="box" x="24" y="40" width="332" height="180" rx="6"/>
+  <path class="sfondo" d="M25 70 V47 Q25 41 31 41 H349 Q355 41 355 47 V70 Z"/>
+  <rect class="velo-rosso" x="25" y="130" width="330" height="30" rx="0"/>
+  <text class="t-mono" x="38" y="60">Sesso</text>
+  <text class="t-mono" x="90" y="60">Nascita</text>
+  <text class="t-mono" x="188" y="60">CAP</text>
+  <text class="t-mono" x="246" y="60">Diagnosi</text>
+  <line class="griglia" x1="25" y1="70" x2="355" y2="70"/>
+  <text class="t-piccolo" x="38" y="90">M</text>
+  <text class="t-piccolo t-numero" x="90" y="90">03/11/1962</text>
+  <text class="t-piccolo t-numero" x="188" y="90">56121</text>
+  <text class="t-piccolo" x="246" y="90">ipertensione</text>
+  <line class="griglia" x1="25" y1="100" x2="355" y2="100"/>
+  <text class="t-piccolo" x="38" y="120">F</text>
+  <text class="t-piccolo t-numero" x="90" y="120">27/06/1957</text>
+  <text class="t-piccolo t-numero" x="188" y="120">56125</text>
+  <text class="t-piccolo" x="246" y="120">asma</text>
+  <line class="griglia" x1="25" y1="130" x2="355" y2="130"/>
+  <text class="t-piccolo t-forte" x="38" y="150">F</text>
+  <text class="t-piccolo t-numero t-forte" x="90" y="150">12/03/1957</text>
+  <text class="t-piccolo t-numero t-forte" x="188" y="150">56125</text>
+  <text class="t-piccolo t-forte" x="246" y="150">diabete tipo 2</text>
+  <line class="griglia" x1="25" y1="160" x2="355" y2="160"/>
+  <text class="t-piccolo" x="38" y="180">M</text>
+  <text class="t-piccolo t-numero" x="90" y="180">12/03/1957</text>
+  <text class="t-piccolo t-numero" x="188" y="180">56127</text>
+  <text class="t-piccolo" x="246" y="180">BPCO</text>
+  <line class="griglia" x1="25" y1="190" x2="355" y2="190"/>
+  <text class="t-piccolo" x="38" y="210">F</text>
+  <text class="t-piccolo t-numero" x="90" y="210">09/09/1971</text>
+  <text class="t-piccolo t-numero" x="188" y="210">56125</text>
+  <text class="t-piccolo" x="246" y="210">depressione</text>
+
+  <rect class="box" x="404" y="40" width="332" height="180" rx="6"/>
+  <path class="sfondo" d="M405 70 V47 Q405 41 411 41 H729 Q735 41 735 47 V70 Z"/>
+  <rect class="velo-rosso" x="405" y="100" width="330" height="30" rx="0"/>
+  <text class="t-mono" x="418" y="60">Nome</text>
+  <text class="t-mono" x="526" y="60">Sesso</text>
+  <text class="t-mono" x="578" y="60">Nascita</text>
+  <text class="t-mono" x="676" y="60">CAP</text>
+  <line class="griglia" x1="405" y1="70" x2="735" y2="70"/>
+  <text class="t-piccolo" x="418" y="90">Luca Bianchi</text>
+  <text class="t-piccolo" x="526" y="90">M</text>
+  <text class="t-piccolo t-numero" x="578" y="90">30/01/1980</text>
+  <text class="t-piccolo t-numero" x="676" y="90">56124</text>
+  <line class="griglia" x1="405" y1="100" x2="735" y2="100"/>
+  <text class="t-piccolo t-forte" x="418" y="120">Maria Rossi</text>
+  <text class="t-piccolo t-forte" x="526" y="120">F</text>
+  <text class="t-piccolo t-numero t-forte" x="578" y="120">12/03/1957</text>
+  <text class="t-piccolo t-numero t-forte" x="676" y="120">56125</text>
+  <line class="griglia" x1="405" y1="130" x2="735" y2="130"/>
+  <text class="t-piccolo" x="418" y="150">Anna Ferri</text>
+  <text class="t-piccolo" x="526" y="150">F</text>
+  <text class="t-piccolo t-numero" x="578" y="150">27/06/1958</text>
+  <text class="t-piccolo t-numero" x="676" y="150">56125</text>
+  <line class="griglia" x1="405" y1="160" x2="735" y2="160"/>
+  <text class="t-piccolo" x="418" y="180">Paolo Greco</text>
+  <text class="t-piccolo" x="526" y="180">M</text>
+  <text class="t-piccolo t-numero" x="578" y="180">15/08/1949</text>
+  <text class="t-piccolo t-numero" x="676" y="180">56122</text>
+  <line class="griglia" x1="405" y1="190" x2="735" y2="190"/>
+  <text class="t-piccolo" x="418" y="210">Elena Costa</text>
+  <text class="t-piccolo" x="526" y="210">F</text>
+  <text class="t-piccolo t-numero" x="578" y="210">09/09/1971</text>
+  <text class="t-piccolo t-numero" x="676" y="210">56123</text>
+
+  <path class="linea-rosso spessa" d="M359 145 C380 145 380 115 401 115"/>
+  <circle class="pieno-rosso" cx="359" cy="145" r="4"/>
+  <circle class="pieno-rosso" cx="401" cy="115" r="4"/>
+  <line class="linea-rosso" x1="380" y1="136" x2="380" y2="244" marker-end="url(#freccia-rosso)"/>
+  <rect class="box-rosso" x="210" y="248" width="340" height="44" rx="6"/>
+  <text class="t-titolo centro" x="380" y="276">Maria Rossi ha il diabete di tipo 2</text>
+  <text class="t-piccolo t-tenue centro" x="380" y="318">Sesso, data di nascita e CAP non sono nomi. Insieme, qui, indicano una persona sola.</text>
+</svg>

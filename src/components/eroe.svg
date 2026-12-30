@@ -1,0 +1,55 @@
+<svg class="schema" viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg">
+  <text class="t-mono" x="16" y="26">Dati</text>
+  <text class="t-mono centro" x="268" y="26">Modello</text>
+  <text class="t-mono fine" x="504" y="26">Risposta</text>
+  <line class="griglia" x1="16" y1="40" x2="504" y2="40"/>
+  <line class="linea-tenue sottile" x1="196" y1="106" x2="268" y2="82"/>
+  <line class="linea-blu" x1="196" y1="106" x2="268" y2="162"/>
+  <line class="linea-tenue sottile" x1="196" y1="106" x2="268" y2="242"/>
+  <line class="linea-tenue sottile" x1="196" y1="106" x2="268" y2="322"/>
+  <line class="linea-tenue sottile" x1="196" y1="202" x2="268" y2="82"/>
+  <line class="linea-blu" x1="196" y1="202" x2="268" y2="162"/>
+  <line class="linea-blu" x1="196" y1="202" x2="268" y2="242"/>
+  <line class="linea-tenue sottile" x1="196" y1="202" x2="268" y2="322"/>
+  <line class="linea-tenue sottile" x1="196" y1="298" x2="268" y2="82"/>
+  <line class="linea-tenue sottile" x1="196" y1="298" x2="268" y2="162"/>
+  <line class="linea-blu" x1="196" y1="298" x2="268" y2="242"/>
+  <line class="linea-tenue sottile" x1="196" y1="298" x2="268" y2="322"/>
+  <line class="linea-tenue sottile" x1="268" y1="82" x2="340" y2="142"/>
+  <line class="linea-tenue sottile" x1="268" y1="82" x2="340" y2="262"/>
+  <line class="linea-blu" x1="268" y1="162" x2="340" y2="142"/>
+  <line class="linea-tenue sottile" x1="268" y1="162" x2="340" y2="262"/>
+  <line class="linea-blu" x1="268" y1="242" x2="340" y2="142"/>
+  <line class="linea-blu" x1="268" y1="242" x2="340" y2="262"/>
+  <line class="linea-tenue sottile" x1="268" y1="322" x2="340" y2="142"/>
+  <line class="linea-tenue sottile" x1="268" y1="322" x2="340" y2="262"/>
+  <rect class="box" x="16" y="84" width="124" height="44" rx="6"/>
+  <text class="t-forte centro" x="78" y="111">Immagini</text>
+  <line class="linea" x1="140" y1="106" x2="184" y2="106"/>
+  <rect class="box" x="16" y="180" width="124" height="44" rx="6"/>
+  <text class="t-forte centro" x="78" y="207">Esami</text>
+  <line class="linea" x1="140" y1="202" x2="184" y2="202"/>
+  <rect class="box" x="16" y="276" width="124" height="44" rx="6"/>
+  <text class="t-forte centro" x="78" y="303">Testo clinico</text>
+  <line class="linea" x1="140" y1="298" x2="184" y2="298"/>
+  <circle class="box-blu" cx="196" cy="106" r="10"/>
+  <circle class="box-blu" cx="196" cy="202" r="10"/>
+  <circle class="box-blu" cx="196" cy="298" r="10"/>
+  <circle class="box-blu" cx="268" cy="82" r="10"/>
+  <circle class="box-blu" cx="268" cy="162" r="10"/>
+  <circle class="box-blu" cx="268" cy="242" r="10"/>
+  <circle class="box-blu" cx="268" cy="322" r="10"/>
+  <circle class="pieno-blu" cx="340" cy="142" r="10"/>
+  <line class="linea" x1="352" y1="142" x2="384" y2="185" marker-end="url(#freccia)"/>
+  <circle class="pieno-blu" cx="340" cy="262" r="10"/>
+  <line class="linea" x1="352" y1="262" x2="384" y2="215" marker-end="url(#freccia)"/>
+  <rect class="box-verde" x="392" y="150" width="112" height="100" rx="6"/>
+  <text class="t-mono centro" x="448" y="176">Rischio</text>
+  <text class="t-grande t-numero t-verde centro" x="448" y="210">82%</text>
+  <rect class="velo-verde" x="408" y="224" width="80" height="8" rx="4"/>
+  <rect class="pieno-verde" x="408" y="224" width="66" height="8" rx="4"/>
+  <line class="linea tratteggio" x1="448" y1="250" x2="448" y2="298" marker-end="url(#freccia)"/>
+  <rect class="pieno" x="392" y="306" width="112" height="44" rx="6"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="448" y="333">Decide il medico</text>
+  <text class="t-piccolo t-tenue" x="16" y="384">Un modello trasforma dati in una stima. La decisione resta clinica.</text>
+</svg>

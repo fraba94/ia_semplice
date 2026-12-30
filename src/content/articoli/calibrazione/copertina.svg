@@ -1,0 +1,11 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path class="linea" d="M88 28 V172 H232"/>
+  <line class="linea-verde tratteggio" x1="88" y1="172" x2="232" y2="28"/>
+  <path class="linea-ambra spessa" d="M89.4 171.5 L93 170.3 L96.5 169.1 L100 167.8 L103.6 166.4 L107.1 165 L110.6 163.6 L114.1 162.1 L117.7 160.6 L121.2 158.9 L124.7 157.3 L128.2 155.5 L131.8 153.7 L135.3 151.8 L138.8 149.9 L142.4 147.8 L145.9 145.7 L149.4 143.4 L152.9 141.1 L156.5 138.6 L160 136 L163.5 133.3 L167.1 130.5 L170.6 127.5 L174.1 124.3 L177.6 121 L181.2 117.4 L184.7 113.7 L188.2 109.7 L191.8 105.5 L195.3 101 L198.8 96.2 L202.3 91.1 L205.9 85.6 L209.4 79.7 L212.9 73.3 L216.4 66.4 L220 58.9 L223.5 50.8 L227 42 L230.6 32.2"/>
+  <circle class="pieno-ambra" cx="124" cy="157.6" r="7"/>
+  <circle class="pieno-verde" cx="124" cy="136" r="7"/>
+  <circle class="pieno-ambra" cx="160" cy="136" r="7"/>
+  <circle class="pieno-verde" cx="160" cy="100" r="7"/>
+  <circle class="pieno-ambra" cx="196" cy="100" r="7"/>
+  <circle class="pieno-verde" cx="196" cy="64" r="7"/>
+</svg>

@@ -1,0 +1,136 @@
+---
+titolo: "Modelli linguistici in ambulatorio"
+sottotitolo: "Lo scriba che prepara la nota, la bozza di risposta ai messaggi, il chatbot per i cittadini: tre usi dello stesso strumento, con prove e rischi molto diversi."
+percorso: pratica
+ordine: 4
+livello: base
+data: 2026-12-29
+inBreve:
+  - "Lo scriba ascolta la visita e prepara la bozza della nota: in due studi randomizzati ha ridotto il carico percepito dai medici e il tempo di scrittura, ma di minuti, non di ore."
+  - "Le bozze di risposta ai messaggi dei pazienti sono gradevoli e ben giudicate, ma in uno studio sul campo non hanno fatto risparmiare tempo e, su casi simulati, a volte sbagliavano sull'urgenza."
+  - "Un chatbot usato da solo dal cittadino non ha aiutato a decidere meglio, anche se lo stesso modello, interrogato direttamente, conosceva le risposte."
+  - "In tutti e tre i casi il testo del modello è una bozza: può omettere o inventare, e ne risponde il professionista che la legge e la firma."
+prerequisiti: [come-funziona-un-llm, allucinazioni]
+fonti:
+  - testo: "Lukac PJ, Turner W, Vangala S, et al. Ambient AI scribes in clinical practice: a randomized trial. NEJM AI. 2025;2(12):AIoa2501000."
+    url: "https://doi.org/10.1056/aioa2501000"
+  - testo: "Afshar M, Baumann MR, Resnik F, et al. A pragmatic randomized controlled trial of ambient artificial intelligence to improve health practitioner well-being. NEJM AI. 2025;2(12):AIoa2500945."
+    url: "https://doi.org/10.1056/aioa2500945"
+  - testo: "Ayers JW, Poliak A, Dredze M, et al. Comparing physician and artificial intelligence chatbot responses to patient questions posted to a public social media forum. JAMA Internal Medicine. 2023;183(6):589-596."
+    url: "https://doi.org/10.1001/jamainternmed.2023.1838"
+  - testo: "Tai-Seale M, Baxter SL, Vaida F, et al. AI-generated draft replies integrated into health records and physicians' electronic communication. JAMA Network Open. 2024;7(4):e246565."
+    url: "https://doi.org/10.1001/jamanetworkopen.2024.6565"
+  - testo: "Chen S, Guevara M, Moningi S, et al. The effect of using a large language model to respond to patient messages. The Lancet Digital Health. 2024;6(6):e379-e381."
+    url: "https://doi.org/10.1016/S2589-7500(24)00060-8"
+  - testo: "Bean AM, Payne RE, Parsons G, et al. Reliability of LLMs as medical assistants for the general public: a randomized preregistered study. Nature Medicine. 2026;32(2):609-615."
+    url: "https://doi.org/10.1038/s41591-025-04074-y"
+  - testo: "Regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio, del 13 giugno 2024, che stabilisce regole armonizzate sull'intelligenza artificiale (regolamento sull'intelligenza artificiale), articolo 50. Gazzetta ufficiale dell'Unione europea, serie L, 12 luglio 2024."
+    url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+  - testo: "Legge 23 settembre 2025, n. 132. Disposizioni e deleghe al Governo in materia di intelligenza artificiale, articolo 7. Gazzetta Ufficiale, Serie generale, n. 223 del 25 settembre 2025."
+    url: "https://www.gazzettaufficiale.it/eli/id/2025/09/25/25G00143/sg"
+---
+
+import scriba from './scriba.svg?raw';
+import tempo from './tempo.svg?raw';
+import forum from './forum.svg?raw';
+import mappa from './mappa.svg?raw';
+
+Martedì pomeriggio, ambulatorio di medicina generale. La dottoressa visita un uomo di sessant'anni con il diabete e, per una volta, guarda lui e non lo schermo: sulla scrivania un programma registra la conversazione e a fine visita le proporrà la nota già scritta. Nella posta la aspettano dodici messaggi di pazienti, ciascuno con una risposta abbozzata, da approvare o correggere. Il paziente, dal canto suo, la sera prima ha chiesto a un chatbot se il formicolio ai piedi fosse una cosa seria.
+
+Sono tre usi dello stesso strumento: un [modello linguistico](/articoli/come-funziona-un-llm/) (LLM), cioè un programma che produce testo un pezzo alla volta. Vengono spesso presentati insieme, ma differiscono in due cose che contano: chi legge per primo ciò che il modello ha scritto, e quante prove abbiamo che l'uso funzioni.
+
+<Confronto
+  colonne={[
+    { etichetta: 'Documentare', titolo: 'Lo scriba in visita', colore: 'blu', punti: ['Ascolta la visita e prepara la bozza della nota.', 'Il primo lettore è il medico.', 'Niente entra in cartella senza la sua firma.'] },
+    { etichetta: 'Rispondere', titolo: 'La bozza di risposta', colore: 'viola', punti: ['Legge il messaggio del paziente e propone una risposta.', 'Il primo lettore è il medico.', 'Niente parte senza il suo invio.'] },
+    { etichetta: 'Informare', titolo: 'Il chatbot per i cittadini', colore: 'ambra', punti: ['Risponde alle domande di salute di chiunque.', 'Il primo lettore è il cittadino.', 'Nessun professionista vede la risposta.'] },
+  ]}
+  didascalia="Tre usi dello stesso tipo di modello. Nei primi due un professionista legge prima del paziente; nel terzo no."
+/>
+
+## Lo scriba che ascolta
+
+Il primo uso è quello su cui esistono gli studi migliori. L'**assistente alla documentazione** (in inglese *ambient scribe*, lo «scriba» che sta nella stanza) registra la visita, dopo che il paziente ne è stato informato. Poi trasforma l'audio in testo e lo affida a un modello linguistico, che lo riordina nelle sezioni di una nota clinica: motivo della visita, anamnesi, esame obiettivo, programma. Il medico trova la bozza, la corregge e la firma.
+
+<Figura svg={scriba} didascalia="La visita con lo scriba. I tre passaggi automatici avvengono senza che nessuno li osservi, e in ciascuno può entrare un errore diverso. La rilettura del medico è l'unico punto in cui l'errore può essere fermato." />
+
+Lo schema mostra perché la rilettura non è una formalità. Lo scriba coglie solo ciò che viene detto: un reperto che il medico osserva senza pronunciarlo non entra nella nota. La trascrizione può scambiare un nome o una dose. Il modello che riassume può tralasciare un dato, o aggiungerne uno che nessuno ha detto: sono le [allucinazioni](/articoli/allucinazioni/), che nei riassunti prendono la forma di omissioni e di aggiunte.
+
+## Minuti, non ore
+
+Nei primi anni di diffusione degli scribi sono mancati gli studi randomizzati. Alla fine del 2025 ne sono usciti due sulla stessa rivista, entrambi condotti negli Stati Uniti.
+
+Nel primo, 238 medici ambulatoriali di 14 specialità sono stati assegnati a sorte a tre gruppi: due usavano ciascuno un sistema diverso, il terzo lavorava come sempre. In due mesi, rispetto al gruppo di controllo, il tempo di scrittura della nota è sceso del 9,5% con un sistema; con l'altro la differenza non si distingueva dal caso. I medici, del resto, avevano acceso lo scriba in circa una visita su tre. I questionari su carico di lavoro ed esaurimento sono migliorati di poco, e gli autori stessi chiedono conferme, perché erano esiti secondari.
+
+Nel secondo, 66 professionisti hanno ricevuto lo scriba in momenti diversi, stabiliti a sorte, nell'arco di 24 settimane. Il punteggio che misura esaurimento e distacco dal lavoro è sceso di 0,44 punti su una scala a cinque livelli, mentre la soddisfazione professionale non è aumentata in modo significativo. Il tempo dedicato alle note è diminuito di 0,36 ore al giorno: circa 22 minuti.
+
+<Figura svg={tempo} didascalia="Il tempo risparmiato nei due studi randomizzati. Tutte le stime stanno a sinistra dello zero, ma due su quattro sono incerte: un intervallo comprende lo zero, e la riduzione del lavoro fuori orario non è più significativa se si tolgono i valori estremi." />
+
+La lettura prudente è questa: il sollievo percepito è il risultato più costante, il risparmio di tempo esiste ed è piccolo. I limiti sono tre. Chi partecipava sapeva di usare lo strumento, e il benessere si misura con questionari: una parte del miglioramento può venire dall'aspettativa. Gli studi sono durati pochi mesi. Nessuno dei due aveva tra i propri esiti la salute dei pazienti. Nel primo, inoltre, i medici hanno riferito di aver trovato «occasionalmente» inesattezze clinicamente rilevanti. Sono poi studi statunitensi: quanto valgano in un'altra lingua e in un'altra organizzazione del lavoro resta da verificare.
+
+## Rispondere ai messaggi
+
+Il secondo uso deve molta della sua fama a uno studio del 2023. Ayers e colleghi hanno preso 195 domande di salute poste su un forum pubblico, a cui aveva risposto un medico verificato, e le hanno sottoposte a ChatGPT. Tre professionisti sanitari hanno valutato ogni coppia di risposte senza sapere chi le avesse scritte: hanno preferito quella del chatbot nel 78,6% delle 585 valutazioni.
+
+<Figura svg={forum} didascalia="I risultati dello studio di Ayers e colleghi (2023). Le risposte del chatbot sono state giudicate migliori e più empatiche. Erano anche quattro volte più lunghe." />
+
+Il risultato è solido per ciò che misura. Ma ciò che misura è meno di quanto spesso gli si fa dire.
+
+<Confronto
+  colonne={[
+    { etichetta: 'Lo studio dimostra', titolo: 'Che il testo è buono', colore: 'verde', punti: ['Un chatbot scrive risposte che dei professionisti giudicano di qualità e garbate.', 'Il confronto era alla cieca e su domande vere.', 'Usarlo per preparare bozze è un’ipotesi sensata, da mettere alla prova.'] },
+    { etichetta: 'Lo studio non dimostra', titolo: 'Che in ambulatorio funziona', colore: 'ambra', punti: ['Che il consiglio fosse giusto per quella persona: i valutatori leggevano un testo, non visitavano un paziente.', 'Che un chatbot sia più empatico di un medico curante: sul forum si rispondeva in poche righe a sconosciuti.', 'Che le bozze facciano risparmiare tempo o migliorino le cure.'] },
+  ]}
+  didascalia="Che cosa si può ricavare dallo studio di Ayers e che cosa no. La terza riga è quella che gli studi successivi hanno messo alla prova."
+/>
+
+Gli studi successivi hanno raffreddato le attese. In uno, condotto dentro la cartella elettronica, 52 medici delle cure primarie hanno ricevuto le bozze subito oppure dopo un'attesa, secondo un sorteggio. Con le bozze il tempo di lettura dei messaggi è aumentato del 21,8%, quello di risposta non è cambiato in modo significativo e le risposte si sono allungate del 17,9%.
+
+In un altro, su casi simulati, sei oncologi radioterapisti hanno esaminato le bozze scritte da un modello per 100 messaggi di pazienti oncologici. Nella maggior parte dei casi le hanno trovate accettabili e utili. In 11 valutazioni su 156 (7,1%), però, la bozza inviata senza correzioni avrebbe comportato un rischio di danno grave, e in una un rischio di morte: per lo più perché il modello aveva valutato o comunicato male l'urgenza. C'è poi un secondo segnale. Le risposte che i medici ottenevano correggendo la bozza somigliavano alla bozza più che a quelle scritte da loro senza aiuto. Gli autori vi leggono un effetto di ancoraggio alla proposta della macchina, cioè un [automation bias](/articoli/automation-bias/).
+
+## Il chatbot senza medico
+
+Nel terzo uso tra il modello e la persona non c'è nessuno. Uno studio randomizzato pubblicato nel 2026 ha messo alla prova proprio questa situazione. Ha coinvolto 1.298 persone e dieci scenari clinici: ogni partecipante doveva capire di quale condizione potesse trattarsi e decidere che cosa fare. Un sorteggio stabiliva se poteva farsi aiutare da un modello linguistico o da una fonte a sua scelta.
+
+<Tabella
+  colonne={['Che cosa veniva valutato', 'I modelli interrogati da soli', 'Le persone aiutate da un modello']}
+  righe={[
+    ['Condizione individuata', '94,9% dei casi', 'meno del 34,5%'],
+    ['Condotta appropriata', '56,3% dei casi', 'meno del 44,2%'],
+  ]}
+  didascalia="Lo studio di Bean e colleghi (2026). Sono stati provati tre modelli: i valori della colonna centrale sono la loro media. Le persone aiutate da un modello non hanno fatto meglio del gruppo di controllo."
+/>
+
+Sulla condizione il sapere c'era, ed è andato perso nello scambio tra la persona e la macchina. Sulla condotta i modelli erano incerti già da soli. Superare un esame di medicina non equivale ad aiutare qualcuno a decidere: per questo gli autori chiedono che questi sistemi vengano provati con persone vere prima di essere offerti al pubblico.
+
+Le regole fissano intanto un requisito minimo. Il regolamento europeo sull'IA chiede che chi dialoga con un sistema di questo tipo sia informato di avere davanti una macchina, a meno che non sia evidente. La legge italiana del 2025 sull'IA riconosce all'interessato, in ambito sanitario, il diritto di essere informato del suo impiego: vale per il chatbot come per lo scriba. Un chatbot informativo di un servizio sanitario dovrebbe inoltre rispondere a partire da contenuti verificati, con la tecnica chiamata [RAG](/articoli/rag/), dichiarare i propri limiti e dire come ottenere aiuto nelle urgenze.
+
+## Chi rilegge, chi firma
+
+Messi sullo stesso piano, i tre usi si dispongono lungo una diagonale.
+
+<Figura svg={mappa} didascalia="I tre usi a confronto. È una sintesi di chi scrive, non il risultato di una misura: dove manca la rilettura di un professionista il rischio è più alto, e lì le prove di beneficio sono le più scarse." />
+
+I rischi sono gli stessi nei tre usi, con un peso diverso. Il primo è l'errore nel testo: un'omissione o un'invenzione. Il secondo è la fiducia eccessiva. Dopo cento bozze corrette, la centunesima si legge in fretta, e la rilettura diventa un'**approvazione meccanica** (*rubber-stamping*).
+
+Il terzo riguarda i dati personali. La registrazione di una visita contiene dati sanitari. Prima di adottare uno strumento va chiarito dove viene elaborato l'audio, per quanto tempo resta conservato, se serve ad addestrare altri modelli e come viene informato il paziente. Per la stessa ragione i dati di un paziente non si incollano in un chatbot di uso generale. Il tema è ripreso nell'articolo su [dati sanitari e privacy](/articoli/privacy-e-dati/).
+
+Il quarto è la responsabilità. La legge italiana stabilisce che in sanità i sistemi di IA sono un supporto e che la decisione è sempre rimessa a chi esercita la professione medica. La nota firmata è del medico, chiunque abbia scritto la bozza.
+
+<Tabella
+  colonne={['Che cosa rileggere', 'Perché', 'Esempio di errore']}
+  righe={[
+    ['Farmaci, dosi, allergie', 'Una parola capita male cambia la terapia.', 'Una dose detta a voce compare con una cifra diversa.'],
+    ['Ciò che non è stato detto a voce', 'Lo scriba sente, non vede.', 'L’esame del piede, fatto in silenzio, manca dalla nota.'],
+    ['Ciò che manca', 'Il riassunto può tralasciare un dato detto di sfuggita.', 'Il paziente accenna a una caduta: nella bozza non c’è.'],
+    ['Ciò che è di troppo', 'Il modello può completare con ciò che di solito si scrive.', 'Compare «nega dolore toracico», ma nessuno lo ha chiesto.'],
+    ['Chi ha detto che cosa', 'Più voci nella stessa stanza si confondono.', 'Un disturbo della moglie viene attribuito al paziente.'],
+  ]}
+  didascalia="Che cosa rileggere prima di firmare una nota preparata da uno scriba. Gli esempi sono inventati."
+/>
+
+## In sintesi
+
+Lo stesso modello linguistico fa tre mestieri, e non li fa ugualmente bene. Come scriba alleggerisce il carico percepito e fa risparmiare alcuni minuti al giorno, secondo due studi randomizzati brevi che non hanno misurato esiti sui pazienti. Come autore di bozze per i messaggi scrive testi garbati, ma nello studio sul campo non ha fatto risparmiare tempo e su casi simulati a volte ha sbagliato sull'urgenza. Come consulente diretto dei cittadini, in un ampio studio randomizzato, non ha aiutato le persone a decidere meglio. In tutti e tre i casi ciò che il modello produce è una bozza: diventa un atto clinico quando un professionista l'ha letta e la firma.
+
+Rileggere bene, però, è più difficile di quanto sembri quando la bozza è quasi sempre giusta. È il tema dell'articolo sull'[automation bias](/articoli/automation-bias/).

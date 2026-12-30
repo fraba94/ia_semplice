@@ -1,0 +1,66 @@
+<svg class="schema" viewBox="0 0 760 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="qm-t qm-d">
+  <title id="qm-t">Le quattro misure ricavate dalla matrice di confusione</title>
+  <desc id="qm-d">Sensibilità e specificità si leggono per colonne, cioè partendo dalla realtà. I valori predittivi si leggono per righe, cioè partendo dal risultato del test.</desc>
+  <text class="t-mono centro" x="98" y="40">Sensibilità</text>
+  <rect class="linea tratteggio vuoto sottile" x="32" y="58" width="68" height="108" rx="8"/>
+  <rect class="pieno-verde" x="38" y="64" width="56" height="44" rx="5"/>
+  <text class="t-forte t-bianco t-piccolo centro" x="66" y="91">VP</text>
+  <rect class="box" x="102" y="64" width="56" height="44" rx="5"/>
+  <text class="t-tenue t-piccolo centro" x="130" y="91">FP</text>
+  <rect class="box-rosso" x="38" y="116" width="56" height="44" rx="5"/>
+  <text class="t-forte t-piccolo centro" x="66" y="143">FN</text>
+  <rect class="box" x="102" y="116" width="56" height="44" rx="5"/>
+  <text class="t-tenue t-piccolo centro" x="130" y="143">VN</text>
+  <text class="t-numero t-piccolo t-tenue centro" x="98" y="194">VP / (VP + FN)</text>
+  <text class="t-titolo t-numero centro" x="98" y="222">90 / 100 = 90%</text>
+  <line class="griglia" x1="38" y1="240" x2="158" y2="240"/>
+  <text class="t-piccolo centro" x="98" y="264">Dei malati, quanti</text>
+  <text class="t-piccolo centro" x="98" y="283">ne trova?</text>
+  <text class="t-mono centro" x="286" y="40">Specificità</text>
+  <rect class="linea tratteggio vuoto sottile" x="284" y="58" width="68" height="108" rx="8"/>
+  <rect class="box" x="226" y="64" width="56" height="44" rx="5"/>
+  <text class="t-tenue t-piccolo centro" x="254" y="91">VP</text>
+  <rect class="box-ambra" x="290" y="64" width="56" height="44" rx="5"/>
+  <text class="t-forte t-piccolo centro" x="318" y="91">FP</text>
+  <rect class="box" x="226" y="116" width="56" height="44" rx="5"/>
+  <text class="t-tenue t-piccolo centro" x="254" y="143">FN</text>
+  <rect class="pieno-verde" x="290" y="116" width="56" height="44" rx="5"/>
+  <text class="t-forte t-bianco t-piccolo centro" x="318" y="143">VN</text>
+  <text class="t-numero t-piccolo t-tenue centro" x="286" y="194">VN / (VN + FP)</text>
+  <text class="t-titolo t-numero centro" x="286" y="222">810 / 900 = 90%</text>
+  <line class="griglia" x1="226" y1="240" x2="346" y2="240"/>
+  <text class="t-piccolo centro" x="286" y="264">Dei sani, quanti</text>
+  <text class="t-piccolo centro" x="286" y="283">ne riconosce?</text>
+  <text class="t-mono centro" x="474" y="23">Valore predittivo</text>
+  <text class="t-mono centro" x="474" y="40">positivo</text>
+  <rect class="linea tratteggio vuoto sottile" x="408" y="58" width="132" height="56" rx="8"/>
+  <rect class="pieno-verde" x="414" y="64" width="56" height="44" rx="5"/>
+  <text class="t-forte t-bianco t-piccolo centro" x="442" y="91">VP</text>
+  <rect class="box-ambra" x="478" y="64" width="56" height="44" rx="5"/>
+  <text class="t-forte t-piccolo centro" x="506" y="91">FP</text>
+  <rect class="box" x="414" y="116" width="56" height="44" rx="5"/>
+  <text class="t-tenue t-piccolo centro" x="442" y="143">FN</text>
+  <rect class="box" x="478" y="116" width="56" height="44" rx="5"/>
+  <text class="t-tenue t-piccolo centro" x="506" y="143">VN</text>
+  <text class="t-numero t-piccolo t-tenue centro" x="474" y="194">VP / (VP + FP)</text>
+  <text class="t-titolo t-numero centro" x="474" y="222">90 / 180 = 50%</text>
+  <line class="griglia" x1="414" y1="240" x2="534" y2="240"/>
+  <text class="t-piccolo centro" x="474" y="264">Dei positivi, quanti</text>
+  <text class="t-piccolo centro" x="474" y="283">sono davvero malati?</text>
+  <text class="t-mono centro" x="662" y="23">Valore predittivo</text>
+  <text class="t-mono centro" x="662" y="40">negativo</text>
+  <rect class="linea tratteggio vuoto sottile" x="596" y="110" width="132" height="56" rx="8"/>
+  <rect class="box" x="602" y="64" width="56" height="44" rx="5"/>
+  <text class="t-tenue t-piccolo centro" x="630" y="91">VP</text>
+  <rect class="box" x="666" y="64" width="56" height="44" rx="5"/>
+  <text class="t-tenue t-piccolo centro" x="694" y="91">FP</text>
+  <rect class="box-rosso" x="602" y="116" width="56" height="44" rx="5"/>
+  <text class="t-forte t-piccolo centro" x="630" y="143">FN</text>
+  <rect class="pieno-verde" x="666" y="116" width="56" height="44" rx="5"/>
+  <text class="t-forte t-bianco t-piccolo centro" x="694" y="143">VN</text>
+  <text class="t-numero t-piccolo t-tenue centro" x="662" y="194">VN / (VN + FN)</text>
+  <text class="t-titolo t-numero centro" x="662" y="222">810 / 820 = 98,8%</text>
+  <line class="griglia" x1="602" y1="240" x2="722" y2="240"/>
+  <text class="t-piccolo centro" x="662" y="264">Dei negativi, quanti</text>
+  <text class="t-piccolo centro" x="662" y="283">sono davvero sani?</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg class="schema" viewBox="0 0 760 334" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fc-t fc-d">
+  <title id="fc-t">Una cartella clinica più lunga della finestra di contesto</title>
+  <desc id="fc-d">Esempio con una finestra di contesto di 8.000 token. Istruzioni (500), domanda (500) e spazio per la risposta (1.000) ne occupano 2.000: per i documenti ne restano 6.000. Una cartella clinica di 10.000 token entra solo per i primi 6.000; gli ultimi 4.000 restano fuori dalla finestra e il modello non li vede.</desc>
+  <text class="t-mono" x="24" y="26">La finestra di contesto: 8.000 token</text>
+  <rect class="sfondo" x="24" y="40" width="112" height="48" rx="6"/>
+  <rect class="box vuoto" x="24" y="40" width="448" height="48" rx="6"/>
+  <line class="linea-tenue" x1="52.0" y1="40" x2="52.0" y2="88"/>
+  <line class="linea-tenue" x1="80.0" y1="40" x2="80.0" y2="88"/>
+  <line class="linea sottile" x1="136.0" y1="40" x2="136.0" y2="88"/>
+  <text class="centro" x="304.0" y="62">spazio che resta per i documenti</text>
+  <text class="t-numero t-piccolo t-tenue centro" x="304.0" y="80">6.000 token</text>
+  <path class="linea sottile" d="M26 94 v6 H134 v-6"/>
+  <text class="t-piccolo t-forte" x="24" y="120">già occupati: 2.000 token</text>
+  <text class="t-numero t-piccolo t-tenue fine" x="64" y="140">500</text>
+  <text class="t-piccolo t-tenue" x="72" y="140">istruzioni</text>
+  <text class="t-numero t-piccolo t-tenue fine" x="64" y="159">500</text>
+  <text class="t-piccolo t-tenue" x="72" y="159">domanda</text>
+  <text class="t-numero t-piccolo t-tenue fine" x="64" y="178">1.000</text>
+  <text class="t-piccolo t-tenue" x="72" y="178">spazio per la risposta</text>
+  <text class="t-mono" x="136" y="208">La cartella clinica: 10.000 token</text>
+  <rect class="box" x="136" y="220" width="336" height="48" rx="6"/>
+  <rect class="box-rosso" x="472" y="220" width="224" height="48" rx="6"/>
+  <text class="centro" x="304.0" y="242">entra nella finestra</text>
+  <text class="t-numero t-piccolo t-tenue centro" x="304.0" y="260">6.000 token</text>
+  <text class="t-forte t-rosso centro" x="584" y="242">resta fuori</text>
+  <text class="t-numero t-piccolo t-rosso centro" x="584" y="260">4.000 token</text>
+  <line class="linea-rosso tratteggio" x1="472" y1="14" x2="472" y2="282"/>
+  <text class="t-piccolo t-forte" x="484" y="60">Limite della finestra:</text>
+  <text class="t-piccolo" x="484" y="79">ciò che sta oltre, per il modello</text>
+  <text class="t-piccolo" x="484" y="98">non esiste.</text>
+  <line class="griglia" x1="24" y1="294" x2="736" y2="294"/>
+  <text class="t-piccolo t-tenue" x="24" y="318">Numeri di esempio. Ogni modello ha una finestra di ampiezza diversa.</text>
+</svg>

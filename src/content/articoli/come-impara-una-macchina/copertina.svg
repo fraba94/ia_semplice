@@ -1,0 +1,22 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="sfondo" x="16" y="44" width="88" height="112" rx="6"/>
+  <rect class="sfondo" x="116" y="44" width="88" height="112" rx="6"/>
+  <rect class="sfondo" x="216" y="44" width="88" height="112" rx="6"/>
+  <line class="linea spessa" x1="72" y1="56" x2="48" y2="144"/>
+  <circle class="pieno-viola" cx="38" cy="72" r="7"/>
+  <circle class="pieno-viola" cx="50" cy="96" r="7"/>
+  <circle class="pieno-viola" cx="32" cy="116" r="7"/>
+  <rect class="pieno-blu" x="77" y="65" width="14" height="14" rx="2"/>
+  <rect class="pieno-blu" x="69" y="97" width="14" height="14" rx="2"/>
+  <rect class="pieno-blu" x="79" y="125" width="14" height="14" rx="2"/>
+  <ellipse class="linea tratteggio vuoto" cx="146" cy="78" rx="22" ry="22"/>
+  <ellipse class="linea tratteggio vuoto" cx="174" cy="124" rx="22" ry="22"/>
+  <circle class="pieno-tenue" cx="138" cy="72" r="7"/>
+  <circle class="pieno-tenue" cx="154" cy="86" r="7"/>
+  <circle class="pieno-tenue" cx="166" cy="118" r="7"/>
+  <circle class="pieno-tenue" cx="182" cy="132" r="7"/>
+  <rect class="box" x="226" y="86" width="28" height="28" rx="5"/>
+  <rect class="box" x="266" y="86" width="28" height="28" rx="5"/>
+  <path class="linea spessa" d="M240,82 C240,56 280,56 280,82"/>
+  <path class="linea-verde spessa" d="M280,118 C280,144 240,144 240,118"/>
+</svg>

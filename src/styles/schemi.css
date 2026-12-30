@@ -1,0 +1,163 @@
+/* ================================================================
+   Schemi. Due famiglie:
+   1) disegni SVG (classe «schema» sulla radice), che usano solo le classi qui sotto;
+   2) componenti HTML (Flusso, Confronto, Nota…), che si adattano allo schermo.
+   Nessun colore è scritto negli SVG: così tema chiaro e scuro funzionano da soli.
+   ================================================================ */
+
+svg.schema { display: block; width: 100%; height: auto; font-family: var(--font-sans); overflow: visible; }
+
+/* ---- testo ---- */
+.schema text { fill: var(--inchiostro); font-size: 15px; font-weight: 450; }
+.schema .t-piccolo { font-size: 13px; }
+.schema .t-titolo { font-size: 17px; font-weight: 650; }
+.schema .t-grande { font-size: 24px; font-weight: 650; letter-spacing: -0.01em; }
+.schema .t-forte { font-weight: 650; }
+.schema .t-corsivo { font-style: italic; }
+.schema .t-tenue { fill: var(--inchiostro-2); }
+.schema .t-mono { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; fill: var(--inchiostro-2); }
+.schema .t-numero { font-family: var(--font-mono); font-weight: 500; }
+.schema .t-bianco { fill: var(--su-pieno); }
+.schema .t-blu { fill: var(--blu-testo); }
+.schema .t-viola { fill: var(--viola-testo); }
+.schema .t-verde { fill: var(--verde-testo); }
+.schema .t-ambra { fill: var(--ambra-testo); }
+.schema .t-rosso { fill: var(--rosso-testo); }
+.schema .centro { text-anchor: middle; }
+.schema .fine { text-anchor: end; }
+
+/* ---- forme ---- */
+.schema .box { fill: var(--superficie); stroke: var(--linea-forte); stroke-width: 1.5; }
+.schema .sfondo { fill: var(--superficie-2); stroke: none; }
+.schema .box-blu { fill: var(--blu-tenue); stroke: var(--blu); stroke-width: 1.5; }
+.schema .box-viola { fill: var(--viola-tenue); stroke: var(--viola); stroke-width: 1.5; }
+.schema .box-verde { fill: var(--verde-tenue); stroke: var(--verde); stroke-width: 1.5; }
+.schema .box-ambra { fill: var(--ambra-tenue); stroke: var(--ambra); stroke-width: 1.5; }
+.schema .box-rosso { fill: var(--rosso-tenue); stroke: var(--rosso); stroke-width: 1.5; }
+.schema .pieno { fill: var(--inchiostro); stroke: none; }
+.schema .pieno-tenue { fill: var(--linea-forte); stroke: none; }
+.schema .pieno-blu { fill: var(--blu); stroke: none; }
+.schema .pieno-viola { fill: var(--viola); stroke: none; }
+.schema .pieno-verde { fill: var(--verde); stroke: none; }
+.schema .pieno-ambra { fill: var(--ambra); stroke: none; }
+.schema .pieno-rosso { fill: var(--rosso); stroke: none; }
+.schema .velo-blu { fill: var(--blu); stroke: none; opacity: 0.16; }
+.schema .velo-viola { fill: var(--viola); stroke: none; opacity: 0.16; }
+.schema .velo-verde { fill: var(--verde); stroke: none; opacity: 0.16; }
+.schema .velo-ambra { fill: var(--ambra); stroke: none; opacity: 0.18; }
+.schema .velo-rosso { fill: var(--rosso); stroke: none; opacity: 0.16; }
+.schema .velo { fill: var(--inchiostro); stroke: none; opacity: 0.07; }
+.schema .vuoto { fill: none; }
+
+/* ---- linee ---- */
+.schema .linea { fill: none; stroke: var(--inchiostro-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.schema .linea-tenue { fill: none; stroke: var(--linea-forte); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.schema .linea-blu { fill: none; stroke: var(--blu); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.schema .linea-viola { fill: none; stroke: var(--viola); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.schema .linea-verde { fill: none; stroke: var(--verde); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.schema .linea-ambra { fill: none; stroke: var(--ambra); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.schema .linea-rosso { fill: none; stroke: var(--rosso); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.schema .asse { fill: none; stroke: var(--inchiostro); stroke-width: 1.5; stroke-linecap: square; }
+.schema .griglia { fill: none; stroke: var(--linea); stroke-width: 1; }
+.schema .sottile { stroke-width: 1; }
+.schema .spessa { stroke-width: 2.5; }
+.schema .tratteggio { stroke-dasharray: 5 5; }
+.schema .puntini { stroke-dasharray: 1 5; }
+
+/* punte di freccia condivise (definite una volta in Punte.astro) */
+#punte .p { fill: var(--inchiostro-2); }
+#punte .p-tenue { fill: var(--linea-forte); }
+#punte .p-blu { fill: var(--blu); }
+#punte .p-viola { fill: var(--viola); }
+#punte .p-verde { fill: var(--verde); }
+#punte .p-ambra { fill: var(--ambra); }
+#punte .p-rosso { fill: var(--rosso); }
+
+/* ================================================================
+   Figura (cornice dei disegni SVG)
+   ================================================================ */
+.figura { margin: 2.25rem auto; max-width: var(--colonna-larga); }
+.figura-tela { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 1.25rem; overflow-x: auto; }
+.figura-tela > svg { min-width: 34rem; }
+.figura-scorri { display: none; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--inchiostro-3); text-align: right; margin: 0 0 0.35rem; }
+@media (max-width: 38rem) { .figura:not(.stretta) .figura-scorri { display: block; } }
+.figura.stretta .figura-tela > svg { min-width: 0; max-width: 30rem; margin-inline: auto; }
+.figura figcaption, .schema-html figcaption { margin-top: 0.7rem; font-size: 0.875rem; line-height: 1.5; color: var(--inchiostro-2); display: flex; gap: 0.75rem; align-items: baseline; }
+.figura figcaption .n, .schema-html figcaption .n { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-testo, var(--blu-testo)); white-space: nowrap; flex: none; }
+.schema-html { margin: 2.25rem auto; max-width: var(--colonna-larga); }
+
+/* ================================================================
+   Flusso: passi in sequenza, in riga su schermi larghi e in colonna su quelli stretti
+   ================================================================ */
+.flusso { display: flex; align-items: stretch; gap: 0; list-style: none; padding: 0; margin: 0; counter-reset: passo; }
+.flusso > li { flex: 1 1 0; display: flex; align-items: stretch; min-width: 0; margin: 0; }
+.flusso .passo { flex: 1; background: var(--superficie); border: 1.5px solid var(--linea-forte); border-radius: var(--raggio); padding: 0.85rem 0.9rem 0.95rem; min-width: 0; }
+.flusso .passo[data-colore] { background: var(--p-tenue); border-color: var(--p); }
+.flusso .passo-n { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--p-testo, var(--inchiostro-2)); display: block; margin-bottom: 0.3rem; }
+.flusso .passo-titolo { font-weight: 650; font-size: 0.95rem; line-height: 1.3; display: block; color: var(--inchiostro); }
+.flusso .passo-testo { font-size: 0.85rem; line-height: 1.45; color: var(--inchiostro-2); margin: 0.3rem 0 0; }
+.flusso .freccia { flex: none; width: 1.75rem; display: grid; place-items: center; color: var(--inchiostro-2); }
+.flusso .freccia svg { width: 1.1rem; height: 1.1rem; }
+.flusso > li:last-child .freccia { display: none; }
+@media (max-width: 46rem) {
+  .flusso { flex-direction: column; }
+  .flusso > li { flex-direction: column; }
+  .flusso .freccia { width: auto; height: 1.6rem; }
+  .flusso .freccia svg { transform: rotate(90deg); }
+}
+.flusso.verticale { flex-direction: column; }
+.flusso.verticale > li { flex-direction: column; }
+.flusso.verticale .freccia { width: auto; height: 1.6rem; }
+.flusso.verticale .freccia svg { transform: rotate(90deg); }
+
+/* ================================================================
+   Confronto: colonne affiancate
+   ================================================================ */
+.confronto { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 0.75rem; }
+.confronto .colonna { background: var(--superficie); border: 1.5px solid var(--linea-forte); border-radius: var(--raggio); overflow: hidden; }
+.confronto .colonna[data-colore] { border-color: var(--p); }
+.confronto .colonna-testa { padding: 0.7rem 0.95rem; background: var(--superficie-2); border-bottom: 1px solid var(--linea); }
+.confronto .colonna[data-colore] .colonna-testa { background: var(--p-tenue); border-bottom-color: var(--p); }
+.confronto .colonna-etichetta { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-testo, var(--inchiostro-2)); display: block; }
+.confronto .colonna-titolo { font-weight: 650; font-size: 1rem; line-height: 1.3; color: var(--inchiostro); }
+.confronto ul { list-style: none; margin: 0; padding: 0.35rem 0.95rem 0.6rem; }
+.confronto li { font-size: 0.9rem; line-height: 1.45; padding: 0.5rem 0; margin: 0; border-top: 1px solid var(--linea); color: var(--inchiostro); }
+.confronto li:first-child { border-top: 0; }
+@media (max-width: 46rem) { .confronto { grid-template-columns: 1fr; } }
+
+/* ================================================================
+   Tabella-schema
+   ================================================================ */
+.tabella-schema { overflow-x: auto; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--raggio); }
+.tabella-schema table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.45; margin: 0; }
+.tabella-schema th { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; color: var(--inchiostro-2); padding: 0.7rem 0.95rem; border-bottom: 1.5px solid var(--linea-forte); background: var(--superficie-2); white-space: nowrap; }
+.tabella-schema td { padding: 0.65rem 0.95rem; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.tabella-schema tr:last-child td { border-bottom: 0; }
+.tabella-schema td:first-child { font-weight: 600; }
+
+/* ================================================================
+   Nota: riquadri nel testo
+   ================================================================ */
+.nota { margin-block: 1.75rem; padding: 1rem 1.15rem 1.05rem; background: var(--superficie); border: 1px solid var(--linea); border-left: 3px solid var(--p, var(--inchiostro-2)); border-radius: 0 var(--raggio) var(--raggio) 0; }
+.nota-etichetta { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-testo, var(--inchiostro-2)); display: block; margin-bottom: 0.35rem; }
+.nota-titolo { font-weight: 650; display: block; margin-bottom: 0.25rem; }
+.nota > :last-child { margin-bottom: 0; }
+.nota p { font-size: 0.97rem; line-height: 1.6; margin: 0 0 0.6rem; }
+
+/* ================================================================
+   Formula
+   ================================================================ */
+.formula { margin-block: 1.75rem; padding: 1rem 1.15rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--raggio); overflow-x: auto; text-align: center; }
+.formula .katex-display { margin: 0; }
+.formula-legenda { margin: 0.7rem 0 0; font-size: 0.85rem; color: var(--inchiostro-2); text-align: center; }
+.katex { font-size: 1.08em; }
+
+/* Sul telefono le tabelle si stringono invece di uscire dallo schermo, e le formule lunghe scorrono. */
+@media (max-width: 40rem) {
+  .tabella-schema table { font-size: 0.84rem; }
+  .tabella-schema th { white-space: normal; padding: 0.55rem 0.6rem; }
+  .tabella-schema td { padding: 0.55rem 0.6rem; }
+  .formula { padding-inline: 0.7rem; font-size: 0.88em; text-align: left; }
+  .formula .katex-display { text-align: left; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.2rem; }
+  .formula .katex-display > .katex { text-align: left; }
+}

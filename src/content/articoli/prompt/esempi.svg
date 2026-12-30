@@ -1,0 +1,38 @@
+<svg class="schema" viewBox="0 0 760 454" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="es-t es-d">
+  <title id="es-t">Lo stesso compito senza esempi e con pochi esempi</title>
+  <desc id="es-d">In alto, una richiesta di classificare una segnalazione senza esempi: il modello decide da solo. In basso, la stessa richiesta preceduta da tre coppie di segnalazione e categoria corretta: il modello può seguire la regola dell’ente mostrata dagli esempi.</desc>
+  <text class="t-mono" x="24" y="22">Senza esempi (zero-shot)</text>
+  <rect class="box" x="24" y="34" width="712" height="92" rx="6"/>
+  <text class="t-mono" x="46" y="64">Istruzione</text>
+  <text x="152" y="64">Classifica la segnalazione: alimentare, ambientale o altro.</text>
+  <text class="t-mono" x="46" y="102">Caso nuovo</text>
+  <text x="152" y="102">«Sapore strano dell’acqua in una scuola»</text>
+  <line class="linea-tenue" x1="528" y1="97" x2="592" y2="97" marker-end="url(#freccia-tenue)"/>
+  <rect class="linea tratteggio vuoto" x="600" y="83" width="120" height="28" rx="4"/>
+  <text class="t-forte centro" x="660" y="101">?</text>
+  <text class="t-piccolo t-tenue" x="24" y="148">Il modello applica l’idea di «alimentare» e «ambientale» che ha ricavato dall’addestramento.</text>
+  <text class="t-mono" x="24" y="190">Con pochi esempi (few-shot)</text>
+  <rect class="box" x="24" y="202" width="712" height="214" rx="6"/>
+  <text class="t-mono" x="46" y="232">Istruzione</text>
+  <text x="152" y="232">Classifica la segnalazione: alimentare, ambientale o altro.</text>
+  <rect class="box-blu" x="34" y="248" width="692" height="108" rx="6"/>
+  <text class="t-mono" x="46" y="278">Esempi</text>
+  <text x="152" y="278">«Acqua torbida dal rubinetto in due condomini»</text>
+  <line class="linea-blu" x1="528" y1="273" x2="592" y2="273" marker-end="url(#freccia-blu)"/>
+  <rect class="box" x="600" y="259" width="120" height="28" rx="4"/>
+  <text class="t-piccolo t-forte centro" x="660" y="277">alimentare</text>
+  <text x="152" y="310">«Fumo denso da un rogo di rifiuti in periferia»</text>
+  <line class="linea-blu" x1="528" y1="305" x2="592" y2="305" marker-end="url(#freccia-blu)"/>
+  <rect class="box" x="600" y="291" width="120" height="28" rx="4"/>
+  <text class="t-piccolo t-forte centro" x="660" y="309">ambientale</text>
+  <text x="152" y="342">«Cane senza padrone che ha morso un passante»</text>
+  <line class="linea-blu" x1="528" y1="337" x2="592" y2="337" marker-end="url(#freccia-blu)"/>
+  <rect class="box" x="600" y="323" width="120" height="28" rx="4"/>
+  <text class="t-piccolo t-forte centro" x="660" y="341">altro</text>
+  <text class="t-mono" x="46" y="388">Caso nuovo</text>
+  <text x="152" y="388">«Sapore strano dell’acqua in una scuola»</text>
+  <line class="linea-blu" x1="528" y1="383" x2="592" y2="383" marker-end="url(#freccia-blu)"/>
+  <rect class="linea-blu tratteggio vuoto" x="600" y="369" width="120" height="28" rx="4"/>
+  <text class="t-forte t-blu centro" x="660" y="387">?</text>
+  <text class="t-piccolo t-tenue" x="24" y="438">Il modello può seguire la regola dell’ente mostrata dal primo esempio: l’acqua potabile va con gli alimenti.</text>
+</svg>
