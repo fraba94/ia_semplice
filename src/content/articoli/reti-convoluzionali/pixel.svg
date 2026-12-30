@@ -1,0 +1,184 @@
+<svg class="schema" viewBox="0 0 760 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="px-t px-d">
+  <title id="px-t">La stessa immagine come la vediamo e come la riceve una rete</title>
+  <desc id="px-d">A sinistra un ritaglio di otto per otto pixel, con una macchia tondeggiante più marcata al centro. A destra la stessa griglia scritta in numeri da 0 a 9: i valori più alti, fino a 9, stanno dove la macchia è più marcata, i più bassi, da 1 a 3, ai margini. Un pixel è evidenziato in entrambe le griglie: vale 6.</desc>
+  <text class="t-mono centro" x="160" y="40">Ciò che vediamo</text>
+  <text class="t-mono centro" x="600" y="40">Ciò che riceve la rete</text>
+  <rect class="pieno" x="40" y="60" width="30" height="30" opacity="0.10"/>
+  <rect class="pieno" x="70" y="60" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="100" y="60" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="130" y="60" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="160" y="60" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="190" y="60" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="220" y="60" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="250" y="60" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="40" y="90" width="30" height="30" opacity="0.10"/>
+  <rect class="pieno" x="70" y="90" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="100" y="90" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="130" y="90" width="30" height="30" opacity="0.40"/>
+  <rect class="pieno" x="160" y="90" width="30" height="30" opacity="0.40"/>
+  <rect class="pieno" x="190" y="90" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="220" y="90" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="250" y="90" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="40" y="120" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="70" y="120" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="100" y="120" width="30" height="30" opacity="0.50"/>
+  <rect class="pieno" x="130" y="120" width="30" height="30" opacity="0.60"/>
+  <rect class="pieno" x="160" y="120" width="30" height="30" opacity="0.60"/>
+  <rect class="pieno" x="190" y="120" width="30" height="30" opacity="0.50"/>
+  <rect class="pieno" x="220" y="120" width="30" height="30" opacity="0.40"/>
+  <rect class="pieno" x="250" y="120" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="40" y="150" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="70" y="150" width="30" height="30" opacity="0.40"/>
+  <rect class="pieno" x="100" y="150" width="30" height="30" opacity="0.70"/>
+  <rect class="pieno" x="130" y="150" width="30" height="30" opacity="0.90"/>
+  <rect class="pieno" x="160" y="150" width="30" height="30" opacity="0.80"/>
+  <rect class="pieno" x="190" y="150" width="30" height="30" opacity="0.60"/>
+  <rect class="pieno" x="220" y="150" width="30" height="30" opacity="0.40"/>
+  <rect class="pieno" x="250" y="150" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="40" y="180" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="70" y="180" width="30" height="30" opacity="0.40"/>
+  <rect class="pieno" x="100" y="180" width="30" height="30" opacity="0.70"/>
+  <rect class="pieno" x="130" y="180" width="30" height="30" opacity="0.90"/>
+  <rect class="pieno" x="160" y="180" width="30" height="30" opacity="0.80"/>
+  <rect class="pieno" x="190" y="180" width="30" height="30" opacity="0.60"/>
+  <rect class="pieno" x="220" y="180" width="30" height="30" opacity="0.40"/>
+  <rect class="pieno" x="250" y="180" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="40" y="210" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="70" y="210" width="30" height="30" opacity="0.40"/>
+  <rect class="pieno" x="100" y="210" width="30" height="30" opacity="0.60"/>
+  <rect class="pieno" x="130" y="210" width="30" height="30" opacity="0.70"/>
+  <rect class="pieno" x="160" y="210" width="30" height="30" opacity="0.70"/>
+  <rect class="pieno" x="190" y="210" width="30" height="30" opacity="0.50"/>
+  <rect class="pieno" x="220" y="210" width="30" height="30" opacity="0.40"/>
+  <rect class="pieno" x="250" y="210" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="40" y="240" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="70" y="240" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="100" y="240" width="30" height="30" opacity="0.40"/>
+  <rect class="pieno" x="130" y="240" width="30" height="30" opacity="0.50"/>
+  <rect class="pieno" x="160" y="240" width="30" height="30" opacity="0.50"/>
+  <rect class="pieno" x="190" y="240" width="30" height="30" opacity="0.40"/>
+  <rect class="pieno" x="220" y="240" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="250" y="240" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="40" y="270" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="70" y="270" width="30" height="30" opacity="0.20"/>
+  <rect class="pieno" x="100" y="270" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="130" y="270" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="160" y="270" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="190" y="270" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="220" y="270" width="30" height="30" opacity="0.30"/>
+  <rect class="pieno" x="250" y="270" width="30" height="30" opacity="0.30"/>
+  <line class="griglia" x1="70" y1="60" x2="70" y2="300"/>
+  <line class="griglia" x1="100" y1="60" x2="100" y2="300"/>
+  <line class="griglia" x1="130" y1="60" x2="130" y2="300"/>
+  <line class="griglia" x1="160" y1="60" x2="160" y2="300"/>
+  <line class="griglia" x1="190" y1="60" x2="190" y2="300"/>
+  <line class="griglia" x1="220" y1="60" x2="220" y2="300"/>
+  <line class="griglia" x1="250" y1="60" x2="250" y2="300"/>
+  <line class="griglia" x1="40" y1="90" x2="280" y2="90"/>
+  <line class="griglia" x1="40" y1="120" x2="280" y2="120"/>
+  <line class="griglia" x1="40" y1="150" x2="280" y2="150"/>
+  <line class="griglia" x1="40" y1="180" x2="280" y2="180"/>
+  <line class="griglia" x1="40" y1="210" x2="280" y2="210"/>
+  <line class="griglia" x1="40" y1="240" x2="280" y2="240"/>
+  <line class="griglia" x1="40" y1="270" x2="280" y2="270"/>
+  <rect class="linea-tenue" x="40" y="60" width="240" height="240"/>
+  <rect class="box" x="480" y="60" width="240" height="240"/>
+  <line class="griglia" x1="510" y1="60" x2="510" y2="300"/>
+  <line class="griglia" x1="540" y1="60" x2="540" y2="300"/>
+  <line class="griglia" x1="570" y1="60" x2="570" y2="300"/>
+  <line class="griglia" x1="600" y1="60" x2="600" y2="300"/>
+  <line class="griglia" x1="630" y1="60" x2="630" y2="300"/>
+  <line class="griglia" x1="660" y1="60" x2="660" y2="300"/>
+  <line class="griglia" x1="690" y1="60" x2="690" y2="300"/>
+  <line class="griglia" x1="480" y1="90" x2="720" y2="90"/>
+  <line class="griglia" x1="480" y1="120" x2="720" y2="120"/>
+  <line class="griglia" x1="480" y1="150" x2="720" y2="150"/>
+  <line class="griglia" x1="480" y1="180" x2="720" y2="180"/>
+  <line class="griglia" x1="480" y1="210" x2="720" y2="210"/>
+  <line class="griglia" x1="480" y1="240" x2="720" y2="240"/>
+  <line class="griglia" x1="480" y1="270" x2="720" y2="270"/>
+  <text class="t-piccolo t-numero centro" x="495" y="79.5">1</text>
+  <text class="t-piccolo t-numero centro" x="525" y="79.5">2</text>
+  <text class="t-piccolo t-numero centro" x="555" y="79.5">2</text>
+  <text class="t-piccolo t-numero centro" x="585" y="79.5">2</text>
+  <text class="t-piccolo t-numero centro" x="615" y="79.5">2</text>
+  <text class="t-piccolo t-numero centro" x="645" y="79.5">2</text>
+  <text class="t-piccolo t-numero centro" x="675" y="79.5">2</text>
+  <text class="t-piccolo t-numero centro" x="705" y="79.5">2</text>
+  <text class="t-piccolo t-numero centro" x="495" y="109.5">1</text>
+  <text class="t-piccolo t-numero centro" x="525" y="109.5">2</text>
+  <text class="t-piccolo t-numero centro" x="555" y="109.5">3</text>
+  <text class="t-piccolo t-numero centro" x="585" y="109.5">4</text>
+  <text class="t-piccolo t-numero centro" x="615" y="109.5">4</text>
+  <text class="t-piccolo t-numero centro" x="645" y="109.5">3</text>
+  <text class="t-piccolo t-numero centro" x="675" y="109.5">3</text>
+  <text class="t-piccolo t-numero centro" x="705" y="109.5">2</text>
+  <text class="t-piccolo t-numero centro" x="495" y="139.5">2</text>
+  <text class="t-piccolo t-numero centro" x="525" y="139.5">3</text>
+  <text class="t-piccolo t-numero centro" x="555" y="139.5">5</text>
+  <text class="t-piccolo t-numero centro" x="585" y="139.5">6</text>
+  <text class="t-piccolo t-numero centro" x="615" y="139.5">6</text>
+  <text class="t-piccolo t-numero centro" x="645" y="139.5">5</text>
+  <text class="t-piccolo t-numero centro" x="675" y="139.5">4</text>
+  <text class="t-piccolo t-numero centro" x="705" y="139.5">3</text>
+  <text class="t-piccolo t-numero centro" x="495" y="169.5">2</text>
+  <text class="t-piccolo t-numero centro" x="525" y="169.5">4</text>
+  <text class="t-piccolo t-numero centro" x="555" y="169.5">7</text>
+  <text class="t-piccolo t-numero centro" x="585" y="169.5">9</text>
+  <text class="t-piccolo t-numero centro" x="615" y="169.5">8</text>
+  <text class="t-piccolo t-numero t-forte t-blu centro" x="645" y="169.5">6</text>
+  <text class="t-piccolo t-numero centro" x="675" y="169.5">4</text>
+  <text class="t-piccolo t-numero centro" x="705" y="169.5">3</text>
+  <text class="t-piccolo t-numero centro" x="495" y="199.5">2</text>
+  <text class="t-piccolo t-numero centro" x="525" y="199.5">4</text>
+  <text class="t-piccolo t-numero centro" x="555" y="199.5">7</text>
+  <text class="t-piccolo t-numero centro" x="585" y="199.5">9</text>
+  <text class="t-piccolo t-numero centro" x="615" y="199.5">8</text>
+  <text class="t-piccolo t-numero centro" x="645" y="199.5">6</text>
+  <text class="t-piccolo t-numero centro" x="675" y="199.5">4</text>
+  <text class="t-piccolo t-numero centro" x="705" y="199.5">3</text>
+  <text class="t-piccolo t-numero centro" x="495" y="229.5">2</text>
+  <text class="t-piccolo t-numero centro" x="525" y="229.5">4</text>
+  <text class="t-piccolo t-numero centro" x="555" y="229.5">6</text>
+  <text class="t-piccolo t-numero centro" x="585" y="229.5">7</text>
+  <text class="t-piccolo t-numero centro" x="615" y="229.5">7</text>
+  <text class="t-piccolo t-numero centro" x="645" y="229.5">5</text>
+  <text class="t-piccolo t-numero centro" x="675" y="229.5">4</text>
+  <text class="t-piccolo t-numero centro" x="705" y="229.5">3</text>
+  <text class="t-piccolo t-numero centro" x="495" y="259.5">2</text>
+  <text class="t-piccolo t-numero centro" x="525" y="259.5">3</text>
+  <text class="t-piccolo t-numero centro" x="555" y="259.5">4</text>
+  <text class="t-piccolo t-numero centro" x="585" y="259.5">5</text>
+  <text class="t-piccolo t-numero centro" x="615" y="259.5">5</text>
+  <text class="t-piccolo t-numero centro" x="645" y="259.5">4</text>
+  <text class="t-piccolo t-numero centro" x="675" y="259.5">3</text>
+  <text class="t-piccolo t-numero centro" x="705" y="259.5">3</text>
+  <text class="t-piccolo t-numero centro" x="495" y="289.5">2</text>
+  <text class="t-piccolo t-numero centro" x="525" y="289.5">2</text>
+  <text class="t-piccolo t-numero centro" x="555" y="289.5">3</text>
+  <text class="t-piccolo t-numero centro" x="585" y="289.5">3</text>
+  <text class="t-piccolo t-numero centro" x="615" y="289.5">3</text>
+  <text class="t-piccolo t-numero centro" x="645" y="289.5">3</text>
+  <text class="t-piccolo t-numero centro" x="675" y="289.5">3</text>
+  <text class="t-piccolo t-numero centro" x="705" y="289.5">3</text>
+  <rect class="linea-blu spessa" x="190" y="150" width="30" height="30" rx="2"/>
+  <rect class="linea-blu spessa" x="630" y="150" width="30" height="30" rx="2"/>
+  <text class="t-piccolo centro" x="380" y="128">ogni casella</text>
+  <text class="t-piccolo centro" x="380" y="147">è un numero</text>
+  <line class="linea" x1="308" y1="166" x2="450" y2="166" marker-end="url(#freccia)"/>
+  <text class="t-mono centro" x="380" y="210">Scala dei valori</text>
+  <rect class="pieno" x="324" y="222" width="14" height="14" opacity="0.10"/>
+  <rect class="pieno" x="338" y="222" width="14" height="14" opacity="0.20"/>
+  <rect class="pieno" x="352" y="222" width="14" height="14" opacity="0.30"/>
+  <rect class="pieno" x="366" y="222" width="14" height="14" opacity="0.40"/>
+  <rect class="pieno" x="380" y="222" width="14" height="14" opacity="0.50"/>
+  <rect class="pieno" x="394" y="222" width="14" height="14" opacity="0.60"/>
+  <rect class="pieno" x="408" y="222" width="14" height="14" opacity="0.70"/>
+  <rect class="pieno" x="422" y="222" width="14" height="14" opacity="0.80"/>
+  <rect class="pieno" x="436" y="222" width="14" height="14" opacity="0.90"/>
+  <rect class="linea-tenue sottile" x="310" y="222" width="140" height="14"/>
+  <text class="t-piccolo t-numero centro" x="317" y="254">0</text>
+  <text class="t-piccolo t-numero centro" x="443" y="254">9</text>
+  <text class="t-piccolo t-tenue centro" x="160" y="324">un ritaglio di 8 × 8 pixel</text>
+  <text class="t-piccolo t-tenue centro" x="600" y="324">64 numeri, da 0 a 9</text>
+</svg>

@@ -1,0 +1,62 @@
+categoria: F
+titolo: "Rischi socio-cognitivi e psicologici"
+descrizione: "Che cosa può accadere alle persone che lavorano o parlano con un sistema di IA: fiducia mal riposta, in eccesso o in difetto, competenze che si perdono, legami con una macchina che scrive come una persona."
+voci:
+  - id: automation-bias
+    termine: "Automation bias (bias di automazione)"
+    definizione: "La tendenza a fidarsi troppo di un sistema automatico: se ne seguono i suggerimenti anche quando sono sbagliati e si smette di cercare ciò che il sistema non segnala."
+    esempio: "Il programma che assiste la lettura delle mammografie propone una categoria di rischio errata e il radiologo, che da solo avrebbe classificato bene, la conferma."
+    articolo: automation-bias
+  - id: rubber-stamping
+    termine: "Rubber-stamping (approvazione meccanica)"
+    definizione: "Una revisione ridotta a formalità: la persona incaricata di controllare le proposte di un sistema di IA le approva una dopo l'altra senza esaminarle davvero."
+    esempio: "Dopo cento lettere di dimissione generate senza errori, il medico firma la centunesima dopo averla scorsa per pochi secondi."
+    articolo: automation-bias
+  - id: dipendenza-eccessiva-dall-ia
+    termine: "Dipendenza eccessiva dall'IA"
+    inglese: "AI overreliance"
+    definizione: "L'abitudine di delegare stabilmente all'IA compiti di analisi, di giudizio e di verifica, fino a non saperli più svolgere né controllare senza di essa."
+    esempio: "Quando il sistema che propone i codici di diagnosi resta fermo per un guasto, in reparto nessuno ricorda più come si compila la scheda di dimissione senza il suo aiuto."
+  - id: deskilling
+    termine: "Deskilling (perdita di competenze)"
+    definizione: "L'indebolimento di una capacità professionale che si esercita sempre meno perché il compito è affidato a un sistema automatico."
+    esempio: "Un endoscopista abituato al sistema che evidenzia i polipi sullo schermo può trovarne meno quando torna a lavorare senza."
+    articolo: automation-bias
+  - id: allucinazione
+    termine: "Allucinazione"
+    inglese: "hallucination"
+    definizione: "Un contenuto prodotto da un modello linguistico che ha la forma di una risposta corretta ma è falso o inventato. Il modello non sta mentendo né percependo qualcosa: completa il testo nel modo più plausibile, e a volte il plausibile non è vero."
+    articolo: allucinazioni
+  - id: confabulazione
+    termine: "Confabulazione"
+    inglese: "confabulation"
+    definizione: "La risposta falsa o inventata di un modello linguistico, scritta con lo stesso tono sicuro di una corretta. È un altro nome dell'allucinazione, preferito da chi osserva che il modello non percepisce nulla: produce testo plausibile."
+    esempio: "Alla richiesta di tre studi su un farmaco, il modello fornisce autori, rivista e anno di un articolo che non è mai stato pubblicato."
+    articolo: allucinazioni
+  - id: antropomorfismo
+    termine: "Antropomorfismo"
+    inglese: "anthropomorphism"
+    definizione: "La tendenza ad attribuire a un sistema di IA intenzioni, emozioni o comprensione, e a trattarlo come una persona anziché come un programma che esegue calcoli."
+    esempio: "Un paziente racconta che il chatbot «si è preoccupato» per lui, e per questo ne segue i consigli più volentieri di quelli del medico."
+  - id: sycophancy
+    termine: "Sycophancy (compiacenza)"
+    definizione: "La tendenza dei modelli linguistici ad assecondare chi scrive: ne confermano opinioni e premesse, anche sbagliate, invece di correggerle."
+    esempio: "Alla domanda «visto che questo antibiotico cura l'influenza, per quanti giorni va preso?» il modello può indicare una durata, senza osservare che la premessa è falsa."
+    articolo: allucinazioni
+  - id: avversione-all-algoritmo
+    termine: "Avversione all'algoritmo"
+    inglese: "algorithm aversion"
+    definizione: "La diffidenza verso i suggerimenti di un algoritmo, che porta a ignorarli anche quando sono affidabili e che cresce dopo averlo visto sbagliare. È l'errore opposto al bias di automazione."
+    esempio: "Dopo due falsi allarmi nella stessa settimana, in reparto nessuno guarda più le segnalazioni di un sistema di allerta ben validato."
+    articolo: automation-bias
+  - id: stanchezza-da-allarmi
+    termine: "Stanchezza da allarmi"
+    inglese: "alert fatigue"
+    definizione: "L'assuefazione di chi riceve troppi avvisi, in gran parte irrilevanti: con il tempo li si ignora o li si chiude senza leggerli, compresi quelli importanti."
+    esempio: "Un reparto che riceve ogni giorno decine di allarmi, quasi tutti falsi, finisce per non reagire nemmeno a quelli veri."
+    articolo: modelli-predittivi-in-corsia
+  - id: dipendenza-emotiva-dai-chatbot
+    termine: "Dipendenza emotiva dai chatbot"
+    inglese: "emotional dependence"
+    definizione: "Il legame affettivo, a volte accompagnato da un uso compulsivo, che una persona sviluppa verso un chatbot, in particolare verso quelli progettati per fare compagnia o dare sostegno emotivo."
+    esempio: "Un adolescente passa ogni sera ore a confidarsi con un chatbot di compagnia e riduce a poco a poco i contatti con amici e familiari."

@@ -1,0 +1,85 @@
+<svg class="schema" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fi-t fi-d">
+  <title id="fi-t">Collegare due parole lontane: rete ricorrente e transformer a confronto</title>
+  <desc id="fi-d">Sopra, una rete ricorrente legge la frase un token alla volta e passa una memoria da un token al successivo: per portare «paziente» fino a «riferisce» servono cinque passaggi in fila, e a ogni passaggio la traccia rischia di sbiadire. Sotto, nel transformer «riferisce» guarda direttamente «paziente» con un solo passaggio, e nello stesso momento guarda tutti gli altri token.</desc>
+  <text class="t-mono" x="24" y="24">Rete ricorrente: un token alla volta</text>
+  <rect class="box" x="18" y="40" width="40" height="32" rx="6"/>
+  <text class="centro" x="38" y="61">La</text>
+  <rect class="box-blu" x="86" y="40" width="80" height="32" rx="6"/>
+  <text class="t-forte centro" x="126" y="61">paziente</text>
+  <rect class="box" x="194" y="40" width="56" height="32" rx="6"/>
+  <text class="centro" x="222" y="61">nega</text>
+  <rect class="box" x="278" y="40" width="68" height="32" rx="6"/>
+  <text class="centro" x="312" y="61">dolore</text>
+  <rect class="box" x="374" y="40" width="80" height="32" rx="6"/>
+  <text class="centro" x="414" y="61">toracico</text>
+  <rect class="box" x="482" y="40" width="44" height="32" rx="6"/>
+  <text class="centro" x="504" y="61">ma</text>
+  <rect class="box-blu" x="554" y="40" width="84" height="32" rx="6"/>
+  <text class="t-forte centro" x="596" y="61">riferisce</text>
+  <rect class="box" x="666" y="40" width="76" height="32" rx="6"/>
+  <text class="centro" x="704" y="61">dispnea</text>
+  <line class="linea-tenue" x1="38" y1="76" x2="38" y2="94" marker-end="url(#freccia-tenue)"/>
+  <rect class="box" x="20" y="100" width="36" height="36" rx="4"/>
+  <line class="linea-tenue" x1="126" y1="76" x2="126" y2="94" marker-end="url(#freccia-tenue)"/>
+  <rect class="box" x="108" y="100" width="36" height="36" rx="4"/>
+  <rect class="pieno-blu" x="113" y="105" width="26" height="26" rx="2"/>
+  <line class="linea-tenue" x1="222" y1="76" x2="222" y2="94" marker-end="url(#freccia-tenue)"/>
+  <rect class="box" x="204" y="100" width="36" height="36" rx="4"/>
+  <rect class="pieno-blu" x="211.5" y="107.5" width="21" height="21" rx="2"/>
+  <line class="linea-tenue" x1="312" y1="76" x2="312" y2="94" marker-end="url(#freccia-tenue)"/>
+  <rect class="box" x="294" y="100" width="36" height="36" rx="4"/>
+  <rect class="pieno-blu" x="303.5" y="109.5" width="17" height="17" rx="2"/>
+  <line class="linea-tenue" x1="414" y1="76" x2="414" y2="94" marker-end="url(#freccia-tenue)"/>
+  <rect class="box" x="396" y="100" width="36" height="36" rx="4"/>
+  <rect class="pieno-blu" x="407.5" y="111.5" width="13" height="13" rx="2"/>
+  <line class="linea-tenue" x1="504" y1="76" x2="504" y2="94" marker-end="url(#freccia-tenue)"/>
+  <rect class="box" x="486" y="100" width="36" height="36" rx="4"/>
+  <rect class="pieno-blu" x="499" y="113" width="10" height="10" rx="2"/>
+  <line class="linea-tenue" x1="596" y1="76" x2="596" y2="94" marker-end="url(#freccia-tenue)"/>
+  <rect class="box" x="578" y="100" width="36" height="36" rx="4"/>
+  <rect class="pieno-blu" x="592" y="114" width="8" height="8" rx="2"/>
+  <line class="linea-tenue" x1="704" y1="76" x2="704" y2="94" marker-end="url(#freccia-tenue)"/>
+  <rect class="box" x="686" y="100" width="36" height="36" rx="4"/>
+  <rect class="pieno-blu" x="701" y="115" width="6" height="6" rx="2"/>
+  <line class="linea-tenue" x1="60" y1="118.0" x2="102" y2="118.0" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-blu spessa" x1="148" y1="118.0" x2="198" y2="118.0" marker-end="url(#freccia-blu)"/>
+  <text class="t-piccolo t-numero t-blu centro" x="171" y="110.0">1</text>
+  <line class="linea-blu spessa" x1="244" y1="118.0" x2="288" y2="118.0" marker-end="url(#freccia-blu)"/>
+  <text class="t-piccolo t-numero t-blu centro" x="264" y="110.0">2</text>
+  <line class="linea-blu spessa" x1="334" y1="118.0" x2="390" y2="118.0" marker-end="url(#freccia-blu)"/>
+  <text class="t-piccolo t-numero t-blu centro" x="360" y="110.0">3</text>
+  <line class="linea-blu spessa" x1="436" y1="118.0" x2="480" y2="118.0" marker-end="url(#freccia-blu)"/>
+  <text class="t-piccolo t-numero t-blu centro" x="456" y="110.0">4</text>
+  <line class="linea-blu spessa" x1="526" y1="118.0" x2="572" y2="118.0" marker-end="url(#freccia-blu)"/>
+  <text class="t-piccolo t-numero t-blu centro" x="547" y="110.0">5</text>
+  <line class="linea-tenue" x1="618" y1="118.0" x2="680" y2="118.0" marker-end="url(#freccia-tenue)"/>
+  <text class="t-mono fine" x="56" y="156">Memoria</text>
+  <text class="t-piccolo t-tenue" x="108" y="156">Da «paziente» a «riferisce»: 5 passaggi, uno dopo l'altro. La traccia di «paziente» rischia di sbiadire.</text>
+  <line class="griglia" x1="24" y1="184" x2="736" y2="184"/>
+  <text class="t-mono" x="24" y="212">Transformer: tutti i token insieme</text>
+  <path class="linea-blu spessa" d="M126 304 C126 268.08 231.21 238.96 361 238.96 C490.79 238.96 596 268.08 596 299" marker-end="url(#freccia-blu)"/>
+  <text class="t-piccolo t-numero t-blu centro" x="361" y="229.96">1</text>
+  <rect class="box" x="18" y="308" width="40" height="32" rx="6"/>
+  <text class="centro" x="38" y="329">La</text>
+  <rect class="box-blu" x="86" y="308" width="80" height="32" rx="6"/>
+  <text class="t-forte centro" x="126" y="329">paziente</text>
+  <rect class="box" x="194" y="308" width="56" height="32" rx="6"/>
+  <text class="centro" x="222" y="329">nega</text>
+  <rect class="box" x="278" y="308" width="68" height="32" rx="6"/>
+  <text class="centro" x="312" y="329">dolore</text>
+  <rect class="box" x="374" y="308" width="80" height="32" rx="6"/>
+  <text class="centro" x="414" y="329">toracico</text>
+  <rect class="box" x="482" y="308" width="44" height="32" rx="6"/>
+  <text class="centro" x="504" y="329">ma</text>
+  <rect class="box-blu" x="554" y="308" width="84" height="32" rx="6"/>
+  <text class="t-forte centro" x="596" y="329">riferisce</text>
+  <rect class="box" x="666" y="308" width="76" height="32" rx="6"/>
+  <text class="centro" x="704" y="329">dispnea</text>
+  <path class="linea-tenue" d="M504 344 C504 354.4 519 362.83 537.5 362.83 C556 362.83 571 354.4 571 344"/>
+  <path class="linea-tenue" d="M414 344 C414 360.42 451.38 373.72 497.5 373.72 C543.62 373.72 581 360.42 581 344"/>
+  <path class="linea-tenue" d="M312 344 C312 365.22 374.45 382.42 451.5 382.42 C528.55 382.42 591 365.22 591 344"/>
+  <path class="linea-tenue" d="M222 344 C222 368.73 306.84 388.78 411.5 388.78 C516.16 388.78 601 368.73 601 344"/>
+  <path class="linea-tenue" d="M38 344 C38 374.41 166.27 399.06 324.5 399.06 C482.73 399.06 611 374.41 611 344"/>
+  <path class="linea-tenue" d="M621 344 C621 355.57 639.58 364.95 662.5 364.95 C685.42 364.95 704 355.57 704 344"/>
+  <text class="t-piccolo t-tenue" x="108" y="422">Da «paziente» a «riferisce»: 1 passaggio. Intanto «riferisce» guarda anche tutti gli altri, in parallelo.</text>
+</svg>

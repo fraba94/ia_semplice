@@ -1,0 +1,124 @@
+categoria: D
+titolo: "IA agentica"
+descrizione: "I sistemi in cui un modello linguistico non si limita a rispondere ma compie azioni: come sono costruiti, come lavorano in più passaggi e con quali limiti li si tiene sotto controllo."
+voci:
+  - id: agente-di-ia
+    termine: "Agente di IA"
+    inglese: "AI agent"
+    definizione: "Un sistema in cui un modello linguistico riceve un obiettivo e lo persegue in più passaggi, decidendo da sé quali azioni compiere con gli strumenti che gli sono stati dati: cercare dati, fare calcoli, leggere e scrivere file."
+    esempio: "Ricevuto l'incarico «prepara la bozza del bollettino», l'agente va a prendere le notifiche, calcola i tassi, compone le tabelle e salva la bozza per la revisione."
+    articolo: agenti-ia
+  - id: workflow-agentico
+    termine: "Workflow agentico"
+    inglese: "agentic workflow"
+    definizione: "Un sistema in cui modello e strumenti seguono un percorso di passaggi stabilito in anticipo da chi lo ha progettato. Si distingue dall'agente autonomo, dove la scelta del passo successivo spetta ogni volta al modello."
+    esempio: "Ogni lettera di dimissione passa sempre per gli stessi passi: estrazione delle diagnosi, proposta dei codici, controllo di coerenza, invio a un codificatore per la conferma."
+  - id: harness
+    termine: "Harness (infrastruttura dell'agente)"
+    definizione: "Il programma costruito intorno al modello linguistico che ne fa un agente: gli fornisce gli strumenti, fa girare il ciclo di ragionamento e azione, decide che cosa il modello ha davanti e che cosa ricorda, applica permessi e controlli."
+    articolo: agenti-ia
+  - id: ciclo-dell-agente
+    termine: "Ciclo dell'agente"
+    inglese: "agent loop"
+    definizione: "La sequenza che un agente ripete fino alla fine del compito: ragiona su che cosa fare, compie un'azione con uno strumento, osserva il risultato e decide il passo successivo."
+    esempio: "L'agente interroga l'archivio, vede che la ricerca non ha dato risultati, corregge il periodo richiesto, riprova e prosegue con i dati ottenuti."
+    articolo: agenti-ia
+  - id: pianificazione
+    termine: "Pianificazione"
+    inglese: "planning"
+    definizione: "Il lavoro con cui un agente, prima di agire, divide un obiettivo complesso in una serie di passi più semplici, messi in ordine e ciascuno controllabile; poi li esegue uno dopo l'altro o in parallelo."
+    esempio: "Per calcolare le coperture vaccinali di un distretto: estrarre i nati dell'anno, incrociarli con le vaccinazioni registrate, togliere i trasferiti, calcolare la percentuale, indicare la fonte."
+  - id: uso-di-strumenti
+    termine: "Uso di strumenti"
+    inglese: "tool use, function calling"
+    definizione: "La capacità di un modello di far eseguire funzioni esterne: invece di rispondere solo a parole scrive una richiesta in forma precisa, per esempio «cerca nell'archivio con questi criteri», che il programma esegue restituendogli il risultato."
+    esempio: "Per rispondere sulle coperture vaccinali, l'assistente interroga l'anagrafe vaccinale e fa calcolare le percentuali, invece di stimarle a memoria."
+    articolo: agenti-ia
+  - id: model-context-protocol
+    termine: "Model Context Protocol (MCP)"
+    definizione: "Uno standard aperto che stabilisce un modo uniforme di collegare i modelli linguistici a fonti di dati e strumenti esterni, così che non serva costruire un collegamento apposito per ogni coppia di modello e strumento."
+    esempio: "Un ente espone con questo standard il catalogo delle proprie procedure: assistenti diversi possono consultarlo senza un adattamento per ciascuno."
+    articolo: agenti-ia
+  - id: skill
+    termine: "Skill (competenze installabili)"
+    definizione: "Un pacchetto che aggiunge a un agente una competenza specifica: una cartella con istruzioni scritte ed eventuali programmi e documenti di riferimento. L'agente la apre soltanto se il compito ne ha bisogno."
+    esempio: "Una skill che spiega all'agente come si prepara il bollettino dell'ente: struttura, definizioni, grafici standard, controlli da fare prima della consegna."
+  - id: sistema-multi-agente
+    termine: "Sistema multi-agente"
+    inglese: "multi-agent system"
+    definizione: "Un sistema in cui più agenti, spesso con compiti e strumenti diversi, lavorano allo stesso obiettivo dividendosi il lavoro, passandosi i risultati o controllandosi a vicenda."
+    esempio: "Un agente cerca gli studi, un secondo ne estrae i dati, un terzo verifica che ogni citazione corrisponda all'articolo originale."
+  - id: orchestrazione
+    termine: "Orchestrazione"
+    inglese: "orchestration"
+    definizione: "Il coordinamento del lavoro tra più agenti: un agente coordinatore divide il compito, lo affida ad agenti subordinati, ciascuno con istruzioni e strumenti propri, ne raccoglie i risultati e li mette insieme."
+    esempio: "Per il rapporto annuale, il coordinatore affida a un agente i dati di mortalità, a un altro i ricoveri, a un terzo le coperture vaccinali, e poi riunisce i tre capitoli."
+  - id: graph-engineering
+    termine: "Graph engineering (progettazione a grafo dei sistemi di agenti)"
+    definizione: "Un'impostazione recente per progettare sistemi con molti agenti: il lavoro è descritto in modo esplicito come un grafo, cioè come nodi collegati tra loro, che rappresentano i compiti, gli agenti e il punto a cui si è arrivati. Il grafo dice chi fa che cosa, in quale ordine e con quali verifiche."
+    esempio: "Nel sistema che produce il bollettino, il grafo stabilisce che gli indicatori si calcolano solo quando i dati hanno superato il controllo di qualità, e che nessuna bozza viene pubblicata senza la lettura di un epidemiologo."
+  - id: memoria-degli-agenti
+    termine: "Memoria degli agenti"
+    inglese: "agent memory"
+    definizione: "I meccanismi con cui un agente conserva informazioni oltre ciò che ha davanti in un dato momento: appunti, riassunti, preferenze dell'utente, esiti dei compiti precedenti, che il programma salva e ripresenta quando servono."
+    esempio: "Un agente annota che i dati di un certo distretto arrivano sempre in ritardo e, la settimana dopo, ne tiene conto senza che glielo si ripeta."
+    articolo: agenti-ia
+  - id: checkpoint
+    termine: "Checkpoint (punto di ripristino)"
+    definizione: "La fotografia di un lavoro in corso, salvata in un dato momento con i file modificati, i risultati intermedi e le decisioni prese. Se più avanti qualcosa va storto si riparte da lì, e non dall'inizio."
+    esempio: "Prima di modificare il foglio delle coperture vaccinali l'agente ne salva una copia; quando una colonna risulta sovrascritta per errore, si ripristina la versione precedente."
+  - id: llm-wiki
+    termine: "LLM wiki (base di conoscenza curata dal modello)"
+    definizione: "Una raccolta di pagine di testo collegate tra loro, con un indice, che un modello linguistico compila a partire dalle fonti e tiene aggiornata nel tempo. Per rispondere consulta quelle pagine, invece di ripescare ogni volta brani dai documenti originali."
+    esempio: "Da delibere, procedure e verbali di un dipartimento l'agente ricava una scheda per ogni servizio e per ogni procedura, e le aggiorna quando arriva un nuovo atto."
+  - id: computer-use
+    termine: "Computer use (agenti che usano il computer)"
+    definizione: "La capacità di un agente di usare un computer come farebbe una persona: guarda lo schermo, muove il puntatore, clicca, scrive nei campi e naviga tra le pagine."
+    esempio: "Ogni settimana un agente entra in un portale che non offre altro modo di scaricare i dati, li riporta in una tabella e indica quali valori sembrano anomali."
+  - id: agenti-di-ricerca-approfondita
+    termine: "Agenti di ricerca approfondita"
+    inglese: "deep research"
+    definizione: "Agenti che, partendo da una domanda, lavorano per molti minuti in autonomia: cercano più volte, sul web o nelle banche dati, affinando via via la ricerca, leggono numerose fonti e consegnano un rapporto ordinato, con le citazioni."
+    esempio: "Alla richiesta di una sintesi delle prove su un intervento di prevenzione, l'agente restituisce un rapporto di più pagine con i riferimenti, che restano da controllare uno per uno."
+  - id: agente-di-programmazione
+    termine: "Agente di programmazione"
+    inglese: "coding agent"
+    definizione: "Un agente a cui si chiede, con parole comuni, di occuparsi del codice: scrive i programmi, li modifica, li fa girare e li prova, lavorando direttamente sui file di un progetto."
+    esempio: "Un epidemiologo ha sempre fatto le sue analisi a mano, in un foglio di calcolo: chiede all'agente di ricavarne un programma che le ripeta allo stesso modo ogni mese."
+  - id: vibe-coding
+    termine: "Vibe coding"
+    definizione: "Il modo di creare un programma in cui la persona dice a parole che cosa vuole ottenere e il codice lo scrive per intero l'IA. Spesso chi lo fa non legge quel codice, o non saprebbe verificarlo."
+    esempio: "Un operatore che non sa programmare ottiene in un pomeriggio una piccola applicazione che registra gli accessi all'ambulatorio; nessuno ha controllato come conserva i dati."
+  - id: livelli-di-autonomia
+    termine: "Livelli di autonomia"
+    inglese: "levels of autonomy"
+    definizione: "Scale che descrivono quanto un agente agisce da solo e quanto resta alla persona, che può guidarlo passo per passo, approvarne le azioni o limitarsi a osservare. Il livello è una scelta di chi progetta il sistema, distinta dalla capacità del modello."
+    esempio: "Lo stesso agente per le prenotazioni può chiedere conferma all'operatore per ogni appuntamento, oppure fissarli da solo e limitarsi a informarlo."
+    articolo: agenti-ia
+  - id: guardrail
+    termine: "Guardrail (barriere di sicurezza)"
+    definizione: "Controlli automatici posti intorno al modello: su ciò che gli arriva, su ciò che risponde e sulle azioni che un agente può compiere. Bloccano le richieste vietate, riconoscono i dati personali, chiedono conferma prima delle azioni rischiose."
+    esempio: "Un assistente per i cittadini che, davanti a frasi che fanno pensare a un rischio suicidario, sospende la conversazione ordinaria e indica i numeri di emergenza."
+    articolo: agenti-ia
+  - id: privilegio-minimo
+    termine: "Privilegio minimo"
+    inglese: "least privilege"
+    definizione: "Il principio di sicurezza secondo cui un agente deve ricevere soltanto ciò che gli serve per il compito affidato (quegli strumenti, quei dati, quei permessi) e nulla di più."
+    esempio: "L'agente che prepara le comunicazioni alle scuole ha in lettura l'elenco degli indirizzi e può salvare le bozze in una cartella; l'invio dei messaggi non gli è consentito."
+    articolo: agenti-ia
+  - id: sandbox
+    termine: "Sandbox (ambiente isolato)"
+    definizione: "Un ambiente di lavoro separato dai sistemi e dai dati veri, in cui un agente può eseguire programmi e fare prove senza poter danneggiare nulla al di fuori."
+    esempio: "L'agente lavora su una copia dell'archivio e non raggiunge la rete aziendale; ciò che ha modificato arriva nei sistemi veri soltanto quando una persona lo ha rivisto."
+    articolo: agenti-ia
+  - id: tracciamento
+    termine: "Tracciamento"
+    inglese: "tracing, observability"
+    definizione: "Il registro dettagliato di ogni passo compiuto da un sistema di IA: richieste ricevute, documenti consultati, strumenti usati, risposte prodotte, interventi delle persone. Permette di ricostruire a posteriori come si è arrivati a un risultato."
+    esempio: "Un cittadino contesta una risposta dell'assistente: dal registro l'ente risale ai documenti consultati in quell'occasione e alla versione del modello che era in uso."
+    articolo: agenti-ia
+  - id: valutazione-degli-agenti
+    termine: "Valutazione degli agenti"
+    inglese: "agent evaluation, agentic benchmarks"
+    definizione: "La misura di quanto un agente riesce a portare a termine compiti in più passaggi dentro ambienti realistici, contando i compiti completati correttamente e non la qualità delle singole risposte."
+    esempio: "Un banco di prova che simula una cartella clinica elettronica e chiede all'agente, per esempio, di ritrovare un esame e di richiedere un controllo."

@@ -1,0 +1,59 @@
+<svg class="schema" viewBox="0 0 760 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cal-t cal-d">
+  <title id="cal-t">Il calendario di applicazione del regolamento europeo sull'IA</title>
+  <desc id="cal-d">Linea del tempo dal 2024 al 2028. 1 agosto 2024: entrata in vigore. 2 febbraio 2025: pratiche vietate e alfabetizzazione. 2 agosto 2025: modelli per finalità generali. 10 ottobre 2025: entra in vigore la legge italiana n. 132. 2 agosto 2026: applicazione generale, con gli obblighi di trasparenza. 2 dicembre 2027: alto rischio per gli usi dell'allegato III, prima previsto per il 2 agosto 2026. 2 agosto 2028: alto rischio per i prodotti dell'allegato I, tra cui i dispositivi medici, prima previsto per il 2 agosto 2027.</desc>
+  <text class="t-mono" x="24" y="22">Regolamento europeo sull'IA: da quando si applica</text>
+  <text class="t-piccolo t-tenue fine" x="736" y="22">linea piena: già applicabile a fine 2026</text>
+  <line class="linea spessa" x1="40" y1="204" x2="418.1" y2="204"/>
+  <line class="linea tratteggio" x1="418.1" y1="204" x2="720" y2="204"/>
+  <line class="asse" x1="116.1" y1="199" x2="116.1" y2="209"/>
+  <text class="t-mono centro" x="116.1" y="228">2025</text>
+  <line class="asse" x1="267.1" y1="199" x2="267.1" y2="209"/>
+  <text class="t-mono centro" x="267.1" y="228">2026</text>
+  <line class="asse" x1="418.1" y1="199" x2="418.1" y2="209"/>
+  <text class="t-mono centro" x="418.1" y="228">2027</text>
+  <line class="asse" x1="569" y1="199" x2="569" y2="209"/>
+  <text class="t-mono centro" x="569" y="228">2028</text>
+  <line class="linea-tenue sottile" x1="52.8" y1="104" x2="52.8" y2="196"/>
+  <circle class="pieno-blu" cx="52.8" cy="204" r="6"/>
+  <text class="t-numero t-forte" x="24" y="77">1 ago 2024</text>
+  <text class="t-piccolo" x="24" y="96">entrata in vigore</text>
+  <line class="linea-tenue sottile" x1="129.3" y1="180" x2="129.3" y2="196"/>
+  <circle class="pieno-blu" cx="129.3" cy="204" r="6"/>
+  <text class="t-numero t-forte centro" x="129.3" y="134">2 feb 2025</text>
+  <text class="t-piccolo centro" x="129.3" y="153">pratiche vietate,</text>
+  <text class="t-piccolo centro" x="129.3" y="172">alfabetizzazione</text>
+  <line class="linea-tenue sottile" x1="204.2" y1="104" x2="204.2" y2="196"/>
+  <circle class="pieno-blu" cx="204.2" cy="204" r="6"/>
+  <text class="t-numero t-forte centro" x="204.2" y="58">2 ago 2025</text>
+  <text class="t-piccolo centro" x="204.2" y="77">modelli per</text>
+  <text class="t-piccolo centro" x="204.2" y="96">finalità generali</text>
+  <line class="linea-tenue sottile" x1="355.2" y1="180" x2="355.2" y2="196"/>
+  <circle class="pieno-blu" cx="355.2" cy="204" r="6"/>
+  <text class="t-numero t-forte centro" x="355.2" y="134">2 ago 2026</text>
+  <text class="t-piccolo centro" x="355.2" y="153">applicazione generale,</text>
+  <text class="t-piccolo centro" x="355.2" y="172">obblighi di trasparenza</text>
+  <line class="linea-tenue sottile" x1="556.6" y1="104" x2="556.6" y2="196"/>
+  <circle class="box-ambra" cx="556.6" cy="204" r="6"/>
+  <text class="t-numero t-forte t-ambra centro" x="556.6" y="58">2 dic 2027</text>
+  <text class="t-piccolo centro" x="556.6" y="77">alto rischio: triage,</text>
+  <text class="t-piccolo centro" x="556.6" y="96">accesso ai servizi</text>
+  <line class="linea-tenue sottile" x1="657.5" y1="180" x2="657.5" y2="196"/>
+  <circle class="box-ambra" cx="657.5" cy="204" r="6"/>
+  <text class="t-numero t-forte t-ambra centro" x="657.5" y="134">2 ago 2028</text>
+  <text class="t-piccolo centro" x="657.5" y="153">alto rischio:</text>
+  <text class="t-piccolo centro" x="657.5" y="172">dispositivi medici</text>
+  <line class="linea-tenue sottile" x1="232.7" y1="212" x2="232.7" y2="248"/>
+  <circle class="pieno" cx="232.7" cy="204" r="6"/>
+  <text class="t-numero t-forte centro" x="232.7" y="266">10 ott 2025</text>
+  <text class="t-piccolo centro" x="232.7" y="285">legge italiana n. 132</text>
+  <text class="t-mono" x="24" y="320">Il rinvio</text>
+  <text class="t-mono" x="24" y="348">del luglio 2026</text>
+  <circle class="linea-ambra vuoto sottile" cx="355.2" cy="316" r="5"/>
+  <line class="linea-ambra tratteggio" x1="363.2" y1="316" x2="546.6" y2="316" marker-end="url(#freccia-ambra)"/>
+  <circle class="box-ambra" cx="556.6" cy="316" r="5"/>
+  <text class="t-piccolo t-tenue fine" x="341.2" y="320">allegato III: era il 2 ago 2026</text>
+  <circle class="linea-ambra vuoto sottile" cx="506.2" cy="344" r="5"/>
+  <line class="linea-ambra tratteggio" x1="514.2" y1="344" x2="647.5" y2="344" marker-end="url(#freccia-ambra)"/>
+  <circle class="box-ambra" cx="657.5" cy="344" r="5"/>
+  <text class="t-piccolo t-tenue fine" x="492.2" y="348">allegato I: era il 2 ago 2027</text>
+</svg>

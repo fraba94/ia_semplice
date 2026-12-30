@@ -1,0 +1,38 @@
+<svg class="schema" viewBox="0 0 760 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sg-t sg-d">
+  <title id="sg-t">La sensibilità media nasconde la differenza tra due gruppi</title>
+  <desc id="sg-d">Esempio inventato. A sinistra una sola barra: sensibilità del 90 per cento su 1.000 malati, 100 sfuggiti. A destra gli stessi malati divisi in due gruppi: nel gruppo A, 800 malati, la sensibilità è del 95 per cento e sfuggono 40 persone; nel gruppo B, 200 malati, è del 70 per cento e ne sfuggono 60. La media resta 90 per cento.</desc>
+  <text class="t-mono" x="64" y="24">Il numero dichiarato</text>
+  <text class="t-piccolo t-tenue" x="64" y="44">sensibilità su tutti i 1.000 malati</text>
+  <text class="t-mono" x="424" y="24">Lo stesso numero, aperto</text>
+  <text class="t-piccolo t-tenue" x="424" y="44">sensibilità nei due gruppi</text>
+  <line class="asse" x1="64" y1="300.0" x2="344" y2="300.0"/>
+  <line class="griglia" x1="64" y1="190.0" x2="344" y2="190.0"/>
+  <line class="griglia" x1="64" y1="80.0" x2="344" y2="80.0"/>
+  <line class="asse" x1="424" y1="300.0" x2="704" y2="300.0"/>
+  <line class="griglia" x1="424" y1="190.0" x2="704" y2="190.0"/>
+  <line class="griglia" x1="424" y1="80.0" x2="704" y2="80.0"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="56" y="304.0">0%</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="56" y="194.0">50%</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="56" y="84.0">100%</text>
+  <rect class="velo-rosso" x="64" y="80" width="280" height="22.0" rx="0"/>
+  <rect class="box-blu" x="64" y="102.0" width="280" height="198.0" rx="0"/>
+  <text class="t-piccolo t-rosso centro" x="204.0" y="70">100 sfuggiti</text>
+  <text class="t-grande t-numero centro" x="204.0" y="209.0">90%</text>
+  <text class="t-forte centro" x="204.0" y="322">Tutti i malati</text>
+  <text class="t-piccolo t-tenue centro" x="204.0" y="341">900 trovati su 1.000</text>
+  <rect class="velo-rosso" x="424" y="80" width="224.0" height="11.0" rx="0"/>
+  <rect class="box-blu" x="424" y="91.0" width="224.0" height="209.0" rx="0"/>
+  <text class="t-piccolo t-rosso centro" x="536.0" y="70">40 sfuggiti</text>
+  <text class="t-grande t-numero centro" x="536.0" y="203.5">95%</text>
+  <text class="t-forte centro" x="536.0" y="322">Gruppo A</text>
+  <text class="t-piccolo t-tenue centro" x="536.0" y="341">760 trovati su 800</text>
+  <rect class="velo-rosso" x="648.0" y="80" width="56.0" height="66.0" rx="0"/>
+  <rect class="box-blu" x="648.0" y="146.0" width="56.0" height="154.0" rx="0"/>
+  <text class="t-piccolo t-rosso centro" x="676.0" y="70">60 sfuggiti</text>
+  <text class="t-titolo t-numero centro" x="676.0" y="229.0">70%</text>
+  <text class="t-forte centro" x="676.0" y="322">Gruppo B</text>
+  <text class="t-piccolo t-tenue centro" x="676.0" y="341">140 trovati su 200</text>
+  <line class="linea tratteggio" x1="344" y1="102.0" x2="704" y2="102.0"/>
+  <text class="t-piccolo centro" x="384.0" y="94.0">media 90%</text>
+  <text class="t-piccolo t-tenue" x="24" y="372">Esempio inventato. La larghezza di ogni barra è proporzionale al numero di malati del gruppo.</text>
+</svg>

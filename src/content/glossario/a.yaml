@@ -1,0 +1,125 @@
+categoria: A
+titolo: "Basi dell'apprendimento automatico"
+descrizione: "Le parole di partenza: che cosa vuol dire che una macchina impara, di che cosa è fatto un modello, come lo si riadatta e come si lavora sui dati sanitari senza esporli."
+voci:
+  - id: intelligenza-artificiale
+    termine: "Intelligenza artificiale (IA)"
+    inglese: "artificial intelligence"
+    definizione: "L'insieme dei programmi che svolgono compiti per i quali, in una persona, diremmo che serve intelligenza: riconoscere un'immagine, capire una frase, proporre una decisione. Comprende sia i sistemi che seguono regole scritte da esperti sia quelli che imparano dai dati."
+    esempio: "Sono IA, in sensi diversi, l'avviso che segnala un'interazione tra due farmaci in base a un elenco scritto da farmacologi e la rete che riconosce una retinopatia dalla fotografia del fondo oculare."
+    articolo: ia-machine-learning-deep-learning
+  - id: apprendimento-automatico
+    termine: "Apprendimento automatico"
+    inglese: "machine learning"
+    definizione: "La parte dell'IA in cui le regole non sono scritte da una persona: un algoritmo le ricava da molti esempi e le conserva in un modello, che poi si applica ai casi nuovi."
+    esempio: "Da migliaia di ricoveri passati, di cui si sa come sono finiti, un algoritmo ricava un modello che stima il rischio di riammissione di un nuovo paziente."
+    articolo: ia-machine-learning-deep-learning
+  - id: apprendimento-profondo
+    termine: "Apprendimento profondo"
+    inglese: "deep learning"
+    definizione: "L'apprendimento automatico fatto con reti neurali a molti strati. Lavora direttamente sul dato grezzo, come i pixel di un'immagine o le parole di un testo, senza che qualcuno gli indichi prima quali caratteristiche guardare."
+    esempio: "Una rete profonda impara a riconoscere una polmonite dalle radiografie del torace partendo dai soli pixel, senza misure preparate a mano da un radiologo."
+    articolo: ia-machine-learning-deep-learning
+  - id: sistema-esperto
+    termine: "Sistema esperto"
+    inglese: "expert system"
+    definizione: "Un programma che applica regole del tipo «se… allora…» dettate da persone competenti nella materia. Non impara dai dati: sa soltanto ciò che gli è stato scritto, e va aggiornato a mano."
+    esempio: "Il programma di prescrizione che avvisa quando due farmaci interagiscono, sulla base di un elenco di regole compilato da farmacologi."
+    articolo: ia-machine-learning-deep-learning
+  - id: apprendimento-supervisionato
+    termine: "Apprendimento supervisionato"
+    inglese: "supervised learning"
+    definizione: "Il modo di addestrare un modello con esempi di cui si conosce già la risposta giusta, detta etichetta: il modello impara a prevederla per i casi nuovi."
+    esempio: "Fotografie di nei, ciascuna con la sua diagnosi istologica, usate per addestrare un modello che distingue le lesioni benigne dai melanomi."
+    articolo: come-impara-una-macchina
+  - id: apprendimento-non-supervisionato
+    termine: "Apprendimento non supervisionato"
+    inglese: "unsupervised learning"
+    definizione: "Il modo di addestrare un modello con dati privi di risposta giusta: l'algoritmo cerca da solo gruppi di casi simili, regolarità o casi anomali, che poi tocca alle persone interpretare."
+    esempio: "Un algoritmo divide i pazienti con asma in gruppi simili per sintomi ed esami, senza che nessuno gli abbia detto quali gruppi cercare; ai clinici resta da capire se quei gruppi hanno un senso."
+    articolo: come-impara-una-macchina
+  - id: apprendimento-per-rinforzo
+    termine: "Apprendimento per rinforzo"
+    inglese: "reinforcement learning"
+    definizione: "Il modo di addestrare un sistema per tentativi: il sistema compie azioni, riceve un punteggio (la ricompensa) per quelle che avvicinano all'obiettivo e impara le sequenze di azioni che ne accumulano di più."
+    esempio: "Un sistema sperimentale addestrato sui dati storici di una terapia intensiva a proporre le dosi di liquidi e vasopressori nella sepsi, con la sopravvivenza del paziente come ricompensa."
+    articolo: come-impara-una-macchina
+  - id: rete-neurale-artificiale
+    termine: "Rete neurale artificiale"
+    inglese: "artificial neural network"
+    definizione: "Un modello fatto di molte unità di calcolo semplici, i neuroni artificiali, disposte in strati: ciascuna combina i numeri che riceve e passa il risultato allo strato successivo. Il nome viene da un'analogia con il sistema nervoso, ma è una funzione matematica."
+    esempio: "Una rete riceve i valori di un emocromo e alcuni dati clinici e restituisce la probabilità che il paziente abbia una sepsi."
+    articolo: rete-neurale
+  - id: parametri-del-modello
+    termine: "Parametri del modello"
+    inglese: "parameters, weights"
+    definizione: "I numeri che stanno dentro un modello e che l'addestramento corregge a poco a poco, finché l'errore sugli esempi diminuisce. In una rete neurale sono soprattutto i pesi dei collegamenti tra i neuroni. Ciò che il modello ha imparato sta tutto in questi numeri."
+    esempio: "In un punteggio di rischio cardiovascolare ottenuto con una regressione, i parametri sono i coefficienti assegnati a età, pressione e fumo."
+    articolo: rete-neurale
+  - id: iperparametri
+    termine: "Iperparametri"
+    inglese: "hyperparameters"
+    definizione: "Le scelte che si fissano prima dell'addestramento e che il modello non impara dai dati, come il numero di strati di una rete o l'ampiezza di ogni correzione dei pesi. Si scelgono provando più combinazioni su dati tenuti da parte."
+    esempio: "Per un modello che legge elettrocardiogrammi si provano reti con quattro, otto e sedici strati e si tiene quella che sbaglia meno sui tracciati non usati per l'addestramento."
+    articolo: discesa-del-gradiente
+  - id: sovradattamento
+    termine: "Overfitting (sovradattamento)"
+    definizione: "Il difetto di un modello che si è adattato troppo agli esempi dell'addestramento, compresi i loro dettagli casuali: su quei dati sembra ottimo, sui casi nuovi sbaglia molto di più."
+    esempio: "Un modello con moltissime variabili, costruito su pochi pazienti di un solo reparto, riconosce quasi tutti i casi già visti e delude con i pazienti dell'anno successivo."
+    articolo: overfitting
+  - id: apprendimento-per-trasferimento
+    termine: "Apprendimento per trasferimento"
+    inglese: "transfer learning"
+    definizione: "La tecnica che parte da un modello già addestrato a fare una cosa e lo riadatta a farne un'altra: poiché molto è già stato imparato, al nuovo compito bastano molti meno esempi."
+    esempio: "Una rete addestrata su un grandissimo numero di fotografie comuni viene riusata per classificare immagini dermatologiche, di cui esistono molti meno esempi."
+  - id: fine-tuning
+    termine: "Fine-tuning (adattamento)"
+    definizione: "La prosecuzione dell'addestramento di un modello già pronto su una raccolta di esempi più piccola e mirata. Ne modifica i parametri: ciò che ne esce è, a tutti gli effetti, un modello diverso da quello di partenza."
+    esempio: "Un modello linguistico generale viene addestrato ancora su lettere di dimissione in italiano, perché impari a estrarne diagnosi e terapie."
+    articolo: come-funziona-un-llm
+  - id: dati-sintetici
+    termine: "Dati sintetici"
+    inglese: "synthetic data"
+    definizione: "Dati creati da un programma che imitano le caratteristiche statistiche di una raccolta reale, senza che le singole righe corrispondano a persone esistenti. Non sono per questo automaticamente anonimi."
+    esempio: "Un archivio di pazienti diabetici «finto» ma realistico, generato a partire da quello vero e dato agli studenti per esercitarsi nelle analisi."
+    articolo: privacy-e-dati
+  - id: apprendimento-federato
+    termine: "Apprendimento federato"
+    inglese: "federated learning"
+    definizione: "Un modo di addestrare un solo modello con i dati di più enti senza riunirli: ogni ente addestra una copia del modello sui propri dati e invia soltanto gli aggiornamenti dei parametri, che vengono combinati in un modello comune."
+    esempio: "Più ospedali addestrano insieme un modello che legge le TC del torace, senza che le immagini dei pazienti escano dall'ospedale in cui sono state acquisite."
+    articolo: privacy-e-dati
+  - id: ambiente-di-trattamento-sicuro
+    termine: "Ambiente di trattamento sicuro"
+    inglese: "secure processing environment"
+    definizione: "Un'infrastruttura informatica controllata in cui i dati sanitari si analizzano senza poterli copiare all'esterno: chi è autorizzato lavora al suo interno e porta fuori soltanto risultati che non identificano le persone."
+    esempio: "Un gruppo di ricerca autorizzato analizza dentro l'ambiente i ricoveri di una regione, privati di nomi e codici fiscali, e ne esporta soltanto le tabelle aggregate."
+    articolo: privacy-e-dati
+  - id: pseudonimizzazione
+    termine: "Pseudonimizzazione"
+    inglese: "pseudonymisation"
+    definizione: "Il trattamento che sostituisce i dati identificativi di una persona con un codice, conservando a parte la chiave che permette di risalire all'identità. Il dato resta personale e continua a essere protetto dalle norme sulla riservatezza."
+    esempio: "In un registro di patologia il codice fiscale è sostituito da un codice: chi custodisce la tabella di corrispondenza può ancora collegare i dati al paziente."
+    articolo: privacy-e-dati
+  - id: anonimizzazione
+    termine: "Anonimizzazione"
+    inglese: "anonymisation"
+    definizione: "Il trattamento che rende un dato non più riconducibile a una persona con i mezzi di cui ci si può ragionevolmente servire. Solo un dato davvero anonimo esce dall'ambito delle norme sui dati personali, e ottenerlo richiede più che togliere nome e cognome."
+    articolo: privacy-e-dati
+  - id: reidentificazione
+    termine: "Reidentificazione"
+    inglese: "re-identification"
+    definizione: "Il risalire all'identità di una persona a partire da dati da cui il nome era stato tolto, incrociando informazioni che da sole sembrano innocue, come età, comune di residenza e data di un ricovero."
+    esempio: "In un piccolo comune, una persona molto anziana dimessa in una certa data con una diagnosi rara può essere riconosciuta anche senza il nome."
+    articolo: privacy-e-dati
+  - id: uso-secondario-dei-dati
+    termine: "Uso secondario dei dati"
+    inglese: "secondary use of data"
+    definizione: "L'uso di dati sanitari per uno scopo diverso da quello per cui sono stati raccolti, cioè la cura della persona: ricerca, programmazione dei servizi, addestramento e valutazione di algoritmi."
+    esempio: "Le schede di dimissione ospedaliera, nate per amministrare i ricoveri, usate per studiare gli esiti di un intervento."
+    articolo: privacy-e-dati
+  - id: gemello-digitale
+    termine: "Gemello digitale"
+    inglese: "digital twin"
+    definizione: "La copia al computer di qualcosa che esiste (un paziente, un reparto, la popolazione di un territorio), tenuta aggiornata con i dati reali e usata per simulare che cosa accadrebbe con interventi diversi."
+    esempio: "Il gemello digitale di un pronto soccorso, alimentato dagli accessi reali, usato per provare in anticipo l'effetto di una diversa organizzazione dei turni sui tempi di attesa."

@@ -1,0 +1,79 @@
+<svg class="schema" viewBox="0 0 760 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-t sc-d">
+  <title id="sc-t">Come nasce una scorciatoia: il modello impara il contrassegno invece della malattia</title>
+  <desc id="sc-d">Durante l’addestramento le radiografie dell’ospedale A, dove la polmonite è frequente, hanno tutte un contrassegno nell’angolo; quelle dell’ospedale B, dove la polmonite è rara, non lo hanno. Il modello può imparare la regola «contrassegno uguale polmonite». In un altro ospedale la regola fallisce: una polmonite senza contrassegno viene giudicata normale, un torace sano con il contrassegno viene segnalato come polmonite.</desc>
+  <text class="t-mono" x="24" y="28">Durante l’addestramento</text>
+  <rect class="sfondo" x="24" y="42" width="352" height="124" rx="6"/>
+  <text class="t-forte" x="36" y="68">Ospedale A</text>
+  <text class="t-piccolo t-tenue" x="36" y="88">polmonite frequente, tutte con il contrassegno</text>
+  <rect class="box" x="36" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M57.1 113.6 C52.8 112.2, 48 117.4, 46.1 125.6 C44.6 131.8, 44.2 137.6, 45.1 142.4 C49 144.3, 53.8 143.4, 57.1 140.5 C58.1 132.8, 58.1 121.3, 57.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M62.9 113.6 C67.2 112.2, 72 117.4, 73.9 125.6 C75.4 131.8, 75.8 137.6, 74.9 142.4 C71 144.3, 66.2 143.4, 62.9 140.5 C61.9 132.8, 61.9 121.3, 62.9 113.6 Z"/>
+  <circle class="pieno" cx="68.2" cy="132.8" r="4.3"/>
+  <rect class="pieno-ambra" x="73.4" y="107.8" width="6.7" height="6.7" rx="1.5"/>
+  <rect class="box" x="92" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M113.1 113.6 C108.8 112.2, 104 117.4, 102.1 125.6 C100.6 131.8, 100.2 137.6, 101.1 142.4 C105 144.3, 109.8 143.4, 113.1 140.5 C114.1 132.8, 114.1 121.3, 113.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M118.9 113.6 C123.2 112.2, 128 117.4, 129.9 125.6 C131.4 131.8, 131.8 137.6, 130.9 142.4 C127 144.3, 122.2 143.4, 118.9 140.5 C117.9 132.8, 117.9 121.3, 118.9 113.6 Z"/>
+  <circle class="pieno" cx="124.2" cy="132.8" r="4.3"/>
+  <rect class="pieno-ambra" x="129.4" y="107.8" width="6.7" height="6.7" rx="1.5"/>
+  <rect class="box" x="148" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M169.1 113.6 C164.8 112.2, 160 117.4, 158.1 125.6 C156.6 131.8, 156.2 137.6, 157.1 142.4 C161 144.3, 165.8 143.4, 169.1 140.5 C170.1 132.8, 170.1 121.3, 169.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M174.9 113.6 C179.2 112.2, 184 117.4, 185.9 125.6 C187.4 131.8, 187.8 137.6, 186.9 142.4 C183 144.3, 178.2 143.4, 174.9 140.5 C173.9 132.8, 173.9 121.3, 174.9 113.6 Z"/>
+  <rect class="pieno-ambra" x="185.4" y="107.8" width="6.7" height="6.7" rx="1.5"/>
+  <rect class="box" x="204" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M225.1 113.6 C220.8 112.2, 216 117.4, 214.1 125.6 C212.6 131.8, 212.2 137.6, 213.1 142.4 C217 144.3, 221.8 143.4, 225.1 140.5 C226.1 132.8, 226.1 121.3, 225.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M230.9 113.6 C235.2 112.2, 240 117.4, 241.9 125.6 C243.4 131.8, 243.8 137.6, 242.9 142.4 C239 144.3, 234.2 143.4, 230.9 140.5 C229.9 132.8, 229.9 121.3, 230.9 113.6 Z"/>
+  <circle class="pieno" cx="236.2" cy="132.8" r="4.3"/>
+  <rect class="pieno-ambra" x="241.4" y="107.8" width="6.7" height="6.7" rx="1.5"/>
+  <rect class="box" x="260" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M281.1 113.6 C276.8 112.2, 272 117.4, 270.1 125.6 C268.6 131.8, 268.2 137.6, 269.1 142.4 C273 144.3, 277.8 143.4, 281.1 140.5 C282.1 132.8, 282.1 121.3, 281.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M286.9 113.6 C291.2 112.2, 296 117.4, 297.9 125.6 C299.4 131.8, 299.8 137.6, 298.9 142.4 C295 144.3, 290.2 143.4, 286.9 140.5 C285.9 132.8, 285.9 121.3, 286.9 113.6 Z"/>
+  <circle class="pieno" cx="292.2" cy="132.8" r="4.3"/>
+  <rect class="pieno-ambra" x="297.4" y="107.8" width="6.7" height="6.7" rx="1.5"/>
+  <rect class="box" x="316" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M337.1 113.6 C332.8 112.2, 328 117.4, 326.1 125.6 C324.6 131.8, 324.2 137.6, 325.1 142.4 C329 144.3, 333.8 143.4, 337.1 140.5 C338.1 132.8, 338.1 121.3, 337.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M342.9 113.6 C347.2 112.2, 352 117.4, 353.9 125.6 C355.4 131.8, 355.8 137.6, 354.9 142.4 C351 144.3, 346.2 143.4, 342.9 140.5 C341.9 132.8, 341.9 121.3, 342.9 113.6 Z"/>
+  <rect class="pieno-ambra" x="353.4" y="107.8" width="6.7" height="6.7" rx="1.5"/>
+  <rect class="sfondo" x="384" y="42" width="352" height="124" rx="6"/>
+  <text class="t-forte" x="396" y="68">Ospedale B</text>
+  <text class="t-piccolo t-tenue" x="396" y="88">polmonite rara, nessun contrassegno</text>
+  <rect class="box" x="396" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M417.1 113.6 C412.8 112.2, 408 117.4, 406.1 125.6 C404.6 131.8, 404.2 137.6, 405.1 142.4 C409 144.3, 413.8 143.4, 417.1 140.5 C418.1 132.8, 418.1 121.3, 417.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M422.9 113.6 C427.2 112.2, 432 117.4, 433.9 125.6 C435.4 131.8, 435.8 137.6, 434.9 142.4 C431 144.3, 426.2 143.4, 422.9 140.5 C421.9 132.8, 421.9 121.3, 422.9 113.6 Z"/>
+  <rect class="box" x="452" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M473.1 113.6 C468.8 112.2, 464 117.4, 462.1 125.6 C460.6 131.8, 460.2 137.6, 461.1 142.4 C465 144.3, 469.8 143.4, 473.1 140.5 C474.1 132.8, 474.1 121.3, 473.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M478.9 113.6 C483.2 112.2, 488 117.4, 489.9 125.6 C491.4 131.8, 491.8 137.6, 490.9 142.4 C487 144.3, 482.2 143.4, 478.9 140.5 C477.9 132.8, 477.9 121.3, 478.9 113.6 Z"/>
+  <rect class="box" x="508" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M529.1 113.6 C524.8 112.2, 520 117.4, 518.1 125.6 C516.6 131.8, 516.2 137.6, 517.1 142.4 C521 144.3, 525.8 143.4, 529.1 140.5 C530.1 132.8, 530.1 121.3, 529.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M534.9 113.6 C539.2 112.2, 544 117.4, 545.9 125.6 C547.4 131.8, 547.8 137.6, 546.9 142.4 C543 144.3, 538.2 143.4, 534.9 140.5 C533.9 132.8, 533.9 121.3, 534.9 113.6 Z"/>
+  <rect class="box" x="564" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M585.1 113.6 C580.8 112.2, 576 117.4, 574.1 125.6 C572.6 131.8, 572.2 137.6, 573.1 142.4 C577 144.3, 581.8 143.4, 585.1 140.5 C586.1 132.8, 586.1 121.3, 585.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M590.9 113.6 C595.2 112.2, 600 117.4, 601.9 125.6 C603.4 131.8, 603.8 137.6, 602.9 142.4 C599 144.3, 594.2 143.4, 590.9 140.5 C589.9 132.8, 589.9 121.3, 590.9 113.6 Z"/>
+  <circle class="pieno" cx="596.2" cy="132.8" r="4.3"/>
+  <rect class="box" x="620" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M641.1 113.6 C636.8 112.2, 632 117.4, 630.1 125.6 C628.6 131.8, 628.2 137.6, 629.1 142.4 C633 144.3, 637.8 143.4, 641.1 140.5 C642.1 132.8, 642.1 121.3, 641.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M646.9 113.6 C651.2 112.2, 656 117.4, 657.9 125.6 C659.4 131.8, 659.8 137.6, 658.9 142.4 C655 144.3, 650.2 143.4, 646.9 140.5 C645.9 132.8, 645.9 121.3, 646.9 113.6 Z"/>
+  <rect class="box" x="676" y="104" width="48" height="48" rx="4"/>
+  <path class="pieno-tenue" d="M697.1 113.6 C692.8 112.2, 688 117.4, 686.1 125.6 C684.6 131.8, 684.2 137.6, 685.1 142.4 C689 144.3, 693.8 143.4, 697.1 140.5 C698.1 132.8, 698.1 121.3, 697.1 113.6 Z"/>
+  <path class="pieno-tenue" d="M702.9 113.6 C707.2 112.2, 712 117.4, 713.9 125.6 C715.4 131.8, 715.8 137.6, 714.9 142.4 C711 144.3, 706.2 143.4, 702.9 140.5 C701.9 132.8, 701.9 121.3, 702.9 113.6 Z"/>
+  <line class="linea" x1="380" y1="172" x2="380" y2="194" marker-end="url(#freccia)"/>
+  <rect class="box-ambra" x="200" y="200" width="360" height="60" rx="6"/>
+  <text class="t-mono centro" x="380" y="224">La regola più facile da imparare</text>
+  <text class="t-forte centro" x="380" y="246">contrassegno nell’angolo = polmonite</text>
+  <line class="linea" x1="380" y1="266" x2="380" y2="288" marker-end="url(#freccia)"/>
+  <text class="t-mono" x="24" y="306">In un altro ospedale</text>
+  <text class="t-piccolo t-tenue fine" x="736" y="306">qui il contrassegno non dice nulla sulla malattia</text>
+  <rect class="box" x="24" y="320" width="88" height="88" rx="4"/>
+  <path class="pieno-tenue" d="M62.7 337.6 C54.8 335, 46 344.6, 42.5 359.6 C39.8 371, 39 381.6, 40.7 390.4 C47.8 393.9, 56.6 392.2, 62.7 386.9 C64.5 372.8, 64.5 351.7, 62.7 337.6 Z"/>
+  <path class="pieno-tenue" d="M73.3 337.6 C81.2 335, 90 344.6, 93.5 359.6 C96.2 371, 97 381.6, 95.3 390.4 C88.2 393.9, 79.4 392.2, 73.3 386.9 C71.5 372.8, 71.5 351.7, 73.3 337.6 Z"/>
+  <circle class="pieno" cx="83" cy="372.8" r="7.9"/>
+  <text x="132" y="344">Polmonite, senza contrassegno</text>
+  <text class="t-forte t-rosso" x="132" y="370">Risposta: «normale»</text>
+  <text class="t-piccolo t-tenue" x="132" y="392">un malato sfugge</text>
+  <rect class="box" x="384" y="320" width="88" height="88" rx="4"/>
+  <path class="pieno-tenue" d="M422.7 337.6 C414.8 335, 406 344.6, 402.5 359.6 C399.8 371, 399 381.6, 400.7 390.4 C407.8 393.9, 416.6 392.2, 422.7 386.9 C424.5 372.8, 424.5 351.7, 422.7 337.6 Z"/>
+  <path class="pieno-tenue" d="M433.3 337.6 C441.2 335, 450 344.6, 453.5 359.6 C456.2 371, 457 381.6, 455.3 390.4 C448.2 393.9, 439.4 392.2, 433.3 386.9 C431.5 372.8, 431.5 351.7, 433.3 337.6 Z"/>
+  <rect class="pieno-ambra" x="452.6" y="327" width="12.3" height="12.3" rx="1.5"/>
+  <text x="492" y="344">Torace sano, con contrassegno</text>
+  <text class="t-forte t-ambra" x="492" y="370">Risposta: «polmonite»</text>
+  <text class="t-piccolo t-tenue" x="492" y="392">un falso allarme</text>
+</svg>

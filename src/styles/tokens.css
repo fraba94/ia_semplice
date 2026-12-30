@@ -1,0 +1,74 @@
+/* Colori, caratteri e misure. Tutto il sito, schemi compresi, usa solo queste variabili. */
+:root {
+  --carta: #faf9f6;
+  --superficie: #ffffff;
+  --superficie-2: #f1efe9;
+  --inchiostro: #141c2b;
+  --inchiostro-2: #4c5667;
+  --inchiostro-3: #7d8696;
+  --linea: #e0dcd3;
+  --linea-forte: #b8b2a5;
+  --su-pieno: #ffffff;
+
+  --blu: #2453c6;
+  --blu-tenue: #e4ecfc;
+  --blu-testo: #1c429f;
+  --viola: #6a4bc4;
+  --viola-tenue: #ece7fb;
+  --viola-testo: #553a9f;
+  --verde: #0c8068;
+  --verde-tenue: #dcf2ec;
+  --verde-testo: #096653;
+  --ambra: #b46a00;
+  --ambra-tenue: #fbedd3;
+  --ambra-testo: #8f5400;
+  --rosso: #c5413a;
+  --rosso-tenue: #fbe4e1;
+  --rosso-testo: #a2342e;
+
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --colonna: 42.5rem; /* testo */
+  --colonna-larga: 47.5rem; /* figure: 760 px */
+  --pagina: 70rem;
+  --raggio: 6px;
+  color-scheme: light;
+}
+
+:root[data-tema='scuro'] {
+  --carta: #0e131a;
+  --superficie: #151c26;
+  --superficie-2: #1b2430;
+  --inchiostro: #e8ecf2;
+  --inchiostro-2: #a7b0bd;
+  --inchiostro-3: #7a8494;
+  --linea: #263140;
+  --linea-forte: #45526a;
+  --su-pieno: #0e131a;
+
+  --blu: #86a8ff;
+  --blu-tenue: #18264a;
+  --blu-testo: #a9c1ff;
+  --viola: #ad99f7;
+  --viola-tenue: #262048;
+  --viola-testo: #c4b6fa;
+  --verde: #4fcbb0;
+  --verde-tenue: #10322c;
+  --verde-testo: #7bdcc6;
+  --ambra: #e8ab4c;
+  --ambra-tenue: #382a10;
+  --ambra-testo: #f0c27a;
+  --rosso: #f1847c;
+  --rosso-tenue: #3c1c1a;
+  --rosso-testo: #f6a59f;
+  color-scheme: dark;
+}
+
+/* Il colore del percorso a cui appartiene un articolo o una scheda. */
+[data-colore='blu'] { --p: var(--blu); --p-tenue: var(--blu-tenue); --p-testo: var(--blu-testo); }
+[data-colore='viola'] { --p: var(--viola); --p-tenue: var(--viola-tenue); --p-testo: var(--viola-testo); }
+[data-colore='verde'] { --p: var(--verde); --p-tenue: var(--verde-tenue); --p-testo: var(--verde-testo); }
+[data-colore='ambra'] { --p: var(--ambra); --p-tenue: var(--ambra-tenue); --p-testo: var(--ambra-testo); }
+[data-colore='rosso'] { --p: var(--rosso); --p-tenue: var(--rosso-tenue); --p-testo: var(--rosso-testo); }

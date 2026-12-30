@@ -1,0 +1,20 @@
+---
+// Due o tre colonne messe a confronto, ciascuna con un elenco di punti.
+interface Colonna { titolo: string; etichetta?: string; colore?: 'blu' | 'viola' | 'verde' | 'ambra' | 'rosso'; punti: string[] }
+interface Props { colonne: Colonna[]; didascalia?: string }
+const { colonne, didascalia } = Astro.props;
+---
+<figure class="schema-html">
+  <div class="confronto" style={`--n:${colonne.length}`}>
+    {colonne.map((c) => (
+      <div class="colonna" data-colore={c.colore}>
+        <div class="colonna-testa">
+          {c.etichetta && <span class="colonna-etichetta">{c.etichetta}</span>}
+          <span class="colonna-titolo">{c.titolo}</span>
+        </div>
+        <ul>{c.punti.map((p) => <li set:html={p} />)}</ul>
+      </div>
+    ))}
+  </div>
+  {didascalia && <figcaption><span class="n"></span><span set:html={didascalia} /></figcaption>}
+</figure>

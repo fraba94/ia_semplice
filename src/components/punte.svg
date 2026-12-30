@@ -1,0 +1,11 @@
+<svg id="punte" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <marker id="freccia" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="p" d="M0.5 1 L9.5 5 L0.5 9 Z"/></marker>
+    <marker id="freccia-tenue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="p-tenue" d="M0.5 1 L9.5 5 L0.5 9 Z"/></marker>
+    <marker id="freccia-blu" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="p-blu" d="M0.5 1 L9.5 5 L0.5 9 Z"/></marker>
+    <marker id="freccia-viola" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="p-viola" d="M0.5 1 L9.5 5 L0.5 9 Z"/></marker>
+    <marker id="freccia-verde" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="p-verde" d="M0.5 1 L9.5 5 L0.5 9 Z"/></marker>
+    <marker id="freccia-ambra" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="p-ambra" d="M0.5 1 L9.5 5 L0.5 9 Z"/></marker>
+    <marker id="freccia-rosso" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="p-rosso" d="M0.5 1 L9.5 5 L0.5 9 Z"/></marker>
+  </defs>
+</svg>

@@ -1,0 +1,10 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path class="velo-rosso" d="M80 180 L80 20 L240 20 Z"/>
+  <path class="velo-ambra" d="M80 180 L240 180 L240 20 Z"/>
+  <line class="linea-verde spessa" x1="80" y1="180" x2="240" y2="20"/>
+  <line class="asse" x1="80" y1="20" x2="80" y2="180"/>
+  <line class="asse" x1="80" y1="180" x2="240" y2="180"/>
+  <circle class="pieno-rosso" cx="116" cy="92" r="11"/>
+  <circle class="pieno-verde" cx="168" cy="92" r="11"/>
+  <circle class="pieno-ambra" cx="216" cy="92" r="11"/>
+</svg>

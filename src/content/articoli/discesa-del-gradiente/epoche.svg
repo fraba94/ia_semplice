@@ -1,0 +1,59 @@
+<svg class="schema" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ep-t ep-d">
+  <title id="ep-t">La perdita lungo venti epoche di addestramento</title>
+  <desc id="ep-d">Grafico con le epoche in orizzontale e la perdita in verticale, da un addestramento simulato. La linea sottile, a denti, è la perdita misurata su ogni lotto. La linea spessa è la perdita su tutti gli esempi alla fine di ogni epoca: scende in fretta nelle prime epoche e poi si appiattisce.</desc>
+  <text class="t-mono" x="24" y="26">Perdita</text>
+  <line class="griglia" x1="72" y1="248" x2="716" y2="248"/>
+  <line class="griglia" x1="72" y1="180" x2="716" y2="180"/>
+  <line class="griglia" x1="72" y1="112" x2="716" y2="112"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="62" y="320">0</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="62" y="252">0,3</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="62" y="184">0,6</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="62" y="116">0,9</text>
+  <rect class="velo-blu" x="72" y="40" width="32.2" height="276"/>
+  <line class="asse" x1="72" y1="36" x2="72" y2="316"/>
+  <line class="asse" x1="72" y1="316" x2="720" y2="316"/>
+  <line class="asse" x1="72" y1="316" x2="72" y2="321"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="72" y="338">0</text>
+  <line class="asse" x1="233" y1="316" x2="233" y2="321"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="233" y="338">5</text>
+  <line class="asse" x1="394" y1="316" x2="394" y2="321"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="394" y="338">10</text>
+  <line class="asse" x1="555" y1="316" x2="555" y2="321"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="555" y="338">15</text>
+  <line class="asse" x1="716" y1="316" x2="716" y2="321"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="716" y="338">20</text>
+  <text class="t-mono fine" x="720" y="362">Epoche (passaggi completi sui dati)</text>
+  <path class="linea-tenue sottile" d="M73.6 100.4 L76.8 145.8 L80 157.4 L83.3 158.3 L86.5 162.8 L89.7 178.2 L92.9 133.9 L96.2 189 L99.4 204 L102.6 239.4 L105.8 196 L109 184.2 L112.2 217.9 L115.5 198.3 L118.7 213.1 L121.9 215.4 L125.1 218.8 L128.3 242.9 L131.6 213.1 L134.8 232.5 L138 213.2 L141.2 224.5 L144.4 229.2 L147.7 237.2 L150.9 229 L154.1 234.4 L157.3 209.8 L160.6 235.1 L163.8 234.6 L167 245.8 L170.2 248.5 L173.4 226.8 L176.7 232.2 L179.9 236.6 L183.1 226.9 L186.3 216.1 L189.5 247.7 L192.8 247.5 L196 240.9 L199.2 227.7 L202.4 236.8 L205.6 231.9 L208.8 248.1 L212.1 237.7 L215.3 219.5 L218.5 244.1 L221.7 251.3 L224.9 223.7 L228.2 250.3 L231.4 229.9 L234.6 246.1 L237.8 245.4 L241.1 237.4 L244.3 240.5 L247.5 248.2 L250.7 230.4 L253.9 226.9 L257.1 245.1 L260.4 230.2 L263.6 233.8 L266.8 242.4 L270 243.7 L273.2 242.3 L276.5 220.4 L279.7 236.9 L282.9 253.3 L286.1 243.8 L289.4 223.3 L292.6 237.7 L295.8 246.4 L299 230.3 L302.2 246.6 L305.4 227.6 L308.7 253.2 L311.9 242 L315.1 249.4 L318.3 228.3 L321.6 235.7 L324.8 239.7 L328 241.8 L331.2 246.7 L334.4 234.2 L337.6 240.7 L340.9 236.2 L344.1 229.8 L347.3 251.3 L350.5 242.7 L353.8 238 L357 244.5 L360.2 233.6 L363.4 241.2 L366.6 246.7 L369.9 250 L373.1 226.7 L376.3 249.4 L379.5 223.2 L382.7 243.7 L385.9 246.9 L389.2 232.5 L392.4 240.4 L395.6 242.2 L398.8 245.2 L402 241.6 L405.3 237.3 L408.5 242.1 L411.7 250.9 L414.9 257.9 L418.1 232.5 L421.4 225.7 L424.6 226.9 L427.8 239.4 L431 244.8 L434.2 240.4 L437.5 242.5 L440.7 241.3 L443.9 243.5 L447.1 236.4 L450.4 242.4 L453.6 224.1 L456.8 248.3 L460 242.7 L463.2 235.3 L466.5 243.9 L469.7 238.8 L472.9 238.8 L476.1 247.2 L479.3 246.4 L482.5 242.9 L485.8 231.5 L489 237.9 L492.2 241.9 L495.4 248.4 L498.6 249.2 L501.9 246 L505.1 242.5 L508.3 247.2 L511.5 227.4 L514.8 218.2 L518 240.7 L521.2 244.5 L524.4 235.6 L527.6 253.3 L530.9 247.4 L534.1 232.2 L537.3 222.6 L540.5 248.2 L543.7 229.8 L547 237.6 L550.2 241.6 L553.4 257.9 L556.6 243.4 L559.8 244.7 L563 252.8 L566.3 244.9 L569.5 235.6 L572.7 239.8 L575.9 238.9 L579.1 244.9 L582.4 227.3 L585.6 235.2 L588.8 243.3 L592 246.8 L595.2 230.6 L598.5 252.4 L601.7 242.4 L604.9 255.4 L608.1 227 L611.4 253.6 L614.6 219.8 L617.8 236.2 L621 246.2 L624.2 223.6 L627.5 260.2 L630.7 257.6 L633.9 230.3 L637.1 238.4 L640.3 247.6 L643.5 247.3 L646.8 236.4 L650 221.3 L653.2 255.5 L656.4 239.3 L659.6 219.9 L662.9 225.2 L666.1 251.4 L669.3 254.3 L672.5 261.5 L675.8 240.6 L679 229.9 L682.2 231.4 L685.4 232.9 L688.6 240 L691.9 239.1 L695.1 231.7 L698.3 246.9 L701.5 253 L704.7 237.1 L708 245.9 L711.2 235.2 L714.4 247.6"/>
+  <path class="linea-blu spessa" d="M72 131.1 L104.2 200.3 L136.4 225 L168.6 233.7 L200.8 236.9 L233 238.3 L265.2 239.1 L297.4 239.6 L329.6 239.9 L361.8 240.2 L394 240.4 L426.2 240.6 L458.4 240.7 L490.6 240.8 L522.8 240.9 L555 241 L587.2 241 L619.4 241.1 L651.6 241.1 L683.8 241.2 L716 241.2"/>
+  <circle class="pieno-blu" cx="72" cy="131.1" r="3"/>
+  <circle class="pieno-blu" cx="104.2" cy="200.3" r="3"/>
+  <circle class="pieno-blu" cx="136.4" cy="225" r="3"/>
+  <circle class="pieno-blu" cx="168.6" cy="233.7" r="3"/>
+  <circle class="pieno-blu" cx="200.8" cy="236.9" r="3"/>
+  <circle class="pieno-blu" cx="233" cy="238.3" r="3"/>
+  <circle class="pieno-blu" cx="265.2" cy="239.1" r="3"/>
+  <circle class="pieno-blu" cx="297.4" cy="239.6" r="3"/>
+  <circle class="pieno-blu" cx="329.6" cy="239.9" r="3"/>
+  <circle class="pieno-blu" cx="361.8" cy="240.2" r="3"/>
+  <circle class="pieno-blu" cx="394" cy="240.4" r="3"/>
+  <circle class="pieno-blu" cx="426.2" cy="240.6" r="3"/>
+  <circle class="pieno-blu" cx="458.4" cy="240.7" r="3"/>
+  <circle class="pieno-blu" cx="490.6" cy="240.8" r="3"/>
+  <circle class="pieno-blu" cx="522.8" cy="240.9" r="3"/>
+  <circle class="pieno-blu" cx="555" cy="241" r="3"/>
+  <circle class="pieno-blu" cx="587.2" cy="241" r="3"/>
+  <circle class="pieno-blu" cx="619.4" cy="241.1" r="3"/>
+  <circle class="pieno-blu" cx="651.6" cy="241.1" r="3"/>
+  <circle class="pieno-blu" cx="683.8" cy="241.2" r="3"/>
+  <circle class="pieno-blu" cx="716" cy="241.2" r="3"/>
+  <text class="t-forte t-blu" x="116.2" y="56">1 epoca = 10 lotti = 10 correzioni</text>
+  <text class="t-piccolo t-tenue" x="116.2" y="75">la fascia azzurra è il primo passaggio sui 1.000 esempi</text>
+  <text class="t-forte" x="426.2" y="149.2">La curva si appiattisce</text>
+  <text class="t-piccolo t-tenue" x="426.2" y="168.2">altre epoche tolgono sempre meno errore</text>
+  <line class="linea-tenue sottile" x1="271.6" y1="204.2" x2="263.6" y2="224.2"/>
+  <text class="t-piccolo t-tenue" x="277.6" y="200.2">ogni dente è un lotto: la misura è rumorosa</text>
+  <line class="linea-blu spessa" x1="24" y1="366" x2="52" y2="366"/>
+  <text class="t-piccolo" x="60" y="370">perdita su tutti gli esempi, a fine epoca</text>
+  <line class="linea-tenue sottile" x1="24" y1="384" x2="52" y2="384"/>
+  <text class="t-piccolo" x="60" y="388">perdita sul singolo lotto</text>
+</svg>

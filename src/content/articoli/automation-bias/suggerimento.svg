@@ -1,0 +1,35 @@
+<svg class="schema" viewBox="0 0 760 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sg-t sg-d">
+  <title id="sg-t">Radiologi e suggerimenti di un sistema presentato come IA</title>
+  <desc id="sg-d">Grafico a barre. Quando il suggerimento era corretto, i radiologi con poca, media e molta esperienza hanno classificato bene circa l’80% delle mammografie (79,7%, 81,3%, 82,3%). Quando il suggerimento era sbagliato, la quota è scesa al 19,8%, al 24,8% e al 45,5%.</desc>
+  <text class="t-mono" x="24" y="24">Mammografie classificate correttamente</text>
+  <rect class="box-verde" x="392" y="12" width="14" height="14" rx="3"/>
+  <text class="t-piccolo" x="412" y="24">suggerimento corretto</text>
+  <rect class="pieno-rosso" x="568" y="12" width="14" height="14" rx="3"/>
+  <text class="t-piccolo" x="588" y="24">suggerimento sbagliato</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="76" y="276.5">0%</text>
+  <line class="griglia" x1="88" y1="222" x2="736" y2="222"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="76" y="226.5">25%</text>
+  <line class="griglia" x1="88" y1="172" x2="736" y2="172"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="76" y="176.5">50%</text>
+  <line class="griglia" x1="88" y1="122" x2="736" y2="122"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="76" y="126.5">75%</text>
+  <line class="griglia" x1="88" y1="72" x2="736" y2="72"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="76" y="76.5">100%</text>
+  <rect class="box-verde" x="118" y="112.6" width="72" height="159.4" rx="4"/>
+  <rect class="pieno-rosso" x="202" y="232.4" width="72" height="39.6" rx="4"/>
+  <text class="t-numero t-verde centro" x="154" y="102.6">79,7%</text>
+  <text class="t-titolo t-numero t-rosso centro" x="238" y="222.4">19,8%</text>
+  <text class="t-forte centro" x="196" y="300">Poca esperienza</text>
+  <rect class="box-verde" x="334" y="109.4" width="72" height="162.6" rx="4"/>
+  <rect class="pieno-rosso" x="418" y="222.4" width="72" height="49.6" rx="4"/>
+  <text class="t-numero t-verde centro" x="370" y="99.4">81,3%</text>
+  <text class="t-titolo t-numero t-rosso centro" x="454" y="212.4">24,8%</text>
+  <text class="t-forte centro" x="412" y="300">Esperienza media</text>
+  <rect class="box-verde" x="550" y="107.4" width="72" height="164.6" rx="4"/>
+  <rect class="pieno-rosso" x="634" y="181" width="72" height="91" rx="4"/>
+  <text class="t-numero t-verde centro" x="586" y="97.4">82,3%</text>
+  <text class="t-titolo t-numero t-rosso centro" x="670" y="171">45,5%</text>
+  <text class="t-forte centro" x="628" y="300">Molta esperienza</text>
+  <line class="asse" x1="88" y1="272" x2="736" y2="272"/>
+  <text class="t-piccolo t-tenue centro" x="412" y="324">27 radiologi; il suggerimento era sbagliato in 12 delle 40 mammografie di prova.</text>
+</svg>

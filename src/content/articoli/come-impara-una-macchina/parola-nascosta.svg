@@ -1,0 +1,56 @@
+<svg class="schema" viewBox="0 0 760 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pn-t pn-d">
+  <title id="pn-t">Apprendimento auto-supervisionato: la parola successiva fa da etichetta</title>
+  <desc id="pn-d">La stessa frase clinica mostrata tre volte, interrotta in punti diversi. Il modello vede le prime parole e deve indovinare la successiva, che è già scritta nel testo: toracico, poi irradiato, poi sinistro.</desc>
+  <text class="t-mono" x="24" y="24">Ciò che il modello vede</text>
+  <text class="t-mono fine" x="736" y="24">La risposta, presa dal testo</text>
+  <rect class="box" x="24" y="46" width="32" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="40" y="66">Il</text>
+  <rect class="box" x="62" y="46" width="74" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="99" y="66">paziente</text>
+  <rect class="box" x="142" y="46" width="80" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="182" y="66">riferisce</text>
+  <rect class="box" x="228" y="46" width="60" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="258" y="66">dolore</text>
+  <rect class="linea tratteggio vuoto" x="294" y="46" width="40" height="32" rx="4"/>
+  <text class="t-forte t-tenue centro" x="314" y="67">?</text>
+  <line class="linea" x1="340" y1="62" x2="634" y2="62" marker-end="url(#freccia)"/>
+  <rect class="box-blu" x="640" y="46" width="96" height="32" rx="4"/>
+  <text class="t-piccolo t-forte centro" x="688" y="66">toracico</text>
+  <rect class="box" x="24" y="96" width="32" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="40" y="116">Il</text>
+  <rect class="box" x="62" y="96" width="74" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="99" y="116">paziente</text>
+  <rect class="box" x="142" y="96" width="80" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="182" y="116">riferisce</text>
+  <rect class="box" x="228" y="96" width="60" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="258" y="116">dolore</text>
+  <rect class="box" x="294" y="96" width="74" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="331" y="116">toracico</text>
+  <rect class="linea tratteggio vuoto" x="374" y="96" width="40" height="32" rx="4"/>
+  <text class="t-forte t-tenue centro" x="394" y="117">?</text>
+  <line class="linea" x1="420" y1="112" x2="634" y2="112" marker-end="url(#freccia)"/>
+  <rect class="box-blu" x="640" y="96" width="96" height="32" rx="4"/>
+  <text class="t-piccolo t-forte centro" x="688" y="116">irradiato</text>
+  <rect class="box" x="24" y="146" width="32" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="40" y="166">Il</text>
+  <rect class="box" x="62" y="146" width="74" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="99" y="166">paziente</text>
+  <rect class="box" x="142" y="146" width="80" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="182" y="166">riferisce</text>
+  <rect class="box" x="228" y="146" width="60" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="258" y="166">dolore</text>
+  <rect class="box" x="294" y="146" width="74" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="331" y="166">toracico</text>
+  <rect class="box" x="374" y="146" width="80" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="414" y="166">irradiato</text>
+  <rect class="box" x="460" y="146" width="32" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="476" y="166">al</text>
+  <rect class="box" x="498" y="146" width="66" height="32" rx="4"/>
+  <text class="t-piccolo centro" x="531" y="166">braccio</text>
+  <rect class="linea tratteggio vuoto" x="570" y="146" width="40" height="32" rx="4"/>
+  <text class="t-forte t-tenue centro" x="590" y="167">?</text>
+  <line class="linea" x1="616" y1="162" x2="634" y2="162" marker-end="url(#freccia)"/>
+  <rect class="box-blu" x="640" y="146" width="96" height="32" rx="4"/>
+  <text class="t-piccolo t-forte centro" x="688" y="166">sinistro</text>
+  <text class="t-piccolo t-tenue" x="24" y="208">Ogni parola fa a turno da risposta: una frase di nove parole dà otto esempi, senza che nessuno li annoti.</text>
+</svg>

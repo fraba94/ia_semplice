@@ -1,0 +1,43 @@
+<svg class="schema" viewBox="0 0 760 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sp-t sp-d">
+  <title id="sp-t">Quanti parametri: dal neurone dell'esempio a un grande modello linguistico</title>
+  <desc id="sp-d">Su una scala logaritmica da 1 a mille miliardi sono segnati quattro punti: 4 parametri per il neurone dell'esempio, 41 per la piccola rete a strati, 60 milioni per una rete del 2012 che riconosce immagini e 175 miliardi per il modello linguistico GPT-3 del 2020.</desc>
+  <line class="asse" x1="40" y1="140" x2="688" y2="140"/>
+  <line class="asse" x1="40" y1="140" x2="40" y2="148"/>
+  <text class="t-piccolo t-tenue centro" x="40" y="166">1</text>
+  <line class="asse sottile" x1="94" y1="140" x2="94" y2="144"/>
+  <line class="asse sottile" x1="148" y1="140" x2="148" y2="144"/>
+  <line class="asse" x1="202" y1="140" x2="202" y2="148"/>
+  <text class="t-piccolo t-tenue centro" x="202" y="166">mille</text>
+  <line class="asse sottile" x1="256" y1="140" x2="256" y2="144"/>
+  <line class="asse sottile" x1="310" y1="140" x2="310" y2="144"/>
+  <line class="asse" x1="364" y1="140" x2="364" y2="148"/>
+  <text class="t-piccolo t-tenue centro" x="364" y="166">un milione</text>
+  <line class="asse sottile" x1="418" y1="140" x2="418" y2="144"/>
+  <line class="asse sottile" x1="472" y1="140" x2="472" y2="144"/>
+  <line class="asse" x1="526" y1="140" x2="526" y2="148"/>
+  <text class="t-piccolo t-tenue centro" x="526" y="166">un miliardo</text>
+  <line class="asse sottile" x1="580" y1="140" x2="580" y2="144"/>
+  <line class="asse sottile" x1="634" y1="140" x2="634" y2="144"/>
+  <line class="asse" x1="688" y1="140" x2="688" y2="148"/>
+  <text class="t-piccolo t-tenue centro" x="688" y="166">mille miliardi</text>
+  <line class="linea-blu sottile" x1="73.5" y1="22" x2="73.5" y2="131"/>
+  <text class="t-titolo t-numero t-blu" x="83" y="36">4</text>
+  <text class="t-piccolo" x="83" y="56">il neurone dell’esempio</text>
+  <circle class="pieno-blu" cx="73.5" cy="140" r="6"/>
+  <line class="linea-blu sottile" x1="127.5" y1="74" x2="127.5" y2="131"/>
+  <text class="t-titolo t-numero t-blu" x="137" y="88">41</text>
+  <text class="t-piccolo" x="137" y="108">la rete a strati dell’esempio</text>
+  <circle class="pieno-blu" cx="127.5" cy="140" r="6"/>
+  <line class="linea-blu sottile" x1="460.5" y1="106" x2="460.5" y2="131"/>
+  <text class="t-titolo t-numero t-blu centro" x="460.5" y="60">60 milioni</text>
+  <text class="t-piccolo centro" x="460.5" y="80">una rete che riconosce</text>
+  <text class="t-piccolo centro" x="460.5" y="98">immagini, 2012</text>
+  <circle class="pieno-blu" cx="460.5" cy="140" r="6"/>
+  <line class="linea-blu sottile" x1="647.5" y1="106" x2="647.5" y2="131"/>
+  <text class="t-titolo t-numero t-blu centro" x="647.5" y="60">175 miliardi</text>
+  <text class="t-piccolo centro" x="647.5" y="80">il modello linguistico</text>
+  <text class="t-piccolo centro" x="647.5" y="98">GPT-3, 2020</text>
+  <circle class="pieno-blu" cx="647.5" cy="140" r="6"/>
+  <text class="t-mono" x="40" y="200">Numero di parametri</text>
+  <text class="t-piccolo t-tenue" x="40" y="220">Scala logaritmica: ogni tacca vale dieci volte la precedente.</text>
+</svg>

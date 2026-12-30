@@ -1,0 +1,49 @@
+<svg class="schema" viewBox="0 0 760 524" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="an-t an-d">
+  <title id="an-t">Anatomia di un prompt: sei blocchi e il materiale</title>
+  <desc id="an-d">Un prompt per riscrivere una circolare sulle ondate di calore, diviso in blocchi: ruolo, contesto, compito, vincoli, formato, esempi e, in fondo, il testo su cui lavorare. Solo il compito è indispensabile; gli altri blocchi tolgono al modello qualcosa da indovinare.</desc>
+  <text class="t-mono" x="24" y="22">Il prompt</text>
+  <text class="t-mono" x="524" y="22">A che cosa serve</text>
+  <rect class="box" x="24" y="36" width="468" height="472" rx="6"/>
+  <rect class="pieno-tenue" x="46" y="52" width="4" height="42" rx="2"/>
+  <text x="60" y="69">Sei un medico di sanità pubblica esperto di</text>
+  <text x="60" y="90">comunicazione ai cittadini.</text>
+  <line class="linea-tenue sottile" x1="498" y1="64" x2="516" y2="64"/>
+  <text class="t-forte" x="524" y="69">Ruolo</text>
+  <text class="t-piccolo t-tenue" x="524" y="89">il punto di vista da adottare</text>
+  <rect class="pieno-tenue" x="46" y="118" width="4" height="42" rx="2"/>
+  <text x="60" y="135">L’avviso sarà affisso in farmacie e ambulatori.</text>
+  <text x="60" y="156">Lettori: persone sopra i 75 anni e chi le assiste.</text>
+  <line class="linea-tenue sottile" x1="498" y1="130" x2="516" y2="130"/>
+  <text class="t-forte" x="524" y="135">Contesto</text>
+  <text class="t-piccolo t-tenue" x="524" y="155">chi leggerà, dove e perché</text>
+  <rect class="box-blu" x="36" y="176" width="444" height="58" rx="6"/>
+  <rect class="pieno-blu" x="46" y="184" width="4" height="42" rx="2"/>
+  <text x="60" y="201">Riscrivi la circolare qui sotto come avviso</text>
+  <text x="60" y="222">sulle ondate di calore.</text>
+  <line class="linea-tenue sottile" x1="498" y1="196" x2="516" y2="196"/>
+  <text class="t-forte t-blu" x="524" y="201">Compito</text>
+  <text class="t-piccolo t-tenue" x="524" y="221">l’unico blocco indispensabile</text>
+  <rect class="pieno-tenue" x="46" y="250" width="4" height="42" rx="2"/>
+  <text x="60" y="267">Usa solo le informazioni della circolare. Se un</text>
+  <text x="60" y="288">dato manca, scrivi [DA VERIFICARE] e non inventare.</text>
+  <line class="linea-tenue sottile" x1="498" y1="262" x2="516" y2="262"/>
+  <text class="t-forte" x="524" y="267">Vincoli</text>
+  <text class="t-piccolo t-tenue" x="524" y="287">i limiti: che cosa non fare</text>
+  <rect class="pieno-tenue" x="46" y="316" width="4" height="42" rx="2"/>
+  <text x="60" y="333">Un titolo e al massimo sei punti, con frasi sotto</text>
+  <text x="60" y="354">le 15 parole. In fondo, i numeri da chiamare.</text>
+  <line class="linea-tenue sottile" x1="498" y1="328" x2="516" y2="328"/>
+  <text class="t-forte" x="524" y="333">Formato</text>
+  <text class="t-piccolo t-tenue" x="524" y="353">forma e lunghezza della risposta</text>
+  <rect class="pieno-tenue" x="46" y="382" width="4" height="42" rx="2"/>
+  <text x="60" y="399">Esempio di stile: non «si raccomanda di contattare</text>
+  <text x="60" y="420">il curante», ma «chiamate il vostro medico».</text>
+  <line class="linea-tenue sottile" x1="498" y1="394" x2="516" y2="394"/>
+  <text class="t-forte" x="524" y="399">Esempi</text>
+  <text class="t-piccolo t-tenue" x="524" y="419">un campione di ciò che si vuole</text>
+  <rect class="linea-tenue tratteggio vuoto sottile" x="46" y="448" width="424" height="40" rx="6"/>
+  <text class="t-corsivo t-tenue" x="60" y="473">qui si incolla il testo della circolare</text>
+  <line class="linea-tenue sottile" x1="498" y1="468" x2="516" y2="468"/>
+  <text class="t-forte" x="524" y="473">Materiale</text>
+  <text class="t-piccolo t-tenue" x="524" y="493">il testo su cui lavorare</text>
+</svg>

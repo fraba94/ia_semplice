@@ -1,0 +1,44 @@
+<svg class="schema" viewBox="0 0 760 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mp-t mp-d">
+  <title id="mp-t">Mappa a due dimensioni di parole mediche</title>
+  <desc id="mp-d">Quattordici parole disposte su un piano. I farmaci (warfarin, aspirina, eparina, metformina, insulina) formano un gruppo, i sintomi (dispnea, affanno, tosse, febbre, nausea) un secondo gruppo, gli organi (cuore, polmone, fegato, rene) un terzo. «Dispnea» e «affanno» sono vicine; «dispnea» e «metformina» sono lontane. Le posizioni sono un esempio illustrativo.</desc>
+  <ellipse class="velo-viola" cx="205" cy="150" rx="132" ry="86"/>
+  <text class="t-mono t-viola centro" x="205" y="50">Farmaci</text>
+  <ellipse class="velo-verde" cx="578" cy="146" rx="132" ry="80"/>
+  <text class="t-mono t-verde centro" x="578" y="50">Sintomi</text>
+  <ellipse class="velo-blu" cx="392" cy="314" rx="116" ry="58"/>
+  <text class="t-mono t-blu centro" x="392" y="396">Organi</text>
+  <line class="linea tratteggio" x1="280" y1="161.6" x2="492" y2="152.4"/>
+  <text class="t-piccolo centro" x="386" y="147">lontane</text>
+  <line class="linea spessa" x1="500" y1="152" x2="530" y2="126"/>
+  <text class="t-piccolo fine" x="504" y="124">vicine</text>
+  <circle class="pieno-viola" cx="140" cy="100" r="5"/>
+  <text class="t-piccolo" x="150" y="104.5">warfarin</text>
+  <circle class="pieno-viola" cx="172" cy="122" r="5"/>
+  <text class="t-piccolo" x="182" y="126.5">aspirina</text>
+  <circle class="pieno-viola" cx="120" cy="152" r="5"/>
+  <text class="t-piccolo" x="130" y="156.5">eparina</text>
+  <circle class="pieno-viola" cx="272" cy="162" r="5"/>
+  <text class="t-piccolo centro" x="272" y="150">metformina</text>
+  <circle class="pieno-viola" cx="240" cy="198" r="5"/>
+  <text class="t-piccolo" x="250" y="202.5">insulina</text>
+  <circle class="pieno-verde" cx="500" cy="152" r="5"/>
+  <text class="t-piccolo centro" x="500" y="174">dispnea</text>
+  <circle class="pieno-verde" cx="530" cy="126" r="5"/>
+  <text class="t-piccolo" x="540" y="130.5">affanno</text>
+  <circle class="pieno-verde" cx="552" cy="188" r="5"/>
+  <text class="t-piccolo" x="562" y="192.5">tosse</text>
+  <circle class="pieno-verde" cx="628" cy="112" r="5"/>
+  <text class="t-piccolo" x="638" y="116.5">febbre</text>
+  <circle class="pieno-verde" cx="636" cy="174" r="5"/>
+  <text class="t-piccolo" x="646" y="178.5">nausea</text>
+  <circle class="pieno-blu" cx="330" cy="302" r="5"/>
+  <text class="t-piccolo" x="340" y="306.5">cuore</text>
+  <circle class="pieno-blu" cx="436" cy="288" r="5"/>
+  <text class="t-piccolo" x="446" y="292.5">polmone</text>
+  <circle class="pieno-blu" cx="352" cy="340" r="5"/>
+  <text class="t-piccolo" x="362" y="344.5">fegato</text>
+  <circle class="pieno-blu" cx="430" cy="334" r="5"/>
+  <text class="t-piccolo" x="440" y="338.5">rene</text>
+  <line class="griglia" x1="24" y1="416" x2="736" y2="416"/>
+  <text class="t-piccolo t-tenue" x="24" y="440">Disegno illustrativo. Qui le dimensioni sono due per poterle disegnare: in un modello sono centinaia o migliaia.</text>
+</svg>

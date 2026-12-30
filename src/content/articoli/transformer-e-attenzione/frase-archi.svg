@@ -1,0 +1,42 @@
+<svg class="schema" viewBox="0 0 760 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fa-t fa-d">
+  <title id="fa-t">Una frase clinica in cui due parole guardano le altre con pesi diversi</title>
+  <desc id="fa-d">Nella frase «La paziente nega dolore toracico ma riferisce dispnea», la parola «dolore» riceve un arco spesso da «nega» (peso 45%) e uno medio da «toracico» (20%); la parola «dispnea» riceve un arco spesso da «riferisce» (45%) e uno sottilissimo da «nega» (3%). I pesi sono inventati per l'esempio.</desc>
+  <text class="t-mono" x="24" y="24">Come «dolore» guarda la frase</text>
+  <text class="t-piccolo t-tenue fine" x="736" y="24">spessore dell'arco = peso</text>
+  <path class="pieno-blu" d="M212.1 154 C212.1 122.64 233.41 97.22 259.69 97.22 C285.97 97.22 307.28 122.64 307.28 154 L287.48 154 C287.48 133.57 275.04 117.02 259.69 117.02 C244.34 117.02 231.9 133.57 231.9 154 Z"/>
+  <path class="pieno-blu" d="M124.24 154 C124.24 112.46 166.45 78.78 218.52 78.78 C270.59 78.78 312.8 112.46 312.8 154 L309.28 154 C309.28 114.4 268.65 82.3 218.52 82.3 C168.39 82.3 127.76 114.4 127.76 154 Z"/>
+  <path class="pieno-tenue" d="M37.4 154 C37.4 104 99.76 63.46 176.7 63.46 C253.64 63.46 316 104 316 154 L314.8 154 C314.8 104.66 252.97 64.66 176.7 64.66 C100.43 64.66 38.6 104.66 38.6 154 Z"/>
+  <path class="pieno-tenue" d="M318 154 C318 95.12 404.54 47.39 511.3 47.39 C618.06 47.39 704.6 95.12 704.6 154 L703.4 154 C703.4 95.78 617.4 48.59 511.3 48.59 C405.2 48.59 319.2 95.78 319.2 154 Z"/>
+  <path class="pieno-tenue" d="M321.2 154 C321.2 104.28 382.85 63.98 458.9 63.98 C534.95 63.98 596.6 104.28 596.6 154 L595.4 154 C595.4 104.95 534.29 65.18 458.9 65.18 C383.51 65.18 322.4 104.95 322.4 154 Z"/>
+  <path class="pieno-tenue" d="M324.4 154 C324.4 113.74 364.75 81.11 414.53 81.11 C464.31 81.11 504.66 113.74 504.66 154 L503.34 154 C503.34 114.47 463.58 82.43 414.53 82.43 C365.48 82.43 325.72 114.47 325.72 154 Z"/>
+  <path class="pieno-blu" d="M327.72 154 C327.72 124.58 348.02 100.74 373.06 100.74 C398.1 100.74 418.4 124.58 418.4 154 L409.6 154 C409.6 129.44 393.24 109.54 373.06 109.54 C352.88 109.54 336.52 129.44 336.52 154 Z"/>
+  <path class="pieno-blu" d="M586.1 198 C586.1 232.37 611.56 260.23 642.96 260.23 C674.36 260.23 699.82 232.37 699.82 198 L680.02 198 C680.02 221.44 663.43 240.43 642.96 240.43 C622.49 240.43 605.9 221.44 605.9 198 Z"/>
+  <path class="pieno-blu" d="M500.7 198 C500.7 242.12 547.2 277.88 604.56 277.88 C661.92 277.88 708.42 242.12 708.42 198 L701.82 198 C701.82 238.47 658.28 271.28 604.56 271.28 C550.84 271.28 507.3 238.47 507.3 198 Z"/>
+  <path class="pieno-tenue" d="M413.34 198 C413.34 249.77 480.14 291.73 562.54 291.73 C644.94 291.73 711.74 249.77 711.74 198 L710.42 198 C710.42 249.04 644.21 290.41 562.54 290.41 C480.87 290.41 414.66 249.04 414.66 198 Z"/>
+  <path class="pieno-blu" d="M310.9 198 C310.9 258.47 401.57 307.48 513.42 307.48 C625.27 307.48 715.94 258.47 715.94 198 L713.74 198 C713.74 257.25 624.06 305.28 513.42 305.28 C402.78 305.28 313.1 257.25 313.1 198 Z"/>
+  <path class="pieno-tenue" d="M221.34 198 C221.34 264.83 332.8 319 470.3 319 C607.8 319 719.26 264.83 719.26 198 L717.94 198 C717.94 264.1 607.07 317.68 470.3 317.68 C333.53 317.68 222.66 264.1 222.66 198 Z"/>
+  <path class="pieno-blu" d="M124.24 198 C124.24 271.84 258.67 331.7 424.51 331.7 C590.35 331.7 724.78 271.84 724.78 198 L721.26 198 C721.26 269.9 588.41 328.18 424.51 328.18 C260.61 328.18 127.76 269.9 127.76 198 Z"/>
+  <path class="pieno-tenue" d="M37.4 198 C37.4 276.64 191.99 340.38 382.69 340.38 C573.39 340.38 727.98 276.64 727.98 198 L726.78 198 C726.78 275.98 572.73 339.18 382.69 339.18 C192.65 339.18 38.6 275.98 38.6 198 Z"/>
+  <rect class="box" x="18" y="158" width="40" height="36" rx="6"/>
+  <text class="centro" x="38" y="181">La</text>
+  <rect class="box" x="86" y="158" width="80" height="36" rx="6"/>
+  <text class="centro" x="126" y="181">paziente</text>
+  <rect class="box" x="194" y="158" width="56" height="36" rx="6"/>
+  <text class="centro" x="222" y="181">nega</text>
+  <rect class="box-blu" x="278" y="158" width="68" height="36" rx="6"/>
+  <text class="t-forte centro" x="312" y="181">dolore</text>
+  <rect class="box" x="374" y="158" width="80" height="36" rx="6"/>
+  <text class="centro" x="414" y="181">toracico</text>
+  <rect class="box" x="482" y="158" width="44" height="36" rx="6"/>
+  <text class="centro" x="504" y="181">ma</text>
+  <rect class="box" x="554" y="158" width="84" height="36" rx="6"/>
+  <text class="centro" x="596" y="181">riferisce</text>
+  <rect class="box-blu" x="666" y="158" width="76" height="36" rx="6"/>
+  <text class="t-forte centro" x="704" y="181">dispnea</text>
+  <text class="t-piccolo t-numero t-blu centro" x="258" y="146">45%</text>
+  <text class="t-piccolo t-numero t-blu centro" x="367" y="146">20%</text>
+  <text class="t-piccolo t-numero t-blu centro" x="644" y="216">45%</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="216" y="216">3%</text>
+  <text class="t-mono" x="24" y="362">Come «dispnea» guarda la stessa frase</text>
+  <text class="t-piccolo t-tenue fine" x="736" y="362">pesi inventati per l'esempio</text>
+</svg>

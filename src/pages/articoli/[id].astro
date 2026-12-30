@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Figura from '../../components/Figura.astro';
+import Flusso from '../../components/Flusso.astro';
+import Confronto from '../../components/Confronto.astro';
+import Tabella from '../../components/Tabella.astro';
+import Nota from '../../components/Nota.astro';
+import Formula from '../../components/Formula.astro';
+import { articoliOrdinati, minutiDiLettura, vociGlossario } from '../../lib/articoli';
+import { percorso, LIVELLI, url, dataEstesa } from '../../lib/sito';
+
+export async function getStaticPaths() {
+  const articoli = await articoliOrdinati();
+  return articoli.map((articolo) => ({ params: { id: articolo.id }, props: { articolo } }));
+}
+
+const { articolo } = Astro.props;
+const d = articolo.data;
+const p = percorso(d.percorso);
+const { Content, headings } = await render(articolo);
+const sezioni = headings.filter((h) => h.depth === 2);
+
+const tutti = await articoliOrdinati();
+const delPercorso = tutti.filter((a) => a.data.percorso === d.percorso);
+const i = delPercorso.findIndex((a) => a.id === articolo.id);
+const prima = delPercorso[i - 1];
+const dopo = delPercorso[i + 1] ?? tutti[tutti.findIndex((a) => a.id === articolo.id) + 1];
+const prerequisiti = d.prerequisiti.map((id) => tutti.find((a) => a.id === id)).filter(Boolean);
+const voci = await vociGlossario();
+const concetti = d.concetti.map((id) => voci.find((v) => v.id === id)).filter(Boolean);
+---
+<Base titolo={d.titolo} descrizione={d.sottotitolo} tipo="article">
+  <article data-colore={p.colore} data-pagefind-body>
+    <div class="contenitore">
+      <header class="articolo-testa">
+        <a class="etichetta" href={url(`/percorsi/#${p.id}`)}>{p.sigla}{d.ordine} · {p.nome}</a>
+        <h1>{d.titolo}</h1>
+        <p class="sottotitolo">{d.sottotitolo}</p>
+        <div class="articolo-meta" data-pagefind-ignore>
+          <span>Livello {LIVELLI[d.livello].toLowerCase()}</span>
+          <span>{minutiDiLettura(articolo)} minuti di lettura</span>
+          <time datetime={d.data.toISOString().slice(0, 10)}>{dataEstesa(d.data)}</time>
+        </div>
+      </header>
+
+      <section class="in-breve" aria-labelledby="in-breve">
+        <h2 id="in-breve">In breve</h2>
+        <ul>{d.inBreve.map((punto) => <li set:html={punto} />)}</ul>
+      </section>
+
+      {sezioni.length > 2 && (
+        <details class="indice" data-pagefind-ignore>
+          <summary>In questo articolo</summary>
+          <ol>{sezioni.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ol>
+        </details>
+      )}
+
+      <div class="prosa">
+        <Content components={{ Figura, Flusso, Confronto, Tabella, Nota, Formula }} />
+      </div>
+
+      <footer class="articolo-coda" data-pagefind-ignore>
+        {prerequisiti.length > 0 && (
+          <>
+            <h2>Utile aver letto prima</h2>
+            <ul class="pillole">{prerequisiti.map((a) => <li><a class="pillola" href={url(`/articoli/${a!.id}/`)}>{a!.data.titolo}</a></li>)}</ul>
+          </>
+        )}
+        {concetti.length > 0 && (
+          <>
+            <h2>Voci del glossario</h2>
+            <ul class="pillole">{concetti.map((v) => <li><a class="pillola" href={url(`/glossario/#${v!.id}`)}>{v!.termine}</a></li>)}</ul>
+          </>
+        )}
+        <h2>Fonti e letture</h2>
+        <ol class="fonti">
+          {d.fonti.map((f) => <li>{f.testo}{f.url && <> <a href={f.url} rel="noopener">{new URL(f.url).hostname.replace(/^www\./, '')}</a></>}</li>)}
+        </ol>
+        <nav class="vicini" aria-label="Altri articoli del percorso">
+          {prima && <a class="vicino prima" href={url(`/articoli/${prima.id}/`)}><span class="mono">← Precedente</span><strong>{prima.data.titolo}</strong></a>}
+          {dopo && <a class="vicino dopo" href={url(`/articoli/${dopo.id}/`)}><span class="mono">Successivo →</span><strong>{dopo.data.titolo}</strong></a>}
+        </nav>
+      </footer>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,35 @@
+<svg class="schema" viewBox="0 0 760 314" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fr-t fr-d">
+  <title id="fr-t">Risposte del chatbot e dei medici a 195 domande di un forum pubblico</title>
+  <desc id="fr-d">Barre a coppie. Qualità giudicata buona o ottima: 78,5% delle risposte del chatbot e 22,1% di quelle dei medici. Risposte giudicate empatiche o molto empatiche: 45,1% contro 4,6%. Lunghezza media: 211 parole per il chatbot, 52 per i medici.</desc>
+  <rect class="pieno-viola" x="24" y="12" width="14" height="14" rx="3"/>
+  <text class="t-piccolo" x="46" y="24">Chatbot</text>
+  <rect class="pieno-tenue" x="120" y="12" width="14" height="14" rx="3"/>
+  <text class="t-piccolo" x="142" y="24">Medici del forum</text>
+  <line class="griglia" x1="272" y1="40" x2="272" y2="170"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="272" y="30">0</text>
+  <line class="griglia" x1="452" y1="40" x2="452" y2="170"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="452" y="30">50%</text>
+  <line class="griglia" x1="632" y1="40" x2="632" y2="170"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="632" y="30">100%</text>
+  <text class="t-forte" x="24" y="63">Qualità dell’informazione</text>
+  <text class="t-piccolo t-tenue" x="24" y="89">risposte giudicate buone o ottime</text>
+  <rect class="pieno-viola" x="272" y="48" width="282.6" height="20" rx="3"/>
+  <text class="t-numero t-forte" x="562.6" y="63">78,5%</text>
+  <rect class="pieno-tenue" x="272" y="74" width="79.6" height="20" rx="3"/>
+  <text class="t-numero" x="359.6" y="89">22,1%</text>
+  <text class="t-forte" x="24" y="131">Empatia</text>
+  <text class="t-piccolo t-tenue" x="24" y="157">empatiche o molto empatiche</text>
+  <rect class="pieno-viola" x="272" y="116" width="162.4" height="20" rx="3"/>
+  <text class="t-numero t-forte" x="442.4" y="131">45,1%</text>
+  <rect class="pieno-tenue" x="272" y="142" width="16.6" height="20" rx="3"/>
+  <text class="t-numero" x="296.6" y="157">4,6%</text>
+  <line class="griglia" x1="24" y1="190" x2="736" y2="190"/>
+  <text class="t-mono" x="272" y="212">Altra scala: parole</text>
+  <text class="t-forte" x="24" y="239">Lunghezza</text>
+  <text class="t-piccolo t-tenue" x="24" y="265">parole per risposta, in media</text>
+  <rect class="pieno-viola" x="272" y="224" width="303.8" height="20" rx="3"/>
+  <text class="t-numero t-forte" x="583.8" y="239">211 parole</text>
+  <rect class="pieno-tenue" x="272" y="250" width="74.9" height="20" rx="3"/>
+  <text class="t-numero" x="354.9" y="265">52 parole</text>
+  <text class="t-piccolo t-tenue" x="24" y="298">Giudizi di tre professionisti sanitari per ogni risposta, senza sapere chi l’avesse scritta.</text>
+</svg>

@@ -1,0 +1,10 @@
+---
+// Cornice per un disegno SVG importato con «?raw».
+interface Props { svg: string; didascalia: string; stretta?: boolean }
+const { svg, didascalia, stretta = false } = Astro.props;
+---
+<figure class:list={['figura', { stretta }]}>
+  <p class="figura-scorri" aria-hidden="true">Scorri lo schema →</p>
+  <div class="figura-tela" tabindex="0"><Fragment set:html={svg} /></div>
+  <figcaption><span class="n"></span><span set:html={didascalia} /></figcaption>
+</figure>

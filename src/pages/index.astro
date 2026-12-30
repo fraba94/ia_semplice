@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Scheda from '../components/Scheda.astro';
+import eroe from '../components/eroe.svg?raw';
+import { articoliOrdinati, vociGlossario } from '../lib/articoli';
+import { SITO, PERCORSI, url } from '../lib/sito';
+
+const articoli = await articoliOrdinati();
+const voci = await vociGlossario();
+const primo = articoli[0];
+const perPercorso = PERCORSI.map((p) => ({ ...p, articoli: articoli.filter((a) => a.data.percorso === p.id) }));
+// In evidenza: sei articoli scelti come porte d'ingresso, uno o due per percorso.
+const scelti = ['ia-machine-learning-deep-learning', 'rete-neurale', 'come-funziona-un-llm', 'matrice-di-confusione', 'reti-convoluzionali', 'bias-ed-equita'];
+const inEvidenza = scelti.map((id) => articoli.find((a) => a.id === id)).filter((a) => a !== undefined);
+const recenti = inEvidenza.length >= 3 ? inEvidenza : articoli.slice(0, 6);
+---
+<Base>
+  <div class="contenitore">
+    <section class="eroe">
+      <div class="eroe-testo">
+        <span class="mono">Intelligenza artificiale in medicina</span>
+        <h1>Capire l’IA,<br />uno schema alla volta.</h1>
+        <p>Spiegazioni brevi e illustrate per medici, professionisti sanitari e studenti: come funzionano i modelli, come si valutano, dove aiutano e dove sbagliano. Senza formule inutili e senza promesse.</p>
+        <div class="eroe-azioni">
+          {primo && <a class="bottone" href={url(`/articoli/${primo.id}/`)}>Inizia dal primo articolo
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4" /></svg></a>}
+          <a class="bottone secondario" href={url('/percorsi/')}>Scegli un percorso</a>
+        </div>
+        <dl class="eroe-numeri">
+          <div><dt>{articoli.length}</dt><dd>articoli illustrati</dd></div>
+          <div><dt>{PERCORSI.length}</dt><dd>percorsi di lettura</dd></div>
+          <div><dt>{voci.length}</dt><dd>voci di glossario</dd></div>
+        </dl>
+      </div>
+      <div class="eroe-figura" aria-hidden="true"><Fragment set:html={eroe} /></div>
+    </section>
+
+    <div class="titolo-sezione"><h2>Cinque percorsi</h2><a href={url('/percorsi/')}>Vedi l’ordine di lettura →</a></div>
+    <ul class="percorsi-griglia">
+      {perPercorso.map((p) => (
+        <li>
+          <a class="percorso-scheda" href={url(`/percorsi/#${p.id}`)} data-colore={p.colore}>
+            <span class="percorso-sigla">{p.sigla}</span>
+            <h3>{p.nome}</h3>
+            <p>{p.descrizione}</p>
+            <span class="mono">{p.articoli.length} {p.articoli.length === 1 ? 'articolo' : 'articoli'}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="titolo-sezione"><h2>Da dove cominciare</h2><a href={url('/articoli/')}>Tutti gli articoli →</a></div>
+    <ul class="griglia-schede">
+      {recenti.map((a) => <li><Scheda articolo={a} /></li>)}
+    </ul>
+
+    <section class="fascia">
+      <div>
+        <span class="mono">Glossario</span>
+        <h2>{voci.length} parole dell’IA, in una frase ciascuna</h2>
+        <p>Da <em>token</em> a <em>automation bias</em>: definizioni brevi, un esempio sanitario e il rimando all’articolo che spiega il concetto.</p>
+        <a class="bottone secondario" href={url('/glossario/')}>Apri il glossario</a>
+      </div>
+      <div>
+        <span class="mono">Come lavoriamo</span>
+        <h2>Fonti dichiarate, niente entusiasmo a buon mercato</h2>
+        <p>Ogni articolo indica le sue fonti e distingue ciò che è dimostrato da ciò che è promesso: studi pubblicati, documenti delle istituzioni sanitarie, testi delle norme.</p>
+        <a class="bottone secondario" href={url('/informazioni/')}>Informazioni e fonti</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .eroe { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding: 4.5rem 0 1rem; }
+  .eroe h1 { font-size: clamp(2.5rem, 6vw, 4.1rem); line-height: 1.03; letter-spacing: -0.028em; margin: 1rem 0 1.25rem; }
+  .eroe p { font-size: 1.18rem; line-height: 1.55; color: var(--inchiostro-2); max-width: 33rem; margin-bottom: 1.75rem; }
+  .eroe-azioni { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .eroe-numeri { display: flex; gap: 2.25rem; margin: 2.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+  .eroe-numeri div { display: flex; flex-direction: column-reverse; }
+  .eroe-numeri dt { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 600; line-height: 1.1; }
+  .eroe-numeri dd { margin: 0; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--inchiostro-2); }
+  .eroe-figura { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 1.25rem; }
+  @media (max-width: 58rem) { .eroe { grid-template-columns: 1fr; padding-top: 3rem; gap: 2rem; } }
+
+  .percorsi-griglia { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; }
+  .percorso-scheda { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.1rem 1.1rem 1.15rem; background: var(--superficie); border: 1px solid var(--linea); border-top: 3px solid var(--p); border-radius: var(--raggio); text-decoration: none; color: inherit; transition: transform 0.15s, border-color 0.15s; }
+  .percorso-scheda:hover { transform: translateY(-2px); border-color: var(--p); }
+  .percorso-sigla { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 4px; background: var(--p-tenue); color: var(--p-testo); }
+  .percorso-scheda h3 { font-size: 1.15rem; }
+  .percorso-scheda p { font-size: 0.87rem; line-height: 1.5; color: var(--inchiostro-2); margin: 0 0 0.4rem; }
+  .percorso-scheda .mono { margin-top: auto; }
+  @media (max-width: 64rem) { .percorsi-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 36rem) { .percorsi-griglia { grid-template-columns: 1fr; } }
+
+  .fascia { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 4.5rem; }
+  .fascia > div { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 1.6rem 1.6rem 1.7rem; }
+  .fascia h2 { font-size: 1.45rem; margin: 0.6rem 0 0.7rem; }
+  .fascia p { color: var(--inchiostro-2); font-size: 0.98rem; margin-bottom: 1.25rem; }
+  @media (max-width: 46rem) { .fascia { grid-template-columns: 1fr; } }
+</style>

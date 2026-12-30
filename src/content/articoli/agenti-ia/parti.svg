@@ -1,0 +1,55 @@
+<svg class="schema" viewBox="0 0 760 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="par-t par-d">
+  <title id="par-t">Le parti di un agente</title>
+  <desc id="par-d">Dentro un ambiente isolato stanno la memoria, il modello e gli strumenti. Il modello scambia informazioni con la memoria e chiama gli strumenti. Solo gli strumenti raggiungono i sistemi reali, e solo dove c'è un permesso: lettura dell'archivio delle notifiche, scrittura nella cartella delle bozze. Lo strumento per inviare email non è concesso e la posta resta irraggiungibile. Le barriere sono permessi, conferme, limiti e registro.</desc>
+  <text class="t-mono t-ambra" x="24" y="28">Ambiente isolato</text>
+  <text class="t-mono" x="612" y="28">Sistemi reali</text>
+  <rect class="sfondo" x="24" y="44" width="536" height="324" rx="10"/>
+  <rect class="linea-ambra tratteggio vuoto" x="24" y="44" width="536" height="324" rx="10"/>
+
+  <rect class="box" x="48" y="128" width="132" height="80" rx="6"/>
+  <text class="t-titolo centro" x="114" y="156">Memoria</text>
+  <text class="t-piccolo t-tenue centro" x="114" y="176">contesto di lavoro</text>
+  <text class="t-piccolo t-tenue centro" x="114" y="194">e note conservate</text>
+  <line class="linea" x1="185" y1="168" x2="219" y2="168" marker-start="url(#freccia)" marker-end="url(#freccia)"/>
+  <rect class="box-blu" x="224" y="128" width="132" height="80" rx="6"/>
+  <text class="t-titolo centro" x="290" y="166">Modello</text>
+  <text class="t-piccolo t-tenue centro" x="290" y="186">decide i passi</text>
+
+  <text class="t-mono t-viola" x="404" y="72">Strumenti</text>
+  <rect class="box-viola" x="404" y="84" width="136" height="48" rx="6"/>
+  <text class="centro" x="472" y="113">Legge l’archivio</text>
+  <line class="linea-viola" x1="359" y1="168" x2="399" y2="108" marker-end="url(#freccia-viola)"/>
+  <rect class="box-viola" x="404" y="144" width="136" height="48" rx="6"/>
+  <text class="centro" x="472" y="173">Calcola</text>
+  <line class="linea-viola" x1="359" y1="168" x2="399" y2="168" marker-end="url(#freccia-viola)"/>
+  <rect class="box-viola" x="404" y="204" width="136" height="48" rx="6"/>
+  <text class="centro" x="472" y="233">Scrive la bozza</text>
+  <line class="linea-viola" x1="359" y1="168" x2="399" y2="228" marker-end="url(#freccia-viola)"/>
+  <rect class="linea-tenue tratteggio vuoto" x="404" y="300" width="136" height="48" rx="6"/>
+  <text class="t-tenue centro" x="472" y="321">Invia email</text>
+  <text class="t-piccolo t-ambra centro" x="472" y="339">non concesso</text>
+
+  <rect class="box" x="612" y="84" width="124" height="48" rx="6"/>
+  <text class="t-forte centro" x="674" y="105">Notifiche</text>
+  <text class="t-piccolo t-tenue centro" x="674" y="123">sola lettura</text>
+  <rect class="box" x="612" y="204" width="124" height="48" rx="6"/>
+  <text class="t-forte centro" x="674" y="225">Cartella bozze</text>
+  <text class="t-piccolo t-tenue centro" x="674" y="243">scrittura</text>
+  <rect class="box" x="612" y="300" width="124" height="48" rx="6"/>
+  <text class="t-forte centro" x="674" y="321">Posta</text>
+  <text class="t-piccolo t-tenue centro" x="674" y="339">nessun accesso</text>
+  <line class="linea-viola" x1="543" y1="108" x2="607" y2="108" marker-end="url(#freccia-viola)"/>
+  <line class="linea-viola" x1="543" y1="228" x2="607" y2="228" marker-end="url(#freccia-viola)"/>
+  <line class="linea-tenue tratteggio" x1="543" y1="324" x2="552" y2="324"/>
+  <line class="linea-ambra spessa" x1="560" y1="308" x2="560" y2="340"/>
+
+  <text class="t-mono t-ambra" x="48" y="258">Barriere</text>
+  <text class="t-piccolo t-forte" x="48" y="282">Permessi</text>
+  <text class="t-piccolo t-tenue" x="128" y="282">solo ciò che serve al compito</text>
+  <text class="t-piccolo t-forte" x="48" y="304">Conferme</text>
+  <text class="t-piccolo t-tenue" x="128" y="304">una persona approva le azioni rischiose</text>
+  <text class="t-piccolo t-forte" x="48" y="326">Limiti</text>
+  <text class="t-piccolo t-tenue" x="128" y="326">di passi, di tempo, di spesa</text>
+  <text class="t-piccolo t-forte" x="48" y="348">Registro</text>
+  <text class="t-piccolo t-tenue" x="128" y="348">ogni passo viene annotato</text>
+</svg>

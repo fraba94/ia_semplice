@@ -1,0 +1,125 @@
+<svg class="schema" viewBox="0 0 760 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ma-t ma-d">
+  <title id="ma-t">Matrice di attenzione della frase di esempio: otto token, sessantaquattro pesi</title>
+  <desc id="ma-d">Griglia otto per otto. Ogni riga è un token che legge, ogni colonna un token che viene guardato; un quadrato più grande indica un peso più alto e ogni riga somma al 100%. Nella riga di «dolore» il quadrato più grande è sotto «nega»; nella riga di «dispnea» è sotto «riferisce». I pesi sono inventati per l'esempio.</desc>
+  <text class="t-mono centro" x="380.0" y="24">Chi viene guardato</text>
+  <text class="t-mono fine" x="104" y="50">Chi legge</text>
+  <text class="t-mono centro" x="684" y="50">Somma</text>
+  <text class="t-piccolo centro" x="149.0" y="50">La</text>
+  <text class="t-piccolo centro" x="215.0" y="50">paziente</text>
+  <text class="t-piccolo centro" x="281.0" y="50">nega</text>
+  <text class="t-piccolo centro" x="347.0" y="50">dolore</text>
+  <text class="t-piccolo centro" x="413.0" y="50">toracico</text>
+  <text class="t-piccolo centro" x="479.0" y="50">ma</text>
+  <text class="t-piccolo centro" x="545.0" y="50">riferisce</text>
+  <text class="t-piccolo centro" x="611.0" y="50">dispnea</text>
+  <rect class="velo-blu" x="24" y="174" width="620" height="36" rx="4"/>
+  <rect class="velo-blu" x="24" y="318" width="620" height="36" rx="4"/>
+  <line class="griglia" x1="116" y1="66" x2="644" y2="66"/>
+  <line class="griglia" x1="116" y1="102" x2="644" y2="102"/>
+  <line class="griglia" x1="116" y1="138" x2="644" y2="138"/>
+  <line class="griglia" x1="116" y1="174" x2="644" y2="174"/>
+  <line class="griglia" x1="116" y1="210" x2="644" y2="210"/>
+  <line class="griglia" x1="116" y1="246" x2="644" y2="246"/>
+  <line class="griglia" x1="116" y1="282" x2="644" y2="282"/>
+  <line class="griglia" x1="116" y1="318" x2="644" y2="318"/>
+  <line class="griglia" x1="116" y1="354" x2="644" y2="354"/>
+  <line class="griglia" x1="116" y1="66" x2="116" y2="354"/>
+  <line class="griglia" x1="182" y1="66" x2="182" y2="354"/>
+  <line class="griglia" x1="248" y1="66" x2="248" y2="354"/>
+  <line class="griglia" x1="314" y1="66" x2="314" y2="354"/>
+  <line class="griglia" x1="380" y1="66" x2="380" y2="354"/>
+  <line class="griglia" x1="446" y1="66" x2="446" y2="354"/>
+  <line class="griglia" x1="512" y1="66" x2="512" y2="354"/>
+  <line class="griglia" x1="578" y1="66" x2="578" y2="354"/>
+  <line class="griglia" x1="644" y1="66" x2="644" y2="354"/>
+  <text class="fine" x="104" y="89">La</text>
+  <rect class="pieno-blu" x="138.39" y="73.39" width="21.21" height="21.21" rx="2"/>
+  <rect class="pieno-blu" x="200" y="69" width="30" height="30" rx="2"/>
+  <rect class="pieno-blu" x="277.13" y="80.13" width="7.75" height="7.75" rx="1"/>
+  <rect class="pieno-blu" x="344.26" y="81.26" width="5.48" height="5.48" rx="1"/>
+  <rect class="pieno-blu" x="411.06" y="82.06" width="3.87" height="3.87" rx="1"/>
+  <rect class="pieno-blu" x="477.06" y="82.06" width="3.87" height="3.87" rx="1"/>
+  <rect class="pieno-blu" x="543.06" y="82.06" width="3.87" height="3.87" rx="1"/>
+  <rect class="pieno-blu" x="609.06" y="82.06" width="3.87" height="3.87" rx="1"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="684" y="89">100%</text>
+  <text class="fine" x="104" y="125">paziente</text>
+  <rect class="pieno-blu" x="140.34" y="111.34" width="17.32" height="17.32" rx="2"/>
+  <rect class="pieno-blu" x="202.75" y="107.75" width="24.49" height="24.49" rx="2"/>
+  <rect class="pieno-blu" x="272.34" y="111.34" width="17.32" height="17.32" rx="2"/>
+  <rect class="pieno-blu" x="343.65" y="116.65" width="6.71" height="6.71" rx="1"/>
+  <rect class="pieno-blu" x="410.26" y="117.26" width="5.48" height="5.48" rx="1"/>
+  <rect class="pieno-blu" x="476.26" y="117.26" width="5.48" height="5.48" rx="1"/>
+  <rect class="pieno-blu" x="538.88" y="113.88" width="12.25" height="12.25" rx="2"/>
+  <rect class="pieno-blu" x="607.65" y="116.65" width="6.71" height="6.71" rx="1"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="684" y="125">100%</text>
+  <text class="fine" x="104" y="161">nega</text>
+  <rect class="pieno-blu" x="146.26" y="153.26" width="5.48" height="5.48" rx="1"/>
+  <rect class="pieno-blu" x="203.54" y="144.54" width="22.91" height="22.91" rx="2"/>
+  <rect class="pieno-blu" x="270.39" y="145.39" width="21.21" height="21.21" rx="2"/>
+  <rect class="pieno-blu" x="337.32" y="146.32" width="19.36" height="19.36" rx="2"/>
+  <rect class="pieno-blu" x="409.13" y="152.13" width="7.75" height="7.75" rx="1"/>
+  <rect class="pieno-blu" x="476.26" y="153.26" width="5.48" height="5.48" rx="1"/>
+  <rect class="pieno-blu" x="543.06" y="154.06" width="3.87" height="3.87" rx="1"/>
+  <rect class="pieno-blu" x="609.06" y="154.06" width="3.87" height="3.87" rx="1"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="684" y="161">100%</text>
+  <text class="t-forte fine" x="104" y="197">dolore</text>
+  <rect class="pieno-blu" x="147.06" y="190.06" width="3.87" height="3.87" rx="1"/>
+  <rect class="pieno-blu" x="209.52" y="186.52" width="10.95" height="10.95" rx="2"/>
+  <rect class="pieno-blu" x="268.01" y="179.01" width="25.98" height="25.98" rx="2"/>
+  <rect class="pieno-blu" x="338.34" y="183.34" width="17.32" height="17.32" rx="2"/>
+  <rect class="pieno-blu" x="404.34" y="183.34" width="17.32" height="17.32" rx="2"/>
+  <rect class="pieno-blu" x="475.65" y="188.65" width="6.71" height="6.71" rx="1"/>
+  <rect class="pieno-blu" x="542.26" y="189.26" width="5.48" height="5.48" rx="1"/>
+  <rect class="pieno-blu" x="609.06" y="190.06" width="3.87" height="3.87" rx="1"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="684" y="197">100%</text>
+  <text class="fine" x="104" y="233">toracico</text>
+  <rect class="pieno-blu" x="147.06" y="226.06" width="3.87" height="3.87" rx="1"/>
+  <rect class="pieno-blu" x="211.65" y="224.65" width="6.71" height="6.71" rx="1"/>
+  <rect class="pieno-blu" x="274.88" y="221.88" width="12.25" height="12.25" rx="2"/>
+  <rect class="pieno-blu" x="332.64" y="213.64" width="28.72" height="28.72" rx="2"/>
+  <rect class="pieno-blu" x="403.32" y="218.32" width="19.36" height="19.36" rx="2"/>
+  <rect class="pieno-blu" x="476.26" y="225.26" width="5.48" height="5.48" rx="1"/>
+  <rect class="pieno-blu" x="542.26" y="225.26" width="5.48" height="5.48" rx="1"/>
+  <rect class="pieno-blu" x="608.26" y="225.26" width="5.48" height="5.48" rx="1"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="684" y="233">100%</text>
+  <text class="fine" x="104" y="269">ma</text>
+  <rect class="pieno-blu" x="147.06" y="262.06" width="3.87" height="3.87" rx="1"/>
+  <rect class="pieno-blu" x="211.13" y="260.13" width="7.75" height="7.75" rx="1"/>
+  <rect class="pieno-blu" x="270.39" y="253.39" width="21.21" height="21.21" rx="2"/>
+  <rect class="pieno-blu" x="342.67" y="259.67" width="8.66" height="8.66" rx="2"/>
+  <rect class="pieno-blu" x="408.67" y="259.67" width="8.66" height="8.66" rx="2"/>
+  <rect class="pieno-blu" x="469.32" y="254.32" width="19.36" height="19.36" rx="2"/>
+  <rect class="pieno-blu" x="535.32" y="254.32" width="19.36" height="19.36" rx="2"/>
+  <rect class="pieno-blu" x="606.67" y="259.67" width="8.66" height="8.66" rx="2"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="684" y="269">100%</text>
+  <text class="fine" x="104" y="305">riferisce</text>
+  <rect class="pieno-blu" x="146.26" y="297.26" width="5.48" height="5.48" rx="1"/>
+  <rect class="pieno-blu" x="203.54" y="288.54" width="22.91" height="22.91" rx="2"/>
+  <rect class="pieno-blu" x="276.67" y="295.67" width="8.66" height="8.66" rx="2"/>
+  <rect class="pieno-blu" x="343.65" y="296.65" width="6.71" height="6.71" rx="1"/>
+  <rect class="pieno-blu" x="410.26" y="297.26" width="5.48" height="5.48" rx="1"/>
+  <rect class="pieno-blu" x="472.02" y="293.02" width="13.96" height="13.96" rx="2"/>
+  <rect class="pieno-blu" x="535.32" y="290.32" width="19.36" height="19.36" rx="2"/>
+  <rect class="pieno-blu" x="603.5" y="292.5" width="15" height="15" rx="2"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="684" y="305">100%</text>
+  <text class="t-forte fine" x="104" y="341">dispnea</text>
+  <rect class="pieno-blu" x="147.06" y="334.06" width="3.87" height="3.87" rx="1"/>
+  <rect class="pieno-blu" x="209.52" y="330.52" width="10.95" height="10.95" rx="2"/>
+  <rect class="pieno-blu" x="277.65" y="332.65" width="6.71" height="6.71" rx="1"/>
+  <rect class="pieno-blu" x="342.67" y="331.67" width="8.66" height="8.66" rx="2"/>
+  <rect class="pieno-blu" x="409.65" y="332.65" width="6.71" height="6.71" rx="1"/>
+  <rect class="pieno-blu" x="471.5" y="328.5" width="15" height="15" rx="2"/>
+  <rect class="pieno-blu" x="532.01" y="323.01" width="25.98" height="25.98" rx="2"/>
+  <rect class="pieno-blu" x="602.34" y="327.34" width="17.32" height="17.32" rx="2"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="684" y="341">100%</text>
+  <text class="t-mono" x="116" y="398">Peso</text>
+  <rect class="pieno-blu" x="172" y="380.31" width="27.39" height="27.39" rx="2"/>
+  <text class="t-piccolo t-numero t-tenue" x="205.39" y="399">50%</text>
+  <rect class="pieno-blu" x="253.39" y="385.34" width="17.32" height="17.32" rx="2"/>
+  <text class="t-piccolo t-numero t-tenue" x="276.71" y="399">20%</text>
+  <rect class="pieno-blu" x="324.71" y="389.67" width="8.66" height="8.66" rx="2"/>
+  <text class="t-piccolo t-numero t-tenue" x="339.37" y="399">5%</text>
+  <rect class="pieno-blu" x="387.37" y="392.06" width="3.87" height="3.87" rx="1"/>
+  <text class="t-piccolo t-numero t-tenue" x="397.24" y="399">1%</text>
+  <text class="t-piccolo t-tenue fine" x="736" y="399">8 token: 8 × 8 = 64 pesi (inventati per l'esempio)</text>
+</svg>

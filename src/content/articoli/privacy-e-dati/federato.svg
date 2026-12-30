@@ -1,0 +1,90 @@
+<svg class="schema" viewBox="0 0 760 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fd-t fd-d">
+  <title id="fd-t">Addestramento centralizzato e apprendimento federato con tre ospedali</title>
+  <desc id="fd-d">A sinistra, nell’addestramento centralizzato, i tre ospedali inviano una copia dei dati dei pazienti a un server centrale, dove si addestra il modello. A destra, nell’apprendimento federato, il server invia il modello a ciascun ospedale, ogni ospedale lo addestra sui propri dati e rimanda indietro solo i parametri aggiornati: i dati non escono dagli ospedali.</desc>
+  <text class="t-titolo" x="24" y="28">Centralizzato</text>
+  <text class="t-piccolo t-tenue" x="24" y="48">I dati vanno dove sta il modello</text>
+  <rect class="box" x="24" y="64" width="328" height="72" rx="6"/>
+  <text class="t-forte" x="40" y="94">Server centrale</text>
+  <text class="t-piccolo t-tenue" x="40" y="116">qui arrivano tutti i dati</text>
+  <rect class="pieno-ambra" x="230" y="91" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="230" y="98" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="230" y="105" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="256" y="91" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="256" y="98" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="256" y="105" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="282" y="91" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="282" y="98" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="282" y="105" width="20" height="5" rx="2"/>
+  <circle class="pieno-blu" cx="328" cy="100" r="9"/>
+  <rect class="box" x="24" y="236" width="100" height="80" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="74" y="262">Ospedale A</text>
+  <rect class="pieno-ambra" x="64" y="280" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="64" y="287" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="64" y="294" width="20" height="5" rx="2"/>
+  <line class="linea-ambra spessa" x1="74" y1="232" x2="74" y2="141" marker-end="url(#freccia-ambra)"/>
+  <rect class="pieno-ambra" x="84" y="177" width="16" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="84" y="184" width="16" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="84" y="191" width="16" height="5" rx="2"/>
+  <rect class="box" x="138" y="236" width="100" height="80" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="188" y="262">Ospedale B</text>
+  <rect class="pieno-ambra" x="178" y="280" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="178" y="287" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="178" y="294" width="20" height="5" rx="2"/>
+  <line class="linea-ambra spessa" x1="188" y1="232" x2="188" y2="141" marker-end="url(#freccia-ambra)"/>
+  <rect class="pieno-ambra" x="198" y="177" width="16" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="198" y="184" width="16" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="198" y="191" width="16" height="5" rx="2"/>
+  <rect class="box" x="252" y="236" width="100" height="80" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="302" y="262">Ospedale C</text>
+  <rect class="pieno-ambra" x="292" y="280" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="292" y="287" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="292" y="294" width="20" height="5" rx="2"/>
+  <line class="linea-ambra spessa" x1="302" y1="232" x2="302" y2="141" marker-end="url(#freccia-ambra)"/>
+  <rect class="pieno-ambra" x="312" y="177" width="16" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="312" y="184" width="16" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="312" y="191" width="16" height="5" rx="2"/>
+
+  <text class="t-titolo" x="408" y="28">Federato</text>
+  <text class="t-piccolo t-tenue" x="408" y="48">Il modello va dove stanno i dati</text>
+  <rect class="box" x="408" y="64" width="328" height="72" rx="6"/>
+  <text class="t-forte" x="424" y="94">Server di coordinamento</text>
+  <text class="t-piccolo t-tenue" x="424" y="116">qui arrivano solo i parametri</text>
+  <circle class="pieno-blu" cx="712" cy="100" r="9"/>
+  <rect class="box" x="408" y="236" width="100" height="80" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="458" y="262">Ospedale A</text>
+  <rect class="pieno-ambra" x="430" y="280" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="430" y="287" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="430" y="294" width="20" height="5" rx="2"/>
+  <circle class="pieno-blu" cx="476" cy="289" r="9"/>
+  <line class="linea-blu spessa" x1="446" y1="140" x2="446" y2="231" marker-end="url(#freccia-blu)"/>
+  <line class="linea-blu spessa" x1="470" y1="232" x2="470" y2="141" marker-end="url(#freccia-blu)"/>
+  <rect class="box" x="522" y="236" width="100" height="80" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="572" y="262">Ospedale B</text>
+  <rect class="pieno-ambra" x="544" y="280" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="544" y="287" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="544" y="294" width="20" height="5" rx="2"/>
+  <circle class="pieno-blu" cx="590" cy="289" r="9"/>
+  <line class="linea-blu spessa" x1="560" y1="140" x2="560" y2="231" marker-end="url(#freccia-blu)"/>
+  <line class="linea-blu spessa" x1="584" y1="232" x2="584" y2="141" marker-end="url(#freccia-blu)"/>
+  <rect class="box" x="636" y="236" width="100" height="80" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="686" y="262">Ospedale C</text>
+  <rect class="pieno-ambra" x="658" y="280" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="658" y="287" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="658" y="294" width="20" height="5" rx="2"/>
+  <circle class="pieno-blu" cx="704" cy="289" r="9"/>
+  <line class="linea-blu spessa" x1="674" y1="140" x2="674" y2="231" marker-end="url(#freccia-blu)"/>
+  <line class="linea-blu spessa" x1="698" y1="232" x2="698" y2="141" marker-end="url(#freccia-blu)"/>
+
+  <line class="griglia" x1="380" y1="16" x2="380" y2="316"/>
+  <text class="t-piccolo t-ambra fine" x="62" y="190">dati</text>
+  <text class="t-piccolo t-blu fine" x="550" y="178">modello</text>
+  <text class="t-piccolo t-blu" x="480" y="206">parametri</text>
+
+  <rect class="pieno-ambra" x="24" y="334" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="24" y="341" width="20" height="5" rx="2"/>
+  <rect class="pieno-ambra" x="24" y="348" width="20" height="5" rx="2"/>
+  <text class="t-piccolo" x="52" y="348">dati dei pazienti</text>
+  <circle class="pieno-blu" cx="196" cy="343" r="8"/>
+  <text class="t-piccolo" x="212" y="348">modello: i suoi parametri</text>
+  <text class="t-piccolo t-tenue fine" x="736" y="348">A destra i dati non lasciano mai l’ospedale.</text>
+</svg>

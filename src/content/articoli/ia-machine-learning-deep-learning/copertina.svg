@@ -1,0 +1,6 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="box" x="40" y="16" width="240" height="168" rx="10"/>
+  <rect class="box-blu" x="64" y="44" width="192" height="124" rx="8"/>
+  <rect class="box-viola" x="88" y="72" width="144" height="80" rx="6"/>
+  <rect class="pieno-verde" x="112" y="100" width="96" height="36" rx="5"/>
+</svg>

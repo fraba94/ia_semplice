@@ -1,0 +1,60 @@
+categoria: G
+titolo: "Rischi operativi e sistemici"
+descrizione: "I rischi che nascono dal modo in cui l'IA entra in un'organizzazione e vi resta: sistemi che agiscono da soli o cambiano nel tempo, modelli difficili da capire, dipendenza dai fornitori, costi ambientali, incidenti."
+voci:
+  - id: rischi-dell-ia-agentica
+    termine: "Rischi dell'IA agentica"
+    inglese: "agentic AI risks"
+    definizione: "I rischi propri dei sistemi di IA che non si limitano a rispondere ma compiono azioni: eseguono più passaggi, usano altri programmi, inviano messaggi. Un errore o un'istruzione ingannevole diventa un fatto, non soltanto un testo sbagliato."
+    esempio: "Un agente incaricato di riordinare l'agenda di un ambulatorio annulla di sua iniziativa le visite di controllo per fare posto alle prime visite."
+    articolo: agenti-ia
+  - id: context-hijacking
+    termine: "Context hijacking (dirottamento del contesto)"
+    definizione: "La situazione in cui un modello linguistico smette di seguire le istruzioni ricevute all'inizio perché prevale il testo arrivato dopo: una lunga conversazione, oppure un documento che contiene indicazioni contrarie."
+    esempio: "Un assistente configurato per rispondere solo in base al prontuario aziendale, dopo aver letto un opuscolo incollato dall'utente, ne riporta le indicazioni come se fossero quelle ufficiali."
+  - id: deriva-del-modello
+    termine: "Deriva del modello"
+    inglese: "model drift, data drift, dataset shift"
+    definizione: "Il peggioramento delle prestazioni di un modello nel tempo, che avviene quando i pazienti, le pratiche di cura o il modo di registrare i dati si allontanano da quelli su cui il modello è stato addestrato."
+    esempio: "Un modello che stima il rischio di sepsi, addestrato prima di una pandemia, dà molti più allarmi quando cambia la popolazione dei ricoverati."
+    articolo: validazione-e-deriva
+  - id: model-collapse
+    termine: "Model collapse (collasso del modello)"
+    definizione: "Il degrado che si osserva quando i modelli vengono addestrati, una generazione dopo l'altra, su contenuti prodotti da altri modelli invece che da persone: i casi rari scompaiono e le risposte si appiattiscono su quelli più comuni."
+    esempio: "Se i testi medici in rete fossero in gran parte scritti da modelli, quelli addestrati in seguito saprebbero sempre meno di malattie rare e di presentazioni atipiche."
+  - id: interpretabilita
+    termine: "Interpretabilità"
+    inglese: "interpretability"
+    definizione: "La possibilità di seguire il calcolo di un modello dall'ingresso all'uscita, vedendo quali dati usa e quanto pesa ciascuno. Un punteggio a punti o una regressione con poche variabili sono interpretabili; una rete neurale profonda non lo è."
+    esempio: "In un punteggio di rischio cardiovascolare si legge quanti punti aggiungono l'età, il fumo e la pressione: chi lo usa può rifare il conto a mano."
+    articolo: spiegabilita
+  - id: spiegabilita
+    termine: "Spiegabilità"
+    inglese: "explainability"
+    definizione: "L'insieme delle tecniche che, dopo che un modello opaco ha dato una risposta, indicano che cosa l'ha influenzata di più: le zone di un'immagine, il contributo di ogni variabile. La spiegazione è un'approssimazione, non il calcolo del modello."
+    esempio: "Sulla radiografia del torace una macchia colorata indica la zona che ha pesato di più nella risposta «polmonite»: mostra dove il modello ha guardato, non se ha ragione."
+    articolo: spiegabilita
+  - id: shadow-ai
+    termine: "Shadow AI (IA ombra)"
+    definizione: "L'uso di strumenti di IA da parte del personale senza autorizzazione e all'insaputa dell'organizzazione, che quindi non può valutarne i rischi né proteggere i dati."
+    esempio: "Per fare prima, un medico incolla la lettera di dimissione di un paziente in un chatbot gratuito, dal proprio telefono, e chiede di riassumerla."
+    articolo: privacy-e-dati
+  - id: rischio-della-catena-di-fornitura
+    termine: "Rischio della catena di fornitura"
+    inglese: "AI supply chain risk"
+    definizione: "Le vulnerabilità che un sistema di IA eredita dai componenti di terzi su cui è costruito: modelli, raccolte di dati, programmi a codice aperto, servizi esterni. Chi usa il sistema spesso non sa quali siano."
+    esempio: "Un programma di refertazione incorpora un componente a codice aperto mantenuto da volontari: qualcuno lo manomette, e tutti gli ospedali che usano il programma ne ereditano la falla."
+  - id: vendor-lock-in
+    termine: "Vendor lock-in (dipendenza dal fornitore)"
+    definizione: "La condizione in cui un'organizzazione non riesce a cambiare fornitore senza costi o disagi sproporzionati, perché dati, procedure e competenze sono legati a un solo prodotto."
+    esempio: "Un ospedale ha costruito l'intera refertazione intorno al prodotto di un fornitore: quando prezzi e condizioni cambiano, passare a un altro vorrebbe dire rifare da capo collegamenti, archivi e formazione."
+  - id: impronta-ambientale-dell-ia
+    termine: "Impronta ambientale dell'IA"
+    inglese: "environmental footprint"
+    definizione: "L'insieme delle risorse consumate e dei rifiuti prodotti per addestrare e far funzionare i sistemi di IA: energia elettrica, acqua per raffreddare i centri di calcolo, materie prime, apparecchi dismessi."
+    esempio: "Per smistare i referti in poche categorie un servizio prova un modello piccolo al posto di uno molto grande: se il compito riesce lo stesso, ogni richiesta consuma meno energia."
+  - id: incidente-di-ia
+    termine: "Incidente di IA"
+    inglese: "AI incident"
+    definizione: "Un evento in cui lo sviluppo, l'uso o il malfunzionamento di un sistema di IA causa un danno a persone, diritti, beni, servizi o ambiente."
+    esempio: "Dopo la sostituzione dell'apparecchio radiologico, un sistema che legge le radiografie del torace smette di segnalare i pneumotoraci, e per alcune settimane nessuno se ne accorge."

@@ -1,0 +1,14 @@
+---
+// Tabella presentata come schema, con didascalia numerata.
+interface Props { colonne: string[]; righe: string[][]; didascalia?: string }
+const { colonne, righe, didascalia } = Astro.props;
+---
+<figure class="schema-html">
+  <div class="tabella-schema" tabindex="0">
+    <table>
+      <thead><tr>{colonne.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+      <tbody>{righe.map((r) => <tr>{r.map((cella) => <td set:html={cella} />)}</tr>)}</tbody>
+    </table>
+  </div>
+  {didascalia && <figcaption><span class="n"></span><span set:html={didascalia} /></figcaption>}
+</figure>

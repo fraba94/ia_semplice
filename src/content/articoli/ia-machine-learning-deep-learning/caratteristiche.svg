@@ -1,0 +1,350 @@
+<svg class="schema" viewBox="0 0 760 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cr-t cr-d">
+  <title id="cr-t">Machine learning classico e deep learning davanti alla stessa fotografia della retina</title>
+  <desc id="cr-d">Due righe. Nel machine learning classico una persona sceglie e misura alcune variabili della fotografia (microaneurismi, emorragie, essudati) e un modello semplice, per esempio un albero decisionale, le usa per rispondere. Nel deep learning la rete riceve i pixel e trova da sola, strato dopo strato, le caratteristiche utili: prima bordi e macchie, poi forme complesse.</desc>
+  <text class="t-mono" x="24" y="28">Machine learning classico · che cosa misurare lo decide una persona</text>
+  <rect class="box" x="24" y="62" width="96" height="96" rx="6"/>
+  <circle class="velo" cx="72" cy="110" r="40"/>
+  <circle class="pieno-tenue" cx="92" cy="106" r="7"/>
+  <path class="linea-tenue sottile" d="M86,103 C72,86 58,88 44,92"/>
+  <path class="linea-tenue sottile" d="M86,109 C70,122 60,128 46,130"/>
+  <path class="linea-tenue sottile" d="M88,100 C82,88 78,82 74,76"/>
+  <path class="linea-tenue sottile" d="M89,112 C84,126 80,134 76,142"/>
+  <circle class="pieno" cx="58" cy="104" r="2"/>
+  <circle class="pieno" cx="66" cy="114" r="2"/>
+  <circle class="pieno" cx="52" cy="118" r="2"/>
+  <circle class="pieno" cx="62" cy="96" r="2"/>
+  <circle class="pieno" cx="70" cy="98" r="2"/>
+  <line class="linea" x1="126" y1="110" x2="154" y2="110" marker-end="url(#freccia)"/>
+  <rect class="box" x="160" y="44" width="212" height="132" rx="6"/>
+  <text class="t-mono" x="176" y="72">Variabili scelte a mano</text>
+  <text x="176" y="102">microaneurismi</text>
+  <text class="t-numero fine" x="356" y="102">7</text>
+  <line class="griglia" x1="176" y1="111" x2="356" y2="111"/>
+  <text x="176" y="128">emorragie</text>
+  <text class="t-numero fine" x="356" y="128">3</text>
+  <line class="griglia" x1="176" y1="137" x2="356" y2="137"/>
+  <text x="176" y="154">essudati duri</text>
+  <text class="t-numero fine" x="356" y="154">sì</text>
+  <line class="linea-blu" x1="378" y1="110" x2="406" y2="110" marker-end="url(#freccia-blu)"/>
+  <rect class="box-blu" x="412" y="44" width="188" height="132" rx="6"/>
+  <text class="t-mono" x="428" y="72">Modello semplice</text>
+  <line class="linea-blu sottile" x1="506" y1="94" x2="466" y2="124"/>
+  <line class="linea-blu sottile" x1="506" y1="94" x2="546" y2="124"/>
+  <line class="linea-blu sottile" x1="466" y1="124" x2="446" y2="154"/>
+  <line class="linea-blu sottile" x1="466" y1="124" x2="486" y2="154"/>
+  <line class="linea-blu sottile" x1="546" y1="124" x2="526" y2="154"/>
+  <line class="linea-blu sottile" x1="546" y1="124" x2="566" y2="154"/>
+  <circle class="pieno-blu" cx="506" cy="94" r="5"/>
+  <circle class="pieno-blu" cx="466" cy="124" r="5"/>
+  <circle class="pieno-blu" cx="546" cy="124" r="5"/>
+  <circle class="pieno-blu" cx="446" cy="154" r="5"/>
+  <circle class="pieno-blu" cx="486" cy="154" r="5"/>
+  <circle class="pieno-blu" cx="526" cy="154" r="5"/>
+  <circle class="pieno-blu" cx="566" cy="154" r="5"/>
+  <line class="linea-blu" x1="606" y1="110" x2="634" y2="110" marker-end="url(#freccia-blu)"/>
+  <rect class="sfondo" x="640" y="74" width="96" height="72" rx="6"/>
+  <text class="t-mono centro" x="688" y="102">Risposta</text>
+  <text class="t-titolo centro" x="688" y="128">sì o no</text>
+  <text class="t-mono" x="24" y="228">Deep learning · che cosa guardare lo trova la rete</text>
+  <rect class="sfondo" x="24" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="32" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="40" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="48" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="56" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="64" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="72" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="80" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="88" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="96" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="104" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="262" width="7" height="7"/>
+  <rect class="sfondo" x="24" y="270" width="7" height="7"/>
+  <rect class="sfondo" x="32" y="270" width="7" height="7"/>
+  <rect class="sfondo" x="40" y="270" width="7" height="7"/>
+  <rect class="sfondo" x="48" y="270" width="7" height="7"/>
+  <rect class="pieno-tenue" x="56" y="270" width="7" height="7"/>
+  <rect class="pieno-tenue" x="64" y="270" width="7" height="7"/>
+  <rect class="pieno-tenue" x="72" y="270" width="7" height="7"/>
+  <rect class="pieno-tenue" x="80" y="270" width="7" height="7"/>
+  <rect class="sfondo" x="88" y="270" width="7" height="7"/>
+  <rect class="sfondo" x="96" y="270" width="7" height="7"/>
+  <rect class="sfondo" x="104" y="270" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="270" width="7" height="7"/>
+  <rect class="sfondo" x="24" y="278" width="7" height="7"/>
+  <rect class="sfondo" x="32" y="278" width="7" height="7"/>
+  <rect class="pieno-tenue" x="40" y="278" width="7" height="7"/>
+  <rect class="pieno-tenue" x="48" y="278" width="7" height="7"/>
+  <rect class="pieno-tenue" x="56" y="278" width="7" height="7"/>
+  <rect class="pieno-tenue" x="64" y="278" width="7" height="7"/>
+  <rect class="pieno-tenue" x="72" y="278" width="7" height="7"/>
+  <rect class="pieno-tenue" x="80" y="278" width="7" height="7"/>
+  <rect class="pieno-tenue" x="88" y="278" width="7" height="7"/>
+  <rect class="pieno-tenue" x="96" y="278" width="7" height="7"/>
+  <rect class="sfondo" x="104" y="278" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="278" width="7" height="7"/>
+  <rect class="sfondo" x="24" y="286" width="7" height="7"/>
+  <rect class="sfondo" x="32" y="286" width="7" height="7"/>
+  <rect class="pieno-tenue" x="40" y="286" width="7" height="7"/>
+  <rect class="pieno-tenue" x="48" y="286" width="7" height="7"/>
+  <rect class="pieno-tenue" x="56" y="286" width="7" height="7"/>
+  <rect class="pieno-tenue" x="64" y="286" width="7" height="7"/>
+  <rect class="pieno-tenue" x="72" y="286" width="7" height="7"/>
+  <rect class="pieno-tenue" x="80" y="286" width="7" height="7"/>
+  <rect class="pieno-tenue" x="88" y="286" width="7" height="7"/>
+  <rect class="pieno-tenue" x="96" y="286" width="7" height="7"/>
+  <rect class="sfondo" x="104" y="286" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="286" width="7" height="7"/>
+  <rect class="sfondo" x="24" y="294" width="7" height="7"/>
+  <rect class="pieno-tenue" x="32" y="294" width="7" height="7"/>
+  <rect class="pieno-tenue" x="40" y="294" width="7" height="7"/>
+  <rect class="pieno-tenue" x="48" y="294" width="7" height="7"/>
+  <rect class="pieno" x="56" y="294" width="7" height="7"/>
+  <rect class="pieno" x="64" y="294" width="7" height="7"/>
+  <rect class="pieno-tenue" x="72" y="294" width="7" height="7"/>
+  <rect class="pieno-tenue" x="80" y="294" width="7" height="7"/>
+  <rect class="pieno-tenue" x="88" y="294" width="7" height="7"/>
+  <rect class="pieno-tenue" x="96" y="294" width="7" height="7"/>
+  <rect class="pieno-tenue" x="104" y="294" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="294" width="7" height="7"/>
+  <rect class="sfondo" x="24" y="302" width="7" height="7"/>
+  <rect class="pieno-tenue" x="32" y="302" width="7" height="7"/>
+  <rect class="pieno-tenue" x="40" y="302" width="7" height="7"/>
+  <rect class="pieno-tenue" x="48" y="302" width="7" height="7"/>
+  <rect class="pieno" x="56" y="302" width="7" height="7"/>
+  <rect class="pieno-tenue" x="64" y="302" width="7" height="7"/>
+  <rect class="pieno-tenue" x="72" y="302" width="7" height="7"/>
+  <rect class="pieno-tenue" x="80" y="302" width="7" height="7"/>
+  <rect class="sfondo" x="88" y="302" width="7" height="7"/>
+  <rect class="pieno-tenue" x="96" y="302" width="7" height="7"/>
+  <rect class="pieno-tenue" x="104" y="302" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="302" width="7" height="7"/>
+  <rect class="sfondo" x="24" y="310" width="7" height="7"/>
+  <rect class="pieno-tenue" x="32" y="310" width="7" height="7"/>
+  <rect class="pieno-tenue" x="40" y="310" width="7" height="7"/>
+  <rect class="pieno" x="48" y="310" width="7" height="7"/>
+  <rect class="pieno-tenue" x="56" y="310" width="7" height="7"/>
+  <rect class="pieno" x="64" y="310" width="7" height="7"/>
+  <rect class="pieno-tenue" x="72" y="310" width="7" height="7"/>
+  <rect class="pieno-tenue" x="80" y="310" width="7" height="7"/>
+  <rect class="pieno-tenue" x="88" y="310" width="7" height="7"/>
+  <rect class="pieno-tenue" x="96" y="310" width="7" height="7"/>
+  <rect class="pieno-tenue" x="104" y="310" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="310" width="7" height="7"/>
+  <rect class="sfondo" x="24" y="318" width="7" height="7"/>
+  <rect class="pieno-tenue" x="32" y="318" width="7" height="7"/>
+  <rect class="pieno-tenue" x="40" y="318" width="7" height="7"/>
+  <rect class="pieno" x="48" y="318" width="7" height="7"/>
+  <rect class="pieno-tenue" x="56" y="318" width="7" height="7"/>
+  <rect class="pieno-tenue" x="64" y="318" width="7" height="7"/>
+  <rect class="pieno-tenue" x="72" y="318" width="7" height="7"/>
+  <rect class="pieno-tenue" x="80" y="318" width="7" height="7"/>
+  <rect class="pieno-tenue" x="88" y="318" width="7" height="7"/>
+  <rect class="pieno-tenue" x="96" y="318" width="7" height="7"/>
+  <rect class="pieno-tenue" x="104" y="318" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="318" width="7" height="7"/>
+  <rect class="sfondo" x="24" y="326" width="7" height="7"/>
+  <rect class="sfondo" x="32" y="326" width="7" height="7"/>
+  <rect class="pieno-tenue" x="40" y="326" width="7" height="7"/>
+  <rect class="pieno-tenue" x="48" y="326" width="7" height="7"/>
+  <rect class="pieno-tenue" x="56" y="326" width="7" height="7"/>
+  <rect class="pieno-tenue" x="64" y="326" width="7" height="7"/>
+  <rect class="pieno-tenue" x="72" y="326" width="7" height="7"/>
+  <rect class="pieno-tenue" x="80" y="326" width="7" height="7"/>
+  <rect class="pieno-tenue" x="88" y="326" width="7" height="7"/>
+  <rect class="pieno-tenue" x="96" y="326" width="7" height="7"/>
+  <rect class="sfondo" x="104" y="326" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="326" width="7" height="7"/>
+  <rect class="sfondo" x="24" y="334" width="7" height="7"/>
+  <rect class="sfondo" x="32" y="334" width="7" height="7"/>
+  <rect class="pieno-tenue" x="40" y="334" width="7" height="7"/>
+  <rect class="pieno-tenue" x="48" y="334" width="7" height="7"/>
+  <rect class="pieno-tenue" x="56" y="334" width="7" height="7"/>
+  <rect class="pieno-tenue" x="64" y="334" width="7" height="7"/>
+  <rect class="pieno-tenue" x="72" y="334" width="7" height="7"/>
+  <rect class="pieno-tenue" x="80" y="334" width="7" height="7"/>
+  <rect class="pieno-tenue" x="88" y="334" width="7" height="7"/>
+  <rect class="pieno-tenue" x="96" y="334" width="7" height="7"/>
+  <rect class="sfondo" x="104" y="334" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="334" width="7" height="7"/>
+  <rect class="sfondo" x="24" y="342" width="7" height="7"/>
+  <rect class="sfondo" x="32" y="342" width="7" height="7"/>
+  <rect class="sfondo" x="40" y="342" width="7" height="7"/>
+  <rect class="sfondo" x="48" y="342" width="7" height="7"/>
+  <rect class="pieno-tenue" x="56" y="342" width="7" height="7"/>
+  <rect class="pieno-tenue" x="64" y="342" width="7" height="7"/>
+  <rect class="pieno-tenue" x="72" y="342" width="7" height="7"/>
+  <rect class="pieno-tenue" x="80" y="342" width="7" height="7"/>
+  <rect class="sfondo" x="88" y="342" width="7" height="7"/>
+  <rect class="sfondo" x="96" y="342" width="7" height="7"/>
+  <rect class="sfondo" x="104" y="342" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="342" width="7" height="7"/>
+  <rect class="sfondo" x="24" y="350" width="7" height="7"/>
+  <rect class="sfondo" x="32" y="350" width="7" height="7"/>
+  <rect class="sfondo" x="40" y="350" width="7" height="7"/>
+  <rect class="sfondo" x="48" y="350" width="7" height="7"/>
+  <rect class="sfondo" x="56" y="350" width="7" height="7"/>
+  <rect class="sfondo" x="64" y="350" width="7" height="7"/>
+  <rect class="sfondo" x="72" y="350" width="7" height="7"/>
+  <rect class="sfondo" x="80" y="350" width="7" height="7"/>
+  <rect class="sfondo" x="88" y="350" width="7" height="7"/>
+  <rect class="sfondo" x="96" y="350" width="7" height="7"/>
+  <rect class="sfondo" x="104" y="350" width="7" height="7"/>
+  <rect class="sfondo" x="112" y="350" width="7" height="7"/>
+  <line class="linea-viola" x1="126" y1="310" x2="154" y2="310" marker-end="url(#freccia-viola)"/>
+  <rect class="box-viola" x="160" y="244" width="440" height="132" rx="6"/>
+  <line class="linea-tenue sottile" x1="200" y1="260.5" x2="272" y2="260.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="260.5" x2="272" y2="275.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="260.5" x2="272" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="260.5" x2="272" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="260.5" x2="272" y2="320.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="260.5" x2="272" y2="335.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="275.5" x2="272" y2="260.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="275.5" x2="272" y2="275.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="275.5" x2="272" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="275.5" x2="272" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="275.5" x2="272" y2="320.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="275.5" x2="272" y2="335.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="290.5" x2="272" y2="260.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="290.5" x2="272" y2="275.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="290.5" x2="272" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="290.5" x2="272" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="290.5" x2="272" y2="320.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="290.5" x2="272" y2="335.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="305.5" x2="272" y2="260.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="305.5" x2="272" y2="275.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="305.5" x2="272" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="305.5" x2="272" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="305.5" x2="272" y2="320.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="305.5" x2="272" y2="335.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="320.5" x2="272" y2="260.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="320.5" x2="272" y2="275.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="320.5" x2="272" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="320.5" x2="272" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="320.5" x2="272" y2="320.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="320.5" x2="272" y2="335.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="335.5" x2="272" y2="260.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="335.5" x2="272" y2="275.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="335.5" x2="272" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="335.5" x2="272" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="335.5" x2="272" y2="320.5"/>
+  <line class="linea-tenue sottile" x1="200" y1="335.5" x2="272" y2="335.5"/>
+  <line class="linea-tenue sottile" x1="272" y1="260.5" x2="344" y2="268"/>
+  <line class="linea-tenue sottile" x1="272" y1="260.5" x2="344" y2="283"/>
+  <line class="linea-tenue sottile" x1="272" y1="260.5" x2="344" y2="298"/>
+  <line class="linea-tenue sottile" x1="272" y1="260.5" x2="344" y2="313"/>
+  <line class="linea-tenue sottile" x1="272" y1="260.5" x2="344" y2="328"/>
+  <line class="linea-tenue sottile" x1="272" y1="275.5" x2="344" y2="268"/>
+  <line class="linea-tenue sottile" x1="272" y1="275.5" x2="344" y2="283"/>
+  <line class="linea-tenue sottile" x1="272" y1="275.5" x2="344" y2="298"/>
+  <line class="linea-tenue sottile" x1="272" y1="275.5" x2="344" y2="313"/>
+  <line class="linea-tenue sottile" x1="272" y1="275.5" x2="344" y2="328"/>
+  <line class="linea-tenue sottile" x1="272" y1="290.5" x2="344" y2="268"/>
+  <line class="linea-tenue sottile" x1="272" y1="290.5" x2="344" y2="283"/>
+  <line class="linea-tenue sottile" x1="272" y1="290.5" x2="344" y2="298"/>
+  <line class="linea-tenue sottile" x1="272" y1="290.5" x2="344" y2="313"/>
+  <line class="linea-tenue sottile" x1="272" y1="290.5" x2="344" y2="328"/>
+  <line class="linea-tenue sottile" x1="272" y1="305.5" x2="344" y2="268"/>
+  <line class="linea-tenue sottile" x1="272" y1="305.5" x2="344" y2="283"/>
+  <line class="linea-tenue sottile" x1="272" y1="305.5" x2="344" y2="298"/>
+  <line class="linea-tenue sottile" x1="272" y1="305.5" x2="344" y2="313"/>
+  <line class="linea-tenue sottile" x1="272" y1="305.5" x2="344" y2="328"/>
+  <line class="linea-tenue sottile" x1="272" y1="320.5" x2="344" y2="268"/>
+  <line class="linea-tenue sottile" x1="272" y1="320.5" x2="344" y2="283"/>
+  <line class="linea-tenue sottile" x1="272" y1="320.5" x2="344" y2="298"/>
+  <line class="linea-tenue sottile" x1="272" y1="320.5" x2="344" y2="313"/>
+  <line class="linea-tenue sottile" x1="272" y1="320.5" x2="344" y2="328"/>
+  <line class="linea-tenue sottile" x1="272" y1="335.5" x2="344" y2="268"/>
+  <line class="linea-tenue sottile" x1="272" y1="335.5" x2="344" y2="283"/>
+  <line class="linea-tenue sottile" x1="272" y1="335.5" x2="344" y2="298"/>
+  <line class="linea-tenue sottile" x1="272" y1="335.5" x2="344" y2="313"/>
+  <line class="linea-tenue sottile" x1="272" y1="335.5" x2="344" y2="328"/>
+  <line class="linea-tenue sottile" x1="344" y1="268" x2="416" y2="268"/>
+  <line class="linea-tenue sottile" x1="344" y1="268" x2="416" y2="283"/>
+  <line class="linea-tenue sottile" x1="344" y1="268" x2="416" y2="298"/>
+  <line class="linea-tenue sottile" x1="344" y1="268" x2="416" y2="313"/>
+  <line class="linea-tenue sottile" x1="344" y1="268" x2="416" y2="328"/>
+  <line class="linea-tenue sottile" x1="344" y1="283" x2="416" y2="268"/>
+  <line class="linea-tenue sottile" x1="344" y1="283" x2="416" y2="283"/>
+  <line class="linea-tenue sottile" x1="344" y1="283" x2="416" y2="298"/>
+  <line class="linea-tenue sottile" x1="344" y1="283" x2="416" y2="313"/>
+  <line class="linea-tenue sottile" x1="344" y1="283" x2="416" y2="328"/>
+  <line class="linea-tenue sottile" x1="344" y1="298" x2="416" y2="268"/>
+  <line class="linea-tenue sottile" x1="344" y1="298" x2="416" y2="283"/>
+  <line class="linea-tenue sottile" x1="344" y1="298" x2="416" y2="298"/>
+  <line class="linea-tenue sottile" x1="344" y1="298" x2="416" y2="313"/>
+  <line class="linea-tenue sottile" x1="344" y1="298" x2="416" y2="328"/>
+  <line class="linea-tenue sottile" x1="344" y1="313" x2="416" y2="268"/>
+  <line class="linea-tenue sottile" x1="344" y1="313" x2="416" y2="283"/>
+  <line class="linea-tenue sottile" x1="344" y1="313" x2="416" y2="298"/>
+  <line class="linea-tenue sottile" x1="344" y1="313" x2="416" y2="313"/>
+  <line class="linea-tenue sottile" x1="344" y1="313" x2="416" y2="328"/>
+  <line class="linea-tenue sottile" x1="344" y1="328" x2="416" y2="268"/>
+  <line class="linea-tenue sottile" x1="344" y1="328" x2="416" y2="283"/>
+  <line class="linea-tenue sottile" x1="344" y1="328" x2="416" y2="298"/>
+  <line class="linea-tenue sottile" x1="344" y1="328" x2="416" y2="313"/>
+  <line class="linea-tenue sottile" x1="344" y1="328" x2="416" y2="328"/>
+  <line class="linea-tenue sottile" x1="416" y1="268" x2="488" y2="275.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="268" x2="488" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="268" x2="488" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="268" x2="488" y2="320.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="283" x2="488" y2="275.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="283" x2="488" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="283" x2="488" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="283" x2="488" y2="320.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="298" x2="488" y2="275.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="298" x2="488" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="298" x2="488" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="298" x2="488" y2="320.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="313" x2="488" y2="275.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="313" x2="488" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="313" x2="488" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="313" x2="488" y2="320.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="328" x2="488" y2="275.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="328" x2="488" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="328" x2="488" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="416" y1="328" x2="488" y2="320.5"/>
+  <line class="linea-tenue sottile" x1="488" y1="275.5" x2="560" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="488" y1="275.5" x2="560" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="488" y1="290.5" x2="560" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="488" y1="290.5" x2="560" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="488" y1="305.5" x2="560" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="488" y1="305.5" x2="560" y2="305.5"/>
+  <line class="linea-tenue sottile" x1="488" y1="320.5" x2="560" y2="290.5"/>
+  <line class="linea-tenue sottile" x1="488" y1="320.5" x2="560" y2="305.5"/>
+  <circle class="pieno-viola" cx="200" cy="260.5" r="5"/>
+  <circle class="pieno-viola" cx="200" cy="275.5" r="5"/>
+  <circle class="pieno-viola" cx="200" cy="290.5" r="5"/>
+  <circle class="pieno-viola" cx="200" cy="305.5" r="5"/>
+  <circle class="pieno-viola" cx="200" cy="320.5" r="5"/>
+  <circle class="pieno-viola" cx="200" cy="335.5" r="5"/>
+  <circle class="pieno-viola" cx="272" cy="260.5" r="5"/>
+  <circle class="pieno-viola" cx="272" cy="275.5" r="5"/>
+  <circle class="pieno-viola" cx="272" cy="290.5" r="5"/>
+  <circle class="pieno-viola" cx="272" cy="305.5" r="5"/>
+  <circle class="pieno-viola" cx="272" cy="320.5" r="5"/>
+  <circle class="pieno-viola" cx="272" cy="335.5" r="5"/>
+  <circle class="pieno-viola" cx="344" cy="268" r="5"/>
+  <circle class="pieno-viola" cx="344" cy="283" r="5"/>
+  <circle class="pieno-viola" cx="344" cy="298" r="5"/>
+  <circle class="pieno-viola" cx="344" cy="313" r="5"/>
+  <circle class="pieno-viola" cx="344" cy="328" r="5"/>
+  <circle class="pieno-viola" cx="416" cy="268" r="5"/>
+  <circle class="pieno-viola" cx="416" cy="283" r="5"/>
+  <circle class="pieno-viola" cx="416" cy="298" r="5"/>
+  <circle class="pieno-viola" cx="416" cy="313" r="5"/>
+  <circle class="pieno-viola" cx="416" cy="328" r="5"/>
+  <circle class="pieno-viola" cx="488" cy="275.5" r="5"/>
+  <circle class="pieno-viola" cx="488" cy="290.5" r="5"/>
+  <circle class="pieno-viola" cx="488" cy="305.5" r="5"/>
+  <circle class="pieno-viola" cx="488" cy="320.5" r="5"/>
+  <circle class="pieno-viola" cx="560" cy="290.5" r="5"/>
+  <circle class="pieno-viola" cx="560" cy="305.5" r="5"/>
+  <text class="t-piccolo t-tenue" x="176" y="364">primi strati: bordi e macchie</text>
+  <text class="t-piccolo t-tenue fine" x="584" y="364">ultimi strati: forme complesse</text>
+  <line class="linea-viola" x1="606" y1="310" x2="634" y2="310" marker-end="url(#freccia-viola)"/>
+  <rect class="sfondo" x="640" y="274" width="96" height="72" rx="6"/>
+  <text class="t-mono centro" x="688" y="302">Risposta</text>
+  <text class="t-titolo centro" x="688" y="328">sì o no</text>
+  <text class="t-piccolo t-tenue centro" x="72" y="178">fotografia</text>
+  <text class="t-piccolo t-tenue centro" x="72" y="378">gli stessi pixel</text>
+</svg>

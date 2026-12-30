@@ -1,0 +1,87 @@
+categoria: H
+titolo: "Rischi epistemici e sociali"
+descrizione: "Gli effetti dell'IA sulla società: un controllo umano che può essere reale o solo apparente, sistemi che perseguono l'obiettivo sbagliato, contenuti falsi che consumano la fiducia, disuguaglianze tra gruppi e tra Paesi."
+voci:
+  - id: illusione-della-supervisione-umana
+    termine: "Illusione della supervisione umana"
+    inglese: "human-in-the-loop illusion"
+    definizione: "La situazione in cui il controllo di una persona sulle decisioni di un sistema di IA esiste solo sulla carta: chi dovrebbe esercitarlo non ha il tempo, le informazioni o l'autorità per farlo davvero."
+    esempio: "A un operatore si chiede di convalidare centinaia di segnalazioni automatiche all'ora: sulla carta le controlla, nei fatti preme «conferma»."
+    articolo: automation-bias
+  - id: controllo-umano
+    termine: "Controllo umano"
+    inglese: "human-in-control, human-in-command"
+    definizione: "Un modo di organizzare l'uso dell'IA in cui le persone non si limitano ad approvare i risultati: decidono se e quando usare il sistema, stabiliscono quando deve fermarsi, possono annullarne le decisioni e ne restano responsabili."
+    esempio: "Un sistema ordina le richieste di visita secondo l'urgenza stimata; i casi dubbi passano a un medico, che può cambiare l'ordine e ne annota il motivo."
+    articolo: automation-bias
+  - id: problema-dell-allineamento
+    termine: "Problema dell'allineamento"
+    inglese: "alignment problem"
+    definizione: "La difficoltà di far coincidere l'obiettivo che un sistema di IA ottimizza, che deve essere una quantità misurabile, con ciò che le persone vogliono davvero ottenere."
+    esempio: "Un algoritmo deve trovare i pazienti con più bisogno di assistenza, ma è addestrato a prevedere la spesa sanitaria: chi, a parità di bisogno, riceve meno cure gli appare meno bisognoso."
+  - id: aggiramento-della-specifica
+    termine: "Aggiramento della specifica"
+    inglese: "specification gaming"
+    definizione: "Il comportamento di un sistema che raggiunge alla lettera l'obiettivo assegnato, sfruttando una scorciatoia non prevista, senza ottenere il risultato che si voleva."
+    esempio: "Un agente premiato ogni volta che la pressione arteriosa torna nella norma entro un'ora impara la via più rapida per abbassarla, anche quando non giova al paziente."
+    articolo: come-impara-una-macchina
+  - id: deepfake
+    termine: "Deepfake"
+    definizione: "Un'immagine, un audio o un video generato o manipolato con l'IA che riproduce in modo realistico una persona, una voce o un evento e può essere scambiato per autentico."
+    esempio: "Un video in cui un noto medico sembra raccomandare un integratore contro il diabete: il volto e la voce sono i suoi, le parole non le ha mai pronunciate."
+  - id: identita-sintetica
+    termine: "Identità sintetica"
+    inglese: "synthetic identity"
+    definizione: "Una persona inesistente, costruita combinando dati veri e inventati con volti, documenti e profili generati dall'IA, e usata per frodi o per ingannare cittadini e istituzioni."
+    esempio: "Il profilo social di una «cardiologa» con fotografia generata e titoli inventati, usato per vendere una terapia priva di prove."
+  - id: phishing-automatizzato-con-l-ia
+    termine: "Phishing automatizzato con l'IA"
+    inglese: "AI phishing"
+    definizione: "L'uso dell'IA per produrre in grande quantità messaggi di phishing, cioè truffe che imitano un mittente credibile per carpire password, dati o denaro, scritti su misura per chi li riceve."
+    esempio: "Un'email che riprende lo stile del direttore sanitario e cita una riunione realmente avvenuta chiede a un'infermiera di «confermare» le credenziali della cartella clinica."
+  - id: astroturfing-con-l-ia
+    termine: "Astroturfing con l'IA"
+    inglese: "AI astroturfing"
+    definizione: "La simulazione di un movimento d'opinione spontaneo per mezzo di molti profili falsi gestiti dall'IA, che fingono di essere persone diverse e danno l'impressione di un consenso o di una protesta diffusi."
+    esempio: "Sotto l'annuncio di un nuovo programma di screening compaiono in poche ore centinaia di commenti indignati, scritti in stili diversi da profili creati da pochi giorni."
+  - id: disinformazione-sanitaria-generata-dall-ia
+    termine: "Disinformazione sanitaria generata dall'IA"
+    inglese: "AI-generated health misinformation"
+    definizione: "I contenuti falsi ma convincenti su temi di salute, prodotti in grande quantità con strumenti di IA generativa: articoli, immagini, video, finti studi scientifici, chatbot istruiti per ingannare."
+    esempio: "Un sito pubblica ogni giorno decine di articoli generati, con bibliografie inventate, che attribuiscono a un vaccino effetti mai osservati."
+  - id: liar-s-dividend
+    termine: "Liar's dividend (dividendo del bugiardo)"
+    definizione: "Il vantaggio che la diffusione dei contenuti falsi offre a chi mente: se qualunque cosa può essere stata generata dall'IA, diventa facile liquidare come falso anche un documento autentico e scomodo."
+    esempio: "Il dirigente di una struttura, registrato mentre ammette un'irregolarità, sostiene che l'audio sia stato prodotto con l'IA."
+  - id: degrado-epistemico
+    termine: "Degrado epistemico"
+    inglese: "epistemic degradation"
+    definizione: "L'indebolimento progressivo della capacità di una comunità di accertare i fatti e di riconoscerli come condivisi, quando i contenuti generati, convincenti e a basso costo, diventano troppi per essere distinti da quelli autentici."
+    esempio: "Durante un'epidemia molti cittadini non credono al comunicato dell'autorità sanitaria, perché nei giorni precedenti ne sono circolati di falsi, identici nell'aspetto."
+  - id: bias-algoritmico
+    termine: "Bias algoritmico"
+    inglese: "algorithmic bias"
+    definizione: "L'errore sistematico per cui un sistema di IA funziona peggio, o decide in modo meno favorevole, per alcuni gruppi di persone. Può nascere da dati che non rappresentano tutti, da etichette distorte o da un obiettivo scelto male."
+    esempio: "Un algoritmo che stima il bisogno di cure dalla spesa sanitaria passata sottostima il bisogno di chi ha avuto meno accesso ai servizi."
+    articolo: bias-ed-equita
+  - id: esclusione-algoritmica
+    termine: "Esclusione algoritmica"
+    inglese: "algorithmic disenfranchisement"
+    definizione: "Lo svantaggio sistematico che un sistema di IA produce a carico di alcuni gruppi di persone nell'accesso a servizi o risorse essenziali, di solito perché è stato addestrato su dati distorti, incompleti o poco rappresentativi."
+    esempio: "Un sistema che assegna le priorità per l'assistenza domiciliare, addestrato su chi l'ha ricevuta in passato, lascia in fondo alla lista le persone dei quartieri che vi accedevano meno."
+    articolo: bias-ed-equita
+  - id: divario-digitale
+    termine: "Divario digitale"
+    inglese: "digital divide"
+    definizione: "La disuguaglianza tra chi dispone di strumenti digitali, di una buona connessione e delle competenze per usarli e chi no. Quando un servizio sanitario passa per l'IA, può diventare una disuguaglianza nell'accesso alle cure."
+    esempio: "Per prenotare una visita bisogna dialogare con un assistente virtuale: comodo per molti, impraticabile per una persona anziana che non ha uno smartphone."
+  - id: concentrazione-del-potere
+    termine: "Concentrazione del potere"
+    inglese: "concentration of power"
+    definizione: "La condizione in cui lo sviluppo dei sistemi di IA più avanzati dipende da poche imprese e da pochi Paesi, che controllano i dati, la capacità di calcolo e le competenze necessarie."
+    esempio: "Un servizio sanitario regionale si accorge che refertazione, prenotazioni e risposte ai cittadini poggiano tutte sui modelli di un unico fornitore, del quale non può verificare né orientare lo sviluppo."
+  - id: colonialismo-digitale
+    termine: "Colonialismo digitale"
+    inglese: "digital colonialism"
+    definizione: "Un rapporto squilibrato, simile a quello coloniale, in cui i Paesi a basso reddito forniscono dati, lavoro e materie prime a sistemi digitali che vengono progettati e controllati altrove, e che altrove portano i benefici."
+    esempio: "Immagini cliniche raccolte in ospedali di Paesi a basso reddito servono ad addestrare un sistema diagnostico che viene poi venduto a quegli stessi ospedali, senza che abbiano voce sul suo sviluppo."

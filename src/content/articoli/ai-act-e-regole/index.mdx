@@ -1,0 +1,162 @@
+---
+titolo: "AI Act, dispositivi medici, GDPR: la mappa delle regole"
+sottotitolo: "Tre regolamenti europei e una legge italiana guardano lo stesso software clinico da lati diversi. Chi deve fare che cosa, per quali sistemi e da quando, secondo i testi in vigore alla fine del 2026."
+percorso: regole
+ordine: 5
+livello: intermedio
+data: 2026-12-29
+inBreve:
+  - "Sullo stesso software clinico agiscono tre regolamenti europei: quello sui dispositivi medici guarda il prodotto, il GDPR i dati personali, il regolamento sull'IA (<em>AI Act</em>) il sistema di IA."
+  - "L'AI Act gradua gli obblighi secondo il rischio. Un software di IA che è dispositivo medico, e la cui conformità è verificata da un organismo notificato, è «ad alto rischio»."
+  - "Gli obblighi si dividono tra il fornitore, che sviluppa il sistema, e il <em>deployer</em>, che lo usa: a quest'ultimo spettano sorveglianza umana, monitoraggio e formazione del personale."
+  - "Nel 2026 gli obblighi per l'alto rischio sono stati rinviati: per i dispositivi medici partono dal 2 agosto 2028. In Italia la legge 132 del 2025 lascia sempre la decisione al medico."
+prerequisiti: [privacy-e-dati]
+concetti: [intelligenza-artificiale, ai-literacy, modello-di-ia-per-finalita-generali, valutazione-d-impatto-sui-diritti-fondamentali, regulatory-sandbox, controllo-umano]
+fonti:
+  - testo: "Regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio, del 13 giugno 2024, che stabilisce regole armonizzate sull'intelligenza artificiale (regolamento sull'intelligenza artificiale). Gazzetta ufficiale dell'Unione europea, serie L, 12 luglio 2024."
+    url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+  - testo: "Regolamento (UE) 2026/1744 del Parlamento europeo e del Consiglio, dell'8 luglio 2026, che modifica i regolamenti (UE) 2024/1689, (UE) 2018/1139 e (UE) 2023/1230 per quanto riguarda la semplificazione dell'attuazione di regole armonizzate sull'intelligenza artificiale (Omnibus digitale sull'IA). Gazzetta ufficiale dell'Unione europea, serie L, 24 luglio 2026."
+    url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj"
+  - testo: "Regolamento (UE) 2017/745 del Parlamento europeo e del Consiglio, del 5 aprile 2017, relativo ai dispositivi medici. Gazzetta ufficiale dell'Unione europea, L 117, 5 maggio 2017."
+    url: "https://eur-lex.europa.eu/eli/reg/2017/745/oj"
+  - testo: "Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio, del 27 aprile 2016, relativo alla protezione delle persone fisiche con riguardo al trattamento dei dati personali (regolamento generale sulla protezione dei dati). Gazzetta ufficiale dell'Unione europea, L 119, 4 maggio 2016."
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  - testo: "Legge 23 settembre 2025, n. 132. Disposizioni e deleghe al Governo in materia di intelligenza artificiale. Gazzetta Ufficiale, Serie generale, n. 223 del 25 settembre 2025."
+    url: "https://www.gazzettaufficiale.it/eli/id/2025/09/25/25G00143/sg"
+  - testo: "Artificial Intelligence Board, Medical Device Coordination Group. Interplay between the Medical Devices Regulation (MDR) & In vitro Diagnostic Medical Devices Regulation (IVDR) and the Artificial Intelligence Act (AIA). AIB 2025-1, MDCG 2025-6. Giugno 2025."
+    url: "https://health.ec.europa.eu/latest-updates/mdcg-2025-6-faq-interplay-between-medical-devices-regulation-vitro-diagnostic-medical-devices-2025-06-19_en"
+  - testo: "Commissione europea. AI Act. Shaping Europe's digital future (pagina consultata nel dicembre 2026)."
+    url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+  - testo: "Busch F, Kather JN, Johner C, Moser M, Truhn D, Adams LC, Bressem KK. Navigating the European Union Artificial Intelligence Act for Healthcare. npj Digital Medicine. 2024;7:210. (Commento precedente alle modifiche del 2026.)"
+    url: "https://doi.org/10.1038/s41746-024-01213-6"
+---
+
+import treNorme from './tre-norme.svg?raw';
+import piramide from './piramide.svg?raw';
+import calendario from './calendario.svg?raw';
+
+Un'azienda sanitaria vuole acquistare un software che legge le TC del torace e segnala i noduli sospetti. Alla riunione che deve decidere arrivano tre domande. L'ingegnere clinico chiede se il prodotto ha la marcatura CE come dispositivo medico. La responsabile della protezione dei dati chiede su quale base si tratteranno le immagini dei pazienti. Il direttore sanitario chiede chi controllerà i risultati, e con quale formazione.
+
+A ciascuna domanda risponde una norma diversa, e nessuna sostituisce le altre: sullo stesso software valgono tutte insieme. Questa pagina è una mappa. Serve a capire quale norma cercare e a chi rivolgere quale domanda; non sostituisce il parere di chi le norme le applica per mestiere.
+
+## Tre norme, un solo software
+
+Il **regolamento sui dispositivi medici** (UE 2017/745) guarda il prodotto. È dispositivo medico anche un software, se il fabbricante lo destina a diagnosi, prevenzione, monitoraggio, previsione, prognosi o trattamento di una malattia. Conta la **destinazione d'uso**, cioè l'utilizzo che il fabbricante dichiara nell'etichetta, nelle istruzioni e nel materiale promozionale.
+
+Il **GDPR** (UE 2016/679), applicato dal 25 maggio 2018, guarda i dati personali. I dati sulla salute sono una «categoria particolare»: trattarli è vietato, a meno che ricorra una delle condizioni che il regolamento elenca, tra cui la cura, la sanità pubblica e la ricerca. Se ne parla nell'articolo su [dati sanitari e privacy](/articoli/privacy-e-dati/).
+
+Il **regolamento sull'intelligenza artificiale** (UE 2024/1689), detto *AI Act*, guarda il sistema di IA in quanto tale: i rischi che pone per la salute, la sicurezza e i diritti fondamentali, in qualunque settore.
+
+<Figura svg={treNorme} didascalia="Ogni cerchio è un regolamento. Un software di IA che legge le immagini dei pazienti sta nella zona comune ai tre; altri oggetti ne toccano uno o due soltanto. Gli esempi sono indicativi." />
+
+## La scala del rischio
+
+L'AI Act non tratta tutti i sistemi allo stesso modo: gradua gli obblighi in base al rischio. La Commissione europea riassume l'impianto in quattro livelli.
+
+<Figura svg={piramide} didascalia="I quattro livelli di rischio. Salendo le regole si fanno più pesanti; alla base, senza obblighi specifici, sta la maggior parte dei sistemi. Il software dell'esempio sta al secondo piano dall'alto." />
+
+In cima stanno poche pratiche vietate. Alla base sta la maggior parte dei sistemi, per i quali il regolamento non prevede obblighi specifici. In mezzo ci sono gli obblighi di trasparenza, per esempio per i chatbot, e i sistemi **ad alto rischio**, per i quali valgono i requisiti più estesi e una verifica di conformità prima dell'immissione sul mercato. I grandi modelli linguistici seguono un binario a parte. Il regolamento li chiama [modelli di IA per finalità generali](/glossario/#modello-di-ia-per-finalita-generali) e impone a chi li produce, tra l'altro, di documentarli e di pubblicare una sintesi dei contenuti usati per addestrarli.
+
+A un software clinico l'etichetta «alto rischio» arriva per due porte. La prima passa dal regolamento sui dispositivi medici, che divide i prodotti in classi di rischio crescente: I, IIa, IIb e III. Dalla classe dipende chi ne verifica la conformità: il fabbricante da solo, oppure un **organismo notificato**, cioè un ente terzo designato per questo compito.
+
+<Flusso
+  passi={[
+    { titolo: 'Finalità medica', testo: 'Il fabbricante destina il software a diagnosi, prognosi o terapia.' },
+    { titolo: 'Dispositivo medico', testo: 'Si applica il regolamento (UE) 2017/745.', colore: 'viola' },
+    { titolo: 'Classe IIa o superiore', testo: 'La conformità è verificata da un organismo notificato.', colore: 'viola' },
+    { titolo: 'Alto rischio', testo: 'Si aggiungono i requisiti dell’AI Act.', colore: 'ambra' },
+  ]}
+  didascalia="La prima porta verso l'alto rischio. Il passaggio decisivo è il terzo: essere un dispositivo medico non basta, serve che la conformità sia verificata da un organismo notificato."
+/>
+
+Il regolamento sui dispositivi medici assegna almeno alla classe IIa il software che fornisce informazioni usate per decisioni diagnostiche o terapeutiche (allegato VIII, regola 11). Secondo un documento congiunto del 2025 del consiglio europeo per l'IA e del gruppo di coordinamento per i dispositivi medici, non vincolante, la maggior parte dei dispositivi medici basati sull'IA è in classe IIa o superiore. Un software di classe I, che il fabbricante dichiara conforme da sé, da questa porta non entra.
+
+La seconda porta è un elenco di usi delicati, nell'allegato III dell'AI Act. Due riguardano la sanità: i sistemi con cui un'autorità pubblica valuta se una persona ha diritto a prestazioni e servizi essenziali, compresi quelli sanitari, e i sistemi che classificano le chiamate di emergenza o selezionano i pazienti nell'emergenza sanitaria. Il regolamento prevede eccezioni, per esempio per i sistemi che svolgono soltanto un compito procedurale limitato o preparatorio.
+
+## Chi fa che cosa
+
+L'AI Act distingue due figure. Il **fornitore** sviluppa il sistema e lo immette sul mercato con il proprio nome. Il ***deployer*** (la versione italiana del regolamento lascia il termine in inglese) lo usa sotto la propria autorità per un'attività professionale. Non va confuso con l'utilizzatore di cui parla il regolamento sui dispositivi medici, cioè il professionista o il paziente che adopera il dispositivo: in ospedale il *deployer* è di norma l'organizzazione che adotta il sistema, l'azienda sanitaria.
+
+<Confronto
+  colonne={[
+    { etichetta: 'Chi sviluppa', titolo: 'Fornitore', punti: [
+      'Scrive le istruzioni per l’uso, con l’accuratezza attesa e i limiti noti.',
+      'Addestra e prova il sistema su dati rappresentativi, e ne cerca le distorsioni.',
+      'Progetta il sistema perché una persona possa sorvegliarlo e fermarlo.',
+      'Fa in modo che il sistema registri da solo gli eventi (<em>log</em>).',
+      'Sorveglia il sistema dopo la vendita e segnala gli incidenti gravi.',
+    ] },
+    { etichetta: 'Chi usa', titolo: 'Deployer', punti: [
+      'Usa il sistema secondo quelle istruzioni.',
+      'Cura che i dati immessi siano pertinenti e rappresentativi, per la parte che controlla.',
+      'Affida la sorveglianza a persone con competenza, formazione e autorità.',
+      'Conserva quei <em>log</em>, se ne ha il controllo, per almeno sei mesi.',
+      'Osserva il funzionamento: se emerge un rischio sospende l’uso e avvisa fornitore e autorità.',
+    ] },
+  ]}
+  didascalia="Gli obblighi principali per un sistema ad alto rischio (articoli da 10 a 14, 26, 72 e 73). I punti seguono lo stesso ordine: ciò che il fornitore predispone, il <em>deployer</em> lo mette in pratica."
+/>
+
+Due obblighi toccano da vicino chi lavora in corsia. Il primo è la **sorveglianza umana**. Non basta che qualcuno veda il risultato: chi sorveglia deve conoscere i limiti del sistema e poter decidere di non usarlo o di ignorarne l'esito. Quanto sia difficile, quando lo strumento ha quasi sempre ragione, lo racconta l'articolo sull'[automation bias](/articoli/automation-bias/). Il secondo è l'**alfabetizzazione in materia di IA** (*AI literacy*), che vale per tutti i sistemi e non solo per quelli ad alto rischio. Fornitori e *deployer* devono adottare misure che sostengano le competenze del personale, tenendo conto della sua formazione e del contesto d'uso. Dal 2026 il testo precisa che non si chiede di garantire a ciascuno un livello prestabilito.
+
+<Nota tipo="attenzione" titolo="Quando chi usa diventa fornitore">
+Chi modifica in modo sostanziale un sistema ad alto rischio, o cambia la finalità di un sistema in modo che lo diventi, è considerato fornitore e ne assume gli obblighi (articolo 25). Vale anche per i sistemi per finalità generali. Adattare un assistente generico a un compito diagnostico non è quindi una scelta soltanto tecnica: prima va chiarito quali regole si applicano e chi ne risponde.
+</Nota>
+
+Per alcuni *deployer* c'è un compito in più. Gli enti pubblici e i privati che forniscono servizi pubblici, prima di usare un sistema ad alto rischio dell'allegato III, devono svolgere una [valutazione d'impatto sui diritti fondamentali](/glossario/#valutazione-d-impatto-sui-diritti-fondamentali): chi è coinvolto, quali danni può subire, come è organizzata la sorveglianza, che cosa si fa se il rischio si avvera. Riguarda, per esempio, un sistema di triage dell'emergenza, e si applicherà dal 2 dicembre 2027. Non riguarda i sistemi che sono ad alto rischio in quanto dispositivi medici.
+
+## Da quando
+
+L'AI Act è in vigore dal 1° agosto 2024, ma si applica a tappe, e il calendario è cambiato in corsa. Nel luglio 2026 un regolamento di modifica (UE 2026/1744) ha rinviato gli obblighi per i sistemi ad alto rischio: le norme tecniche e le autorità nazionali che dovevano accompagnarli erano in ritardo.
+
+<Figura svg={calendario} didascalia="Le tappe di applicazione, in scala. In basso il rinvio: ogni freccia va dalla data prevista in origine a quella attuale. Per i dispositivi medici gli obblighi dell'alto rischio partono dal 2 agosto 2028." />
+
+Alla fine del 2026 sono quindi già applicabili i divieti, l'alfabetizzazione, le regole per i modelli per finalità generali e gli obblighi di trasparenza. Quelli per l'alto rischio non ancora. I sistemi già sul mercato o in servizio prima delle nuove date vi rientreranno solo se la loro progettazione cambierà in modo significativo; per quelli destinati alle autorità pubbliche c'è comunque un termine, il 2 agosto 2030.
+
+Il quadro non è fermo. Entro il 2 agosto 2027 la Commissione deve precisare, con atti delegati, dove i requisiti dell'AI Act possono essere limitati perché le norme di settore sui prodotti, tra cui rientra quella sui dispositivi medici, garantiscono già una tutela equivalente. Prima di una decisione conviene controllare il testo consolidato su EUR-Lex.
+
+## La legge italiana e la mappa completa
+
+In Italia è in vigore dal 10 ottobre 2025 la legge n. 132, che si affianca al regolamento europeo senza sostituirlo. Per chi lavora in sanità contano soprattutto tre articoli: il 7 sull'uso dell'IA nella cura, il 10 sugli strumenti pubblici della sanità digitale, il 20 sulle autorità.
+
+<Confronto
+  colonne={[
+    { etichetta: 'Articolo 7', titolo: 'Nella cura', punti: [
+      'L’IA non può selezionare o condizionare l’accesso alle prestazioni con criteri discriminatori.',
+      'L’interessato ha diritto di essere informato che si impiega l’IA.',
+      'I sistemi sono un supporto a prevenzione, diagnosi, cura e scelta terapeutica: la decisione è sempre rimessa al medico.',
+      'Sistemi e dati devono essere affidabili, verificati e aggiornati periodicamente.',
+    ] },
+    { etichetta: 'Articoli 10 e 20', titolo: 'Autorità e strumenti pubblici', punti: [
+      'Le autorità nazionali per l’IA sono due agenzie: AgID e ACN.',
+      'AgID promuove l’innovazione e segue gli organismi che verificano la conformità; ACN vigila sui sistemi, con ispezioni e sanzioni.',
+      'Restano ferme le competenze del Garante per la protezione dei dati personali.',
+      'AGENAS realizza una piattaforma di IA per l’assistenza territoriale, che darà a medici e professionisti sanitari suggerimenti non vincolanti.',
+    ] },
+  ]}
+  didascalia="La legge 132 del 2025 in otto punti: prima ciò che vale davanti al paziente, poi chi vigila e chi costruisce gli strumenti pubblici."
+/>
+
+Alle due agenzie spetta anche istituire gli [spazi di sperimentazione normativa](/glossario/#regulatory-sandbox), ambienti controllati in cui un sistema si sviluppa e si prova per un tempo limitato sotto la supervisione dell'autorità. L'AI Act chiede a ogni Stato membro di averne almeno uno operativo entro il 2 agosto 2027.
+
+Messe insieme, le norme rispondono alle domande della riunione, e ad alcune altre.
+
+<Tabella
+  colonne={['La domanda', 'Dove cercare', 'In breve']}
+  righe={[
+    ['Il software si può usare per la diagnosi?', 'Regolamento dispositivi medici: destinazione d’uso, classe, marcatura CE', 'Conta ciò che il fabbricante dichiara, non ciò che il software saprebbe fare.'],
+    ['È un sistema ad alto rischio?', 'AI Act, articolo 6 e allegati I e III', 'Sì, se è un dispositivo medico verificato da un organismo notificato o se rientra negli usi elencati.'],
+    ['Chi controlla i risultati, e con quale formazione?', 'AI Act, articoli 4, 14 e 26; legge 132, articolo 7', 'Persone competenti, con l’autorità di dissentire. La decisione resta al medico.'],
+    ['Su quale base si trattano i dati dei pazienti?', 'GDPR, articolo 9', 'Serve una delle condizioni previste: cura, sanità pubblica, ricerca, consenso esplicito e altre.'],
+    ['Serve una valutazione d’impatto?', 'GDPR, articolo 35; AI Act, articolo 27', 'Sulla protezione dei dati, se il rischio per le persone è elevato. Sui diritti fondamentali, per gli enti pubblici negli usi dell’allegato III.'],
+    ['Il paziente deve saperlo?', 'AI Act, articolo 50; legge 132, articolo 7', 'Chi dialoga con un chatbot va avvertito. In sanità l’interessato ha diritto di essere informato.'],
+    ['Può decidere la macchina da sola?', 'GDPR, articolo 22; legge 132, articolo 7', 'Il GDPR dà il diritto di non subire decisioni solo automatizzate con effetti significativi, salvo eccezioni. In sanità decide il medico.'],
+  ]}
+  didascalia="Quale norma risponde a quale domanda. La colonna centrale indica dove cominciare a leggere, non l'elenco completo delle disposizioni."
+/>
+
+## In sintesi
+
+Un software clinico basato sull'IA è insieme un prodotto, un trattamento di dati personali e un sistema di IA: per questo risponde a tre regolamenti europei, a cui in Italia si aggiunge la legge 132 del 2025. L'AI Act concentra gli obblighi sui sistemi ad alto rischio, e il software diagnostico vi entra attraverso il regolamento sui dispositivi medici, quando la sua conformità è verificata da un organismo notificato. I compiti sono divisi: al fornitore la costruzione e la documentazione del sistema, a chi lo usa la sorveglianza umana, il monitoraggio e la formazione. Le date sono cambiate una volta e altri atti sono attesi: per i dispositivi medici gli obblighi dell'alto rischio partono dal 2 agosto 2028.
+
+Le norme fissano un minimo. Che un sistema funzioni davvero sui propri pazienti resta da verificare con gli strumenti della [validazione](/articoli/validazione-e-deriva/).

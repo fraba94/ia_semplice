@@ -1,0 +1,63 @@
+<svg class="schema" viewBox="0 0 760 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="te-t te-d">
+  <title id="te-t">La tabella degli embedding</title>
+  <desc id="te-d">Il token «insulina» ha il numero 9265. Nella tabella degli embedding la riga 9265 contiene il suo vettore: una lista di numeri come −0,42, 0,76, 0,09 e così via. Le righe vicine, 9264 «finestra» e 9266 «domani», hanno numeri del tutto diversi e nessun legame di significato. La tabella ha una riga per ogni token del vocabolario e centinaia o migliaia di numeri in ogni riga. I valori sono inventati.</desc>
+  <text class="t-mono centro" x="216" y="28">N.</text>
+  <text class="t-mono" x="256" y="28">Token</text>
+  <text class="t-mono" x="370" y="28">Vettore (embedding)</text>
+  <circle class="pieno-tenue" cx="216" cy="41" r="1.5"/>
+  <circle class="pieno-tenue" cx="216" cy="47" r="1.5"/>
+  <circle class="pieno-tenue" cx="216" cy="53" r="1.5"/>
+  <circle class="pieno-tenue" cx="286" cy="41" r="1.5"/>
+  <circle class="pieno-tenue" cx="286" cy="47" r="1.5"/>
+  <circle class="pieno-tenue" cx="286" cy="53" r="1.5"/>
+  <circle class="pieno-tenue" cx="520" cy="41" r="1.5"/>
+  <circle class="pieno-tenue" cx="520" cy="47" r="1.5"/>
+  <circle class="pieno-tenue" cx="520" cy="53" r="1.5"/>
+  <rect class="sfondo" x="184" y="60" width="552" height="40" rx="6"/>
+  <text class="t-numero t-piccolo centro t-tenue" x="216" y="85">9264</text>
+  <text class="t-tenue" x="256" y="85">finestra</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="390.0" y="85">0,31</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="442.0" y="85">−0,07</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="494.0" y="85">0,88</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="546.0" y="85">−0,52</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="598.0" y="85">0,14</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="650.0" y="85">0,60</text>
+  <text class="centro t-tenue" x="702" y="85">…</text>
+  <rect class="box-viola" x="184" y="104" width="552" height="40" rx="6"/>
+  <text class="t-numero t-piccolo centro" x="216" y="129">9265</text>
+  <text class="t-forte" x="256" y="129">insulina</text>
+  <text class="t-numero t-piccolo centro" x="390.0" y="129">−0,42</text>
+  <text class="t-numero t-piccolo centro" x="442.0" y="129">0,76</text>
+  <text class="t-numero t-piccolo centro" x="494.0" y="129">0,09</text>
+  <text class="t-numero t-piccolo centro" x="546.0" y="129">0,33</text>
+  <text class="t-numero t-piccolo centro" x="598.0" y="129">−0,81</text>
+  <text class="t-numero t-piccolo centro" x="650.0" y="129">0,25</text>
+  <text class="centro" x="702" y="129">…</text>
+  <rect class="sfondo" x="184" y="148" width="552" height="40" rx="6"/>
+  <text class="t-numero t-piccolo centro t-tenue" x="216" y="173">9266</text>
+  <text class="t-tenue" x="256" y="173">domani</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="390.0" y="173">0,05</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="442.0" y="173">−0,64</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="494.0" y="173">−0,29</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="546.0" y="173">0,71</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="598.0" y="173">0,48</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="650.0" y="173">−0,13</text>
+  <text class="centro t-tenue" x="702" y="173">…</text>
+  <circle class="pieno-tenue" cx="216" cy="195" r="1.5"/>
+  <circle class="pieno-tenue" cx="216" cy="201" r="1.5"/>
+  <circle class="pieno-tenue" cx="216" cy="207" r="1.5"/>
+  <circle class="pieno-tenue" cx="286" cy="195" r="1.5"/>
+  <circle class="pieno-tenue" cx="286" cy="201" r="1.5"/>
+  <circle class="pieno-tenue" cx="286" cy="207" r="1.5"/>
+  <circle class="pieno-tenue" cx="520" cy="195" r="1.5"/>
+  <circle class="pieno-tenue" cx="520" cy="201" r="1.5"/>
+  <circle class="pieno-tenue" cx="520" cy="207" r="1.5"/>
+  <path class="linea sottile" d="M368 216 v6 H728 v-6"/>
+  <text class="t-piccolo centro" x="548.0" y="244">centinaia o migliaia di numeri in ogni riga</text>
+  <text class="t-piccolo" x="184" y="244">una riga per ogni token</text>
+  <text class="t-mono centro" x="76" y="90">Dal testo</text>
+  <rect class="box-viola" x="24" y="104" width="104" height="40" rx="6"/>
+  <text class="t-forte centro" x="76" y="129">insulina</text>
+  <text class="t-numero t-piccolo t-tenue centro" x="76" y="166">token n. 9265</text>
+  <line class="linea-viola" x1="134" y1="124.0" x2="176" y2="124.0" marker-end="url(#freccia-viola)"/>
+</svg>

@@ -1,0 +1,108 @@
+<svg class="schema" viewBox="0 0 760 408" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sa-t sa-d">
+  <title id="sa-t">Esempio inventato: una serie settimanale con la fascia attesa e un'anomalia</title>
+  <desc id="sa-d">Accessi settimanali al pronto soccorso per febbre in un anno, da settembre ad agosto. Il valore atteso sale fino a circa 125 a gennaio e scende a circa 35 in estate, con una fascia attesa intorno. A gennaio 131 accessi stanno dentro la fascia. A metà novembre un solo punto supera di poco la fascia. Nelle ultime tre settimane di agosto gli accessi sono 66, 79 e 91, tutti sopra la fascia: è il segnale da verificare.</desc>
+  <text class="t-mono" x="24" y="28">Accessi al pronto soccorso per febbre · per settimana</text>
+  <text class="t-mono fine" x="736" y="28">Esempio inventato</text>
+  <line class="linea-blu spessa" x1="72" y1="48" x2="96" y2="48"/>
+  <circle class="pieno-blu" cx="84" cy="48" r="3"/>
+  <text class="t-piccolo" x="104" y="52.5">osservati</text>
+  <line class="linea tratteggio" x1="188" y1="48" x2="212" y2="48"/>
+  <text class="t-piccolo" x="220" y="52.5">attesi</text>
+  <rect class="velo" x="284" y="40" width="24" height="16" rx="2"/>
+  <text class="t-piccolo" x="316" y="52.5">fascia attesa: sopra il bordo scatta l’allerta</text>
+  <line class="griglia" x1="72" y1="261" x2="724" y2="261"/>
+  <line class="griglia" x1="72" y1="186" x2="724" y2="186"/>
+  <line class="griglia" x1="72" y1="111" x2="724" y2="111"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="64" y="340">0</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="64" y="265">50</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="64" y="190">100</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="64" y="115">150</text>
+  <polygon class="velo" points="84,239.2 96.4,232.9 108.8,225.8 121.2,217.9 133.6,209.4 146,200.4 158.4,191 170.8,181.5 183.2,171.8 195.6,162.2 208,152.8 220.4,143.6 232.8,135 245.2,126.9 257.6,119.4 270,112.8 282.4,107 294.8,102.1 307.2,98.3 319.6,95.5 332,93.8 344.4,93.2 356.8,93.8 369.2,95.5 381.6,98.3 394,102.1 406.4,107 418.8,112.8 431.2,119.4 443.6,126.9 456,135 468.4,143.6 480.8,152.8 493.2,162.2 505.6,171.8 518,181.5 530.4,191 542.8,200.4 555.2,209.4 567.6,217.9 580,225.8 592.4,232.9 604.8,239.2 617.2,244.4 629.6,248.7 642,251.8 654.4,253.6 666.8,254.3 679.2,253.6 691.6,251.8 704,248.7 716.4,244.4 716.4,307.1 704,309.6 691.6,311.3 679.2,312.4 666.8,312.7 654.4,312.4 642,311.3 629.6,309.6 617.2,307.1 604.8,303.9 592.4,300.2 580,295.8 567.6,290.8 555.2,285.4 542.8,279.5 530.4,273.3 518,266.8 505.6,260.2 493.2,253.5 480.8,246.9 468.4,240.5 456,234.3 443.6,228.4 431.2,223 418.8,218.2 406.4,213.9 394,210.3 381.6,207.5 369.2,205.4 356.8,204.2 344.4,203.8 332,204.2 319.6,205.4 307.2,207.5 294.8,210.3 282.4,213.9 270,218.2 257.6,223 245.2,228.4 232.8,234.3 220.4,240.5 208,246.9 195.6,253.5 183.2,260.2 170.8,266.8 158.4,273.3 146,279.5 133.6,285.4 121.2,290.8 108.8,295.8 96.4,300.2 84,303.9"/>
+  <polyline class="linea-tenue sottile" points="84,239.2 96.4,232.9 108.8,225.8 121.2,217.9 133.6,209.4 146,200.4 158.4,191 170.8,181.5 183.2,171.8 195.6,162.2 208,152.8 220.4,143.6 232.8,135 245.2,126.9 257.6,119.4 270,112.8 282.4,107 294.8,102.1 307.2,98.3 319.6,95.5 332,93.8 344.4,93.2 356.8,93.8 369.2,95.5 381.6,98.3 394,102.1 406.4,107 418.8,112.8 431.2,119.4 443.6,126.9 456,135 468.4,143.6 480.8,152.8 493.2,162.2 505.6,171.8 518,181.5 530.4,191 542.8,200.4 555.2,209.4 567.6,217.9 580,225.8 592.4,232.9 604.8,239.2 617.2,244.4 629.6,248.7 642,251.8 654.4,253.6 666.8,254.3 679.2,253.6 691.6,251.8 704,248.7 716.4,244.4"/>
+  <polyline class="linea tratteggio" points="84,271.6 96.4,266.5 108.8,260.8 121.2,254.3 133.6,247.4 146,239.9 158.4,232.2 170.8,224.1 183.2,216 195.6,207.9 208,199.8 220.4,192.1 232.8,184.6 245.2,177.7 257.6,171.2 270,165.5 282.4,160.4 294.8,156.2 307.2,152.9 319.6,150.5 332,149 344.4,148.5 356.8,149 369.2,150.5 381.6,152.9 394,156.2 406.4,160.4 418.8,165.5 431.2,171.2 443.6,177.7 456,184.6 468.4,192.1 480.8,199.8 493.2,207.9 505.6,216 518,224.1 530.4,232.2 542.8,239.9 555.2,247.4 567.6,254.3 580,260.8 592.4,266.5 604.8,271.6 617.2,275.8 629.6,279.1 642,281.5 654.4,283 666.8,283.5 679.2,283 691.6,281.5 704,279.1 716.4,275.8"/>
+  <polyline class="linea-blu spessa" points="84,274.5 96.4,262.5 108.8,262.5 121.2,258 133.6,256.5 146,241.5 158.4,220.5 170.8,219 183.2,204 195.6,205.5 208,195 220.4,135 232.8,207 245.2,166.5 257.6,165 270,159 282.4,184.5 294.8,181.5 307.2,166.5 319.6,157.5 332,144 344.4,139.5 356.8,141 369.2,160.5 381.6,148.5 394,150 406.4,169.5 418.8,141 431.2,163.5 443.6,162 456,193.5 468.4,201 480.8,204 493.2,208.5 505.6,208.5 518,222 530.4,237 542.8,250.5 555.2,252 567.6,243 580,268.5 592.4,264 604.8,268.5 617.2,288 629.6,279 642,271.5 654.4,298.5 666.8,286.5 679.2,283.5 691.6,237 704,217.5 716.4,199.5"/>
+  <circle class="pieno-blu" cx="84" cy="274.5" r="2.5"/>
+  <circle class="pieno-blu" cx="96.4" cy="262.5" r="2.5"/>
+  <circle class="pieno-blu" cx="108.8" cy="262.5" r="2.5"/>
+  <circle class="pieno-blu" cx="121.2" cy="258" r="2.5"/>
+  <circle class="pieno-blu" cx="133.6" cy="256.5" r="2.5"/>
+  <circle class="pieno-blu" cx="146" cy="241.5" r="2.5"/>
+  <circle class="pieno-blu" cx="158.4" cy="220.5" r="2.5"/>
+  <circle class="pieno-blu" cx="170.8" cy="219" r="2.5"/>
+  <circle class="pieno-blu" cx="183.2" cy="204" r="2.5"/>
+  <circle class="pieno-blu" cx="195.6" cy="205.5" r="2.5"/>
+  <circle class="pieno-blu" cx="208" cy="195" r="2.5"/>
+  <circle class="pieno-blu" cx="232.8" cy="207" r="2.5"/>
+  <circle class="pieno-blu" cx="245.2" cy="166.5" r="2.5"/>
+  <circle class="pieno-blu" cx="257.6" cy="165" r="2.5"/>
+  <circle class="pieno-blu" cx="270" cy="159" r="2.5"/>
+  <circle class="pieno-blu" cx="282.4" cy="184.5" r="2.5"/>
+  <circle class="pieno-blu" cx="294.8" cy="181.5" r="2.5"/>
+  <circle class="pieno-blu" cx="307.2" cy="166.5" r="2.5"/>
+  <circle class="pieno-blu" cx="319.6" cy="157.5" r="2.5"/>
+  <circle class="pieno-blu" cx="332" cy="144" r="2.5"/>
+  <circle class="pieno-blu" cx="344.4" cy="139.5" r="2.5"/>
+  <circle class="pieno-blu" cx="356.8" cy="141" r="2.5"/>
+  <circle class="pieno-blu" cx="369.2" cy="160.5" r="2.5"/>
+  <circle class="pieno-blu" cx="381.6" cy="148.5" r="2.5"/>
+  <circle class="pieno-blu" cx="394" cy="150" r="2.5"/>
+  <circle class="pieno-blu" cx="406.4" cy="169.5" r="2.5"/>
+  <circle class="pieno-blu" cx="418.8" cy="141" r="2.5"/>
+  <circle class="pieno-blu" cx="431.2" cy="163.5" r="2.5"/>
+  <circle class="pieno-blu" cx="443.6" cy="162" r="2.5"/>
+  <circle class="pieno-blu" cx="456" cy="193.5" r="2.5"/>
+  <circle class="pieno-blu" cx="468.4" cy="201" r="2.5"/>
+  <circle class="pieno-blu" cx="480.8" cy="204" r="2.5"/>
+  <circle class="pieno-blu" cx="493.2" cy="208.5" r="2.5"/>
+  <circle class="pieno-blu" cx="505.6" cy="208.5" r="2.5"/>
+  <circle class="pieno-blu" cx="518" cy="222" r="2.5"/>
+  <circle class="pieno-blu" cx="530.4" cy="237" r="2.5"/>
+  <circle class="pieno-blu" cx="542.8" cy="250.5" r="2.5"/>
+  <circle class="pieno-blu" cx="555.2" cy="252" r="2.5"/>
+  <circle class="pieno-blu" cx="567.6" cy="243" r="2.5"/>
+  <circle class="pieno-blu" cx="580" cy="268.5" r="2.5"/>
+  <circle class="pieno-blu" cx="592.4" cy="264" r="2.5"/>
+  <circle class="pieno-blu" cx="604.8" cy="268.5" r="2.5"/>
+  <circle class="pieno-blu" cx="617.2" cy="288" r="2.5"/>
+  <circle class="pieno-blu" cx="629.6" cy="279" r="2.5"/>
+  <circle class="pieno-blu" cx="642" cy="271.5" r="2.5"/>
+  <circle class="pieno-blu" cx="654.4" cy="298.5" r="2.5"/>
+  <circle class="pieno-blu" cx="666.8" cy="286.5" r="2.5"/>
+  <circle class="pieno-blu" cx="679.2" cy="283.5" r="2.5"/>
+  <circle class="pieno-ambra" cx="220.4" cy="135" r="5"/>
+  <text class="t-piccolo t-forte t-ambra fine" x="198" y="130">superamento isolato:</text>
+  <text class="t-piccolo t-ambra fine" x="198" y="148">spesso è solo rumore</text>
+  <line class="linea sottile" x1="344.4" y1="88" x2="344.4" y2="132.5"/>
+  <text class="t-piccolo centro" x="344.4" y="80">gennaio: 131 accessi, ma dentro la fascia</text>
+  <circle class="pieno-rosso" cx="691.6" cy="237" r="5"/>
+  <circle class="pieno-rosso" cx="704" cy="217.5" r="5"/>
+  <circle class="pieno-rosso" cx="716.4" cy="199.5" r="5"/>
+  <text class="t-piccolo t-forte t-rosso fine" x="724" y="163.5">agosto: 91 accessi,</text>
+  <text class="t-piccolo t-forte t-rosso fine" x="724" y="181.5">terza settimana sopra la fascia</text>
+  <line class="asse" x1="72" y1="336" x2="724" y2="336"/>
+  <line class="asse sottile" x1="84" y1="336" x2="84" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="110.9" y="357">set</text>
+  <line class="asse sottile" x1="137.7" y1="336" x2="137.7" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="164.6" y="357">ott</text>
+  <line class="asse sottile" x1="191.5" y1="336" x2="191.5" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="218.4" y="357">nov</text>
+  <line class="asse sottile" x1="245.2" y1="336" x2="245.2" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="272.1" y="357">dic</text>
+  <line class="asse sottile" x1="298.9" y1="336" x2="298.9" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="325.8" y="357">gen</text>
+  <line class="asse sottile" x1="352.7" y1="336" x2="352.7" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="379.6" y="357">feb</text>
+  <line class="asse sottile" x1="406.4" y1="336" x2="406.4" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="433.3" y="357">mar</text>
+  <line class="asse sottile" x1="460.1" y1="336" x2="460.1" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="487" y="357">apr</text>
+  <line class="asse sottile" x1="513.9" y1="336" x2="513.9" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="540.8" y="357">mag</text>
+  <line class="asse sottile" x1="567.6" y1="336" x2="567.6" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="594.5" y="357">giu</text>
+  <line class="asse sottile" x1="621.3" y1="336" x2="621.3" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="648.2" y="357">lug</text>
+  <line class="asse sottile" x1="675.1" y1="336" x2="675.1" y2="341"/>
+  <text class="t-piccolo t-tenue centro" x="702" y="357">ago</text>
+  <text class="t-mono centro" x="398" y="392">Cinquantadue settimane, da settembre ad agosto</text>
+</svg>

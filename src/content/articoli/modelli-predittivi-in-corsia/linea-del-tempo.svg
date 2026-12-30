@@ -1,0 +1,91 @@
+<svg class="schema" viewBox="0 0 760 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lt-t lt-d">
+  <title id="lt-t">Il rischio stimato da un modello durante un ricovero, con la soglia di allarme</title>
+  <desc id="lt-d">Grafico a linea di un esempio inventato. Il rischio, ricalcolato ogni ora, resta intorno al 4% per le prime ore, poi sale. Supera la soglia del 10% alla sedicesima ora: è l'allarme. Alla ventottesima ora i segni sono evidenti e il reparto se ne accorgerebbe comunque. Alla quarantaduesima il paziente peggiora. Le dodici ore tra l'allarme e i segni evidenti sono il tempo guadagnato.</desc>
+  <rect class="velo-verde" x="280" y="100" width="168" height="220"/>
+  <text class="t-mono" x="24" y="84">Rischio stimato dal modello</text>
+  <line class="griglia" x1="56" y1="210" x2="728" y2="210"/>
+  <line class="griglia" x1="56" y1="155" x2="728" y2="155"/>
+  <line class="griglia" x1="56" y1="100" x2="728" y2="100"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="48" y="324">0%</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="48" y="269">10%</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="48" y="214">20%</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="48" y="159">30%</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="48" y="104">40%</text>
+  <line class="linea tratteggio" x1="56" y1="265" x2="728" y2="265"/>
+  <text class="t-piccolo" x="64" y="257">soglia di allarme</text>
+  <line class="linea-blu sottile" x1="280" y1="64" x2="280" y2="320"/>
+  <line class="linea sottile" x1="448" y1="64" x2="448" y2="320"/>
+  <line class="linea-rosso sottile" x1="644" y1="64" x2="644" y2="320"/>
+  <text class="t-forte t-blu centro" x="280" y="34">Allarme</text>
+  <text class="t-piccolo t-tenue centro" x="280" y="54">soglia superata</text>
+  <text class="t-forte centro" x="448" y="34">Segni evidenti</text>
+  <text class="t-piccolo t-tenue centro" x="448" y="54">il reparto se ne accorge</text>
+  <text class="t-forte t-rosso centro" x="644" y="34">Peggioramento</text>
+  <text class="t-piccolo t-tenue centro" x="644" y="54">trasferimento in intensiva</text>
+  <text class="t-titolo t-verde centro" x="364" y="132">12 ore guadagnate</text>
+  <text class="t-piccolo centro" x="364" y="154">il tempo per agire</text>
+  <polyline class="linea-blu spessa" points="56,296.8 70,294.1 84,297.3 98,299.4 112,296.2 126,294.4 140,295.6 154,293.2 168,288.4 182,288.6 196,290.8 210,287.2 224,281.4 238,279.4 252,276.5 266,269 280,263.6 294,262.3 308,256.8 322,246.1 336,237.9 350,232.1 364,222.3 378,211.9 392,206.6 406,201.2 420,190.1 434,179.8 448,174.9 462,169.2 476,161.1 490,157.2 504,156.6 518,151.4 532,143.9 546,141.7 560,141.9 574,138.5 588,135.9 602,138 616,137.6 630,132.2 644,130"/>
+  <circle class="pieno-blu" cx="56" cy="296.8" r="2.5"/>
+  <circle class="pieno-blu" cx="70" cy="294.1" r="2.5"/>
+  <circle class="pieno-blu" cx="84" cy="297.3" r="2.5"/>
+  <circle class="pieno-blu" cx="98" cy="299.4" r="2.5"/>
+  <circle class="pieno-blu" cx="112" cy="296.2" r="2.5"/>
+  <circle class="pieno-blu" cx="126" cy="294.4" r="2.5"/>
+  <circle class="pieno-blu" cx="140" cy="295.6" r="2.5"/>
+  <circle class="pieno-blu" cx="154" cy="293.2" r="2.5"/>
+  <circle class="pieno-blu" cx="168" cy="288.4" r="2.5"/>
+  <circle class="pieno-blu" cx="182" cy="288.6" r="2.5"/>
+  <circle class="pieno-blu" cx="196" cy="290.8" r="2.5"/>
+  <circle class="pieno-blu" cx="210" cy="287.2" r="2.5"/>
+  <circle class="pieno-blu" cx="224" cy="281.4" r="2.5"/>
+  <circle class="pieno-blu" cx="238" cy="279.4" r="2.5"/>
+  <circle class="pieno-blu" cx="252" cy="276.5" r="2.5"/>
+  <circle class="pieno-blu" cx="266" cy="269" r="2.5"/>
+  <circle class="pieno-blu" cx="294" cy="262.3" r="2.5"/>
+  <circle class="pieno-blu" cx="308" cy="256.8" r="2.5"/>
+  <circle class="pieno-blu" cx="322" cy="246.1" r="2.5"/>
+  <circle class="pieno-blu" cx="336" cy="237.9" r="2.5"/>
+  <circle class="pieno-blu" cx="350" cy="232.1" r="2.5"/>
+  <circle class="pieno-blu" cx="364" cy="222.3" r="2.5"/>
+  <circle class="pieno-blu" cx="378" cy="211.9" r="2.5"/>
+  <circle class="pieno-blu" cx="392" cy="206.6" r="2.5"/>
+  <circle class="pieno-blu" cx="406" cy="201.2" r="2.5"/>
+  <circle class="pieno-blu" cx="420" cy="190.1" r="2.5"/>
+  <circle class="pieno-blu" cx="434" cy="179.8" r="2.5"/>
+  <circle class="pieno-blu" cx="462" cy="169.2" r="2.5"/>
+  <circle class="pieno-blu" cx="476" cy="161.1" r="2.5"/>
+  <circle class="pieno-blu" cx="490" cy="157.2" r="2.5"/>
+  <circle class="pieno-blu" cx="504" cy="156.6" r="2.5"/>
+  <circle class="pieno-blu" cx="518" cy="151.4" r="2.5"/>
+  <circle class="pieno-blu" cx="532" cy="143.9" r="2.5"/>
+  <circle class="pieno-blu" cx="546" cy="141.7" r="2.5"/>
+  <circle class="pieno-blu" cx="560" cy="141.9" r="2.5"/>
+  <circle class="pieno-blu" cx="574" cy="138.5" r="2.5"/>
+  <circle class="pieno-blu" cx="588" cy="135.9" r="2.5"/>
+  <circle class="pieno-blu" cx="602" cy="138" r="2.5"/>
+  <circle class="pieno-blu" cx="616" cy="137.6" r="2.5"/>
+  <circle class="pieno-blu" cx="630" cy="132.2" r="2.5"/>
+  <circle class="pieno-blu" cx="280" cy="263.6" r="6"/>
+  <circle class="pieno" cx="448" cy="174.9" r="5"/>
+  <circle class="pieno-rosso" cx="644" cy="130" r="6"/>
+  <line class="asse" x1="56" y1="320" x2="728" y2="320"/>
+  <line class="asse sottile" x1="56" y1="320" x2="56" y2="325"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="56" y="342">0</text>
+  <line class="asse sottile" x1="140" y1="320" x2="140" y2="325"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="140" y="342">6</text>
+  <line class="asse sottile" x1="224" y1="320" x2="224" y2="325"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="224" y="342">12</text>
+  <line class="asse sottile" x1="308" y1="320" x2="308" y2="325"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="308" y="342">18</text>
+  <line class="asse sottile" x1="392" y1="320" x2="392" y2="325"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="392" y="342">24</text>
+  <line class="asse sottile" x1="476" y1="320" x2="476" y2="325"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="476" y="342">30</text>
+  <line class="asse sottile" x1="560" y1="320" x2="560" y2="325"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="560" y="342">36</text>
+  <line class="asse sottile" x1="644" y1="320" x2="644" y2="325"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="644" y="342">42</text>
+  <line class="asse sottile" x1="728" y1="320" x2="728" y2="325"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="728" y="342">48</text>
+  <text class="t-mono centro" x="392" y="368">Ore dal ricovero</text>
+</svg>

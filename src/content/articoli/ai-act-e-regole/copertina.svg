@@ -1,0 +1,9 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle class="velo-viola" cx="127" cy="72" r="58"/>
+  <circle class="velo-blu" cx="193" cy="72" r="58"/>
+  <circle class="velo-verde" cx="160" cy="129.2" r="58"/>
+  <circle class="linea-viola vuoto spessa" cx="127" cy="72" r="58"/>
+  <circle class="linea-blu vuoto spessa" cx="193" cy="72" r="58"/>
+  <circle class="linea-verde vuoto spessa" cx="160" cy="129.2" r="58"/>
+  <path class="pieno" d="M160 119.7 A58 58 0 0 0 184.8 76.7 A58 58 0 0 0 135.2 76.7 A58 58 0 0 0 160 119.7 Z"/>
+</svg>

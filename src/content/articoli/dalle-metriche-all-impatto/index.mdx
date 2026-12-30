@@ -1,0 +1,128 @@
+---
+titolo: "Dall'AUC al letto del paziente"
+sottotitolo: "Un modello che predice bene non ha ancora dimostrato di far bene ai pazienti. La scala delle prove, dai dati storici agli studi sugli esiti, e come capire a quale gradino si ferma uno studio."
+percorso: valutazione
+ordine: 5
+livello: avanzato
+data: 2026-12-29
+inBreve:
+  - "Le prove su un sistema di IA si ordinano come una scala: dati storici, accuratezza diagnostica, prova nel lavoro reale, studio randomizzato sugli esiti, impatto sul servizio sanitario."
+  - "Un'AUC elevata descrive solo il primo anello di una catena: perché il paziente ne tragga beneficio l'allarme deve arrivare in tempo, qualcuno deve agire e l'intervento deve funzionare."
+  - "TRIPOD+AI, STARD-AI, DECIDE-AI, SPIRIT-AI e CONSORT-AI indicano che cosa uno studio deve riportare, gradino per gradino: garantiscono trasparenza, non qualità."
+  - "Per i modelli linguistici un punteggio alto in un <em>benchmark</em> non dice come andrà con utenti reali, e può essere gonfiato dalla contaminazione dei dati di valutazione."
+prerequisiti: [curva-roc-e-auc, validazione-e-deriva]
+concetti: [benchmark, contaminazione-dei-dati-di-valutazione, linee-guida-per-la-pubblicazione-degli-studi-sull-ia, hta-dell-ia, validazione-esterna, monitoraggio-dopo-l-introduzione, modello-linguistico]
+fonti:
+  - testo: "Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ. 2024;385:e078378."
+    url: "https://doi.org/10.1136/bmj-2023-078378"
+  - testo: "Sounderajah V, Guni A, Liu X, et al. The STARD-AI reporting guideline for diagnostic accuracy studies using artificial intelligence. Nature Medicine. 2025;31:3283-3289."
+    url: "https://doi.org/10.1038/s41591-025-03953-8"
+  - testo: "Vasey B, Nagendran M, Campbell B, et al. Reporting guideline for the early-stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI. Nature Medicine. 2022;28:924-933."
+    url: "https://doi.org/10.1038/s41591-022-01772-9"
+  - testo: "Cruz Rivera S, Liu X, Chan AW, Denniston AK, Calvert MJ; SPIRIT-AI and CONSORT-AI Working Group. Guidelines for clinical trial protocols for interventions involving artificial intelligence: the SPIRIT-AI extension. Nature Medicine. 2020;26:1351-1363."
+    url: "https://doi.org/10.1038/s41591-020-1037-7"
+  - testo: "Liu X, Cruz Rivera S, Moher D, Calvert MJ, Denniston AK; SPIRIT-AI and CONSORT-AI Working Group. Reporting guidelines for clinical trial reports for interventions involving artificial intelligence: the CONSORT-AI extension. Nature Medicine. 2020;26:1364-1374."
+    url: "https://doi.org/10.1038/s41591-020-1034-x"
+  - testo: "Nagendran M, Chen Y, Lovejoy CA, et al. Artificial intelligence versus clinicians: systematic review of design, reporting standards, and claims of deep learning studies. BMJ. 2020;368:m689."
+    url: "https://doi.org/10.1136/bmj.m689"
+  - testo: "Maheshwari K, Shimada T, Yang D, et al. Hypotension Prediction Index for prevention of hypotension during moderate- to high-risk noncardiac surgery. Anesthesiology. 2020;133:1214-1222."
+    url: "https://doi.org/10.1097/ALN.0000000000003557"
+  - testo: "Bean AM, Payne RE, Parsons G, et al. Reliability of LLMs as medical assistants for the general public: a randomized preregistered study. Nature Medicine. 2026;32:609-615."
+    url: "https://doi.org/10.1038/s41591-025-04074-y"
+---
+
+import scala from './scala.svg?raw';
+import catena from './catena.svg?raw';
+import griglia from './griglia.svg?raw';
+import modelliPersone from './modelli-e-persone.svg?raw';
+
+Alla direzione sanitaria di un ospedale arriva la proposta di un software che avvisa quando un paziente ricoverato sta per peggiorare. La scheda tecnica riporta un'[AUC](/articoli/curva-roc-e-auc/) di 0,90, calcolata su 40.000 ricoveri degli anni passati. La scena è inventata, ma chi valuta acquisti di questo tipo la riconoscerà.
+
+Il numero è buono. Dice che, presi a caso un paziente che peggiorerà e uno che non peggiorerà, il modello assegna il rischio più alto al primo nove volte su dieci. Non dice se, con il software acceso in reparto, i pazienti peggioreranno di meno.
+
+Per un farmaco nessuno confonderebbe le due cose: una molecola che si lega bene al suo recettore in provetta non è ancora una cura, e tra la provetta e il malato ci sono le fasi della sperimentazione. Per l'IA esiste un percorso analogo. Sapere in quale punto del percorso si trova uno strumento è il modo più rapido per capire quanto fidarsi.
+
+## Cinque gradini
+
+Le prove a sostegno di un sistema di IA si possono ordinare come i gradini di una scala. Ogni gradino risponde a una domanda diversa, e una buona risposta in basso non vale per i gradini più alti.
+
+<Figura svg={scala} didascalia="La scala delle prove, da leggere dal basso. A destra, che cosa si misura a ogni gradino. Solo dal quarto in su si parla di ciò che accade ai pazienti." />
+
+Sui primi due gradini il modello è messo alla prova dei dati: prima quelli storici, spesso della stessa fonte da cui è nato, poi quelli di pazienti nuovi, confrontando le sue risposte con un esame di riferimento. Per i modelli che stimano un rischio il secondo gradino è la [validazione esterna](/articoli/validazione-e-deriva/). Qui si impara se il modello è corretto, non se è utile.
+
+Il terzo gradino porta il sistema tra le persone: un reparto, pochi pazienti, un uso sorvegliato. Si osserva se gli operatori lo capiscono, se lo usano come previsto, quali errori compaiono. Sul quarto si formano a caso due gruppi di pazienti, uno seguito con il sistema e uno senza, e si contano gli **esiti clinici**: complicanze, ricoveri, decessi. Il quinto allarga lo sguardo al servizio sanitario con la **valutazione delle tecnologie sanitarie** ([HTA](/glossario/#hta-dell-ia), *health technology assessment*), che pesa insieme efficacia, sicurezza, costi, organizzazione ed equità.
+
+La scala non finisce con l'adozione. Uno strumento in uso va sorvegliato nel tempo, perché le sue prestazioni possono cambiare.
+
+## Un buon modello può non servire
+
+Tra la previsione e il beneficio c'è una catena di passaggi, e a ogni passaggio si perde qualcosa. Facciamo un conto con numeri inventati.
+
+<Figura svg={catena} didascalia="Dalla previsione all'esito, con numeri inventati. Il modello trova 80 pazienti su 100, ma gli eventi evitati sono 15: il resto si perde lungo la catena." />
+
+Un allarme serve solo se arriva in tempo, se qualcuno lo raccoglie e se esiste un intervento che funziona. Le misure dei primi gradini descrivono soltanto il primo anello. Il conto, per di più, ignora i falsi allarmi: consumano tempo e attenzione, e rendono più facile trascurare l'allarme successivo.
+
+Non è solo teoria. In uno studio randomizzato pubblicato nel 2020, 214 pazienti sottoposti a chirurgia non cardiaca a rischio medio o alto sono stati assegnati a una gestione della pressione con o senza la guida di un algoritmo in commercio, che prevede l'ipotensione analizzando l'onda della pressione arteriosa. La quantità di ipotensione durante l'intervento non è risultata diversa tra i due gruppi. Metà degli allarmi non era stata seguita da alcun trattamento; gli autori ipotizzano un preavviso troppo breve, un protocollo di trattamento complicato, allarmi ignorati. In un'analisi fatta a posteriori, limitata agli episodi in cui i clinici erano intervenuti, la guida dell'algoritmo si associava a meno ipotensione. Era uno studio pilota e non chiude il giudizio su quello strumento. Mostra però un fatto generale: l'anello debole può trovarsi dopo il modello, e solo uno studio che arriva agli esiti lo fa vedere.
+
+## Pochi arrivano in cima
+
+Salire costa tempo e denaro, e molti si fermano in basso. Una revisione sistematica uscita sul BMJ nel 2020 ha raccolto gli studi che, dal 2010 al giugno 2019, confrontavano un algoritmo di *deep learning* con clinici esperti nella lettura di immagini mediche.
+
+<Figura svg={griglia} didascalia="Che cosa ha trovato la revisione. Quasi tutti i confronti tra algoritmo e clinici erano fatti su dati già raccolti; gli studi dentro la pratica clinica e quelli randomizzati si contavano sulle dita." />
+
+Su 81 studi non randomizzati, 9 erano prospettici e solo 6 di questi erano condotti dentro un percorso clinico reale. Gli studi randomizzati registrati erano 10, di cui 2 pubblicati. Eppure in 61 studi su 81 il riassunto dichiarava prestazioni dell'algoritmo pari o superiori a quelle dei clinici.
+
+Quei numeri riguardano un solo settore e si fermano al 2019. Da allora altri studi randomizzati sono stati conclusi: uno, sullo screening mammografico, è raccontato nell'articolo sulle [reti convoluzionali](/articoli/reti-convoluzionali/). La sproporzione però è rimasta un tema. Nel 2022 gli autori di DECIDE-AI, una delle linee guida descritte qui sotto, scrivevano che un numero crescente di sistemi dà risultati promettenti nelle valutazioni al computer, ma pochi hanno dimostrato un beneficio reale per l'assistenza.
+
+## A ogni gradino la sua lista
+
+Per giudicare uno studio bisogna prima sapere che cosa è stato fatto. A questo servono le **linee guida per la pubblicazione** (*reporting guidelines*): liste di controllo, concordate da gruppi internazionali di esperti, con le informazioni minime che un articolo deve riportare. Quelle classiche della ricerca clinica sono state estese o aggiornate per gli studi sull'IA, una per ogni tipo di studio.
+
+<Tabella
+  colonne={['Gradino', 'Linea guida', 'Per quale studio', 'Che cosa contiene']}
+  righe={[
+    ['1 e 2', '<strong>TRIPOD+AI</strong> (2024)', 'Sviluppo o validazione di un modello predittivo, costruito con la regressione o con il <em>machine learning</em>', '27 voci; sostituisce la lista TRIPOD del 2015'],
+    ['2', '<strong>STARD-AI</strong> (2025)', 'Accuratezza diagnostica di un test basato sull’IA', '18 voci nuove o modificate rispetto a STARD 2015, tra cui i dati usati, i bias dell’algoritmo e l’equità'],
+    ['3', '<strong>DECIDE-AI</strong> (2022)', 'Prima valutazione clinica, su piccola scala, di un sistema di supporto alle decisioni', '17 voci specifiche per l’IA e 10 generiche; attenzione a sicurezza e fattori umani'],
+    ['4', '<strong>SPIRIT-AI</strong> (2020)', 'Protocollo di uno studio clinico su un intervento che include l’IA', '15 voci in più rispetto a SPIRIT 2013'],
+    ['4', '<strong>CONSORT-AI</strong> (2020)', 'Risultati di uno studio randomizzato su un intervento che include l’IA', '14 voci in più rispetto a CONSORT 2010'],
+  ]}
+  didascalia="Quale lista di controllo per quale tipo di studio. Il gradino è quello della scala delle prove."
+/>
+
+Molte delle voci aggiunte riguardano aspetti che in uno studio su un farmaco non esistono: quali dati entrano nel sistema e come sono trattati, che cosa ne esce, come le persone interagiscono con il sistema, quali casi ha sbagliato e perché.
+
+Due avvertenze. Una lista di controllo dice che cosa scrivere, non come condurre la ricerca: un articolo che la rispetta è trasparente, non per forza solido. E uno studio che non la segue non è per questo sbagliato, ma è più difficile da giudicare.
+
+## Superare un esame non è fare il medico
+
+Con i modelli linguistici il primo gradino ha preso la forma del [*benchmark*](/glossario/#benchmark): una raccolta standard di domande, per esempio quelle degli esami di abilitazione medica, su cui si confrontano i modelli. I più recenti ottengono punteggi vicini al massimo.
+
+Quel punteggio va letto con due cautele. La prima è la **contaminazione dei dati di valutazione**: se le domande, in rete da anni, sono finite tra i testi di addestramento, il modello può averle in parte memorizzate, e il punteggio misura la memoria più che il ragionamento. Per questo servono domande nuove o riformulate. La seconda è che una domanda d'esame arriva già ordinata, con tutti i dati che servono. In ambulatorio le informazioni vanno cercate, e a fornirle è una persona.
+
+<Confronto
+  colonne={[
+    { etichetta: 'Nel benchmark', titolo: 'Una domanda d’esame', colore: 'blu', punti: ['Il caso arriva completo e ben scritto', 'Le risposte possibili sono già elencate', 'Il modello risponde da solo', 'Si conta la quota di risposte esatte'] },
+    { etichetta: 'Nella pratica', titolo: 'Una persona con un problema', colore: 'verde', punti: ['Le informazioni vanno raccolte, e spesso mancano', 'Nessuno fornisce l’elenco delle risposte', 'Il modello lavora con una persona, che può fraintendere', 'Conta che cosa succede dopo alla persona'] },
+  ]}
+  didascalia="Perché un punteggio d'esame non si trasferisce da solo all'uso reale: cambia il compito, non solo la difficoltà."
+/>
+
+Uno studio randomizzato pubblicato nel 2026 ha misurato la distanza. Tre medici hanno scritto dieci scenari clinici. A 1.298 adulti residenti nel Regno Unito è stato chiesto, per uno o due scenari ciascuno, di indicare di quale condizione potesse trattarsi e che cosa fare. Tre modelli linguistici, interrogati direttamente con lo scenario completo, indicavano almeno una condizione pertinente nel 94,9% dei casi, in media.
+
+<Figura svg={modelliPersone} didascalia="Stessi modelli, stessi scenari. Cambia chi pone la domanda: il modello riceve il caso completo, oppure una persona glielo descrive conversando." />
+
+I partecipanti che usavano gli stessi modelli come assistenti ci riuscivano in meno del 34,5% dei casi: meno spesso del gruppo di controllo, libero di informarsi come avrebbe fatto a casa. Tra le cause, informazioni incomplete date dagli utenti e risposte corrette del modello che non arrivavano all'utente. Lo studio riguarda cittadini e non professionisti, ma la lezione è la stessa della catena vista sopra, con una persona al posto dell'allarme.
+
+<Nota tipo="clinica" titolo="Quattro domande davanti a uno studio">
+1. **Su quale gradino si ferma?** Dati storici, pazienti nuovi, lavoro reale, esiti.
+2. **Con che cosa è stato confrontato il sistema?** Con la migliore pratica corrente o con un'alternativa debole?
+3. **Che cosa è stato misurato?** Una prestazione del modello o qualcosa che conta per il paziente?
+4. **Dove e con chi?** Pazienti, operatori e organizzazione somigliano ai nostri?
+</Nota>
+
+## In sintesi
+
+L'AUC, la sensibilità e il punteggio in un *benchmark* stanno sui primi gradini: dicono se un modello è corretto sui dati. Che sia utile lo stabiliscono gli studi fatti dove il sistema lavora, con le persone che lo usano, contando gli esiti dei pazienti. Pochi strumenti hanno percorso tutta la scala. Questo non li rende inutili: li rende non ancora dimostrati. Davanti a una scheda tecnica o a un articolo conviene chiedersi anzitutto a quale gradino si ferma la prova, e domandare a chi propone lo strumento che cosa è previsto per i gradini successivi.
+
+Quali prove siano richieste per legge prima che un sistema arrivi sul mercato è un'altra questione, trattata nell'articolo sulla [mappa delle regole](/articoli/ai-act-e-regole/).

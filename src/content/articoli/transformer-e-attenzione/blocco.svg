@@ -1,0 +1,233 @@
+<svg class="schema" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bt-t bt-d">
+  <title id="bt-t">Il blocco del transformer, semplificato</title>
+  <desc id="bt-d">Dall'alto in basso: i token diventano vettori; dentro il blocco passano prima per l'attenzione, dove ogni vettore riceve informazioni da tutti gli altri, poi per una rete feed-forward che rielabora ogni vettore separatamente. Il blocco è ripetuto N volte, 6 nel modello del 2017. Ne escono vettori che tengono conto del contesto.</desc>
+  <rect class="box" x="25" y="24" width="78" height="32" rx="6"/>
+  <text class="centro" x="64" y="45">La</text>
+  <rect class="box" x="111" y="24" width="78" height="32" rx="6"/>
+  <text class="centro" x="150" y="45">paziente</text>
+  <rect class="box" x="197" y="24" width="78" height="32" rx="6"/>
+  <text class="centro" x="236" y="45">nega</text>
+  <rect class="box" x="283" y="24" width="78" height="32" rx="6"/>
+  <text class="centro" x="322" y="45">dolore</text>
+  <rect class="box" x="369" y="24" width="78" height="32" rx="6"/>
+  <text class="centro" x="408" y="45">toracico</text>
+  <line class="linea-tenue" x1="64" y1="60" x2="64" y2="74" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="150" y1="60" x2="150" y2="74" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="236" y1="60" x2="236" y2="74" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="322" y1="60" x2="322" y2="74" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="408" y1="60" x2="408" y2="74" marker-end="url(#freccia-tenue)"/>
+  <rect class="velo" x="34" y="80" width="14" height="16" rx="2"/>
+  <rect class="pieno-tenue" x="49" y="80" width="14" height="16" rx="2"/>
+  <rect class="velo" x="64" y="80" width="14" height="16" rx="2"/>
+  <rect class="pieno" x="79" y="80" width="14" height="16" rx="2"/>
+  <rect class="pieno-tenue" x="120" y="80" width="14" height="16" rx="2"/>
+  <rect class="velo" x="135" y="80" width="14" height="16" rx="2"/>
+  <rect class="pieno" x="150" y="80" width="14" height="16" rx="2"/>
+  <rect class="velo" x="165" y="80" width="14" height="16" rx="2"/>
+  <rect class="pieno" x="206" y="80" width="14" height="16" rx="2"/>
+  <rect class="pieno-tenue" x="221" y="80" width="14" height="16" rx="2"/>
+  <rect class="velo" x="236" y="80" width="14" height="16" rx="2"/>
+  <rect class="pieno-tenue" x="251" y="80" width="14" height="16" rx="2"/>
+  <rect class="velo" x="292" y="80" width="14" height="16" rx="2"/>
+  <rect class="pieno" x="307" y="80" width="14" height="16" rx="2"/>
+  <rect class="pieno-tenue" x="322" y="80" width="14" height="16" rx="2"/>
+  <rect class="velo" x="337" y="80" width="14" height="16" rx="2"/>
+  <rect class="pieno-tenue" x="378" y="80" width="14" height="16" rx="2"/>
+  <rect class="velo" x="393" y="80" width="14" height="16" rx="2"/>
+  <rect class="velo" x="408" y="80" width="14" height="16" rx="2"/>
+  <rect class="pieno" x="423" y="80" width="14" height="16" rx="2"/>
+  <line class="linea-tenue" x1="64" y1="100" x2="64" y2="132" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="150" y1="100" x2="150" y2="132" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="236" y1="100" x2="236" y2="132" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="322" y1="100" x2="322" y2="132" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="408" y1="100" x2="408" y2="132" marker-end="url(#freccia-tenue)"/>
+  <rect class="linea tratteggio vuoto" x="20" y="116" width="432" height="234" rx="10"/>
+  <rect class="box-blu" x="28" y="138" width="416" height="92" rx="6"/>
+  <line class="linea-blu sottile" x1="64" y1="148" x2="64" y2="220"/>
+  <line class="linea-blu sottile" x1="64" y1="148" x2="150" y2="220"/>
+  <line class="linea-blu sottile" x1="64" y1="148" x2="236" y2="220"/>
+  <line class="linea-blu sottile" x1="64" y1="148" x2="322" y2="220"/>
+  <line class="linea-blu sottile" x1="64" y1="148" x2="408" y2="220"/>
+  <line class="linea-blu spessa" x1="150" y1="148" x2="64" y2="220"/>
+  <line class="linea-blu sottile" x1="150" y1="148" x2="150" y2="220"/>
+  <line class="linea-blu spessa" x1="150" y1="148" x2="236" y2="220"/>
+  <line class="linea-blu sottile" x1="150" y1="148" x2="322" y2="220"/>
+  <line class="linea-blu sottile" x1="150" y1="148" x2="408" y2="220"/>
+  <line class="linea-blu sottile" x1="236" y1="148" x2="64" y2="220"/>
+  <line class="linea-blu sottile" x1="236" y1="148" x2="150" y2="220"/>
+  <line class="linea-blu sottile" x1="236" y1="148" x2="236" y2="220"/>
+  <line class="linea-blu spessa" x1="236" y1="148" x2="322" y2="220"/>
+  <line class="linea-blu sottile" x1="236" y1="148" x2="408" y2="220"/>
+  <line class="linea-blu sottile" x1="322" y1="148" x2="64" y2="220"/>
+  <line class="linea-blu sottile" x1="322" y1="148" x2="150" y2="220"/>
+  <line class="linea-blu spessa" x1="322" y1="148" x2="236" y2="220"/>
+  <line class="linea-blu sottile" x1="322" y1="148" x2="322" y2="220"/>
+  <line class="linea-blu spessa" x1="322" y1="148" x2="408" y2="220"/>
+  <line class="linea-blu sottile" x1="408" y1="148" x2="64" y2="220"/>
+  <line class="linea-blu sottile" x1="408" y1="148" x2="150" y2="220"/>
+  <line class="linea-blu sottile" x1="408" y1="148" x2="236" y2="220"/>
+  <line class="linea-blu sottile" x1="408" y1="148" x2="322" y2="220"/>
+  <line class="linea-blu sottile" x1="408" y1="148" x2="408" y2="220"/>
+  <circle class="pieno-blu" cx="64" cy="148" r="4"/>
+  <circle class="pieno-blu" cx="64" cy="220" r="4"/>
+  <circle class="pieno-blu" cx="150" cy="148" r="4"/>
+  <circle class="pieno-blu" cx="150" cy="220" r="4"/>
+  <circle class="pieno-blu" cx="236" cy="148" r="4"/>
+  <circle class="pieno-blu" cx="236" cy="220" r="4"/>
+  <circle class="pieno-blu" cx="322" cy="148" r="4"/>
+  <circle class="pieno-blu" cx="322" cy="220" r="4"/>
+  <circle class="pieno-blu" cx="408" cy="148" r="4"/>
+  <circle class="pieno-blu" cx="408" cy="220" r="4"/>
+  <line class="linea-tenue" x1="64" y1="234" x2="64" y2="252" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="150" y1="234" x2="150" y2="252" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="236" y1="234" x2="236" y2="252" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="322" y1="234" x2="322" y2="252" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="408" y1="234" x2="408" y2="252" marker-end="url(#freccia-tenue)"/>
+  <rect class="box-viola" x="32" y="258" width="64" height="60" rx="6"/>
+  <line class="linea-viola sottile" x1="52" y1="270" x2="44" y2="288"/>
+  <line class="linea-viola sottile" x1="52" y1="270" x2="64" y2="288"/>
+  <line class="linea-viola sottile" x1="52" y1="270" x2="84" y2="288"/>
+  <line class="linea-viola sottile" x1="76" y1="270" x2="44" y2="288"/>
+  <line class="linea-viola sottile" x1="76" y1="270" x2="64" y2="288"/>
+  <line class="linea-viola sottile" x1="76" y1="270" x2="84" y2="288"/>
+  <line class="linea-viola sottile" x1="44" y1="288" x2="52" y2="306"/>
+  <line class="linea-viola sottile" x1="44" y1="288" x2="76" y2="306"/>
+  <line class="linea-viola sottile" x1="64" y1="288" x2="52" y2="306"/>
+  <line class="linea-viola sottile" x1="64" y1="288" x2="76" y2="306"/>
+  <line class="linea-viola sottile" x1="84" y1="288" x2="52" y2="306"/>
+  <line class="linea-viola sottile" x1="84" y1="288" x2="76" y2="306"/>
+  <circle class="pieno-viola" cx="52" cy="270" r="3.5"/>
+  <circle class="pieno-viola" cx="76" cy="270" r="3.5"/>
+  <circle class="pieno-viola" cx="44" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="64" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="84" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="52" cy="306" r="3.5"/>
+  <circle class="pieno-viola" cx="76" cy="306" r="3.5"/>
+  <rect class="box-viola" x="118" y="258" width="64" height="60" rx="6"/>
+  <line class="linea-viola sottile" x1="138" y1="270" x2="130" y2="288"/>
+  <line class="linea-viola sottile" x1="138" y1="270" x2="150" y2="288"/>
+  <line class="linea-viola sottile" x1="138" y1="270" x2="170" y2="288"/>
+  <line class="linea-viola sottile" x1="162" y1="270" x2="130" y2="288"/>
+  <line class="linea-viola sottile" x1="162" y1="270" x2="150" y2="288"/>
+  <line class="linea-viola sottile" x1="162" y1="270" x2="170" y2="288"/>
+  <line class="linea-viola sottile" x1="130" y1="288" x2="138" y2="306"/>
+  <line class="linea-viola sottile" x1="130" y1="288" x2="162" y2="306"/>
+  <line class="linea-viola sottile" x1="150" y1="288" x2="138" y2="306"/>
+  <line class="linea-viola sottile" x1="150" y1="288" x2="162" y2="306"/>
+  <line class="linea-viola sottile" x1="170" y1="288" x2="138" y2="306"/>
+  <line class="linea-viola sottile" x1="170" y1="288" x2="162" y2="306"/>
+  <circle class="pieno-viola" cx="138" cy="270" r="3.5"/>
+  <circle class="pieno-viola" cx="162" cy="270" r="3.5"/>
+  <circle class="pieno-viola" cx="130" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="150" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="170" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="138" cy="306" r="3.5"/>
+  <circle class="pieno-viola" cx="162" cy="306" r="3.5"/>
+  <rect class="box-viola" x="204" y="258" width="64" height="60" rx="6"/>
+  <line class="linea-viola sottile" x1="224" y1="270" x2="216" y2="288"/>
+  <line class="linea-viola sottile" x1="224" y1="270" x2="236" y2="288"/>
+  <line class="linea-viola sottile" x1="224" y1="270" x2="256" y2="288"/>
+  <line class="linea-viola sottile" x1="248" y1="270" x2="216" y2="288"/>
+  <line class="linea-viola sottile" x1="248" y1="270" x2="236" y2="288"/>
+  <line class="linea-viola sottile" x1="248" y1="270" x2="256" y2="288"/>
+  <line class="linea-viola sottile" x1="216" y1="288" x2="224" y2="306"/>
+  <line class="linea-viola sottile" x1="216" y1="288" x2="248" y2="306"/>
+  <line class="linea-viola sottile" x1="236" y1="288" x2="224" y2="306"/>
+  <line class="linea-viola sottile" x1="236" y1="288" x2="248" y2="306"/>
+  <line class="linea-viola sottile" x1="256" y1="288" x2="224" y2="306"/>
+  <line class="linea-viola sottile" x1="256" y1="288" x2="248" y2="306"/>
+  <circle class="pieno-viola" cx="224" cy="270" r="3.5"/>
+  <circle class="pieno-viola" cx="248" cy="270" r="3.5"/>
+  <circle class="pieno-viola" cx="216" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="236" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="256" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="224" cy="306" r="3.5"/>
+  <circle class="pieno-viola" cx="248" cy="306" r="3.5"/>
+  <rect class="box-viola" x="290" y="258" width="64" height="60" rx="6"/>
+  <line class="linea-viola sottile" x1="310" y1="270" x2="302" y2="288"/>
+  <line class="linea-viola sottile" x1="310" y1="270" x2="322" y2="288"/>
+  <line class="linea-viola sottile" x1="310" y1="270" x2="342" y2="288"/>
+  <line class="linea-viola sottile" x1="334" y1="270" x2="302" y2="288"/>
+  <line class="linea-viola sottile" x1="334" y1="270" x2="322" y2="288"/>
+  <line class="linea-viola sottile" x1="334" y1="270" x2="342" y2="288"/>
+  <line class="linea-viola sottile" x1="302" y1="288" x2="310" y2="306"/>
+  <line class="linea-viola sottile" x1="302" y1="288" x2="334" y2="306"/>
+  <line class="linea-viola sottile" x1="322" y1="288" x2="310" y2="306"/>
+  <line class="linea-viola sottile" x1="322" y1="288" x2="334" y2="306"/>
+  <line class="linea-viola sottile" x1="342" y1="288" x2="310" y2="306"/>
+  <line class="linea-viola sottile" x1="342" y1="288" x2="334" y2="306"/>
+  <circle class="pieno-viola" cx="310" cy="270" r="3.5"/>
+  <circle class="pieno-viola" cx="334" cy="270" r="3.5"/>
+  <circle class="pieno-viola" cx="302" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="322" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="342" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="310" cy="306" r="3.5"/>
+  <circle class="pieno-viola" cx="334" cy="306" r="3.5"/>
+  <rect class="box-viola" x="376" y="258" width="64" height="60" rx="6"/>
+  <line class="linea-viola sottile" x1="396" y1="270" x2="388" y2="288"/>
+  <line class="linea-viola sottile" x1="396" y1="270" x2="408" y2="288"/>
+  <line class="linea-viola sottile" x1="396" y1="270" x2="428" y2="288"/>
+  <line class="linea-viola sottile" x1="420" y1="270" x2="388" y2="288"/>
+  <line class="linea-viola sottile" x1="420" y1="270" x2="408" y2="288"/>
+  <line class="linea-viola sottile" x1="420" y1="270" x2="428" y2="288"/>
+  <line class="linea-viola sottile" x1="388" y1="288" x2="396" y2="306"/>
+  <line class="linea-viola sottile" x1="388" y1="288" x2="420" y2="306"/>
+  <line class="linea-viola sottile" x1="408" y1="288" x2="396" y2="306"/>
+  <line class="linea-viola sottile" x1="408" y1="288" x2="420" y2="306"/>
+  <line class="linea-viola sottile" x1="428" y1="288" x2="396" y2="306"/>
+  <line class="linea-viola sottile" x1="428" y1="288" x2="420" y2="306"/>
+  <circle class="pieno-viola" cx="396" cy="270" r="3.5"/>
+  <circle class="pieno-viola" cx="420" cy="270" r="3.5"/>
+  <circle class="pieno-viola" cx="388" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="408" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="428" cy="288" r="3.5"/>
+  <circle class="pieno-viola" cx="396" cy="306" r="3.5"/>
+  <circle class="pieno-viola" cx="420" cy="306" r="3.5"/>
+  <line class="linea-tenue" x1="64" y1="322" x2="64" y2="370" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="150" y1="322" x2="150" y2="370" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="236" y1="322" x2="236" y2="370" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="322" y1="322" x2="322" y2="370" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="408" y1="322" x2="408" y2="370" marker-end="url(#freccia-tenue)"/>
+  <rect class="pieno-tenue" x="34" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-blu" x="49" y="376" width="14" height="16" rx="2"/>
+  <rect class="velo-blu" x="64" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-blu" x="79" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-blu" x="120" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-tenue" x="135" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-blu" x="150" y="376" width="14" height="16" rx="2"/>
+  <rect class="velo-blu" x="165" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-blu" x="206" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-blu" x="221" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-tenue" x="236" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-tenue" x="251" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-tenue" x="292" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-blu" x="307" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-blu" x="322" y="376" width="14" height="16" rx="2"/>
+  <rect class="velo-blu" x="337" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-blu" x="378" y="376" width="14" height="16" rx="2"/>
+  <rect class="velo-blu" x="393" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-tenue" x="408" y="376" width="14" height="16" rx="2"/>
+  <rect class="pieno-blu" x="423" y="376" width="14" height="16" rx="2"/>
+  <line class="linea-tenue" x1="64" y1="396" x2="64" y2="414" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="150" y1="396" x2="150" y2="414" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="236" y1="396" x2="236" y2="414" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="322" y1="396" x2="322" y2="414" marker-end="url(#freccia-tenue)"/>
+  <line class="linea-tenue" x1="408" y1="396" x2="408" y2="414" marker-end="url(#freccia-tenue)"/>
+  <rect class="sfondo" x="28" y="420" width="416" height="40" rx="6"/>
+  <text class="centro" x="236" y="445">Uscita: dipende dal compito del modello</text>
+  <text class="t-forte" x="480" y="38">Token</text>
+  <text class="t-piccolo t-tenue" x="480" y="58">il testo, diviso in pezzi</text>
+  <text class="t-forte" x="480" y="93">Vettori di partenza</text>
+  <text class="t-forte t-blu" x="480" y="166">1 · Attenzione</text>
+  <text class="t-piccolo t-tenue" x="480" y="186">ogni vettore riceve informazioni</text>
+  <text class="t-piccolo t-tenue" x="480" y="205">da tutti gli altri, secondo i pesi</text>
+  <text class="t-forte t-viola" x="480" y="274">2 · Rete feed-forward</text>
+  <text class="t-piccolo t-tenue" x="480" y="294">ogni vettore è rielaborato da solo,</text>
+  <text class="t-piccolo t-tenue" x="480" y="313">sempre dalla stessa piccola rete</text>
+  <text class="t-grande" x="480" y="353">× N</text>
+  <text class="t-piccolo t-tenue" x="536" y="343">il blocco si ripete: 6 volte</text>
+  <text class="t-piccolo t-tenue" x="536" y="362">nel modello del 2017</text>
+  <text class="t-forte" x="480" y="398">Vettori nel contesto</text>
+  <text class="t-piccolo t-tenue" x="480" y="418">«dolore» ora porta con sé</text>
+  <text class="t-piccolo t-tenue" x="480" y="437">anche «nega» e «toracico»</text>
+</svg>

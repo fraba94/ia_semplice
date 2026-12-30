@@ -1,0 +1,52 @@
+<svg class="schema" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="co-t co-d">
+  <title id="co-t">Lo stesso meccanismo produce una risposta vera e una risposta inventata</title>
+  <desc id="co-d">Due frasi da completare. Nella prima, su un fatto molto ripetuto, una continuazione domina con il 96% ed è vera. Nella seconda, su uno studio che non esiste, la probabilità si divide tra nomi di riviste tutti plausibili, mentre la continuazione «non lo conosco» ha solo il 4%.</desc>
+  <text class="t-mono" x="24" y="22">Un fatto ripetuto in migliaia di testi</text>
+  <rect class="sfondo" x="24" y="34" width="340" height="64" rx="6"/>
+  <text class="t-corsivo" x="40" y="60">«Il vaccino MPR protegge da morbillo,</text>
+  <text class="t-corsivo" x="40" y="82">parotite e …»</text>
+  <text class="t-mono" x="24" y="124">Continuazioni possibili</text>
+  <text class="fine" x="164" y="153">rosolia</text>
+  <rect class="pieno-verde" x="176" y="138" width="123" height="20" rx="3"/>
+  <text class="t-numero t-piccolo t-tenue" x="307" y="153">96%</text>
+  <text class="fine" x="164" y="183">varicella</text>
+  <rect class="pieno-tenue" x="176" y="168" width="3" height="20" rx="1.5"/>
+  <text class="t-numero t-piccolo t-tenue" x="187" y="183">2%</text>
+  <text class="fine" x="164" y="213">pertosse</text>
+  <rect class="pieno-tenue" x="176" y="198" width="3" height="20" rx="1.5"/>
+  <text class="t-numero t-piccolo t-tenue" x="187" y="213">1%</text>
+  <text class="fine" x="164" y="243">altre parole</text>
+  <rect class="pieno-tenue" x="176" y="228" width="3" height="20" rx="1.5"/>
+  <text class="t-numero t-piccolo t-tenue" x="187" y="243">1%</text>
+  <text class="fine" x="164" y="273">«non lo so»</text>
+  <rect class="pieno-tenue" x="176" y="258" width="3" height="20" rx="1.5"/>
+  <text class="t-numero t-piccolo t-tenue" x="187" y="273">&lt;1%</text>
+  <rect class="box-verde" x="24" y="300" width="340" height="60" rx="6"/>
+  <text class="t-forte" x="40" y="325">Esce quasi sempre «rosolia»:</text>
+  <text x="40" y="346">plausibile e vero.</text>
+  <text class="t-mono" x="396" y="22">Un dato che il modello non ha</text>
+  <rect class="sfondo" x="396" y="34" width="340" height="64" rx="6"/>
+  <text class="t-corsivo" x="412" y="60">«Lo studio di Bianchi sulle coperture</text>
+  <text class="t-corsivo" x="412" y="82">a Valverde è stato pubblicato su …»</text>
+  <text class="t-mono" x="396" y="124">Continuazioni possibili</text>
+  <text class="fine" x="536" y="153">Vaccine</text>
+  <rect class="pieno-rosso" x="548" y="138" width="31" height="20" rx="3"/>
+  <text class="t-numero t-piccolo t-tenue" x="587" y="153">24%</text>
+  <text class="fine" x="536" y="183">Eurosurveillance</text>
+  <rect class="pieno-rosso" x="548" y="168" width="27" height="20" rx="3"/>
+  <text class="t-numero t-piccolo t-tenue" x="583" y="183">21%</text>
+  <text class="fine" x="536" y="213">Annali di Igiene</text>
+  <rect class="pieno-rosso" x="548" y="198" width="22" height="20" rx="3"/>
+  <text class="t-numero t-piccolo t-tenue" x="578" y="213">17%</text>
+  <text class="fine" x="536" y="243">altre riviste</text>
+  <rect class="pieno-rosso" x="548" y="228" width="44" height="20" rx="3"/>
+  <text class="t-numero t-piccolo t-tenue" x="600" y="243">34%</text>
+  <text class="fine" x="536" y="273">«non lo conosco»</text>
+  <rect class="pieno-verde" x="548" y="258" width="5" height="20" rx="1.5"/>
+  <text class="t-numero t-piccolo t-tenue" x="561" y="273">4%</text>
+  <rect class="box-rosso" x="396" y="300" width="340" height="60" rx="6"/>
+  <text class="t-forte" x="412" y="325">Esce quasi sempre una rivista:</text>
+  <text x="412" y="346">plausibile, ma lo studio non esiste.</text>
+  <line class="griglia" x1="380" y1="16" x2="380" y2="360"/>
+  <text class="t-piccolo t-tenue" x="24" y="386">Esempio illustrativo: nomi e percentuali sono inventati. Le barre dei due riquadri hanno la stessa scala.</text>
+</svg>

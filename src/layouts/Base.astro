@@ -1,0 +1,118 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import 'katex/dist/katex.min.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/schemi.css';
+import Marchio from '../components/Marchio.astro';
+import Punte from '../components/Punte.astro';
+import { SITO, PERCORSI, url } from '../lib/sito';
+
+interface Props { titolo?: string; descrizione?: string; tipo?: 'website' | 'article' }
+const { titolo, descrizione = SITO.descrizione, tipo = 'website' } = Astro.props;
+const titoloPagina = titolo ? `${titolo} · ${SITO.nome}` : `${SITO.nome} · ${SITO.motto}`;
+const canonico = new URL(Astro.url.pathname, Astro.site);
+const qui = Astro.url.pathname;
+const voci = [
+  { href: url('/articoli/'), testo: 'Articoli' },
+  { href: url('/percorsi/'), testo: 'Percorsi' },
+  { href: url('/glossario/'), testo: 'Glossario' },
+  { href: url('/informazioni/'), testo: 'Informazioni' },
+];
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titoloPagina}</title>
+    <meta name="description" content={descrizione} />
+    <link rel="canonical" href={canonico} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={SITO.nome} href={url('/rss.xml')} />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:title" content={titolo ?? SITO.nome} />
+    <meta property="og:description" content={descrizione} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={SITO.nome} />
+    <meta name="theme-color" content="#faf9f6" />
+    <script is:inline>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('tema'); } catch (e) {}
+        if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'scuro';
+        if (t === 'scuro') document.documentElement.dataset.tema = 'scuro';
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
+    <Punte />
+    <header class="testata">
+      <div class="contenitore testata-riga">
+        <a class="marchio" href={url('/')} aria-label={`${SITO.nome}, pagina iniziale`}><Marchio /><span>{SITO.nome}</span></a>
+        <button class="bottone-icona menu-apri" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4.5h12M2 8h12M2 11.5h12" /></svg>
+        </button>
+        <nav class="menu" id="menu" aria-label="Sezioni del sito">
+          {voci.map((v) => <a href={v.href} aria-current={qui.startsWith(v.href) ? 'page' : undefined}>{v.testo}</a>)}
+          <div class="strumenti">
+            <a class="bottone-icona" href={url('/cerca/')} aria-label="Cerca nel sito">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5 14 14" /></svg>
+            </a>
+            <button class="bottone-icona" type="button" id="cambia-tema" aria-label="Cambia tema chiaro o scuro">
+              <svg class="icona-luna" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z" /></svg>
+              <svg class="icona-sole" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3" /><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" /></svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenuto"><slot /></main>
+
+    <footer class="piede">
+      <div class="contenitore piede-griglia">
+        <div>
+          <a class="marchio" href={url('/')}><Marchio /><span>{SITO.nome}</span></a>
+          <p class="avviso">{SITO.motto} I contenuti hanno scopo divulgativo e formativo: non sostituiscono il giudizio clinico, le linee guida né il parere di un professionista.</p>
+        </div>
+        <div>
+          <h2>Percorsi</h2>
+          <ul>{PERCORSI.map((p) => <li><a href={url(`/percorsi/#${p.id}`)}>{p.nome}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2>Il sito</h2>
+          <ul>
+            <li><a href={url('/articoli/')}>Tutti gli articoli</a></li>
+            <li><a href={url('/glossario/')}>Glossario</a></li>
+            <li><a href={url('/informazioni/')}>Informazioni e fonti</a></li>
+            <li><a href={url('/rss.xml')}>Feed RSS</a></li>
+            <li><a href={SITO.repo}>Codice su GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      document.getElementById('cambia-tema').addEventListener('click', function () {
+        var r = document.documentElement;
+        var scuro = r.dataset.tema === 'scuro';
+        if (scuro) delete r.dataset.tema; else r.dataset.tema = 'scuro';
+        try { localStorage.setItem('tema', scuro ? 'chiaro' : 'scuro'); } catch (e) {}
+      });
+      (function () {
+        var b = document.querySelector('.menu-apri'), m = document.getElementById('menu');
+        b.addEventListener('click', function () {
+          var aperto = m.classList.toggle('aperto');
+          b.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+        });
+      })();
+    </script>
+  </body>
+</html>

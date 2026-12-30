@@ -1,0 +1,148 @@
+---
+titolo: "Calibrazione: quando il 30% vuol dire 30%"
+sottotitolo: "Un modello può riconoscere bene chi rischia di più e sbagliare lo stesso i numeri. Come si controlla se le probabilità che dichiara sono vere, e perché le decisioni dipendono da questo."
+percorso: valutazione
+ordine: 3
+livello: intermedio
+data: 2026-12-29
+inBreve:
+  - "Un modello è <strong>calibrato</strong> se le sue probabilità corrispondono alle frequenze osservate: tra cento persone con un rischio stimato del 30%, circa trenta hanno l'evento."
+  - "Discriminare non è calibrare: l'AUC guarda solo l'ordine dei pazienti, e due modelli con la stessa AUC possono assegnare alla stessa persona rischi molto diversi."
+  - "Quando una decisione scatta sopra una soglia di rischio, un modello che sovrastima fa trattare troppe persone e uno che sottostima troppo poche."
+  - "La calibrazione si perde cambiando popolazione o con il passare degli anni: va misurata sui propri pazienti, ricontrollata e, se serve, corretta."
+prerequisiti: [curva-roc-e-auc]
+concetti: [calibrazione, validazione-esterna, deriva-del-modello, sovradattamento, monitoraggio-dopo-l-introduzione]
+fonti:
+  - testo: "Van Calster B, McLernon DJ, van Smeden M, Wynants L, Steyerberg EW. Calibration: the Achilles heel of predictive analytics. BMC Medicine. 2019;17:230."
+    url: "https://doi.org/10.1186/s12916-019-1466-7"
+  - testo: "Collins GS, Altman DG. Predicting the 10 year risk of cardiovascular disease in the United Kingdom: independent and external validation of an updated version of QRISK2. BMJ. 2012;344:e4181."
+    url: "https://doi.org/10.1136/bmj.e4181"
+  - testo: "Davis SE, Lasko TA, Chen G, Siew ED, Matheny ME. Calibration drift in regression and machine learning models for acute kidney injury. Journal of the American Medical Informatics Association. 2017;24:1052-1061."
+    url: "https://doi.org/10.1093/jamia/ocx030"
+  - testo: "Vickers AJ, Elkin EB. Decision curve analysis: a novel method for evaluating prediction models. Medical Decision Making. 2006;26:565-574."
+    url: "https://doi.org/10.1177/0272989X06295361"
+  - testo: "Van Calster B, Vickers AJ. Calibration of risk prediction models: impact on decision-analytic performance. Medical Decision Making. 2015;35:162-169 (pubblicato online nel 2014)."
+    url: "https://doi.org/10.1177/0272989X14547233"
+---
+
+import centoPersone from './cento-persone.svg?raw';
+import graficoCalibrazione from './grafico-calibrazione.svg?raw';
+import stessaClassifica from './stessa-classifica.svg?raw';
+import curvaDecisione from './curva-decisione.svg?raw';
+
+Sullo schermo dell'ambulatorio compare un numero: «rischio di infarto o ictus nei prossimi dieci anni: 30%». Lo ha calcolato un modello predittivo a partire da età, pressione, colesterolo e abitudine al fumo. Medico e paziente lo useranno per decidere se iniziare una terapia che durerà anni.
+
+Per quel paziente il numero non si potrà mai verificare. Tra dieci anni l'evento sarà avvenuto oppure no, e nessuno dei due esiti dimostra che «30%» fosse giusto o sbagliato. Una probabilità si può controllare soltanto su un gruppo. Da qui la domanda di questo articolo: quando un modello dice 30%, che cosa succede davvero alle persone a cui lo dice?
+
+## Cento persone alla volta
+
+Prendiamo cento persone a cui il modello ha assegnato lo stesso rischio, 30%, e aspettiamo. Se il modello è [**calibrato**](/glossario/#calibrazione), cioè se le probabilità che dichiara corrispondono alle frequenze che poi si osservano, circa trenta di loro avranno l'evento. Il modello non sa quali trenta: sa quanti. Lo stesso deve valere per chi ha ricevuto il 5%, il 10% o il 60%.
+
+<Figura svg={centoPersone} didascalia="Cento persone, tutte con un rischio previsto del 30%. Con il modello calibrato gli eventi sono quanti ci si aspettava; gli altri due modelli sbagliano in direzioni opposte." />
+
+Se gli eventi sono meno dei previsti, il modello **sovrastima** il rischio; se sono di più, lo **sottostima**. Le conseguenze sono diverse. La sovrastima porta a trattare e ad allarmare persone che non ne avrebbero bisogno; la sottostima lascia senza cure chi ne trarrebbe vantaggio.
+
+La calibrazione non va confusa con la **discriminazione**, cioè con la capacità di dare numeri più alti a chi avrà l'evento che a chi non lo avrà. La discriminazione si misura con l'[AUC](/articoli/curva-roc-e-auc/), che guarda soltanto l'ordine in cui il modello mette i pazienti. Un modello può ordinarli molto bene e sbagliare tutti i numeri.
+
+<Confronto
+  colonne={[
+    { etichetta: 'Mettere in ordine', titolo: 'Discriminazione', colore: 'blu', punti: [
+      'Domanda: chi rischia di più e chi di meno?',
+      'Guarda solo l’ordine dei rischi stimati.',
+      'Si riassume con l’AUC, da 0,5 a 1.',
+      'Serve per stabilire priorità: chi vedere prima.',
+    ] },
+    { etichetta: 'Dare il numero giusto', titolo: 'Calibrazione', colore: 'verde', punti: [
+      'Domanda: quanto rischia questa persona?',
+      'Guarda il valore di ogni rischio stimato.',
+      'Si legge nel grafico di calibrazione: previsto contro osservato.',
+      'Serve per decidere sopra una soglia e per informare il paziente.',
+    ] },
+  ]}
+  didascalia="Due qualità distinte: l'una non garantisce l'altra. Vale per una carta del rischio tradizionale come per una rete neurale: entrambe restituiscono una probabilità, e di entrambe ci si può chiedere se è vera."
+/>
+
+## Il grafico di calibrazione
+
+Per controllare tutti i livelli di rischio insieme si usa il **grafico di calibrazione**. Sull'asse orizzontale sta il rischio previsto dal modello, su quello verticale la frequenza con cui l'evento si è verificato tra le persone che hanno ricevuto quel rischio. Se il modello è calibrato, i punti cadono sulla diagonale: previsto 10%, osservato 10%; previsto 30%, osservato 30%.
+
+<Figura svg={graficoCalibrazione} didascalia="Curve illustrative. A sinistra i due modelli sbagliati della figura precedente: a un rischio previsto del 30% corrispondono frequenze osservate del 15% e del 45%. A destra un modello che esagera in entrambe le direzioni." />
+
+Una curva sotto la diagonale indica sovrastima, una curva sopra indica sottostima. C'è poi un terzo difetto, meno evidente: previsioni **troppo estreme**, cioè troppo basse per chi rischia poco e troppo alte per chi rischia molto. La curva è più piatta della diagonale e la attraversa. È il segno tipico dell'[*overfitting*](/articoli/overfitting/): il modello ha imparato anche il rumore dei dati di addestramento e spinge le previsioni verso gli estremi.
+
+Per questo non basta confrontare il totale degli eventi previsti con il totale di quelli osservati: un modello come quello di destra può indovinare il totale e sbagliare sia i rischi bassi sia quelli alti. Il grafico, d'altra parte, chiede molti dati, perché con pochi eventi la curva oscilla per puro caso. Come ordine di grandezza è stato suggerito un minimo di 200 persone con l'evento e 200 senza.
+
+## Stessa AUC, decisioni diverse
+
+Molte decisioni cliniche scattano sopra una **soglia**: la terapia si propone a chi supera un certo rischio. È qui che la calibrazione diventa concreta.
+
+Immaginiamo diciotto persone e due modelli. Il modello A è calibrato. Il modello B mette le persone nello stesso identico ordine, ma gonfia ogni rischio: è il modello che sovrastima delle figure precedenti, quello che dice 30% dove accade 15%. La terapia si propone sopra il 20%.
+
+<Figura svg={stessaClassifica} didascalia="Esempio inventato. Ogni linea unisce la stessa persona nei due modelli: le linee non si incrociano mai, quindi l'ordine è identico e l'AUC è la stessa (0,77). Sopra la soglia, però, finiscono 8 persone con A e 13 con B." />
+
+L'AUC non distingue i due modelli, perché dipende solo dall'ordine. Le decisioni invece cambiano: con B cinque persone in più ricevono la terapia. Nessuno ha deciso di abbassare la soglia, eppure è successo: il 20% del modello B corrisponde a un rischio reale di circa il 9%.
+
+Qualcosa di simile è accaduto davvero. Uno studio su due milioni di assistiti della medicina generale britannica ha messo a confronto due modelli per il rischio cardiovascolare a dieci anni: QRISK2, costruito su dati britannici, e una versione dell'equazione statunitense di Framingham adattata dal NICE, l'ente pubblico che redige le linee guida cliniche in Inghilterra.
+
+<Tabella
+  colonne={['Uomini tra 35 e 74 anni', 'QRISK2-2011', 'Framingham (NICE)']}
+  righe={[
+    ['Discriminazione (AUC)', '0,771', '0,750'],
+    ['Calibrazione', 'buona', 'sovrastima di circa 5 punti percentuali'],
+    ['Sopra la soglia del 20%, su 1.000 uomini', '110', '206'],
+  ]}
+  didascalia="La discriminazione differisce di poco, la calibrazione molto: alla soglia del 20%, allora in uso, il secondo modello classificava ad alto rischio quasi il doppio delle persone. Dati di Collins e Altman, 2012."
+/>
+
+In pratica, tra gli uomini il 20% di Framingham selezionava all'incirca tante persone quante il 15% di QRISK2: 206 contro 191 su 1.000. La soglia scritta era una; quella applicata di fatto da chi usava il secondo modello, senza che nessuno l'avesse scelta, era un'altra.
+
+## Perché la calibrazione si rompe
+
+Un modello impara le frequenze della popolazione su cui è stato costruito. Portato dove l'evento è più raro tende a sovrastimare, dove è più frequente a sottostimare. Ma la frequenza di partenza non è l'unica cosa che può cambiare.
+
+<Tabella
+  colonne={['Che cosa cambia', 'Esempio', 'Effetto tipico']}
+  righe={[
+    ['La frequenza dell’evento', 'Modello costruito in un ospedale universitario, usato in uno di zona con meno casi', 'Sovrastima generale'],
+    ['Il tempo', 'Nuove terapie, criteri di invio, politiche sanitarie', 'Deriva progressiva'],
+    ['Le misure', 'Un altro kit di laboratorio; altri operatori all’ecografo', 'Rischi spostati in modo sistematico'],
+    ['L’addestramento', 'Troppe variabili per pochi pazienti (<em>overfitting</em>)', 'Previsioni troppo estreme'],
+  ]}
+  didascalia="Le principali cause di cattiva calibrazione descritte da Van Calster e colleghi."
+/>
+
+Il tempo merita un esempio. Sette modelli per il danno renale acuto in ospedale, costruiti con metodi diversi (dalla regressione alle reti neurali) sui ricoveri del 2003 negli ospedali dei veterani statunitensi, sono stati seguiti nei nove anni successivi. La discriminazione è rimasta stabile. La calibrazione è peggiorata: tutti i modelli hanno finito per sovrastimare il rischio. Nei modelli di regressione la sovrastima è cresciuta con gli anni, in quelli di *machine learning* è rimasta piccola e stabile. L'aumento della sovrastima seguiva il variare della frequenza del danno renale.
+
+Il rimedio è la **ricalibrazione**: si confrontano previsioni ed esiti sui propri pazienti e si corregge la scala dei rischi. La correzione più semplice alza o abbassa tutti i rischi insieme (tecnicamente, modifica l'intercetta del modello); se non basta, e i dati locali sono abbastanza numerosi, si stimano di nuovo tutti i parametri. Una correzione che non cambia l'ordine dei pazienti non cambia l'AUC: aggiusta i numeri, non rende il modello più capace di distinguere.
+
+<Flusso
+  passi={[
+    { titolo: 'Raccogliere', testo: 'Previsioni del modello ed esiti reali, sui propri pazienti.' },
+    { titolo: 'Confrontare', testo: 'Grafico di calibrazione: previsto contro osservato.' },
+    { titolo: 'Correggere', testo: 'Se la curva si allontana dalla diagonale, ricalibrare.', colore: 'verde' },
+    { titolo: 'Ripetere', testo: 'A intervalli regolari e quando cambia qualcosa di importante.' },
+  ]}
+  didascalia="La calibrazione non si verifica una volta sola: è un controllo che accompagna il modello finché resta in uso."
+/>
+
+## Quanto costa un numero sbagliato
+
+Per misurare il danno di una cattiva calibrazione serve una misura che guardi alle decisioni. Una delle più usate è il **beneficio netto** (*net benefit*), proposto da Vickers ed Elkin nel 2006. Si contano i veri positivi, cioè le persone trattate che avrebbero avuto l'evento, e si sottraggono i falsi positivi, cioè i trattati inutilmente, pesati secondo la soglia.
+
+<Formula tex="\text{beneficio netto} = \frac{VP}{N} - \frac{FP}{N} \times \frac{s}{1 - s}" legenda="VP veri positivi, FP falsi positivi, N persone valutate, s soglia di rischio sopra la quale si tratta" />
+
+Il peso viene dalla soglia stessa. Chi sceglie di trattare sopra il 20% sta dicendo che il vantaggio di trattare una persona destinata all'evento vale quanto il danno di quattro trattamenti inutili: per questo, a quella soglia, ogni falso positivo conta un quarto di un vero positivo. Disegnando il beneficio netto per tutte le soglie ragionevoli si ottiene la **curva di decisione**, che confronta il modello con le due strategie che non richiedono alcun modello: trattare tutti e non trattare nessuno.
+
+<Figura svg={curvaDecisione} didascalia="Curva di decisione in una popolazione simulata in cui l'evento riguarda una persona su cinque. A è calibrato; B ordina le persone allo stesso modo ma sovrastima, come nelle figure precedenti. A ogni soglia la strategia migliore è la linea più alta." />
+
+Il modello B non supera mai A, e il distacco cresce con la soglia. Al 20% A vale circa 8 e B circa 6: è come individuare, ogni 100 persone, 8 oppure 6 futuri eventi senza alcun trattamento inutile. Oltre una certa soglia, intorno al 37% nell'esempio, il modello B scende sotto lo zero: usarlo è peggio che non trattare nessuno. Non è una particolarità dell'esempio. Uno studio di simulazione ha mostrato che la cattiva calibrazione riduce sempre il beneficio netto e, in alcune condizioni, rende un modello dannoso, cioè peggiore delle strategie che ne fanno a meno. Con lo stesso metodo, lo studio britannico ha concluso che alle soglie allora in uso l'equazione di Framingham non offriva alcun beneficio clinico.
+
+<Nota tipo="clinica" titolo="Che cosa chiedere a chi propone un modello">
+Le revisioni sistematiche mostrano che la calibrazione viene valutata molto meno spesso della discriminazione. Davanti a un modello che dichiara un'AUC elevata conviene chiedere anche il grafico di calibrazione, e su quali pazienti è stato disegnato. Se manca, o se riguarda una popolazione diversa dalla propria, i numeri del modello dicono chi rischia di più, non quanto rischia.
+</Nota>
+
+## In sintesi
+
+Un modello predittivo va giudicato su due piani. La discriminazione dice se mette i pazienti nell'ordine giusto; la calibrazione dice se i numeri che assegna sono veri. La seconda conta ogni volta che una decisione dipende da una soglia o che un rischio viene comunicato a una persona. E non si eredita: va verificata nella popolazione in cui il modello lavora, ricontrollata nel tempo e, se serve, corretta. Un'AUC alta senza un grafico di calibrazione è un'informazione a metà.
+
+Che cosa succede quando un modello esce dall'ospedale in cui è nato è il tema dell'articolo su [validazione esterna e deriva](/articoli/validazione-e-deriva/).

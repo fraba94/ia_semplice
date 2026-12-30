@@ -1,0 +1,72 @@
+<svg class="schema" viewBox="0 0 760 428" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vp-t vp-d">
+  <title id="vp-t">Le allerte di un modello per la sepsi in 24 ospedali prima e dopo l'arrivo del COVID-19</title>
+  <desc id="vp-d">Grafico a linea. Nelle otto settimane prima del primo caso di COVID-19 i pazienti che in un giorno generano un'allerta sono tra 9 e 10 ogni 100 ricoverati. Dopo il primo caso la quota sale: 11, 15, 21, 23 e 23 ogni 100. Sotto, un grafico a barre mostra che nello stesso periodo i ricoverati scendono da circa 10.000 a circa 6.500.</desc>
+  <text class="t-mono" x="24" y="28">Pazienti con un'allerta di sepsi in un giorno, ogni 100 ricoverati</text>
+  <text class="t-piccolo t-numero t-tenue fine" x="64" y="256">0</text>
+  <line class="griglia" x1="72" y1="212" x2="724" y2="212"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="64" y="216">5</text>
+  <line class="griglia" x1="72" y1="172" x2="724" y2="172"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="64" y="176">10</text>
+  <line class="griglia" x1="72" y1="132" x2="724" y2="132"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="64" y="136">15</text>
+  <line class="griglia" x1="72" y1="92" x2="724" y2="92"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="64" y="96">20</text>
+  <line class="griglia" x1="72" y1="52" x2="724" y2="52"/>
+  <text class="t-piccolo t-numero t-tenue fine" x="64" y="56">25</text>
+  <rect class="velo-blu" x="72" y="175.2" width="652" height="8.4"/>
+  <line class="linea tratteggio sottile" x1="470.5" y1="48" x2="470.5" y2="252"/>
+  <text class="t-piccolo fine" x="460.5" y="62">primo caso di COVID-19</text>
+  <polyline class="linea-blu spessa" points="84,183.6 132.3,183.7 180.6,181.4 228.9,179.7 277.2,175.2 325.5,177 373.8,175.5 422.2,181.8 470.5,177"/>
+  <polyline class="linea-ambra spessa" points="470.5,177 518.8,167.2 567.1,130.5 615.4,87.6 663.7,69.4 712,67.9"/>
+  <circle class="pieno-blu" cx="84" cy="183.6" r="4"/>
+  <circle class="pieno-blu" cx="132.3" cy="183.7" r="4"/>
+  <circle class="pieno-blu" cx="180.6" cy="181.4" r="4"/>
+  <circle class="pieno-blu" cx="228.9" cy="179.7" r="4"/>
+  <circle class="pieno-blu" cx="277.2" cy="175.2" r="4"/>
+  <circle class="pieno-blu" cx="325.5" cy="177" r="4"/>
+  <circle class="pieno-blu" cx="373.8" cy="175.5" r="4"/>
+  <circle class="pieno-blu" cx="422.2" cy="181.8" r="4"/>
+  <circle class="pieno-blu" cx="470.5" cy="177" r="4"/>
+  <circle class="pieno-ambra" cx="518.8" cy="167.2" r="4"/>
+  <circle class="pieno-ambra" cx="567.1" cy="130.5" r="4"/>
+  <circle class="pieno-ambra" cx="615.4" cy="87.6" r="4"/>
+  <circle class="pieno-ambra" cx="663.7" cy="69.4" r="4"/>
+  <circle class="pieno-ambra" cx="712" cy="67.9" r="4"/>
+  <text class="t-forte t-blu centro" x="325.5" y="161">9</text>
+  <text class="t-forte t-ambra fine" x="603.4" y="89.6">21</text>
+  <text class="t-piccolo t-tenue" x="84" y="205.7">fascia delle otto settimane precedenti: tra 9 e 10</text>
+  <line class="asse" x1="72" y1="252" x2="724" y2="252"/>
+  <line class="asse sottile" x1="84" y1="252" x2="84" y2="257"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="84" y="274">−8</text>
+  <line class="asse sottile" x1="180.6" y1="252" x2="180.6" y2="257"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="180.6" y="274">−6</text>
+  <line class="asse sottile" x1="277.2" y1="252" x2="277.2" y2="257"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="277.2" y="274">−4</text>
+  <line class="asse sottile" x1="373.8" y1="252" x2="373.8" y2="257"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="373.8" y="274">−2</text>
+  <line class="asse sottile" x1="470.5" y1="252" x2="470.5" y2="257"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="470.5" y="274">0</text>
+  <line class="asse sottile" x1="567.1" y1="252" x2="567.1" y2="257"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="567.1" y="274">+2</text>
+  <line class="asse sottile" x1="663.7" y1="252" x2="663.7" y2="257"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="663.7" y="274">+4</text>
+  <text class="t-mono centro" x="398" y="298">Settimane dal primo caso di COVID-19 in ciascun sistema ospedaliero</text>
+  <text class="t-mono" x="24" y="330">Pazienti ricoverati al giorno</text>
+  <rect class="pieno-tenue" x="70" y="353.1" width="28" height="54.9" rx="2"/>
+  <rect class="pieno-tenue" x="118.3" y="354.1" width="28" height="53.9" rx="2"/>
+  <rect class="pieno-tenue" x="166.6" y="353.7" width="28" height="54.3" rx="2"/>
+  <rect class="pieno-tenue" x="214.9" y="352.7" width="28" height="55.3" rx="2"/>
+  <rect class="pieno-tenue" x="263.2" y="353.4" width="28" height="54.6" rx="2"/>
+  <rect class="pieno-tenue" x="311.5" y="353.8" width="28" height="54.2" rx="2"/>
+  <rect class="pieno-tenue" x="359.8" y="354.7" width="28" height="53.3" rx="2"/>
+  <rect class="pieno-tenue" x="408.2" y="353.7" width="28" height="54.3" rx="2"/>
+  <rect class="pieno-tenue" x="456.5" y="355.6" width="28" height="52.4" rx="2"/>
+  <rect class="pieno-tenue" x="504.8" y="362.2" width="28" height="45.8" rx="2"/>
+  <rect class="pieno-tenue" x="553.1" y="371.4" width="28" height="36.6" rx="2"/>
+  <rect class="pieno-tenue" x="601.4" y="372.6" width="28" height="35.4" rx="2"/>
+  <rect class="pieno-tenue" x="649.7" y="373.5" width="28" height="34.5" rx="2"/>
+  <rect class="pieno-tenue" x="698" y="373.1" width="28" height="34.9" rx="2"/>
+  <line class="asse sottile" x1="64" y1="408" x2="732" y2="408"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="325.5" y="345.8">10.159</text>
+  <text class="t-piccolo t-numero t-tenue centro" x="615.4" y="364.6">6.634</text>
+</svg>

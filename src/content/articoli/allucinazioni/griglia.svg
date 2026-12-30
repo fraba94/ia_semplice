@@ -1,0 +1,34 @@
+<svg class="schema" viewBox="0 0 760 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gr-t gr-d">
+  <title id="gr-t">Griglia due per due: come suona un testo e com’è davvero</title>
+  <desc id="gr-d">Le colonne dicono se il testo suona credibile o strano, le righe se è vero o falso. Il modello è addestrato per produrre testo credibile, vero o falso che sia. Chi legge si insospettisce solo davanti al testo strano. La casella credibile e falso, l’allucinazione, sfugge a entrambi.</desc>
+  <text class="t-mono centro" x="452" y="22">Come suona il testo</text>
+  <rect class="sfondo" x="168" y="34" width="268" height="44" rx="6"/>
+  <text class="t-titolo centro" x="302" y="62">Suona credibile</text>
+  <rect class="sfondo" x="468" y="34" width="268" height="44" rx="6"/>
+  <text class="t-titolo centro" x="602" y="62">Suona strano</text>
+  <text class="t-mono centro" x="88" y="62">Com’è davvero</text>
+  <rect class="sfondo" x="24" y="92" width="128" height="104" rx="6"/>
+  <text class="t-titolo centro" x="88" y="150">È vero</text>
+  <rect class="sfondo" x="24" y="208" width="128" height="104" rx="6"/>
+  <text class="t-titolo centro" x="88" y="266">È falso</text>
+  <rect class="box-verde" x="168" y="92" width="268" height="104" rx="6"/>
+  <text class="t-titolo centro" x="302" y="138">Risposta corretta</text>
+  <text class="t-piccolo t-tenue centro" x="302" y="162">non si controlla, e va bene lo stesso</text>
+  <rect class="box" x="468" y="92" width="268" height="104" rx="6"/>
+  <text class="t-titolo centro" x="602" y="138">Verità inattesa</text>
+  <text class="t-piccolo t-tenue centro" x="602" y="162">si controlla, e si trova conferma</text>
+  <rect class="pieno-rosso" x="168" y="208" width="268" height="104" rx="6"/>
+  <text class="t-titolo t-bianco centro" x="302" y="244">Allucinazione</text>
+  <text class="t-piccolo t-corsivo t-bianco centro" x="302" y="268">«Bianchi et al., Vaccine, 2019»</text>
+  <text class="t-piccolo t-bianco centro" x="302" y="290">non si controlla, e l’errore passa</text>
+  <rect class="box" x="468" y="208" width="268" height="104" rx="6"/>
+  <text class="t-titolo centro" x="602" y="244">Errore evidente</text>
+  <text class="t-piccolo t-corsivo t-tenue centro" x="602" y="268">«una compressa da 500 grammi»</text>
+  <text class="t-piccolo t-tenue centro" x="602" y="290">si controlla, e si scarta</text>
+  <rect class="linea-blu tratteggio vuoto" x="160" y="84" width="284" height="236" rx="10"/>
+  <rect class="linea tratteggio vuoto sottile" x="460" y="84" width="284" height="236" rx="10"/>
+  <text class="t-piccolo t-blu t-forte centro" x="302" y="346">Il modello è addestrato</text>
+  <text class="t-piccolo t-blu t-forte centro" x="302" y="365">per scrivere in questa colonna</text>
+  <text class="t-piccolo t-forte centro" x="602" y="346">Il sospetto di chi legge</text>
+  <text class="t-piccolo t-forte centro" x="602" y="365">si accende solo in questa colonna</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="pieno-blu" x="52" y="86" width="10" height="28" rx="5"/>
+  <rect class="pieno-blu" x="70" y="68" width="10" height="64" rx="5"/>
+  <rect class="pieno-blu" x="88" y="50" width="10" height="100" rx="5"/>
+  <rect class="pieno-blu" x="106" y="74" width="10" height="52" rx="5"/>
+  <rect class="pieno-blu" x="124" y="62" width="10" height="76" rx="5"/>
+  <rect class="pieno-blu" x="142" y="82" width="10" height="36" rx="5"/>
+  <rect class="box" x="182" y="36" width="92" height="128" rx="6"/>
+  <line class="linea-tenue spessa" x1="198" y1="62" x2="254" y2="62"/>
+  <line class="linea-tenue spessa" x1="198" y1="82" x2="242" y2="82"/>
+  <line class="linea-tenue spessa" x1="198" y1="102" x2="254" y2="102"/>
+  <line class="linea-tenue spessa" x1="198" y1="122" x2="230" y2="122"/>
+  <circle class="pieno-verde" cx="262" cy="152" r="22"/>
+</svg>

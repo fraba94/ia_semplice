@@ -1,0 +1,45 @@
+<svg class="schema" viewBox="0 0 760 404" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-t dg-d">
+  <title id="dg-t">La discesa del gradiente su una curva della perdita</title>
+  <desc id="dg-d">Grafico con il valore di un peso in orizzontale e la perdita in verticale. La curva ha la forma di una valle. Sei passi partono in alto a sinistra e scendono verso il fondo: il primo è lungo perché la pendenza è forte, i successivi sono sempre più corti perché la curva si appiattisce.</desc>
+  <text class="t-mono" x="64" y="26">Perdita</text>
+  <line class="asse" x1="72" y1="36" x2="72" y2="340"/>
+  <line class="asse" x1="72" y1="340" x2="720" y2="340"/>
+  <text class="t-mono fine" x="720" y="364">Valore del peso</text>
+  <text class="t-piccolo t-tenue fine" x="62" y="63">alta</text>
+  <text class="t-piccolo t-tenue fine" x="62" y="288">bassa</text>
+  <line class="griglia tratteggio" x1="102.5" y1="93.6" x2="102.5" y2="340"/>
+  <line class="asse" x1="102.5" y1="335" x2="102.5" y2="345"/>
+  <line class="griglia tratteggio" x1="235.7" y1="215.7" x2="235.7" y2="340"/>
+  <line class="asse" x1="235.7" y1="335" x2="235.7" y2="345"/>
+  <line class="griglia tratteggio" x1="318.2" y1="262.7" x2="318.2" y2="340"/>
+  <line class="asse" x1="318.2" y1="335" x2="318.2" y2="345"/>
+  <line class="griglia tratteggio" x1="369.4" y1="280.7" x2="369.4" y2="340"/>
+  <line class="asse" x1="369.4" y1="335" x2="369.4" y2="345"/>
+  <line class="griglia tratteggio" x1="401.2" y1="287.7" x2="401.2" y2="340"/>
+  <line class="asse" x1="401.2" y1="335" x2="401.2" y2="345"/>
+  <path class="linea spessa" d="M72 49.6 L79.6 58.9 L87.2 68 L94.9 76.9 L102.5 85.6 L110.1 94.2 L117.7 102.5 L125.3 110.7 L133 118.6 L140.6 126.4 L148.2 134 L155.8 141.4 L163.4 148.6 L171 155.7 L178.7 162.5 L186.3 169.2 L193.9 175.6 L201.5 181.9 L209.1 188 L216.8 193.9 L224.4 199.6 L232 205.2 L239.6 210.5 L247.2 215.7 L254.9 220.6 L262.5 225.4 L270.1 230 L277.7 234.4 L285.3 238.6 L293 242.7 L300.6 246.5 L308.2 250.2 L315.8 253.6 L323.4 256.9 L331 260 L338.7 262.9 L346.3 265.6 L353.9 268.2 L361.5 270.5 L369.1 272.7 L376.8 274.6 L384.4 276.4 L392 278 L399.6 279.4 L407.2 280.6 L414.9 281.7 L422.5 282.5 L430.1 283.2 L437.7 283.6 L445.3 283.9 L453 284 L460.6 283.9 L468.2 283.6 L475.8 283.2 L483.4 282.5 L491 281.7 L498.7 280.6 L506.3 279.4 L513.9 278 L521.5 276.4 L529.1 274.6 L536.8 272.7 L544.4 270.5 L552 268.2 L559.6 265.6 L567.2 262.9 L574.9 260 L582.5 256.9 L590.1 253.6 L597.7 250.2 L605.3 246.5 L613 242.7 L620.6 238.6 L628.2 234.4 L635.8 230 L643.4 225.4 L651 220.6 L658.7 215.7 L666.3 210.5 L673.9 205.2 L681.5 199.6 L689.1 193.9 L696.8 188 L704.4 181.9 L712 175.6"/>
+  <line class="linea-blu" x1="107.5" y1="324" x2="230.7" y2="324" marker-end="url(#freccia-blu)"/>
+  <line class="linea-blu" x1="240.7" y1="324" x2="313.2" y2="324" marker-end="url(#freccia-blu)"/>
+  <line class="linea-blu" x1="323.2" y1="324" x2="364.4" y2="324" marker-end="url(#freccia-blu)"/>
+  <line class="linea-blu" x1="374.4" y1="324" x2="396.2" y2="324" marker-end="url(#freccia-blu)"/>
+  <circle class="pieno" cx="102.5" cy="85.6" r="6"/>
+  <circle class="pieno-blu" cx="235.7" cy="207.7" r="5"/>
+  <circle class="pieno-blu" cx="318.2" cy="254.7" r="5"/>
+  <circle class="pieno-blu" cx="369.4" cy="272.7" r="5"/>
+  <circle class="pieno-blu" cx="401.2" cy="279.7" r="4"/>
+  <circle class="pieno-blu" cx="420.8" cy="282.3" r="4"/>
+  <circle class="pieno-blu" cx="433" cy="283.4" r="4"/>
+  <circle class="linea-verde vuoto spessa" cx="453" cy="284" r="9"/>
+  <text class="t-forte t-verde" x="473" y="308">Minimo</text>
+  <text class="t-piccolo t-tenue" x="473" y="327">la perdita più bassa che si può ottenere</text>
+  <text class="t-forte" x="122.5" y="71.6">Partenza</text>
+  <text class="t-piccolo t-tenue" x="122.5" y="90.6">peso scelto a caso</text>
+  <text class="t-blu t-forte" x="190.9" y="143.1">Pendenza forte</text>
+  <text class="t-piccolo t-tenue" x="190.9" y="162.1">il passo è lungo</text>
+  <text class="t-blu t-forte" x="326.2" y="204.7">Pendenza debole</text>
+  <text class="t-piccolo t-tenue" x="326.2" y="223.7">i passi si accorciano da soli</text>
+  <text class="t-piccolo t-numero t-blu centro" x="169.1" y="364">1º passo</text>
+  <text class="t-piccolo t-numero t-blu centro" x="276.9" y="364">2º passo</text>
+  <text class="t-piccolo t-numero t-blu centro" x="343.8" y="364">3º</text>
+  <text class="t-piccolo t-numero t-blu centro" x="385.3" y="364">4º</text>
+</svg>

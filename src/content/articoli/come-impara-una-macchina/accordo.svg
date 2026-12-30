@@ -1,0 +1,46 @@
+<svg class="schema" viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ac-t ac-d">
+  <title id="ac-t">Accordo dei patologi con la diagnosi di riferimento, per tipo di lesione</title>
+  <desc id="ac-d">Barre orizzontali. Le letture uguali alla diagnosi di riferimento sono l’87% per le lesioni benigne senza atipie, il 48% per l’atipia, l’84% per il carcinoma duttale in situ e il 96% per il carcinoma invasivo. Nell’atipia il 35% delle letture indica una diagnosi meno grave e il 17% una più grave.</desc>
+  <rect class="pieno-verde" x="264" y="14" width="14" height="14" rx="3"/>
+  <text class="t-piccolo" x="286" y="26">uguale al riferimento</text>
+  <rect class="box-rosso" x="454" y="14" width="14" height="14" rx="3"/>
+  <text class="t-piccolo" x="476" y="26">meno grave</text>
+  <rect class="box-ambra" x="570" y="14" width="14" height="14" rx="3"/>
+  <text class="t-piccolo" x="592" y="26">più grave</text>
+  <text class="t-mono" x="24" y="26">Diagnosi di riferimento</text>
+  <line class="griglia" x1="264" y1="46" x2="264" y2="276"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="264" y="294">0%</text>
+  <line class="griglia" x1="479" y1="46" x2="479" y2="276"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="479" y="294">50%</text>
+  <line class="griglia" x1="694" y1="46" x2="694" y2="276"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="694" y="294">100%</text>
+  <text class="t-forte" x="24" y="65">Benigno senza atipie</text>
+  <text class="t-piccolo t-tenue" x="24" y="84">2.070 letture</text>
+  <rect class="pieno-verde" x="265" y="52" width="372.1" height="30" rx="3"/>
+  <text class="t-numero t-bianco t-forte centro" x="451" y="72">87%</text>
+  <rect class="box-ambra" x="639.1" y="52" width="53.9" height="30" rx="3"/>
+  <text class="t-numero t-ambra centro" x="666" y="72">13%</text>
+  <text class="t-forte" x="24" y="121">Atipia</text>
+  <text class="t-piccolo t-tenue" x="24" y="140">2.070 letture</text>
+  <rect class="pieno-verde" x="265" y="108" width="204.4" height="30" rx="3"/>
+  <text class="t-numero t-bianco t-forte centro" x="367.2" y="128">48%</text>
+  <rect class="box-rosso" x="471.4" y="108" width="148.5" height="30" rx="3"/>
+  <text class="t-numero t-rosso centro" x="545.6" y="128">35%</text>
+  <rect class="box-ambra" x="621.9" y="108" width="71.1" height="30" rx="3"/>
+  <text class="t-numero t-ambra centro" x="657.4" y="128">17%</text>
+  <text class="t-forte" x="24" y="177">Carcinoma duttale in situ</text>
+  <text class="t-piccolo t-tenue" x="24" y="196">2.097 letture</text>
+  <rect class="pieno-verde" x="265" y="164" width="359.2" height="30" rx="3"/>
+  <text class="t-numero t-bianco t-forte centro" x="444.6" y="184">84%</text>
+  <rect class="box-rosso" x="626.2" y="164" width="53.9" height="30" rx="3"/>
+  <text class="t-numero t-rosso centro" x="653.2" y="184">13%</text>
+  <rect class="box-ambra" x="682.1" y="164" width="10.9" height="30" rx="3"/>
+  <text class="t-numero t-ambra" x="704" y="184">3%</text>
+  <text class="t-forte" x="24" y="233">Carcinoma invasivo</text>
+  <text class="t-piccolo t-tenue" x="24" y="252">663 letture</text>
+  <rect class="pieno-verde" x="265" y="220" width="410.8" height="30" rx="3"/>
+  <text class="t-numero t-bianco t-forte centro" x="470.4" y="240">96%</text>
+  <rect class="box-rosso" x="677.8" y="220" width="15.2" height="30" rx="3"/>
+  <text class="t-numero t-rosso" x="704" y="240">4%</text>
+  <text class="t-piccolo t-tenue" x="24" y="294">Quota delle letture</text>
+</svg>

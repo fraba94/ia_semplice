@@ -1,0 +1,79 @@
+<svg class="schema" viewBox="0 0 760 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rg-t rg-d">
+  <title id="rg-t">Regole scritte da esperti e regole imparate dai dati</title>
+  <desc id="rg-d">Due righe. In alto un sistema esperto: gli esperti scrivono regole leggibili del tipo «se… allora…» e il programma le applica al nuovo paziente. In basso il machine learning: da casi già risolti un algoritmo ricava regole fatte di numeri, i parametri, con cui si calcola la risposta per il nuovo paziente.</desc>
+  <text class="t-mono" x="24" y="28">Regole scritte · un sistema esperto</text>
+  <line class="linea" x1="214" y1="110" x2="250" y2="110" marker-end="url(#freccia)"/>
+  <line class="linea" x1="534" y1="110" x2="570" y2="110" marker-end="url(#freccia)"/>
+  <rect class="sfondo" x="24" y="44" width="184" height="132" rx="6"/>
+  <circle class="pieno-tenue" cx="84" cy="74" r="7"/>
+  <path class="pieno-tenue" d="M72,100 a12,14 0 0 1 24,0 z"/>
+  <circle class="pieno-tenue" cx="116" cy="74" r="7"/>
+  <path class="pieno-tenue" d="M104,100 a12,14 0 0 1 24,0 z"/>
+  <circle class="pieno-tenue" cx="148" cy="74" r="7"/>
+  <path class="pieno-tenue" d="M136,100 a12,14 0 0 1 24,0 z"/>
+  <text class="t-forte centro" x="116" y="136">Gli esperti</text>
+  <text class="t-piccolo t-tenue centro" x="116" y="156">scrivono ciò che sanno</text>
+  <rect class="box" x="256" y="44" width="272" height="132" rx="6"/>
+  <text class="t-forte" x="272" y="72">Regole leggibili</text>
+  <text class="t-mono" x="272" y="100">Se</text>
+  <text class="t-piccolo" x="336" y="100">liquor torbido</text>
+  <text class="t-mono" x="272" y="120">e</text>
+  <text class="t-piccolo" x="336" y="120">diplococchi Gram-positivi</text>
+  <text class="t-mono" x="272" y="140">allora</text>
+  <text class="t-piccolo" x="336" y="140">pneumococco probabile</text>
+  <text class="t-piccolo t-tenue" x="272" y="164">…e così via, una regola dopo l’altra</text>
+  <rect class="sfondo" x="576" y="44" width="160" height="132" rx="6"/>
+  <text class="t-mono centro" x="656" y="84">Nuovo paziente</text>
+  <text class="t-titolo centro" x="656" y="112">Risposta</text>
+  <text class="t-piccolo t-tenue centro" x="656" y="136">ottenuta applicando</text>
+  <text class="t-piccolo t-tenue centro" x="656" y="154">le regole</text>
+  <text class="t-mono" x="24" y="228">Regole imparate · machine learning</text>
+  <line class="linea-blu" x1="214" y1="310" x2="250" y2="310" marker-end="url(#freccia-blu)"/>
+  <line class="linea-blu" x1="534" y1="310" x2="570" y2="310" marker-end="url(#freccia-blu)"/>
+  <rect class="sfondo" x="24" y="244" width="184" height="132" rx="6"/>
+  <rect class="box" x="38" y="258" width="30" height="36" rx="3"/>
+  <line class="linea-tenue sottile" x1="44" y1="269" x2="62" y2="269"/>
+  <line class="linea-tenue sottile" x1="44" y1="276" x2="62" y2="276"/>
+  <line class="linea-tenue sottile" x1="44" y1="283" x2="56" y2="283"/>
+  <text class="t-mono centro" x="53" y="312">sì</text>
+  <rect class="box" x="80" y="258" width="30" height="36" rx="3"/>
+  <line class="linea-tenue sottile" x1="86" y1="269" x2="104" y2="269"/>
+  <line class="linea-tenue sottile" x1="86" y1="276" x2="104" y2="276"/>
+  <line class="linea-tenue sottile" x1="86" y1="283" x2="98" y2="283"/>
+  <text class="t-mono centro" x="95" y="312">no</text>
+  <rect class="box" x="122" y="258" width="30" height="36" rx="3"/>
+  <line class="linea-tenue sottile" x1="128" y1="269" x2="146" y2="269"/>
+  <line class="linea-tenue sottile" x1="128" y1="276" x2="146" y2="276"/>
+  <line class="linea-tenue sottile" x1="128" y1="283" x2="140" y2="283"/>
+  <text class="t-mono centro" x="137" y="312">no</text>
+  <rect class="box" x="164" y="258" width="30" height="36" rx="3"/>
+  <line class="linea-tenue sottile" x1="170" y1="269" x2="188" y2="269"/>
+  <line class="linea-tenue sottile" x1="170" y1="276" x2="188" y2="276"/>
+  <line class="linea-tenue sottile" x1="170" y1="283" x2="182" y2="283"/>
+  <text class="t-mono centro" x="179" y="312">sì</text>
+  <text class="t-forte centro" x="116" y="340">Casi già risolti</text>
+  <text class="t-piccolo t-tenue centro" x="116" y="360">dati + risposta giusta</text>
+  <rect class="box-blu" x="256" y="244" width="272" height="132" rx="6"/>
+  <text class="t-forte t-blu" x="272" y="272">Regole ricavate dai dati</text>
+  <text class="t-numero t-piccolo fine" x="312" y="300">0,42</text>
+  <text class="t-numero t-piccolo fine" x="362" y="300">−1,07</text>
+  <text class="t-numero t-piccolo fine" x="412" y="300">0,03</text>
+  <text class="t-numero t-piccolo fine" x="462" y="300">2,15</text>
+  <text class="t-numero t-piccolo fine" x="512" y="300">−0,66</text>
+  <text class="t-numero t-piccolo fine" x="312" y="320">−0,31</text>
+  <text class="t-numero t-piccolo fine" x="362" y="320">0,88</text>
+  <text class="t-numero t-piccolo fine" x="412" y="320">1,74</text>
+  <text class="t-numero t-piccolo fine" x="462" y="320">−0,09</text>
+  <text class="t-numero t-piccolo fine" x="512" y="320">0,57</text>
+  <text class="t-numero t-piccolo fine" x="312" y="340">1,20</text>
+  <text class="t-numero t-piccolo fine" x="362" y="340">−0,45</text>
+  <text class="t-numero t-piccolo fine" x="412" y="340">0,61</text>
+  <text class="t-numero t-piccolo fine" x="462" y="340">−2,03</text>
+  <text class="t-numero t-piccolo fine" x="512" y="340">…</text>
+  <text class="t-piccolo t-tenue" x="272" y="364">numeri (parametri), non frasi</text>
+  <rect class="sfondo" x="576" y="244" width="160" height="132" rx="6"/>
+  <text class="t-mono centro" x="656" y="284">Nuovo paziente</text>
+  <text class="t-titolo centro" x="656" y="312">Risposta</text>
+  <text class="t-piccolo t-tenue centro" x="656" y="336">calcolata con</text>
+  <text class="t-piccolo t-tenue centro" x="656" y="354">quei numeri</text>
+</svg>

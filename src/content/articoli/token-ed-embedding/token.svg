@@ -1,0 +1,57 @@
+<svg class="schema" viewBox="0 0 760 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tk-t tk-d">
+  <title id="tk-t">Una frase clinica divisa in token</title>
+  <desc id="tk-d">La frase «Paziente con ortopnea, in terapia con apixaban.» è divisa in dodici token. Le parole comuni sono un token ciascuna; «ortopnea» è spezzata in due pezzi e «apixaban» in tre; virgola e punto sono token a sé. Sotto ogni token c'è il suo numero nel vocabolario: la parola «con», che compare due volte, ha lo stesso numero. La divisione è un esempio illustrativo.</desc>
+  <text class="t-mono" x="24" y="41">Testo</text>
+  <text class="t-titolo" x="92" y="42">Paziente con ortopnea, in terapia con apixaban.</text>
+  <text class="t-mono" x="24" y="129">Token</text>
+  <text class="t-mono" x="24" y="169">Numeri</text>
+  <rect class="box" x="92" y="104" width="80" height="40" rx="6"/>
+  <text class="centro" x="132.0" y="129">Paziente</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="132.0" y="169">8342</text>
+  <rect class="box" x="182" y="104" width="48" height="40" rx="6"/>
+  <text class="centro" x="206.0" y="129">con</text>
+  <text class="t-numero t-piccolo centro t-forte" x="206.0" y="169">412</text>
+  <rect class="box-ambra" x="240" y="104" width="48" height="40" rx="6"/>
+  <text class="centro" x="264.0" y="129">orto</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="264.0" y="169">2051</text>
+  <rect class="box-ambra" x="291" y="104" width="56" height="40" rx="6"/>
+  <text class="centro" x="319.0" y="129">pnea</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="319.0" y="169">3097</text>
+  <rect class="sfondo" x="350" y="104" width="24" height="40" rx="6"/>
+  <text class="t-tenue centro" x="362.0" y="129">,</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="362.0" y="169">11</text>
+  <rect class="box" x="384" y="104" width="36" height="40" rx="6"/>
+  <text class="centro" x="402.0" y="129">in</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="402.0" y="169">287</text>
+  <rect class="box" x="430" y="104" width="72" height="40" rx="6"/>
+  <text class="centro" x="466.0" y="129">terapia</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="466.0" y="169">7315</text>
+  <rect class="box" x="512" y="104" width="48" height="40" rx="6"/>
+  <text class="centro" x="536.0" y="129">con</text>
+  <text class="t-numero t-piccolo centro t-forte" x="536.0" y="169">412</text>
+  <rect class="box-ambra" x="570" y="104" width="44" height="40" rx="6"/>
+  <text class="centro" x="592.0" y="129">api</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="592.0" y="169">1508</text>
+  <rect class="box-ambra" x="617" y="104" width="40" height="40" rx="6"/>
+  <text class="centro" x="637.0" y="129">xa</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="637.0" y="169">2771</text>
+  <rect class="box-ambra" x="660" y="104" width="48" height="40" rx="6"/>
+  <text class="centro" x="684.0" y="129">ban</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="684.0" y="169">619</text>
+  <rect class="sfondo" x="711" y="104" width="24" height="40" rx="6"/>
+  <text class="t-tenue centro" x="723.0" y="129">.</text>
+  <text class="t-numero t-piccolo centro t-tenue" x="723.0" y="169">13</text>
+  <path class="linea-ambra sottile" d="M242 98 v-6 H345 v6"/>
+  <text class="t-piccolo t-ambra centro" x="293.5" y="82">una parola, due token</text>
+  <path class="linea-ambra sottile" d="M572 98 v-6 H706 v6"/>
+  <text class="t-piccolo t-ambra centro" x="639.0" y="82">una parola, tre token</text>
+  <path class="linea sottile" d="M206.0 178 v10 H536.0 v-10"/>
+  <text class="t-piccolo centro" x="371.0" y="208">stessa parola, stesso token, stesso numero</text>
+  <line class="griglia" x1="24" y1="228" x2="736" y2="228"/>
+  <rect class="box" x="92" y="242" width="16" height="16" rx="4"/>
+  <text class="t-piccolo" x="116" y="255">parola comune: un solo token</text>
+  <rect class="box-ambra" x="314" y="242" width="16" height="16" rx="4"/>
+  <text class="t-piccolo" x="338" y="255">termine raro: più pezzi</text>
+  <rect class="sfondo" x="504" y="242" width="16" height="16" rx="4"/>
+  <text class="t-piccolo" x="528" y="255">punteggiatura: un token a sé</text>
+</svg>

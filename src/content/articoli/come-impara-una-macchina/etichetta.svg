@@ -1,0 +1,51 @@
+<svg class="schema" viewBox="0 0 760 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="et-t et-d">
+  <title id="et-t">Come nasce un’etichetta: due lettori e un arbitro</title>
+  <desc id="et-d">Tre immagini della retina, ciascuna letta da due specialisti. Nelle prime due i lettori concordano e la loro risposta diventa l’etichetta. Nella terza un lettore dice lesione e l’altro normale: decide un arbitro. L’etichetta finale non conserva traccia del disaccordo.</desc>
+  <text class="t-mono centro" x="52" y="24">Immagine</text>
+  <text class="t-mono centro" x="168" y="24">Lettore 1</text>
+  <text class="t-mono centro" x="272" y="24">Lettore 2</text>
+  <text class="t-mono centro" x="680" y="24">Etichetta finale</text>
+  <rect class="sfondo" x="616" y="38" width="128" height="184" rx="6"/>
+  <circle class="box" cx="52" cy="70" r="22"/>
+  <circle class="pieno-tenue" cx="62" cy="67" r="5"/>
+  <circle class="pieno" cx="43" cy="63" r="2.5"/>
+  <circle class="pieno" cx="48" cy="78" r="2.5"/>
+  <circle class="pieno" cx="39" cy="74" r="2.5"/>
+  <line class="linea" x1="80" y1="70" x2="114" y2="70" marker-end="url(#freccia)"/>
+  <rect class="box-viola" x="120" y="52" width="96" height="36" rx="6"/>
+  <text class="centro" x="168" y="75">lesione</text>
+  <rect class="box-viola" x="224" y="52" width="96" height="36" rx="6"/>
+  <text class="centro" x="272" y="75">lesione</text>
+  <line class="linea" x1="326" y1="70" x2="622" y2="70" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-tenue centro" x="474" y="61">concordi</text>
+  <rect class="pieno-viola" x="628" y="52" width="104" height="36" rx="6"/>
+  <text class="t-forte t-bianco centro" x="680" y="75">lesione</text>
+  <circle class="box" cx="52" cy="130" r="22"/>
+  <circle class="pieno-tenue" cx="62" cy="127" r="5"/>
+  <line class="linea" x1="80" y1="130" x2="114" y2="130" marker-end="url(#freccia)"/>
+  <rect class="box-blu" x="120" y="112" width="96" height="36" rx="6"/>
+  <text class="centro" x="168" y="135">normale</text>
+  <rect class="box-blu" x="224" y="112" width="96" height="36" rx="6"/>
+  <text class="centro" x="272" y="135">normale</text>
+  <line class="linea" x1="326" y1="130" x2="622" y2="130" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-tenue centro" x="474" y="121">concordi</text>
+  <rect class="pieno-blu" x="628" y="112" width="104" height="36" rx="6"/>
+  <text class="t-forte t-bianco centro" x="680" y="135">normale</text>
+  <circle class="box" cx="52" cy="190" r="22"/>
+  <circle class="pieno-tenue" cx="62" cy="187" r="5"/>
+  <circle class="pieno" cx="43" cy="183" r="1.5"/>
+  <line class="linea" x1="80" y1="190" x2="114" y2="190" marker-end="url(#freccia)"/>
+  <rect class="box-viola" x="120" y="172" width="96" height="36" rx="6"/>
+  <text class="centro" x="168" y="195">lesione</text>
+  <rect class="box-blu" x="224" y="172" width="96" height="36" rx="6"/>
+  <text class="centro" x="272" y="195">normale</text>
+  <line class="linea" x1="326" y1="190" x2="434" y2="190" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-forte centro" x="380" y="181">discordi</text>
+  <text class="t-mono centro" x="500" y="162">Arbitro</text>
+  <rect class="box-viola" x="440" y="172" width="120" height="36" rx="6"/>
+  <text class="centro" x="500" y="195">lesione</text>
+  <line class="linea" x1="566" y1="190" x2="622" y2="190" marker-end="url(#freccia)"/>
+  <rect class="pieno-viola" x="628" y="172" width="104" height="36" rx="6"/>
+  <text class="t-forte t-bianco centro" x="680" y="195">lesione</text>
+  <text class="t-piccolo t-tenue" x="24" y="248">Al modello arriva solo l’ultima colonna: tre etichette che sembrano ugualmente sicure.</text>
+</svg>

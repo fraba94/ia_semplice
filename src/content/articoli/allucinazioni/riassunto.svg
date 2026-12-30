@@ -1,0 +1,40 @@
+<svg class="schema" viewBox="0 0 760 342" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ri-t ri-d">
+  <title id="ri-t">Confronto riga per riga tra ciò che è stato detto in visita e ciò che compare nel riassunto</title>
+  <desc id="ri-d">Cinque righe. Due informazioni sono riportate fedelmente. Una è distorta: «non ho avuto febbre» diventa «febbre». Una è omessa: l’anticoagulante non compare. Una è aggiunta: un’allergia alla penicillina mai nominata.</desc>
+  <text class="t-mono" x="24" y="22">Detto durante la visita</text>
+  <text class="t-mono" x="344" y="22">Scritto nel riassunto</text>
+  <text class="t-mono" x="624" y="22">Esito</text>
+  <rect class="box" x="24" y="38" width="264" height="44" rx="6"/>
+  <text class="t-corsivo" x="38" y="66">«Tosse da tre settimane»</text>
+  <line class="linea-tenue" x1="294" y1="60" x2="338" y2="60" marker-end="url(#freccia-tenue)"/>
+  <rect class="box" x="344" y="38" width="264" height="44" rx="6"/>
+  <text x="358" y="66">Tosse da tre settimane</text>
+  <text class="t-tenue" x="624" y="66">fedele</text>
+  <rect class="box" x="24" y="92" width="264" height="44" rx="6"/>
+  <text class="t-corsivo" x="38" y="120">«Non ho avuto febbre»</text>
+  <line class="linea-rosso" x1="294" y1="114" x2="338" y2="114" marker-end="url(#freccia-rosso)"/>
+  <rect class="box-rosso" x="344" y="92" width="264" height="44" rx="6"/>
+  <text class="t-forte" x="358" y="120">Febbre</text>
+  <text class="t-forte t-rosso" x="624" y="111">Distorsione</text>
+  <text class="t-piccolo t-tenue" x="624" y="129">il «non» è caduto</text>
+  <rect class="box" x="24" y="146" width="264" height="44" rx="6"/>
+  <text class="t-corsivo" x="38" y="174">«Prendo un anticoagulante»</text>
+  <line class="linea-ambra tratteggio" x1="294" y1="168" x2="338" y2="168" marker-end="url(#freccia-ambra)"/>
+  <rect class="linea-ambra tratteggio vuoto" x="344" y="146" width="264" height="44" rx="6"/>
+  <text class="t-ambra" x="358" y="174">manca</text>
+  <text class="t-forte t-ambra" x="624" y="165">Omissione</text>
+  <text class="t-piccolo t-tenue" x="624" y="183">un dato sparisce</text>
+  <rect class="box" x="24" y="200" width="264" height="44" rx="6"/>
+  <text class="t-corsivo" x="38" y="228">«Ho smesso di fumare nel 2020»</text>
+  <line class="linea-tenue" x1="294" y1="222" x2="338" y2="222" marker-end="url(#freccia-tenue)"/>
+  <rect class="box" x="344" y="200" width="264" height="44" rx="6"/>
+  <text x="358" y="228">Ex fumatore dal 2020</text>
+  <text class="t-tenue" x="624" y="228">fedele</text>
+  <rect class="linea-tenue tratteggio vuoto" x="24" y="254" width="264" height="44" rx="6"/>
+  <text class="t-tenue" x="38" y="282">mai detto</text>
+  <rect class="box-rosso" x="344" y="254" width="264" height="44" rx="6"/>
+  <text class="t-forte" x="358" y="282">Allergia alla penicillina</text>
+  <text class="t-forte t-rosso" x="624" y="273">Aggiunta</text>
+  <text class="t-piccolo t-tenue" x="624" y="291">un dato compare</text>
+  <text class="t-piccolo t-tenue" x="24" y="324">Esempio inventato. Leggendo solo il riassunto non si vede né ciò che manca né ciò che è di troppo.</text>
+</svg>

@@ -1,0 +1,148 @@
+categoria: I
+titolo: "Governance, valutazione e fiducia"
+descrizione: "Gli strumenti per usare l'IA in modo sicuro e verificabile: competenze e regole, metodi per misurare le prestazioni, documenti che accompagnano modelli e dati, mezzi per riconoscere i contenuti generati."
+voci:
+  - id: ai-literacy
+    termine: "AI literacy (alfabetizzazione in materia di IA)"
+    definizione: "Ciò che occorre sapere e saper fare per usare l'IA con giudizio: che cosa può fare un sistema, dove sbaglia, quali danni può causare. «Alfabetizzazione in materia di IA» è l'espressione usata dal regolamento europeo sull'IA (AI Act)."
+    esempio: "Un corso aziendale insegna a medici e infermieri a riconoscere una risposta inventata, a non inserire dati dei pazienti in strumenti non autorizzati e a capire quando l'IA non va usata."
+    articolo: ai-act-e-regole
+  - id: modello-di-ia-per-finalita-generali
+    termine: "Modello di IA per finalità generali"
+    inglese: "general-purpose AI model"
+    definizione: "Nel regolamento europeo sull'IA (AI Act), un modello capace di svolgere con competenza un'ampia gamma di compiti diversi e di essere integrato in molti sistemi e applicazioni: per esempio un grande modello linguistico."
+    esempio: "Il chatbot di un'azienda sanitaria è costruito su un grande modello linguistico fornito da un'impresa: il modello è «per finalità generali», il chatbot è un sistema che lo incorpora."
+    articolo: ai-act-e-regole
+  - id: rischio-sistemico
+    termine: "Rischio sistemico"
+    inglese: "systemic risk"
+    definizione: "Nel regolamento europeo sull'IA (AI Act), il rischio proprio dei modelli per finalità generali più capaci: effetti negativi di vasta portata sulla salute pubblica, la sicurezza, i diritti fondamentali o la società, che possono propagarsi ai molti sistemi costruiti su quei modelli."
+    esempio: "Un modello molto capace, integrato in migliaia di applicazioni, che rendesse più facile produrre disinformazione sanitaria in massa o preparare attacchi informatici agli ospedali."
+  - id: valutazione-d-impatto-sui-diritti-fondamentali
+    termine: "Valutazione d'impatto sui diritti fondamentali (FRIA)"
+    inglese: "fundamental rights impact assessment"
+    definizione: "L'analisi che il regolamento europeo sull'IA (AI Act) chiede a chi adotta certi sistemi ad alto rischio, in particolare agli enti pubblici e ai privati che forniscono servizi pubblici, prima di usarli: chi può essere danneggiato, come, e con quali misure di sorveglianza e di rimedio."
+    esempio: "Prima di usare un sistema che valuta chi ha diritto all'assistenza domiciliare, un'azienda sanitaria descrive quali persone potrebbero esserne svantaggiate e come potranno contestare l'esito."
+    articolo: ai-act-e-regole
+  - id: regulatory-sandbox
+    termine: "Regulatory sandbox (spazio di sperimentazione normativa)"
+    definizione: "Un quadro controllato, istituito da un'autorità, in cui un sistema di IA innovativo può essere sviluppato e provato per un periodo limitato sotto la supervisione dell'autorità stessa."
+    esempio: "Un'impresa e un ospedale provano un sistema che stima il rischio di riammissione seguiti dall'autorità competente, che chiarisce fin dall'inizio quali requisiti andranno rispettati."
+    articolo: ai-act-e-regole
+  - id: validazione-interna
+    termine: "Validazione interna"
+    inglese: "internal validation"
+    definizione: "La prova di un modello su dati che non ha visto durante l'addestramento ma che vengono dalla stessa fonte: di solito una parte dell'archivio messa da parte fin dall'inizio."
+    esempio: "Delle cartelle di un reparto, quattro su cinque addestrano il modello; le altre, escluse prima di cominciare, servono a misurarne le prestazioni."
+    articolo: validazione-e-deriva
+  - id: validazione-esterna
+    termine: "Validazione esterna"
+    inglese: "external validation"
+    definizione: "La prova di un modello su dati indipendenti da quelli usati per costruirlo: altri ospedali, altre popolazioni, altri contesti di cura, meglio se a opera di ricercatori diversi."
+    esempio: "Un modello per la sepsi sviluppato in un ospedale universitario viene provato sui ricoveri di alcuni ospedali di un'altra regione, per vedere se le prestazioni dichiarate reggono."
+    articolo: validazione-e-deriva
+  - id: calibrazione
+    termine: "Calibrazione"
+    inglese: "calibration"
+    definizione: "L'accordo tra le probabilità che un modello dichiara e le frequenze che poi si osservano: tra cento persone a cui assegna un rischio del 30%, circa trenta hanno davvero l'evento."
+    esempio: "Se un modello attribuisce a un gruppo di pazienti un rischio di trombosi del 10% e solo due su cento la sviluppano, il modello sovrastima: è calibrato male, anche se riconosce bene chi rischia di più."
+    articolo: calibrazione
+  - id: matrice-di-confusione
+    termine: "Matrice di confusione"
+    inglese: "confusion matrix"
+    definizione: "La tabella che incrocia ciò che il modello ha detto con ciò che era vero e conta veri positivi, falsi positivi, falsi negativi e veri negativi. Da queste quattro caselle si calcolano le misure di accuratezza."
+    articolo: matrice-di-confusione
+  - id: sensibilita
+    termine: "Sensibilità"
+    inglese: "sensitivity"
+    definizione: "Tra le persone che hanno davvero la malattia, la quota che il test o il modello segnala come positiva. Dice quanti malati vengono trovati, non quanto ci si può fidare di un risultato positivo."
+    esempio: "Con una sensibilità del 90%, su 100 persone con la malattia il sistema ne segnala 90 e ne lascia passare 10."
+    articolo: matrice-di-confusione
+  - id: specificita
+    termine: "Specificità"
+    inglese: "specificity"
+    definizione: "Tra le persone che non hanno la malattia, la quota che il test o il modello classifica correttamente come negativa. Più è bassa, più sono i falsi allarmi."
+    esempio: "Con una specificità del 90%, su 900 persone sane 810 risultano negative e 90 ricevono un falso allarme."
+    articolo: matrice-di-confusione
+  - id: valori-predittivi
+    termine: "Valori predittivi (positivo e negativo)"
+    inglese: "predictive values"
+    definizione: "La probabilità che un risultato positivo corrisponda a un malato (valore predittivo positivo) e che un risultato negativo corrisponda a un sano (negativo). A differenza di sensibilità e specificità, cambiano con la frequenza della malattia nella popolazione esaminata."
+    esempio: "Lo stesso modello, con sensibilità e specificità del 90%, ha un valore predittivo positivo del 50% se è malata una persona su dieci e dell'8% circa se lo è una su cento."
+    articolo: matrice-di-confusione
+  - id: soglia-di-decisione
+    termine: "Soglia di decisione"
+    inglese: "decision threshold"
+    definizione: "Il valore del punteggio sopra il quale il risultato di un modello viene trattato come positivo. La sceglie chi usa il modello: abbassarla fa trovare più malati al prezzo di più falsi allarmi, alzarla fa il contrario."
+    esempio: "In uno screening si preferisce di solito una soglia bassa, che perde pochi casi; in un esame di conferma una soglia più alta."
+    articolo: curva-roc-e-auc
+  - id: curva-roc-e-auc
+    termine: "Curva ROC e AUC"
+    inglese: "receiver operating characteristic curve, area under the curve"
+    definizione: "La curva ROC mostra, per ogni soglia possibile, quanta sensibilità si ottiene e quanti falsi positivi si accettano. L'area sotto la curva (AUC) la riassume in un numero: la probabilità che un malato preso a caso riceva un punteggio più alto di un sano preso a caso."
+    esempio: "Un'AUC di 0,5 equivale a tirare una moneta; un'AUC di 1 a una separazione perfetta tra malati e sani."
+    articolo: curva-roc-e-auc
+  - id: benchmark
+    termine: "Benchmark (prove standardizzate)"
+    definizione: "Una raccolta standard di domande o di compiti, con le risposte attese, su cui si provano modelli diversi per confrontarne i punteggi."
+    esempio: "Le domande a scelta multipla di un esame di abilitazione medica, usate per confrontare i modelli linguistici: un punteggio alto non dice come il modello si comporterà con pazienti veri."
+    articolo: dalle-metriche-all-impatto
+  - id: contaminazione-dei-dati-di-valutazione
+    termine: "Contaminazione dei dati di valutazione"
+    inglese: "data contamination"
+    definizione: "La presenza delle domande di una prova, o delle loro risposte, tra i dati su cui il modello è stato addestrato. Il punteggio risulta gonfiato, perché misura in parte ciò che il modello ha memorizzato."
+    esempio: "I quesiti di un concorso sono in rete da anni con le soluzioni: un modello addestrato in seguito li risolve quasi tutti, ma può darsi che li abbia semplicemente già letti."
+    articolo: dalle-metriche-all-impatto
+  - id: llm-as-a-judge
+    termine: "LLM-as-a-judge (modello come valutatore)"
+    definizione: "Una tecnica di valutazione in cui le risposte di un modello sono giudicate, con un voto o con un confronto, da un altro modello linguistico invece che da persone, o accanto a loro."
+    esempio: "Per confrontare due assistenti che rispondono alle domande dei cittadini sugli screening, un terzo modello valuta migliaia di risposte e un gruppo di medici ne ricontrolla un campione."
+  - id: red-teaming
+    termine: "Red teaming (verifica avversaria)"
+    definizione: "Una prova in cui un gruppo di persone attacca di proposito un sistema di IA, cercando errori e comportamenti dannosi, per scoprirne i punti deboli prima che emergano nell'uso."
+    esempio: "Prima dell'apertura al pubblico, medici, informatici e rappresentanti dei pazienti sottopongono un chatbot sanitario a domande ingannevoli e a richieste pericolose, e annotano ogni risposta inadeguata."
+  - id: linee-guida-per-la-pubblicazione-degli-studi-sull-ia
+    termine: "Linee guida per la pubblicazione degli studi sull'IA"
+    inglese: "reporting guidelines"
+    definizione: "Liste di controllo, concordate da gruppi internazionali di esperti, che indicano le informazioni minime da riportare in uno studio su un sistema di IA, perché chi legge possa valutarlo e ripeterlo."
+    esempio: "CONSORT-AI riguarda gli studi randomizzati su interventi che includono l'IA; TRIPOD+AI gli studi che sviluppano o validano un modello predittivo."
+    articolo: dalle-metriche-all-impatto
+  - id: hta-dell-ia
+    termine: "HTA dell'IA (valutazione delle tecnologie sanitarie)"
+    inglese: "health technology assessment"
+    definizione: "La valutazione delle tecnologie sanitarie applicata a un sistema di IA: un esame multidisciplinare che, oltre alle prestazioni tecniche, considera efficacia clinica, sicurezza, costi, organizzazione del lavoro e aspetti etici e sociali."
+    esempio: "Per decidere se adottare un sistema che segnala le fratture nelle radiografie del pronto soccorso, un'azienda sanitaria ne valuta l'accuratezza, gli esiti per i pazienti, il costo per esame e gli effetti sul lavoro di radiologi e ortopedici."
+    articolo: dalle-metriche-all-impatto
+  - id: model-card
+    termine: "Model card (scheda del modello)"
+    definizione: "Un documento breve e standardizzato che accompagna un modello: a che cosa serve, su quali dati è stato addestrato, quali prestazioni ha nei diversi gruppi di persone, quali limiti ha e per quali usi è sconsigliato."
+    esempio: "La scheda di un modello che stima il rischio di caduta in ospedale dichiara che è stato sviluppato su adulti ricoverati in medicina interna e che non va usato in pediatria."
+  - id: datasheet
+    termine: "Datasheet (scheda dei dati)"
+    definizione: "Un documento standardizzato che accompagna una raccolta di dati: perché e come è stata costruita, quali persone comprende e quali mancano, chi ha assegnato le etichette e con quali criteri, per quali usi è adatta."
+    esempio: "La scheda di un archivio di elettrocardiogrammi precisa che i tracciati vengono da un solo ospedale, che le donne sono una minoranza e che le diagnosi sono state assegnate da un unico cardiologo."
+  - id: monitoraggio-dopo-l-introduzione
+    termine: "Monitoraggio dopo l'introduzione"
+    inglese: "post-deployment monitoring"
+    definizione: "Il controllo periodico di un modello già in uso: si ripetono sui propri pazienti le misure fatte durante la validazione, per accorgersi se le prestazioni peggiorano e intervenire."
+    esempio: "Ogni tre mesi un ospedale confronta i rischi previsti dal modello con gli eventi osservati e, se lo scarto supera una soglia fissata in anticipo, ne avvia la revisione."
+    articolo: validazione-e-deriva
+  - id: watermarking
+    termine: "Watermarking (filigrana digitale)"
+    definizione: "L'inserimento, nei testi, nelle immagini, negli audio o nei video prodotti da un sistema generativo, di un segnale di solito invisibile che un programma può rilevare per riconoscerli come generati dall'IA."
+    esempio: "Un'immagine generata porta nei pixel un motivo che l'occhio non vede: un programma di verifica lo riconosce, ma può non trovarlo più se l'immagine viene pesantemente modificata."
+  - id: provenienza-dei-contenuti
+    termine: "Provenienza dei contenuti"
+    inglese: "content provenance"
+    definizione: "Le informazioni che accompagnano un contenuto digitale e ne documentano l'origine e la storia: chi lo ha prodotto, quando, con quali strumenti e con quali modifiche, compreso l'eventuale uso dell'IA."
+    esempio: "La fotografia diffusa da un'autorità sanitaria porta con sé una firma digitale che permette di verificare chi l'ha pubblicata e se è stata ritoccata."
+  - id: ia-partecipativa
+    termine: "IA partecipativa"
+    inglese: "participatory AI"
+    definizione: "Un modo di progettare e governare i sistemi di IA che coinvolge fin dall'inizio le persone e le comunità che ne subiranno gli effetti, in particolare quelle di solito escluse dalle decisioni."
+    esempio: "Prima di sviluppare un assistente per l'adesione agli screening, il gruppo di progetto ne discute obiettivi e linguaggio con associazioni di pazienti e mediatori culturali."
+  - id: sovranita-digitale
+    termine: "Sovranità digitale"
+    inglese: "digital sovereignty"
+    definizione: "La capacità di uno Stato, di un ente o di una comunità di decidere secondo le proprie regole che cosa accade ai propri dati e ai sistemi informatici su cui si regge la propria attività."
+    esempio: "Un servizio sanitario stabilisce che i dati dei pazienti siano elaborati solo su infrastrutture soggette al diritto europeo, anche quando usa modelli sviluppati altrove."

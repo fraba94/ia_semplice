@@ -1,0 +1,56 @@
+<svg class="schema" viewBox="0 0 760 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nu-t nu-d">
+  <title id="nu-t">Un neurone artificiale calcolato passo per passo</title>
+  <desc id="nu-d">Tre ingressi (2 ricoveri nell'ultimo anno; vive da solo, cioè 1; controllo già prenotato, cioè 1) sono moltiplicati per i pesi 1,5, 1 e −1. I prodotti 3, 1 e −1, sommati al termine fisso −1, danno 2. La funzione di attivazione sigmoide trasforma 2 in 0,88, che è l'uscita del neurone.</desc>
+  <text class="t-mono" x="24" y="24">Ingressi</text>
+  <text class="t-mono centro" x="264" y="24">Pesi</text>
+  <text class="t-mono centro" x="344" y="24">Prodotti</text>
+  <text class="t-mono centro" x="452" y="24">Somma</text>
+  <text class="t-mono centro" x="580" y="24">Attivazione</text>
+  <text class="t-mono centro" x="700" y="24">Uscita</text>
+  <rect class="box" x="24" y="62" width="184" height="52" rx="6"/>
+  <text class="t-piccolo t-tenue" x="36" y="83">Ricoveri nell’ultimo anno</text>
+  <text class="t-forte t-numero" x="36" y="104">2</text>
+  <line class="linea" x1="208" y1="88" x2="232" y2="88"/>
+  <rect class="box-blu" x="232" y="74" width="64" height="28" rx="4"/>
+  <text class="t-numero t-blu centro" x="264" y="93">× 1,5</text>
+  <line class="linea" x1="296" y1="88" x2="320" y2="88"/>
+  <text class="t-numero t-forte centro" x="344" y="93">3</text>
+  <line class="linea" x1="368" y1="88" x2="420.9" y2="133.3" marker-end="url(#freccia)"/>
+  <rect class="box" x="24" y="134" width="184" height="52" rx="6"/>
+  <text class="t-piccolo t-tenue" x="36" y="155">Vive da solo</text>
+  <text class="t-forte t-numero" x="36" y="176">sì = 1</text>
+  <line class="linea" x1="208" y1="160" x2="232" y2="160"/>
+  <rect class="box-blu" x="232" y="146" width="64" height="28" rx="4"/>
+  <text class="t-numero t-blu centro" x="264" y="165">× 1</text>
+  <line class="linea" x1="296" y1="160" x2="320" y2="160"/>
+  <text class="t-numero t-forte centro" x="344" y="165">1</text>
+  <line class="linea" x1="368" y1="160" x2="411" y2="160" marker-end="url(#freccia)"/>
+  <rect class="box" x="24" y="206" width="184" height="52" rx="6"/>
+  <text class="t-piccolo t-tenue" x="36" y="227">Controllo già prenotato</text>
+  <text class="t-forte t-numero" x="36" y="248">sì = 1</text>
+  <line class="linea" x1="208" y1="232" x2="232" y2="232"/>
+  <rect class="box-blu" x="232" y="218" width="64" height="28" rx="4"/>
+  <text class="t-numero t-blu centro" x="264" y="237">× −1</text>
+  <line class="linea" x1="296" y1="232" x2="320" y2="232"/>
+  <text class="t-numero t-forte centro" x="344" y="237">−1</text>
+  <line class="linea" x1="368" y1="232" x2="420.9" y2="186.7" marker-end="url(#freccia)"/>
+  <rect class="box-blu" x="420" y="56" width="64" height="28" rx="4"/>
+  <text class="t-numero t-blu centro" x="452" y="75">−1</text>
+  <text class="t-piccolo t-tenue" x="492" y="67">termine</text>
+  <text class="t-piccolo t-tenue" x="492" y="83">fisso</text>
+  <line class="linea" x1="452" y1="84" x2="452" y2="119" marker-end="url(#freccia)"/>
+  <circle class="box" cx="452" cy="160" r="36"/>
+  <text class="t-grande t-numero centro" x="452" y="168">2</text>
+  <text class="t-numero t-piccolo t-tenue centro" x="452" y="254">3 + 1 − 1 − 1 = 2</text>
+  <line class="linea" x1="488" y1="160" x2="527" y2="160" marker-end="url(#freccia)"/>
+  <rect class="box-ambra" x="532" y="128" width="96" height="64" rx="6"/>
+  <polyline class="linea-ambra spessa" points="544,179.9 545.5,179.9 547,179.8 548.5,179.8 550,179.7 551.5,179.7 553,179.6 554.5,179.4 556,179.3 557.5,179.1 559,178.8 560.5,178.5 562,178.1 563.5,177.6 565,177 566.5,176.2 568,175.2 569.5,174.1 571,172.7 572.5,171.1 574,169.2 575.5,167.2 577,164.9 578.5,162.5 580,160 581.5,157.5 583,155.1 584.5,152.8 586,150.8 587.5,148.9 589,147.3 590.5,145.9 592,144.8 593.5,143.8 595,143 596.5,142.4 598,141.9 599.5,141.5 601,141.2 602.5,140.9 604,140.7 605.5,140.6 607,140.4 608.5,140.3 610,140.3 611.5,140.2 613,140.2 614.5,140.1 616,140.1"/>
+  <circle class="pieno-verde" cx="592" cy="144.8" r="4"/>
+  <text class="t-piccolo centro" x="580" y="214">sigmoide</text>
+  <line class="linea" x1="628" y1="160" x2="659" y2="160" marker-end="url(#freccia)"/>
+  <rect class="box-verde" x="664" y="134" width="72" height="52" rx="6"/>
+  <text class="t-titolo t-numero t-verde centro" x="700" y="166">0,88</text>
+  <text class="t-piccolo centro" x="700" y="214">rischio stimato</text>
+  <line class="griglia" x1="24" y1="276" x2="736" y2="276"/>
+  <text class="t-piccolo t-tenue" x="24" y="300">Valori e pesi sono inventati per l’esempio. In un neurone vero i pesi escono dall’addestramento.</text>
+</svg>

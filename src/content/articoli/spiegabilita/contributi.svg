@@ -1,0 +1,63 @@
+<svg class="schema" viewBox="0 0 760 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cv-t cv-d">
+  <title id="cv-t">Contributo delle variabili alla previsione per un singolo paziente</title>
+  <desc id="cv-d">Esempio inventato. La previsione media del modello è 10%. Per questo paziente il lattato aggiunge 9 punti, la frequenza respiratoria 7, l’età 6, i leucociti 4; la pressione sistolica normale ne toglie 3 e la temperatura 1. La somma, 22 punti, porta la previsione al 32%.</desc>
+
+  <text class="t-mono" x="24" y="24">Esempio inventato · rischio stimato di sepsi per un paziente</text>
+  <text class="t-piccolo t-ambra fine" x="660" y="24">alza il rischio</text>
+  <rect class="pieno-ambra" x="668" y="14" width="20" height="10" rx="2"/>
+  <text class="t-piccolo t-blu fine" x="660" y="44">lo abbassa</text>
+  <rect class="pieno-blu" x="668" y="34" width="20" height="10" rx="2"/>
+  <line class="griglia" x1="304" y1="64" x2="304" y2="374"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="304" y="394">0%</text>
+  <line class="griglia" x1="404" y1="64" x2="404" y2="374"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="404" y="394">10%</text>
+  <line class="griglia" x1="504" y1="64" x2="504" y2="374"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="504" y="394">20%</text>
+  <line class="griglia" x1="604" y1="64" x2="604" y2="374"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="604" y="394">30%</text>
+  <line class="griglia" x1="704" y1="64" x2="704" y2="374"/>
+  <text class="t-piccolo t-numero t-tenue centro" x="704" y="394">40%</text>
+  <line class="asse" x1="304" y1="374" x2="704" y2="374"/>
+  <text class="t-mono centro" x="504" y="418">Rischio stimato dal modello</text>
+  <text class="t-forte" x="24" y="83">Previsione media</text>
+  <text class="t-piccolo t-tenue" x="24" y="101">su tutti i pazienti</text>
+  <circle class="pieno" cx="404" cy="78" r="5"/>
+  <text class="t-numero t-forte" x="416" y="83">10%</text>
+  <line class="linea-tenue sottile" x1="404" y1="84" x2="404" y2="118"/>
+  <text x="24" y="133">Lattato</text>
+  <text class="t-piccolo t-tenue fine" x="288" y="133">3,1 mmol/L</text>
+  <rect class="pieno-ambra" x="404" y="118" width="90" height="20" rx="2"/>
+  <text class="t-numero t-ambra" x="502" y="133">+9</text>
+  <line class="linea-tenue sottile" x1="494" y1="138" x2="494" y2="154"/>
+  <text x="24" y="169">Frequenza respiratoria</text>
+  <text class="t-piccolo t-tenue fine" x="288" y="169">26 al minuto</text>
+  <rect class="pieno-ambra" x="494" y="154" width="70" height="20" rx="2"/>
+  <text class="t-numero t-ambra" x="572" y="169">+7</text>
+  <line class="linea-tenue sottile" x1="564" y1="174" x2="564" y2="190"/>
+  <text x="24" y="205">Età</text>
+  <text class="t-piccolo t-tenue fine" x="288" y="205">82 anni</text>
+  <rect class="pieno-ambra" x="564" y="190" width="60" height="20" rx="2"/>
+  <text class="t-numero t-ambra" x="632" y="205">+6</text>
+  <line class="linea-tenue sottile" x1="624" y1="210" x2="624" y2="226"/>
+  <text x="24" y="241">Leucociti</text>
+  <text class="t-piccolo t-tenue fine" x="288" y="241">15.000 per mm³</text>
+  <rect class="pieno-ambra" x="624" y="226" width="40" height="20" rx="2"/>
+  <text class="t-numero t-ambra" x="672" y="241">+4</text>
+  <line class="linea-tenue sottile" x1="664" y1="246" x2="664" y2="262"/>
+  <text x="24" y="277">Pressione sistolica</text>
+  <text class="t-piccolo t-tenue fine" x="288" y="277">125 mmHg</text>
+  <rect class="pieno-blu" x="634" y="262" width="30" height="20" rx="2"/>
+  <text class="t-numero t-blu fine" x="626" y="277">−3</text>
+  <line class="linea-tenue sottile" x1="634" y1="282" x2="634" y2="298"/>
+  <text x="24" y="313">Temperatura</text>
+  <text class="t-piccolo t-tenue fine" x="288" y="313">36,8 °C</text>
+  <rect class="pieno-blu" x="624" y="298" width="10" height="20" rx="2"/>
+  <text class="t-numero t-blu fine" x="616" y="313">−1</text>
+  <line class="linea-tenue sottile" x1="624" y1="318" x2="624" y2="342"/>
+  <line class="linea tratteggio sottile" x1="404" y1="84" x2="404" y2="348"/>
+  <line class="linea" x1="408" y1="348" x2="614" y2="348" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-tenue centro" x="514" y="340">+22 punti in tutto</text>
+  <text class="t-forte" x="24" y="353">Previsione per il paziente</text>
+  <circle class="pieno" cx="624" cy="348" r="5"/>
+  <text class="t-grande t-numero" x="636" y="356">32%</text>
+</svg>

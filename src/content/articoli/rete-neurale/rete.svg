@@ -1,0 +1,68 @@
+<svg class="schema" viewBox="0 0 760 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rt-t rt-d">
+  <title id="rt-t">Una rete neurale con tre ingressi, due strati nascosti di quattro neuroni e un'uscita</title>
+  <desc id="rt-d">Ogni neurone riceve una connessione da tutti gli elementi dello strato precedente. Tra ingresso e primo strato nascosto ci sono 12 pesi, tra i due strati nascosti 16, verso l'uscita 4: in tutto 32 pesi, più 9 termini fissi, cioè 41 parametri. Sono evidenziati i quattro pesi che entrano in un neurone del secondo strato nascosto.</desc>
+  <text class="t-mono centro" x="152" y="24">Ingresso</text>
+  <text class="t-piccolo t-tenue centro" x="152" y="44">3 dati</text>
+  <text class="t-mono centro" x="312" y="24">Strato nascosto 1</text>
+  <text class="t-piccolo t-tenue centro" x="312" y="44">4 neuroni</text>
+  <text class="t-mono centro" x="472" y="24">Strato nascosto 2</text>
+  <text class="t-piccolo t-tenue centro" x="472" y="44">4 neuroni</text>
+  <text class="t-mono centro" x="632" y="24">Uscita</text>
+  <text class="t-piccolo t-tenue centro" x="632" y="44">1 neurone</text>
+  <line class="linea-tenue sottile" x1="168.7" y1="105.1" x2="294.3" y2="83.1"/>
+  <line class="linea-tenue sottile" x1="168.7" y1="110.9" x2="294.3" y2="132.9"/>
+  <line class="linea-tenue sottile" x1="167.1" y1="115.9" x2="296.1" y2="183.6"/>
+  <line class="linea-tenue sottile" x1="164.8" y1="119.2" x2="298.5" y2="236.1"/>
+  <line class="linea-tenue sottile" x1="167.1" y1="156.1" x2="296.1" y2="88.4"/>
+  <line class="linea-tenue sottile" x1="168.7" y1="161.1" x2="294.3" y2="139.1"/>
+  <line class="linea-tenue sottile" x1="168.7" y1="166.9" x2="294.3" y2="188.9"/>
+  <line class="linea-tenue sottile" x1="167.1" y1="171.9" x2="296.1" y2="239.6"/>
+  <line class="linea-tenue sottile" x1="164.8" y1="208.8" x2="298.5" y2="91.9"/>
+  <line class="linea-tenue sottile" x1="167.1" y1="212.1" x2="296.1" y2="144.4"/>
+  <line class="linea-tenue sottile" x1="168.7" y1="217.1" x2="294.3" y2="195.1"/>
+  <line class="linea-tenue sottile" x1="168.7" y1="222.9" x2="294.3" y2="244.9"/>
+  <line class="linea-tenue sottile" x1="330" y1="80" x2="454" y2="80"/>
+  <line class="linea-tenue sottile" x1="326.7" y1="90.3" x2="457.3" y2="181.7"/>
+  <line class="linea-tenue sottile" x1="324.4" y1="93" x2="459.6" y2="235"/>
+  <line class="linea-tenue sottile" x1="329" y1="130.1" x2="455" y2="85.9"/>
+  <line class="linea-tenue sottile" x1="329" y1="141.9" x2="455" y2="186.1"/>
+  <line class="linea-tenue sottile" x1="326.7" y1="146.3" x2="457.3" y2="237.7"/>
+  <line class="linea-tenue sottile" x1="326.7" y1="181.7" x2="457.3" y2="90.3"/>
+  <line class="linea-tenue sottile" x1="330" y1="192" x2="454" y2="192"/>
+  <line class="linea-tenue sottile" x1="329" y1="197.9" x2="455" y2="242.1"/>
+  <line class="linea-tenue sottile" x1="324.4" y1="235" x2="459.6" y2="93"/>
+  <line class="linea-tenue sottile" x1="329" y1="242.1" x2="455" y2="197.9"/>
+  <line class="linea-tenue sottile" x1="330" y1="248" x2="454" y2="248"/>
+  <line class="linea-tenue sottile" x1="487.9" y1="88.4" x2="616.1" y2="155.6"/>
+  <line class="linea-tenue sottile" x1="489.7" y1="139.1" x2="614.3" y2="160.9"/>
+  <line class="linea-tenue sottile" x1="489.7" y1="188.9" x2="614.3" y2="167.1"/>
+  <line class="linea-tenue sottile" x1="487.9" y1="239.6" x2="616.1" y2="172.4"/>
+  <line class="linea-blu spessa" x1="329" y1="85.9" x2="455" y2="130.1"/>
+  <line class="linea-blu spessa" x1="330" y1="136" x2="454" y2="136"/>
+  <line class="linea-blu spessa" x1="329" y1="186.1" x2="455" y2="141.9"/>
+  <line class="linea-blu spessa" x1="326.7" y1="237.7" x2="457.3" y2="146.3"/>
+  <rect class="box" x="138" y="94" width="28" height="28" rx="4"/>
+  <rect class="box" x="138" y="150" width="28" height="28" rx="4"/>
+  <rect class="box" x="138" y="206" width="28" height="28" rx="4"/>
+  <circle class="box" cx="312" cy="80" r="16"/>
+  <circle class="box" cx="312" cy="136" r="16"/>
+  <circle class="box" cx="312" cy="192" r="16"/>
+  <circle class="box" cx="312" cy="248" r="16"/>
+  <circle class="box" cx="472" cy="80" r="16"/>
+  <circle class="pieno-blu" cx="472" cy="136" r="16"/>
+  <circle class="box" cx="472" cy="192" r="16"/>
+  <circle class="box" cx="472" cy="248" r="16"/>
+  <circle class="box-verde" cx="632" cy="164" r="16"/>
+  <text class="t-piccolo fine" x="128" y="112.5">Ricoveri</text>
+  <text class="t-piccolo fine" x="128" y="168.5">Vive da solo</text>
+  <text class="t-piccolo fine" x="128" y="224.5">Controllo</text>
+  <text class="t-piccolo" x="658" y="160">Rischio</text>
+  <text class="t-piccolo" x="658" y="178">stimato</text>
+  <polyline class="linea-tenue sottile" points="172,284 172,290 292,290 292,284"/>
+  <text class="t-numero t-blu centro" x="232" y="312">3 × 4 = 12 pesi</text>
+  <polyline class="linea-tenue sottile" points="332,284 332,290 452,290 452,284"/>
+  <text class="t-numero t-blu centro" x="392" y="312">4 × 4 = 16 pesi</text>
+  <polyline class="linea-tenue sottile" points="492,284 492,290 612,290 612,284"/>
+  <text class="t-numero t-blu centro" x="552" y="312">4 × 1 = 4 pesi</text>
+  <text class="t-forte centro" x="392" y="342">32 pesi + 9 termini fissi (uno per neurone) = 41 parametri</text>
+</svg>
