@@ -11,7 +11,7 @@ const articoli = defineCollection({
   schema: z.object({
     titolo: z.string().max(70),
     sottotitolo: z.string().max(220),
-    percorso: z.enum(['fondamenta', 'linguaggio', 'valutazione', 'pratica', 'regole']),
+    percorso: z.enum(['fondamenta', 'linguaggio', 'valutazione', 'pratica', 'regole', 'prompting']),
     ordine: z.number().int().positive(),
     livello: z.enum(['base', 'intermedio', 'avanzato']),
     data: z.coerce.date(),

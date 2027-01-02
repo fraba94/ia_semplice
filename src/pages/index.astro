@@ -83,7 +83,7 @@ const recenti = inEvidenza.length >= 3 ? inEvidenza : articoli.slice(0, 6);
   .eroe-figura { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 1.25rem; }
   @media (max-width: 58rem) { .eroe { grid-template-columns: 1fr; padding-top: 3rem; gap: 2rem; } }
 
-  .percorsi-griglia { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; }
+  .percorsi-griglia { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
   .percorso-scheda { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.1rem 1.1rem 1.15rem; background: var(--superficie); border: 1px solid var(--linea); border-top: 3px solid var(--p); border-radius: var(--raggio); text-decoration: none; color: inherit; transition: transform 0.15s, border-color 0.15s; }
   .percorso-scheda:hover { transform: translateY(-2px); border-color: var(--p); }
   .percorso-sigla { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 4px; background: var(--p-tenue); color: var(--p-testo); }

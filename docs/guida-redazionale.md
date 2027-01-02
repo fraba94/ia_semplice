@@ -27,7 +27,7 @@ L'`id` è il nome della cartella e diventa l'indirizzo: `/articoli/<id>/`.
 ---
 titolo: "Calibrazione dei modelli predittivi" # massimo 70 caratteri, senza punto finale
 sottotitolo: "Una o due frasi: di che cosa tratta e perché interessa la pratica."   # massimo 220 caratteri
-percorso: valutazione                         # fondamenta | linguaggio | valutazione | pratica | regole
+percorso: valutazione                         # fondamenta | linguaggio | valutazione | pratica | regole | prompting
 ordine: 1                                     # posizione nel percorso
 livello: base                                 # base | intermedio | avanzato
 data: 2026-12-29

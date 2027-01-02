@@ -25,6 +25,9 @@
   --rosso: #c5413a;
   --rosso-tenue: #fbe4e1;
   --rosso-testo: #a2342e;
+  --magenta: #ad2f7c;
+  --magenta-tenue: #fae3f0;
+  --magenta-testo: #8c2464;
 
   --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
@@ -63,6 +66,9 @@
   --rosso: #f1847c;
   --rosso-tenue: #3c1c1a;
   --rosso-testo: #f6a59f;
+  --magenta: #f08cc3;
+  --magenta-tenue: #3a1a2d;
+  --magenta-testo: #f6aed5;
   color-scheme: dark;
 }
 
@@ -72,3 +78,4 @@
 [data-colore='verde'] { --p: var(--verde); --p-tenue: var(--verde-tenue); --p-testo: var(--verde-testo); }
 [data-colore='ambra'] { --p: var(--ambra); --p-tenue: var(--ambra-tenue); --p-testo: var(--ambra-testo); }
 [data-colore='rosso'] { --p: var(--rosso); --p-tenue: var(--rosso-tenue); --p-testo: var(--rosso-testo); }
+[data-colore='magenta'] { --p: var(--magenta); --p-tenue: var(--magenta-tenue); --p-testo: var(--magenta-testo); }

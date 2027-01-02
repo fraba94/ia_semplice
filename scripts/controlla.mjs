@@ -44,7 +44,7 @@ function senzaComponenti(t) {
   return out;
 }
 
-const PERCORSI = ['fondamenta', 'linguaggio', 'valutazione', 'pratica', 'regole'];
+const PERCORSI = ['fondamenta', 'linguaggio', 'valutazione', 'pratica', 'regole', 'prompting'];
 let totErrori = 0;
 
 for (const id of elenco) {
