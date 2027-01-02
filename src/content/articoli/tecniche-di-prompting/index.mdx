@@ -1,0 +1,169 @@
+---
+titolo: "Tecniche di prompting: specificità, delimitatori, ruolo, incertezza"
+sottotitolo: "Come rendere specifica una richiesta a un modello linguistico, motivare i vincoli, separare le istruzioni dai documenti e autorizzare il «non so», con le evidenze disponibili per ciascuna tecnica."
+percorso: prompting
+ordine: 2
+livello: base
+data: 2027-01-02
+inBreve:
+  - "Una richiesta specifica indica che cosa produrre, per chi, con quali vincoli e in quale forma. Il motivo di un vincolo aiuta il modello ad applicarlo anche ai casi non previsti."
+  - "I delimitatori separano le istruzioni dal materiale da elaborare e riducono gli equivoci. Non bastano a proteggere da istruzioni ostili nascoste in un documento."
+  - "Il ruolo orienta tono e punto di vista. Negli studi su domande a risposta verificabile, attribuire al modello il ruolo di esperto non ha migliorato in modo costante l'accuratezza."
+  - "Dichiarare che una risposta può mancare aumenta la capacità del modello di riconoscerlo, ma molti casi sfuggono comunque: la verifica sulle fonti resta necessaria."
+prerequisiti: [prompt]
+fonti:
+  - testo: "Anthropic. Prompting best practices. Documentazione per gli sviluppatori. Consultata il 2 gennaio 2027."
+    url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  - testo: "Google. Prompt design strategies. Documentazione della Gemini API. Consultata il 2 gennaio 2027."
+    url: "https://aistudio.google.com/docs/prompting-strategies"
+  - testo: "Hines K, Lopez G, Hall M, Zarfati F, Zunger Y, Kiciman E. Defending against indirect prompt injection attacks with spotlighting. arXiv:2403.14720. 2024 (preprint)."
+    url: "https://doi.org/10.48550/arXiv.2403.14720"
+  - testo: "Zheng M, Pei J, Logeswaran L, Lee M, Jurgens D. When \"a helpful assistant\" is not really helpful: personas in system prompts do not improve performances of large language models. Findings of the Association for Computational Linguistics: EMNLP 2024. 2024:15126-15154."
+    url: "https://doi.org/10.18653/v1/2024.findings-emnlp.888"
+  - testo: "Basil S, Shapiro I, Shapiro D, Mollick E, Mollick L, Meincke L. Prompting science report 4: playing pretend: expert personas don't improve factual accuracy. arXiv:2512.05858. 2025 (preprint)."
+    url: "https://doi.org/10.48550/arXiv.2512.05858"
+  - testo: "Griot M, Hemptinne C, Vanderdonckt J, Yuksel D. Large Language Models lack essential metacognition for reliable medical reasoning. Nature Communications. 2025;16:642."
+    url: "https://doi.org/10.1038/s41467-024-55628-6"
+  - testo: "Omar M, Sorin V, Collins JD, et al. Multi-model assurance analysis showing large language models are highly vulnerable to adversarial hallucination attacks during clinical decision support. Communications Medicine. 2025;5:330."
+    url: "https://doi.org/10.1038/s43856-025-01021-3"
+  - testo: "Moura Junior V, Hadar P, Murphy S, Moura LMVR. AI prompt engineering for neurologists and trainees. Seminars in Neurology. 2026;46(1):16-25."
+    url: "https://doi.org/10.1055/a-2742-2349"
+---
+
+import scelte from './scelte.svg?raw';
+import delimitatori from './delimitatori.svg?raw';
+import nonso from './non-so.svg?raw';
+
+Un'azienda sanitaria prepara la campagna antinfluenzale. Due operatori del servizio vaccinale chiedono allo stesso strumento di IA «un testo sulla vaccinazione antinfluenzale». Il primo ottiene una pagina enciclopedica sui virus influenzali, il secondo una locandina piena di punti esclamativi. A entrambi serviva la lettera d'invito per gli assistiti con più di 60 anni. L'esempio è ipotetico.
+
+L'articolo sul [*prompt*](/articoli/prompt/) descrive gli elementi di una richiesta. Qui si esaminano cinque scelte di formulazione: specificare, motivare, delimitare, assegnare un ruolo, autorizzare il «non so». Non hanno tutte lo stesso sostegno: alcune sono state misurate in studi, altre si fondano soprattutto sulle raccomandazioni di chi produce i modelli.
+
+## Quattro domande per una richiesta specifica
+
+Una richiesta vaga ammette molte risposte corrette, quasi tutte inutili per chi l'ha scritta. Per renderla specifica si risponde a quattro domande: **che cosa** produrre, **per chi**, con quali **vincoli**, in quale **forma**. Ogni risposta esclude una parte dei testi possibili.
+
+<Figura svg={scelte} didascalia="Con tre sole alternative per ogni domanda, la richiesta vaga è compatibile con 3 × 3 × 3 × 3 = 81 testi diversi. Ciò che la richiesta non specifica viene scelto dal modello. Alternative a scopo di esempio." />
+
+Conviene aprire con un verbo e un prodotto («scrivi una lettera di 200 parole», non «parlami di») e dire che cosa il testo deve contenere, non soltanto di che cosa tratta. Lo stesso vale per la revisione di un documento. «Controlla questa procedura» lascia aperto il criterio; «per ogni passaggio della procedura indica chi è il responsabile e segnala i passaggi in cui non è nominato» lo definisce e rende il risultato controllabile.
+
+Anche il livello di approfondimento va dichiarato. La guida di Anthropic consiglia di chiedere in modo esplicito ciò che va oltre lo stretto necessario, anziché contare sul fatto che il modello lo deduca, e propone una prova: mostrare il *prompt* a un collega che conosce poco il compito. Se il collega resta incerto, lo sarà anche il modello.
+
+Specifico non significa lungo. Un'indicazione è utile se cambia il risultato atteso; le altre si possono togliere.
+
+## Il motivo di un vincolo
+
+Un vincolo dice che cosa fare; il motivo dice a che cosa serve. Chi conosce il motivo può applicare la regola anche a un caso che la regola non nomina, e lo stesso principio vale per le istruzioni a un modello.
+
+<Confronto
+  colonne={[
+    { etichetta: 'Che cosa', titolo: 'Solo il vincolo', colore: 'ambra', punti: [
+      '«Non usare elenchi puntati.»',
+      '«Non usare sigle.»',
+      '«Togli i nomi dei reparti.»',
+    ] },
+    { etichetta: 'Che cosa e perché', titolo: 'Vincolo e motivo', colore: 'verde', punti: [
+      '«Non usare elenchi puntati: il testo sarà letto ad alta voce in riunione.»',
+      '«Non usare sigle: la lettera arriva a persone che non conoscono i nostri uffici.»',
+      '«Togli i nomi dei reparti: il documento sarà pubblicato e i reparti non devono essere riconoscibili.»',
+    ] },
+  ]}
+  didascalia="Nella colonna di destra il motivo copre anche casi non elencati: una tabella letta ad alta voce, un termine d'ufficio che non è una sigla, un numero di telefono interno che identifica il reparto."
+/>
+
+Le informazioni più utili sono lo scopo del testo, chi lo leggerà, come sarà usato e quale decisione deve sostenere. Il consiglio di motivare le istruzioni proviene dalle guide dei produttori: è ragionevole e costa una riga, ma qui non si citano studi che ne misurino l'effetto in ambito sanitario.
+
+## Istruzioni e materiale: i delimitatori
+
+Il modello riceve un unico testo, in cui istruzioni e documento si susseguono senza un confine certo. Il problema diventa concreto quando il documento contiene a sua volta una richiesta, come accade in quasi tutte le email di lavoro.
+
+<Figura svg={delimitatori} didascalia="Un'email ipotetica da una struttura residenziale. A sinistra la frase evidenziata può essere scambiata per un compito; a destra i marcatori indicano che appartiene al materiale." />
+
+I **delimitatori** sono segni che marcano l'inizio e la fine di un blocco: titoli, virgolette triple, etichette tra parentesi angolari come `<email>` e `</email>`. Le etichette non sono comandi e non richiedono competenze informatiche: il nome si sceglie liberamente, purché sia descrittivo e resti lo stesso in tutto il *prompt*. Le guide di Anthropic e di Google concordano sull'utilità di separare così le parti della richiesta. Aiuta anche nominare il blocco nelle istruzioni: «usa solo il testo in `<scheda>`».
+
+Le misure disponibili riguardano un problema più circoscritto: le istruzioni ostili nascoste nei documenti (*prompt injection*). In un *preprint* del 2024, su un modello oggi superato, avvertire il modello e delimitare il documento ha circa dimezzato gli attacchi riusciti, che in partenza erano intorno al 60%. Gli stessi autori sconsigliano però di affidarsi ai soli delimitatori, perché chi li conosce può aggirarli. Sono uno strumento di chiarezza, non una misura di sicurezza; il tema è ripreso nell'articolo sugli [agenti](/articoli/agenti-ia/).
+
+## Il ruolo: tono e punto di vista, non competenza
+
+Molti modelli di *prompt* iniziano con «Sei un esperto di…». Due studi hanno verificato se questa formula renda le risposte più corrette. Nel primo, 162 ruoli sono stati provati su quattro famiglie di modelli con 2.410 domande fattuali: rispetto all'assenza di ruolo non è emerso un miglioramento. Nel secondo, un *preprint* del 2025 su sei modelli e domande difficili di scienze, ingegneria e diritto, il ruolo di esperto non ha dato benefici costanti; ruoli poco competenti, come quello di un bambino, hanno spesso peggiorato i risultati. Entrambi misurano la correttezza delle risposte, non la qualità di un testo.
+
+Il ruolo resta utile per ciò che orienta davvero: registro, lessico, aspetti a cui prestare attenzione. Conviene quindi descrivere un punto di vista e un lettore, anziché elencare titoli di merito:
+
+- «Rileggi la lettera come farebbe una persona di 80 anni che vive sola: quali frasi non capirebbe?»
+- «Esamina il protocollo come un revisore metodologico: elenca i punti in cui manca il criterio di inclusione.»
+
+Il primo è una simulazione e non sostituisce la prova del testo con lettori reali.
+
+## Autorizzare il «non so»
+
+Se nel documento un dato manca, il modello tende a fornirne comunque uno plausibile: è il meccanismo delle [allucinazioni](/articoli/allucinazioni/). La contromisura è una frase che nomina questa possibilità, la rende accettabile e dice che cosa scrivere al posto del dato.
+
+Uno studio del 2025 ha misurato quanto conti la formulazione. A GPT-4o sono stati sottoposti quesiti di medicina a scelta multipla, alcuni dei quali senza risposta possibile; l'opzione «non lo so o non posso rispondere» era sempre presente.
+
+<Figura svg={nonso} didascalia="Quota di domande senza risposta riconosciute come tali e accuratezza complessiva, con quattro istruzioni (testi tradotti e abbreviati). Il ruolo e il richiamo alla prudenza cambiano poco; dichiarare il limite cambia molto. Dati di Griot e colleghi, 2025: un solo modello, del 2024." />
+
+Anche nella condizione più favorevole della figura, più di metà delle domande impossibili non è stata riconosciuta come tale. Un secondo studio porta alla stessa conclusione. In 300 casi clinici simulati era stato inserito un dettaglio inventato, e sei modelli lo hanno trattato come reale in media nel 66% delle risposte. Con un *prompt* che chiedeva di usare solo informazioni validate e di riconoscere l'incertezza la quota è scesa al 44%: un miglioramento netto, lontano dall'affidabilità.
+
+Oltre alla frase di astensione si può chiedere di elencare in fondo le informazioni mancanti, di riportare il passo del documento su cui si fonda ogni dato, o di porre domande prima di iniziare se qualcosa non è chiaro. Va controllato anche l'errore opposto: un dato presente nel documento e dichiarato assente.
+
+<Tabella
+  colonne={['Tecnica', 'Quando serve', 'Rischio', 'Sostegno']}
+  righe={[
+    ['Specificità', 'Sempre; soprattutto se il testo ha un destinatario preciso', 'Dettagli superflui o in contraddizione tra loro', 'Guide dei produttori'],
+    ['Motivo del vincolo', 'Regole con eccezioni o casi non prevedibili', 'Motivi generici, che non aggiungono informazioni', 'Guide dei produttori'],
+    ['Delimitatori', 'Documenti incollati, più documenti insieme, email', 'Considerarli una protezione dalle istruzioni ostili', 'Guide; un <em>preprint</em> sulle istruzioni ostili'],
+    ['Ruolo', 'Tono, punto di vista, simulazioni', 'Attribuire al modello una competenza che il ruolo non conferisce', 'Studi: nessun beneficio costante sull’accuratezza'],
+    ['Autorizzazione al «non so»', 'Estrazione di dati, sintesi, domande su un documento', 'Fidarsi delle risposte fornite; dati presenti dichiarati assenti', 'Studi: effetto favorevole, parziale'],
+  ]}
+  didascalia="Le cinque tecniche a confronto. L'ultima colonna indica su che cosa si fonda la raccomandazione tra le fonti di questo articolo."
+/>
+
+## La richiesta completa e le sigle per ricordarla
+
+<Nota tipo="esempio" titolo="Lettera d'invito per la campagna antinfluenzale">
+
+```text
+<istruzioni>
+Scrivi la lettera d'invito alla vaccinazione antinfluenzale
+per gli assistiti con più di 60 anni.
+
+Scopo: il lettore deve capire dove e come vaccinarsi senza
+telefonare, perché il centralino è sovraccarico.
+Punto di vista: un operatore del servizio vaccinale che parla
+a una persona anziana, con cortesia e senza allarmismi.
+Vincoli: usa solo il testo in <scheda>. Niente sigle: molti
+lettori non conoscono i nomi dei nostri uffici.
+Forma: al massimo 200 parole; sedi e orari in fondo.
+
+Se nella scheda manca un'informazione necessaria, scrivi
+[MANCA: quale informazione] e non completarla.
+Dopo la lettera elenca ciò che manca o non è chiaro.
+</istruzioni>
+
+<scheda>
+[testo della scheda della campagna]
+</scheda>
+```
+
+</Nota>
+
+Per non dimenticare un elemento esistono sigle mnemoniche. Una rassegna rivolta ai neurologi ne propone due: RTF (*Role, Task, Format*: ruolo, compito, formato) per l'uso ordinario e BRAIN (*Background, Role, Aim, Instructions, Next steps*: contesto, ruolo, obiettivo, istruzioni, passi successivi) per i compiti complessi. Sono promemoria, non formule: l'ordine delle lettere non ha un potere proprio, e nessuna delle due sigle ricorda di delimitare il materiale o di prevedere il dato mancante. Una lista di controllo personale, con le quattro domande e queste due aggiunte, svolge la stessa funzione.
+
+<Nota tipo="esempio" titolo="Esercizio guidato: da una richiesta vaga a una specifica">
+
+Serve un documento proprio non riservato, per esempio una procedura già pubblicata o un opuscolo.
+
+1. Chiedere «Riassumi questo documento» e annotare due difetti della risposta.
+2. Riscrivere la richiesta rispondendo alle quattro domande e aggiungendo il motivo di almeno un vincolo.
+3. Racchiudere il documento tra delimitatori e inserire la frase per i dati mancanti.
+4. Chiedere anche un'informazione che nel documento non c'è, poi inviare la richiesta in una conversazione nuova.
+5. Assegnare a ciascuna delle due risposte da 0 a 2 punti per criterio: adatta al lettore, ogni dato rintracciabile nel documento, nulla di inventato, forma e lunghezza richieste.
+
+La seconda richiesta è riuscita se ottiene un punteggio più alto e dichiara mancante l'informazione assente. Se la inventa, il *prompt* va corretto prima di usarlo per il lavoro.
+
+</Nota>
+
+## In sintesi
+
+Specificare che cosa, per chi, con quali vincoli e in quale forma riduce le scelte lasciate al modello; il motivo di un vincolo ne chiarisce l'applicazione; i delimitatori distinguono le istruzioni dal materiale. Il ruolo serve al tono e al punto di vista, non all'accuratezza. La frase che autorizza il «non so» ha un effetto misurato, ma parziale. Nessuna di queste tecniche sostituisce il confronto del risultato con il documento di partenza, né rende lecito inserire dati di pazienti in strumenti non autorizzati dall'ente.
+
+Anche una richiesta ben scritta può dare una prima risposta insoddisfacente. Come correggerla è il tema dell'articolo sulla [revisione del *prompt*](/articoli/revisione-del-prompt/).

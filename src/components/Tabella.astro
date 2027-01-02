@@ -6,7 +6,7 @@ const { colonne, righe, didascalia } = Astro.props;
 <figure class="schema-html">
   <div class="tabella-schema" tabindex="0">
     <table>
-      <thead><tr>{colonne.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+      <thead><tr>{colonne.map((c) => <th scope="col" set:html={c} />)}</tr></thead>
       <tbody>{righe.map((r) => <tr>{r.map((cella) => <td set:html={cella} />)}</tr>)}</tbody>
     </table>
   </div>

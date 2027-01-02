@@ -1,0 +1,49 @@
+<svg class="schema" viewBox="0 0 760 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="me-t me-d">
+  <title id="me-t">Memoria occupata dai pesi, per dimensione del modello e quantizzazione</title>
+  <desc id="me-d">Barre orizzontali per modelli di 4, 8, 30 e 70 miliardi di parametri. A 16 bit per peso occupano circa 8, 16, 60 e 140 GB; a 8 bit circa 4,3, 8,5, 32 e 74 GB; a 4 bit circa 2,5, 5, 18 e 43 GB. Un’area verde indica i 16 GB di un portatile: vi rientrano con margine soltanto i modelli più piccoli.</desc>
+  <text class="t-mono" x="24" y="22">Memoria occupata dai pesi del modello, in GB</text>
+  <rect class="pieno-tenue" x="24" y="38" width="20" height="12" rx="3"/>
+  <text class="t-piccolo" x="52" y="49">16 bit per peso</text>
+  <rect class="box-blu" x="184" y="38" width="20" height="12" rx="3"/>
+  <text class="t-piccolo" x="212" y="49">8 bit</text>
+  <rect class="pieno-blu" x="284" y="38" width="20" height="12" rx="3"/>
+  <text class="t-piccolo" x="312" y="49">4 bit</text>
+  <rect class="velo-verde" x="136" y="84" width="57.6" height="328" rx="0"/>
+  <text class="t-piccolo t-forte t-verde" x="136" y="76">16 GB</text>
+  <text class="t-forte" x="24" y="126">4 miliardi</text>
+  <text class="t-piccolo t-tenue" x="24" y="145">di parametri</text>
+  <rect class="pieno-tenue" x="136" y="96" width="28.8" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-tenue" x="172.8" y="109">8</text>
+  <rect class="box-blu" x="136" y="116" width="15.3" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-tenue" x="159.3" y="129">4,3</text>
+  <rect class="pieno-blu" x="136" y="136" width="8.82" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-blu" x="152.82" y="149">2,5</text>
+  <text class="t-forte" x="24" y="206">8 miliardi</text>
+  <text class="t-piccolo t-tenue" x="24" y="225">di parametri</text>
+  <rect class="pieno-tenue" x="136" y="176" width="57.6" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-tenue" x="201.6" y="189">16</text>
+  <rect class="box-blu" x="136" y="196" width="30.6" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-tenue" x="174.6" y="209">8,5</text>
+  <rect class="pieno-blu" x="136" y="216" width="17.64" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-blu" x="161.64" y="229">5</text>
+  <text class="t-forte" x="24" y="286">30 miliardi</text>
+  <text class="t-piccolo t-tenue" x="24" y="305">di parametri</text>
+  <rect class="pieno-tenue" x="136" y="256" width="216" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-tenue" x="360" y="269">60</text>
+  <rect class="box-blu" x="136" y="276" width="114.75" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-tenue" x="258.75" y="289">32</text>
+  <rect class="pieno-blu" x="136" y="296" width="66.15" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-blu" x="210.15" y="309">18</text>
+  <text class="t-forte" x="24" y="366">70 miliardi</text>
+  <text class="t-piccolo t-tenue" x="24" y="385">di parametri</text>
+  <rect class="pieno-tenue" x="136" y="336" width="504" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-tenue" x="648" y="349">140</text>
+  <rect class="box-blu" x="136" y="356" width="267.75" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-tenue" x="411.75" y="369">74</text>
+  <rect class="pieno-blu" x="136" y="376" width="154.35" height="16" rx="2"/>
+  <text class="t-numero t-piccolo t-blu" x="298.35" y="389">43</text>
+  <line class="asse" x1="136" y1="84" x2="136" y2="412"/>
+  <text class="t-piccolo" x="396" y="142">Area verde: memoria di un portatile</text>
+  <text class="t-piccolo" x="396" y="161">da 16 GB, che deve contenere anche</text>
+  <text class="t-piccolo" x="396" y="180">sistema operativo e contesto.</text>
+</svg>

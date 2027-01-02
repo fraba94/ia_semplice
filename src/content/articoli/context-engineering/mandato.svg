@@ -1,0 +1,45 @@
+<svg class="schema" viewBox="0 0 760 496" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ma-t ma-d">
+  <title id="ma-t">Anatomia di un mandato per un agente</title>
+  <desc id="ma-d">Sette elementi in tre gruppi. Che cosa fare: obiettivo e criterio di completamento. Entro quali limiti: perimetro, divieti e conferme, ostacoli. Come si controlla: formato e verificabilità. Per ciascuno un esempio e la conseguenza della sua assenza.</desc>
+  <text class="t-mono" x="48" y="24">Elemento</text>
+  <text class="t-mono" x="220" y="24">Che cosa si scrive</text>
+  <text class="t-mono" x="516" y="24">Che cosa accade se manca</text>
+  <rect class="box-blu" x="24" y="40" width="712" height="120" rx="6"/>
+  <rect class="pieno-blu" x="24" y="40" width="8" height="120" rx="4"/>
+  <text class="t-forte t-blu" x="48" y="77">Obiettivo</text>
+  <text x="220" y="77">«Prepara la tabella settimanale»</text>
+  <text class="t-piccolo t-tenue" x="516" y="69">svolge un compito affine,</text>
+  <text class="t-piccolo t-tenue" x="516" y="87">non quello richiesto</text>
+  <line class="linea-tenue sottile" x1="48" y1="100" x2="720" y2="100"/>
+  <text class="t-forte t-blu" x="48" y="133">Completamento</text>
+  <text x="220" y="133">«Ogni PMID ha un’etichetta»</text>
+  <text class="t-piccolo t-tenue" x="516" y="125">si ferma prima del dovuto</text>
+  <text class="t-piccolo t-tenue" x="516" y="143">o prosegue senza motivo</text>
+  <rect class="box-ambra" x="24" y="172" width="712" height="176" rx="6"/>
+  <rect class="pieno-ambra" x="24" y="172" width="8" height="176" rx="4"/>
+  <text class="t-forte t-ambra" x="48" y="209">Perimetro</text>
+  <text x="220" y="209">«Leggi solo i file indicati»</text>
+  <text class="t-piccolo t-tenue" x="516" y="201">usa fonti e strumenti</text>
+  <text class="t-piccolo t-tenue" x="516" y="219">che nessuno ha previsto</text>
+  <line class="linea-tenue sottile" x1="48" y1="232" x2="720" y2="232"/>
+  <text class="t-forte t-ambra" x="48" y="265">Divieti e conferme</text>
+  <text x="220" y="265">«Non salvare senza il mio sì»</text>
+  <text class="t-piccolo t-tenue" x="516" y="257">compie azioni difficili</text>
+  <text class="t-piccolo t-tenue" x="516" y="275">da annullare</text>
+  <line class="linea-tenue sottile" x1="48" y1="288" x2="720" y2="288"/>
+  <text class="t-forte t-ambra" x="48" y="321">Ostacoli</text>
+  <text x="220" y="321">«Se manca l’abstract, segnalalo»</text>
+  <text class="t-piccolo t-tenue" x="516" y="313">colma la lacuna con</text>
+  <text class="t-piccolo t-tenue" x="516" y="331">un dato plausibile</text>
+  <rect class="box-verde" x="24" y="360" width="712" height="120" rx="6"/>
+  <rect class="pieno-verde" x="24" y="360" width="8" height="120" rx="4"/>
+  <text class="t-forte t-verde" x="48" y="397">Formato</text>
+  <text x="220" y="397">«Una riga per articolo, 5 colonne»</text>
+  <text class="t-piccolo t-tenue" x="516" y="389">il risultato cambia forma</text>
+  <text class="t-piccolo t-tenue" x="516" y="407">ogni settimana</text>
+  <line class="linea-tenue sottile" x1="48" y1="420" x2="720" y2="420"/>
+  <text class="t-forte t-verde" x="48" y="453">Verificabilità</text>
+  <text x="220" y="453">«Cita la frase che decide»</text>
+  <text class="t-piccolo t-tenue" x="516" y="445">il controllo richiede di</text>
+  <text class="t-piccolo t-tenue" x="516" y="463">rifare tutto il lavoro</text>
+</svg>

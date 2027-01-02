@@ -1,0 +1,40 @@
+<svg class="schema" viewBox="0 0 760 444" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ca-t ca-d">
+  <title id="ca-t">Due modi di fornire le procedure al modello</title>
+  <desc id="ca-d">A sinistra quattro procedure complete occupano tutto il contesto, anche se ne serve una sola. A destra il modello vede il nome di tutte e carica per intero soltanto la procedura per valutare gli abstract: resta spazio per i documenti di lavoro.</desc>
+  <text class="t-mono" x="24" y="24">Tutto all’inizio</text>
+  <text class="t-mono" x="404" y="24">Al momento opportuno</text>
+  <rect class="sfondo" x="24" y="36" width="332" height="392" rx="8"/>
+  <rect class="sfondo" x="404" y="36" width="332" height="392" rx="8"/>
+  <rect class="box" x="36" y="48" width="308" height="36" rx="6"/>
+  <text class="t-forte" x="48" y="71">Istruzioni persistenti</text>
+  <rect class="box" x="36" y="92" width="308" height="64" rx="6"/>
+  <text class="t-forte" x="48" y="119">Bollettino settimanale</text>
+  <text class="t-piccolo t-tenue" x="48" y="140">procedura, testo completo</text>
+  <rect class="box-blu" x="36" y="164" width="308" height="64" rx="6"/>
+  <text class="t-forte t-blu" x="48" y="191">Valutazione degli abstract</text>
+  <text class="t-piccolo t-tenue" x="48" y="212">procedura, testo completo</text>
+  <rect class="box" x="36" y="236" width="308" height="64" rx="6"/>
+  <text class="t-forte" x="48" y="263">Verbale di riunione</text>
+  <text class="t-piccolo t-tenue" x="48" y="284">procedura, testo completo</text>
+  <rect class="box" x="36" y="308" width="308" height="64" rx="6"/>
+  <text class="t-forte" x="48" y="335">Risposta ai cittadini</text>
+  <text class="t-piccolo t-tenue" x="48" y="356">procedura, testo completo</text>
+  <rect class="pieno-blu" x="36" y="380" width="308" height="36" rx="6"/>
+  <text class="t-bianco" x="48" y="403">«Valuta questi abstract»</text>
+  <rect class="box" x="416" y="48" width="308" height="36" rx="6"/>
+  <text class="t-forte" x="428" y="71">Istruzioni persistenti</text>
+  <rect class="box" x="416" y="92" width="308" height="24" rx="4"/>
+  <text class="t-piccolo" x="428" y="109">Bollettino settimanale: solo il nome</text>
+  <rect class="box-blu" x="416" y="124" width="308" height="96" rx="6"/>
+  <text class="t-forte t-blu" x="428" y="157">Valutazione degli abstract</text>
+  <text class="t-piccolo t-tenue" x="428" y="180">testo completo, caricato perché</text>
+  <text class="t-piccolo t-tenue" x="428" y="198">pertinente alla richiesta</text>
+  <rect class="box" x="416" y="228" width="308" height="24" rx="4"/>
+  <text class="t-piccolo" x="428" y="245">Verbale di riunione: solo il nome</text>
+  <rect class="box" x="416" y="260" width="308" height="24" rx="4"/>
+  <text class="t-piccolo" x="428" y="277">Risposta ai cittadini: solo il nome</text>
+  <rect class="pieno-blu" x="416" y="292" width="308" height="36" rx="6"/>
+  <text class="t-bianco" x="428" y="315">«Valuta questi abstract»</text>
+  <rect class="linea-tenue tratteggio vuoto" x="416" y="336" width="308" height="80" rx="6"/>
+  <text class="t-piccolo t-tenue centro" x="570" y="381.0">spazio per i documenti di lavoro</text>
+</svg>

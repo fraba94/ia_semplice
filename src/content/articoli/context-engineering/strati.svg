@@ -1,0 +1,40 @@
+<svg class="schema" viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="st-t st-d">
+  <title id="st-t">Gli strati del contesto, dal più stabile al più variabile</title>
+  <desc id="st-d">Sei strati impilati. Dall’alto: istruzioni di sistema, scritte da fornitore o ente; istruzioni persistenti e documenti e procedure, preparati in anticipo dall’utente; memoria, scritta dall’applicazione; conversazione e risultati degli strumenti; infine il messaggio, che cambia ogni volta.</desc>
+  <text class="t-mono" x="88" y="24">Contesto del modello</text>
+  <text class="t-mono" x="456" y="24">Chi lo scrive</text>
+  <text class="t-mono" x="604" y="24">Quando cambia</text>
+  <rect class="box" x="88" y="40" width="344" height="60" rx="6"/>
+  <text class="t-forte" x="104" y="66">Istruzioni di sistema</text>
+  <text class="t-piccolo t-tenue" x="104" y="86">ruolo, limiti, strumenti disponibili</text>
+  <text class="t-forte" x="456" y="75">Fornitore o ente</text>
+  <text class="t-piccolo" x="604" y="75">di rado</text>
+  <rect class="box-blu" x="88" y="108" width="344" height="60" rx="6"/>
+  <text class="t-forte" x="104" y="134">Istruzioni persistenti</text>
+  <text class="t-piccolo t-tenue" x="104" y="154">chi, per chi, con quali regole stabili</text>
+  <text class="t-forte t-blu" x="456" y="143">Utente</text>
+  <text class="t-piccolo" x="604" y="143">se cambia l’attività</text>
+  <rect class="box-blu" x="88" y="176" width="344" height="60" rx="6"/>
+  <text class="t-forte" x="104" y="202">Documenti e procedure</text>
+  <text class="t-piccolo t-tenue" x="104" y="222">protocollo, modelli, esempi approvati</text>
+  <text class="t-forte t-blu" x="456" y="211">Utente o servizio</text>
+  <text class="t-piccolo" x="604" y="211">a ogni nuova versione</text>
+  <rect class="box-ambra" x="88" y="244" width="344" height="60" rx="6"/>
+  <text class="t-forte" x="104" y="270">Memoria</text>
+  <text class="t-piccolo t-tenue" x="104" y="290">note conservate dalle sessioni passate</text>
+  <text class="t-forte t-ambra" x="456" y="279">Applicazione</text>
+  <text class="t-piccolo" x="604" y="279">tra una sessione e l’altra</text>
+  <rect class="box" x="88" y="312" width="344" height="60" rx="6"/>
+  <text class="t-forte" x="104" y="338">Conversazione e strumenti</text>
+  <text class="t-piccolo t-tenue" x="104" y="358">scambi precedenti, risultati ottenuti</text>
+  <text class="t-forte" x="456" y="347">Utente, modello</text>
+  <text class="t-piccolo" x="604" y="347">a ogni passaggio</text>
+  <rect class="pieno-blu" x="88" y="380" width="344" height="60" rx="6"/>
+  <text class="t-bianco t-titolo" x="104" y="406">Messaggio</text>
+  <text class="t-piccolo t-bianco" x="104" y="426">la richiesta di oggi</text>
+  <text class="t-forte t-blu" x="456" y="415">Utente</text>
+  <text class="t-piccolo" x="604" y="415">ogni volta</text>
+  <line class="linea" x1="44" y1="68" x2="44" y2="416" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-tenue" x="24" y="56">stabile</text>
+  <text class="t-piccolo t-tenue" x="16" y="440">variabile</text>
+</svg>

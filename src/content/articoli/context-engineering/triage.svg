@@ -1,0 +1,51 @@
+<svg class="schema" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tr-t tr-d">
+  <title id="tr-t">Triage settimanale degli avvisi bibliografici</title>
+  <desc id="tr-d">Elenco dei PMID e protocollo entrano nell’agente, che recupera gli abstract, li confronta con i criteri e cita la frase decisiva. La proposta comprende articoli da includere, da escludere, incerti e un rendiconto. Al punto di controllo l’epidemiologa risolve gli incerti, ricontrolla gli esclusi e approva le righe; solo allora il foglio viene aggiornato.</desc>
+  <text class="t-mono" x="24" y="24">Materiali</text>
+  <text class="t-mono t-viola" x="204" y="24">Agente</text>
+  <text class="t-mono" x="384" y="24">Proposta</text>
+  <text class="t-mono t-verde" x="576" y="24">Decisione</text>
+  <rect class="box" x="24" y="84" width="140" height="72" rx="6"/>
+  <text class="t-forte centro" x="94" y="115">Elenco dei PMID</text>
+  <text class="t-piccolo t-tenue centro" x="94" y="136">avvisi settimanali</text>
+  <rect class="box" x="24" y="240" width="140" height="72" rx="6"/>
+  <text class="t-forte centro" x="94" y="271">Protocollo</text>
+  <text class="t-piccolo t-tenue centro" x="94" y="292">criteri numerati</text>
+  <rect class="box-viola" x="204" y="84" width="136" height="228" rx="6"/>
+  <text class="t-forte centro" x="272" y="124">Recupera</text>
+  <text class="t-piccolo t-tenue centro" x="272" y="144">gli abstract</text>
+  <text class="t-forte centro" x="272" y="192">Confronta</text>
+  <text class="t-piccolo t-tenue centro" x="272" y="212">con i criteri</text>
+  <text class="t-forte centro" x="272" y="260">Cita</text>
+  <text class="t-piccolo t-tenue centro" x="272" y="280">la frase decisiva</text>
+  <line class="linea" x1="164" y1="120" x2="200" y2="120" marker-end="url(#freccia)"/>
+  <line class="linea" x1="164" y1="276" x2="200" y2="276" marker-end="url(#freccia)"/>
+  <rect class="box" x="384" y="44" width="152" height="68" rx="6"/>
+  <text class="t-forte centro" x="460" y="74">Includere</text>
+  <text class="t-piccolo centro" x="460" y="94">criteri soddisfatti</text>
+  <rect class="box" x="384" y="124" width="152" height="68" rx="6"/>
+  <text class="t-forte centro" x="460" y="154">Escludere</text>
+  <text class="t-piccolo centro" x="460" y="174">criterio non rispettato</text>
+  <rect class="box-ambra" x="384" y="204" width="152" height="68" rx="6"/>
+  <text class="t-forte centro t-ambra" x="460" y="234">Incerto</text>
+  <text class="t-piccolo centro" x="460" y="254">criteri in conflitto</text>
+  <rect class="box" x="384" y="284" width="152" height="68" rx="6"/>
+  <text class="t-forte centro" x="460" y="314">Rendiconto</text>
+  <text class="t-piccolo centro" x="460" y="334">conteggi e lacune</text>
+  <line class="linea-viola" x1="340" y1="198" x2="380" y2="198" marker-end="url(#freccia-viola)"/>
+  <path class="linea" d="M540 48 H546 V348 H540"/>
+  <line class="linea" x1="546" y1="198" x2="588" y2="198" marker-end="url(#freccia)"/>
+  <line class="linea-ambra tratteggio" x1="564" y1="40" x2="564" y2="360"/>
+  <text class="t-forte t-ambra centro" x="564" y="382">punto di controllo</text>
+  <rect class="box-verde" x="592" y="44" width="144" height="228" rx="6"/>
+  <text class="t-titolo centro t-verde" x="664" y="76">Epidemiologa</text>
+  <text class="t-piccolo centro" x="664" y="116">risolve gli incerti</text>
+  <text class="t-piccolo centro" x="664" y="158">ricontrolla</text>
+  <text class="t-piccolo centro" x="664" y="176">gli esclusi</text>
+  <text class="t-piccolo centro" x="664" y="218">approva le righe</text>
+  <text class="t-piccolo centro" x="664" y="236">prima di salvare</text>
+  <line class="linea-verde" x1="664" y1="272" x2="664" y2="292" marker-end="url(#freccia-verde)"/>
+  <rect class="box" x="592" y="296" width="144" height="64" rx="6"/>
+  <text class="t-forte centro" x="664" y="324">Foglio</text>
+  <text class="t-piccolo t-tenue centro" x="664" y="344">solo righe nuove</text>
+</svg>

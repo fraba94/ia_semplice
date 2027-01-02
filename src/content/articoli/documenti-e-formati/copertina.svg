@@ -1,0 +1,21 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="box-rosso" x="28" y="48" width="104" height="24" rx="4"/>
+  <rect class="box" x="28" y="76" width="50" height="24" rx="4"/>
+  <rect class="box" x="82" y="76" width="50" height="52" rx="4"/>
+  <rect class="box" x="28" y="104" width="50" height="24" rx="4"/>
+  <rect class="pieno-rosso" x="28" y="132" width="50" height="24" rx="4"/>
+  <rect class="box" x="82" y="132" width="50" height="24" rx="4"/>
+  <path class="linea spessa" d="M146 102 H168 M160 93 L169 102 L160 111"/>
+  <rect class="pieno-verde" x="184" y="48" width="33" height="24" rx="4"/>
+  <rect class="pieno-verde" x="221" y="48" width="33" height="24" rx="4"/>
+  <rect class="pieno-verde" x="258" y="48" width="33" height="24" rx="4"/>
+  <rect class="box-verde" x="184" y="76" width="33" height="24" rx="4"/>
+  <rect class="box-verde" x="221" y="76" width="33" height="24" rx="4"/>
+  <rect class="box-verde" x="258" y="76" width="33" height="24" rx="4"/>
+  <rect class="box-verde" x="184" y="104" width="33" height="24" rx="4"/>
+  <rect class="box-verde" x="221" y="104" width="33" height="24" rx="4"/>
+  <rect class="box-verde" x="258" y="104" width="33" height="24" rx="4"/>
+  <rect class="box-verde" x="184" y="132" width="33" height="24" rx="4"/>
+  <rect class="box-verde" x="221" y="132" width="33" height="24" rx="4"/>
+  <rect class="box-verde" x="258" y="132" width="33" height="24" rx="4"/>
+</svg>

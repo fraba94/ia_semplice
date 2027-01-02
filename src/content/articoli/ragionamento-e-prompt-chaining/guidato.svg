@@ -1,0 +1,41 @@
+<svg class="schema" viewBox="0 0 760 466" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gd-t gd-d">
+  <title id="gd-t">Ragionamento guidato su un caso ipotetico di sospetto morbillo</title>
+  <desc id="gd-d">Cinque passi indicati dall’esperto e l’esito di ciascuno. Criteri clinici e di laboratorio sono soddisfatti, ma la vaccinazione recente impedisce la conferma e manca la correlazione epidemiologica: il caso è classificato come possibile.</desc>
+  <rect class="box" x="24" y="16" width="712" height="64" rx="6"/>
+  <text class="t-mono" x="40" y="38">Caso ipotetico</text>
+  <text class="t-piccolo" x="40" y="62">Febbre, esantema maculopapulare, congiuntivite. IgM positive. Vaccinato 9 giorni prima. Nessun contatto.</text>
+  <text class="t-mono" x="24" y="110">Passi indicati dall’esperto</text>
+  <text class="t-mono" x="400" y="110">Esito scritto dal modello</text>
+  <rect class="box-blu" x="24" y="122" width="336" height="54" rx="6"/>
+  <text class="t-forte" x="40" y="145">1. Criteri clinici</text>
+  <text class="t-piccolo" x="40" y="165">Febbre, esantema e almeno un altro segno?</text>
+  <line class="linea-blu" x1="364" y1="149" x2="394" y2="149" marker-end="url(#freccia-blu)"/>
+  <rect class="box-ambra" x="400" y="122" width="336" height="54" rx="6"/>
+  <text class="t-forte" x="416" y="145">Soddisfatti</text>
+  <text class="t-piccolo" x="416" y="165">Febbre, esantema, congiuntivite</text>
+  <rect class="box-blu" x="24" y="186" width="336" height="54" rx="6"/>
+  <text class="t-forte" x="40" y="209">2. Criteri di laboratorio</text>
+  <text class="t-piccolo" x="40" y="229">È presente almeno uno di quelli elencati?</text>
+  <line class="linea-blu" x1="364" y1="213" x2="394" y2="213" marker-end="url(#freccia-blu)"/>
+  <rect class="box-ambra" x="400" y="186" width="336" height="54" rx="6"/>
+  <text class="t-forte" x="416" y="209">Soddisfatti</text>
+  <text class="t-piccolo" x="416" y="229">IgM specifiche positive</text>
+  <rect class="pieno-blu" x="24" y="250" width="336" height="54" rx="6"/>
+  <text class="t-forte t-bianco" x="40" y="273">3. Vaccinazione recente</text>
+  <text class="t-piccolo t-bianco" x="40" y="293">Rientra nella soglia fissata dal servizio?</text>
+  <line class="linea-blu" x1="364" y1="277" x2="394" y2="277" marker-end="url(#freccia-blu)"/>
+  <rect class="box-ambra" x="400" y="250" width="336" height="54" rx="6"/>
+  <text class="t-forte" x="416" y="273">Sì: la conferma non è applicabile</text>
+  <text class="t-piccolo" x="416" y="293">Dose somministrata 9 giorni prima</text>
+  <rect class="box-blu" x="24" y="314" width="336" height="54" rx="6"/>
+  <text class="t-forte" x="40" y="337">4. Correlazione epidemiologica</text>
+  <text class="t-piccolo" x="40" y="357">C’è un contatto con un altro caso?</text>
+  <line class="linea-blu" x1="364" y1="341" x2="394" y2="341" marker-end="url(#freccia-blu)"/>
+  <rect class="box-ambra" x="400" y="314" width="336" height="54" rx="6"/>
+  <text class="t-forte" x="416" y="337">Assente</text>
+  <text class="t-piccolo" x="416" y="357">Nessun contatto noto</text>
+  <line class="linea" x1="568" y1="370" x2="568" y2="388" marker-end="url(#freccia)"/>
+  <rect class="box-verde" x="24" y="392" width="712" height="58" rx="6"/>
+  <text class="t-forte" x="40" y="417">5. Classificazione: caso possibile</text>
+  <text class="t-piccolo" x="40" y="437">Da segnalare: ricerca del virus selvaggio. Con il solo esito delle IgM sarebbe sembrato «confermato».</text>
+</svg>

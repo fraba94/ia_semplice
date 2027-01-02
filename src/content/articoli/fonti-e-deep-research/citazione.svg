@@ -1,0 +1,38 @@
+<svg class="schema" viewBox="0 0 760 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ci-t ci-d">
+  <title id="ci-t">Tre controlli su una citazione</title>
+  <desc id="ci-d">Esempio inventato. La risposta afferma che la vaccinazione è raccomandata a tutti dai 60 anni; il brano citato la raccomanda dai 75 anni e, tra 60 e 74, solo con condizioni di rischio. Il riferimento esiste, ma non sostiene la frase; resta da verificare se il documento è in vigore.</desc>
+  <text class="t-mono" x="24" y="24">Risposta dello strumento</text>
+  <text class="t-mono" x="392" y="24">Brano citato</text>
+  <rect class="box" x="24" y="36" width="328" height="116" rx="6"/>
+  <text x="40" y="66">«La vaccinazione è raccomandata</text>
+  <text x="40" y="88">a tutte le persone dai 60 anni in su»</text>
+  <text class="t-piccolo t-verde t-forte" x="40" y="126">[documento 2, p. 12]</text>
+  <line class="linea-verde" x1="356" y1="94" x2="387" y2="94" marker-end="url(#freccia-verde)"/>
+  <rect class="box-verde" x="392" y="36" width="344" height="116" rx="6"/>
+  <text class="t-piccolo t-tenue" x="408" y="62">Documento 2, p. 12</text>
+  <text x="408" y="86">«Offerta raccomandata dai 75 anni.</text>
+  <text x="408" y="108">Tra 60 e 74 anni, solo in presenza</text>
+  <text x="408" y="130">di condizioni di rischio.»</text>
+  <text class="t-mono" x="24" y="184">Tre controlli</text>
+  <rect class="box" x="24" y="196" width="224" height="168" rx="6"/>
+  <text class="t-forte" x="38" y="222">1. Esistenza</text>
+  <text class="t-piccolo" x="38" y="246">Il documento c’è e la</text>
+  <text class="t-piccolo" x="38" y="264">pagina corrisponde?</text>
+  <text class="t-titolo t-verde" x="38" y="302">Sì</text>
+  <text class="t-piccolo t-tenue" x="38" y="328">Il riferimento</text>
+  <text class="t-piccolo t-tenue" x="38" y="346">non è inventato.</text>
+  <rect class="box-rosso" x="268" y="196" width="224" height="168" rx="6"/>
+  <text class="t-forte" x="282" y="222">2. Sostegno</text>
+  <text class="t-piccolo" x="282" y="246">Il brano afferma ciò che</text>
+  <text class="t-piccolo" x="282" y="264">gli viene attribuito?</text>
+  <text class="t-titolo t-rosso" x="282" y="302">No</text>
+  <text class="t-piccolo t-tenue" x="282" y="328">È caduta la condizione</text>
+  <text class="t-piccolo t-tenue" x="282" y="346">per i 60-74 anni.</text>
+  <rect class="box" x="512" y="196" width="224" height="168" rx="6"/>
+  <text class="t-forte" x="526" y="222">3. Validità</text>
+  <text class="t-piccolo" x="526" y="246">È la versione in vigore,</text>
+  <text class="t-piccolo" x="526" y="264">per la stessa popolazione?</text>
+  <text class="t-titolo t-ambra" x="526" y="302">Da verificare</text>
+  <text class="t-piccolo t-tenue" x="526" y="328">La citazione non lo dice:</text>
+  <text class="t-piccolo t-tenue" x="526" y="346">si controlla la data.</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="box-viola" x="32" y="40" width="28" height="44"/>
+  <rect class="box-blu" x="60" y="40" width="116" height="44"/>
+  <rect class="box" x="176" y="40" width="52" height="44"/>
+  <rect class="box-ambra" x="228" y="40" width="40" height="44"/>
+  <rect class="pieno" x="268" y="40" width="20" height="44"/>
+  <path class="linea-blu spessa vuoto" d="M36 112 C72 164 110 168 160 168 S250 160 284 124"/>
+  <circle class="pieno-blu" cx="36" cy="112" r="8"/>
+  <circle class="pieno-blu" cx="160" cy="168" r="8"/>
+  <circle class="pieno-blu" cx="284" cy="124" r="8"/>
+</svg>

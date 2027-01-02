@@ -1,0 +1,151 @@
+<svg class="schema" viewBox="0 0 760 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pd-t pd-d">
+  <title id="pd-t">La stessa tabella prima e dopo la sistemazione</title>
+  <desc id="pd-d">In alto una tabella di presentazione con sei difetti numerati: celle unite, anni come intestazioni, due valori in una cella, colore usato come dato, una cella vuota, una riga di totale tra i dati. In basso gli stessi dati con una sola riga di intestazione e le colonne distretto, anno, vaccinati, target e stato_dato: una riga per ogni distretto e anno, sei righe in tutto.</desc>
+  <text class="t-mono" x="24" y="22">Prima: tabella di presentazione</text>
+  <rect class="box" x="24" y="34" width="476" height="196" rx="4"/>
+  <rect class="box-ambra" x="304" y="118" width="196" height="28" rx="0"/>
+  <line class="griglia" x1="24" y1="62" x2="500" y2="62"/>
+  <line class="griglia" x1="24" y1="90" x2="500" y2="90"/>
+  <line class="linea sottile" x1="24" y1="118" x2="500" y2="118"/>
+  <line class="griglia" x1="24" y1="146" x2="500" y2="146"/>
+  <line class="griglia" x1="24" y1="174" x2="500" y2="174"/>
+  <line class="griglia" x1="24" y1="202" x2="500" y2="202"/>
+  <line class="griglia" x1="108" y1="62" x2="108" y2="230"/>
+  <line class="griglia" x1="304" y1="62" x2="304" y2="230"/>
+  <line class="griglia" x1="242" y1="90" x2="242" y2="230"/>
+  <line class="griglia" x1="438" y1="90" x2="438" y2="230"/>
+  <text class="t-forte centro" x="262" y="53">Copertura vaccinale MPR per distretto</text>
+  <text class="t-forte centro" x="206" y="81">2023</text>
+  <text class="t-forte centro" x="402" y="81">2024</text>
+  <text class="t-piccolo t-tenue" x="32" y="109">Distretto</text>
+  <text class="t-piccolo t-tenue fine" x="234" y="109">Vacc. / target</text>
+  <text class="t-piccolo t-tenue fine" x="296" y="109">%</text>
+  <text class="t-piccolo t-tenue fine" x="430" y="109">Vacc. / target</text>
+  <text class="t-piccolo t-tenue fine" x="492" y="109">%</text>
+  <text x="32" y="137">Nord</text>
+  <text class="t-numero t-piccolo fine" x="234" y="137">1.880 / 2.000</text>
+  <text class="t-numero fine" x="296" y="137">94,0</text>
+  <text class="t-numero t-piccolo fine" x="430" y="137">1.900 / 2.000</text>
+  <text class="t-numero fine" x="492" y="137">95,0</text>
+  <text x="32" y="165">Centro</text>
+  <text class="t-numero t-piccolo fine" x="234" y="165">950 / 1.000</text>
+  <text class="t-numero fine" x="296" y="165">95,0</text>
+  <text x="32" y="193">Sud</text>
+  <text class="t-numero t-piccolo fine" x="234" y="193">450 / 500</text>
+  <text class="t-numero fine" x="296" y="193">90,0</text>
+  <text class="t-numero t-piccolo fine" x="430" y="193">460 / 500</text>
+  <text class="t-numero fine" x="492" y="193">92,0</text>
+  <text class="t-forte" x="32" y="221">Totale</text>
+  <text class="t-numero t-piccolo fine t-forte" x="234" y="221">3.280 / 3.500</text>
+  <text class="t-numero fine t-forte" x="296" y="221">93,7</text>
+  <text class="t-numero t-piccolo fine t-forte" x="430" y="221">2.360 / 2.500</text>
+  <text class="t-numero fine t-forte" x="492" y="221">94,4</text>
+  <circle class="pieno-rosso" cx="40" cy="48" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="40" y="52.5">1</text>
+  <circle class="pieno-rosso" cx="124" cy="76" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="124" y="80.5">2</text>
+  <circle class="pieno-rosso" cx="124" cy="104" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="124" y="108.5">3</text>
+  <circle class="pieno-rosso" cx="317" cy="132" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="317" y="136.5">4</text>
+  <circle class="pieno-rosso" cx="371.0" cy="160" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="371.0" y="164.5">5</text>
+  <circle class="pieno-rosso" cx="94" cy="216" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="94" y="220.5">6</text>
+  <circle class="pieno-rosso" cx="530" cy="44" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="48.5">1</text>
+  <text class="t-piccolo t-forte" x="548" y="43">Celle unite</text>
+  <text class="t-piccolo t-tenue" x="548" y="59">titolo dentro la griglia</text>
+  <circle class="pieno-rosso" cx="530" cy="78" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="82.5">2</text>
+  <text class="t-piccolo t-forte" x="548" y="77">Anno come intestazione</text>
+  <text class="t-piccolo t-tenue" x="548" y="93">è un valore, non una variabile</text>
+  <circle class="pieno-rosso" cx="530" cy="112" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="116.5">3</text>
+  <text class="t-piccolo t-forte" x="548" y="111">Due valori in una cella</text>
+  <text class="t-piccolo t-tenue" x="548" y="127">e due righe di intestazione</text>
+  <circle class="pieno-rosso" cx="530" cy="146" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="150.5">4</text>
+  <text class="t-piccolo t-forte" x="548" y="145">Colore usato come dato</text>
+  <text class="t-piccolo t-tenue" x="548" y="161">indica un valore provvisorio</text>
+  <circle class="pieno-rosso" cx="530" cy="180" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="184.5">5</text>
+  <text class="t-piccolo t-forte" x="548" y="179">Cella vuota</text>
+  <text class="t-piccolo t-tenue" x="548" y="195">zero, mancante o dimenticato?</text>
+  <circle class="pieno-rosso" cx="530" cy="214" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="218.5">6</text>
+  <text class="t-piccolo t-forte" x="548" y="213">Totale tra i dati</text>
+  <text class="t-piccolo t-tenue" x="548" y="229">quello 2024 esclude Centro</text>
+  <line class="linea" x1="262" y1="240" x2="262" y2="262" marker-end="url(#freccia)"/>
+  <text class="t-mono" x="24" y="286">Dopo: tabella leggibile da una macchina</text>
+  <rect class="box" x="24" y="298" width="476" height="196" rx="4"/>
+  <rect class="box-verde" x="24" y="298" width="476" height="28" rx="4"/>
+  <line class="griglia" x1="24" y1="354" x2="500" y2="354"/>
+  <line class="griglia" x1="24" y1="382" x2="500" y2="382"/>
+  <line class="griglia" x1="24" y1="410" x2="500" y2="410"/>
+  <line class="griglia" x1="24" y1="438" x2="500" y2="438"/>
+  <line class="griglia" x1="24" y1="466" x2="500" y2="466"/>
+  <line class="griglia" x1="116" y1="298" x2="116" y2="494"/>
+  <line class="griglia" x1="184" y1="298" x2="184" y2="494"/>
+  <line class="griglia" x1="284" y1="298" x2="284" y2="494"/>
+  <line class="griglia" x1="384" y1="298" x2="384" y2="494"/>
+  <text class="t-forte" x="32" y="317">distretto</text>
+  <text class="t-forte fine" x="176" y="317">anno</text>
+  <text class="t-forte fine" x="276" y="317">vaccinati</text>
+  <text class="t-forte fine" x="376" y="317">target</text>
+  <text class="t-forte" x="392" y="317">stato_dato</text>
+  <text x="32" y="345">Nord</text>
+  <text class="t-numero fine" x="176" y="345">2023</text>
+  <text class="t-numero fine" x="276" y="345">1880</text>
+  <text class="t-numero fine" x="376" y="345">2000</text>
+  <text x="392" y="345">definitivo</text>
+  <text x="32" y="373">Nord</text>
+  <text class="t-numero fine" x="176" y="373">2024</text>
+  <text class="t-numero fine" x="276" y="373">1900</text>
+  <text class="t-numero fine" x="376" y="373">2000</text>
+  <text x="392" y="373">provvisorio</text>
+  <text x="32" y="401">Centro</text>
+  <text class="t-numero fine" x="176" y="401">2023</text>
+  <text class="t-numero fine" x="276" y="401">950</text>
+  <text class="t-numero fine" x="376" y="401">1000</text>
+  <text x="392" y="401">definitivo</text>
+  <text x="32" y="429">Centro</text>
+  <text class="t-numero fine" x="176" y="429">2024</text>
+  <text class="t-numero fine" x="276" y="429">NA</text>
+  <text class="t-numero fine" x="376" y="429">NA</text>
+  <text x="392" y="429">mancante</text>
+  <text x="32" y="457">Sud</text>
+  <text class="t-numero fine" x="176" y="457">2023</text>
+  <text class="t-numero fine" x="276" y="457">450</text>
+  <text class="t-numero fine" x="376" y="457">500</text>
+  <text x="392" y="457">definitivo</text>
+  <text x="32" y="485">Sud</text>
+  <text class="t-numero fine" x="176" y="485">2024</text>
+  <text class="t-numero fine" x="276" y="485">460</text>
+  <text class="t-numero fine" x="376" y="485">500</text>
+  <text x="392" y="485">definitivo</text>
+  <circle class="pieno-verde" cx="530" cy="308" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="312.5">1</text>
+  <text class="t-piccolo t-forte" x="548" y="307">Una sola intestazione</text>
+  <text class="t-piccolo t-tenue" x="548" y="323">il titolo va nel nome del file</text>
+  <circle class="pieno-verde" cx="530" cy="342" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="346.5">2</text>
+  <text class="t-piccolo t-forte" x="548" y="341">L’anno è una colonna</text>
+  <text class="t-piccolo t-tenue" x="548" y="357">una riga per distretto e anno</text>
+  <circle class="pieno-verde" cx="530" cy="376" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="380.5">3</text>
+  <text class="t-piccolo t-forte" x="548" y="375">Un valore per cella</text>
+  <text class="t-piccolo t-tenue" x="548" y="391">numeri senza separatori</text>
+  <circle class="pieno-verde" cx="530" cy="410" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="414.5">4</text>
+  <text class="t-piccolo t-forte" x="548" y="409">Lo stato è scritto</text>
+  <text class="t-piccolo t-tenue" x="548" y="425">nella colonna stato_dato</text>
+  <circle class="pieno-verde" cx="530" cy="444" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="448.5">5</text>
+  <text class="t-piccolo t-forte" x="548" y="443">NA per i mancanti</text>
+  <text class="t-piccolo t-tenue" x="548" y="459">definito nel dizionario</text>
+  <circle class="pieno-verde" cx="530" cy="478" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="530" y="482.5">6</text>
+  <text class="t-piccolo t-forte" x="548" y="477">Solo osservazioni</text>
+  <text class="t-piccolo t-tenue" x="548" y="493">totali e % si calcolano dopo</text>
+</svg>

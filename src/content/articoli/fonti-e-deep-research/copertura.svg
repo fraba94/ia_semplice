@@ -1,0 +1,31 @@
+<svg class="schema" viewBox="0 0 760 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="co-t co-d">
+  <title id="co-t">Copertura della letteratura da parte degli agenti di ricerca</title>
+  <desc id="co-d">Barre orizzontali. In chirurgia protesica i ricercatori hanno rintracciato l’85,2% degli studi inclusi nelle revisioni di riferimento, l’agente di ricerca il 47,5%. In oftalmologia due agenti di ricerca hanno rintracciato il 38,0% e il 38,3% degli studi.</desc>
+  <text class="t-mono" x="24" y="24">Studi rintracciati su 100 inclusi nelle revisioni di riferimento</text>
+  <line class="griglia" x1="300.0" y1="40" x2="300.0" y2="296"/>
+  <text class="t-piccolo t-tenue centro t-numero" x="300.0" y="316">0%</text>
+  <line class="griglia" x1="395.0" y1="40" x2="395.0" y2="296"/>
+  <text class="t-piccolo t-tenue centro t-numero" x="395.0" y="316">25%</text>
+  <line class="griglia" x1="490.0" y1="40" x2="490.0" y2="296"/>
+  <text class="t-piccolo t-tenue centro t-numero" x="490.0" y="316">50%</text>
+  <line class="griglia" x1="585.0" y1="40" x2="585.0" y2="296"/>
+  <text class="t-piccolo t-tenue centro t-numero" x="585.0" y="316">75%</text>
+  <line class="griglia" x1="680.0" y1="40" x2="680.0" y2="296"/>
+  <text class="t-piccolo t-tenue centro t-numero" x="680.0" y="316">100%</text>
+  <text class="t-forte" x="24" y="62">Chirurgia protesica</text>
+  <text class="t-piccolo t-tenue" x="24" y="82">5 revisioni, 61 studi</text>
+  <text class="fine" x="288" y="113">Ricercatori</text>
+  <rect class="pieno-blu" x="300" y="92" width="323.8" height="30" rx="3"/>
+  <text class="t-forte t-bianco fine" x="613.8" y="113">85,2%</text>
+  <text class="fine" x="288" y="151">Agente di ricerca</text>
+  <rect class="pieno-viola" x="300" y="130" width="180.5" height="30" rx="3"/>
+  <text class="t-forte t-bianco fine" x="470.5" y="151">47,5%</text>
+  <text class="t-forte" x="24" y="196">Oftalmologia</text>
+  <text class="t-piccolo t-tenue" x="24" y="216">50 revisioni</text>
+  <text class="fine" x="288" y="247">Agente di ricerca A</text>
+  <rect class="pieno-viola" x="300" y="226" width="144.4" height="30" rx="3"/>
+  <text class="t-forte t-bianco fine" x="434.4" y="247">38,0%</text>
+  <text class="fine" x="288" y="285">Agente di ricerca B</text>
+  <rect class="pieno-viola" x="300" y="264" width="145.5" height="30" rx="3"/>
+  <text class="t-forte t-bianco fine" x="435.5" y="285">38,3%</text>
+</svg>

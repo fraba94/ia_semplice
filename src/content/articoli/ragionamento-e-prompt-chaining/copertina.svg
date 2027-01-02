@@ -1,0 +1,9 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect class="pieno-blu" x="32" y="132" width="58" height="36" rx="6"/>
+  <path class="linea" fill="none" d="M61 128 V118 H94"/>
+  <rect class="box-ambra" x="98" y="100" width="58" height="36" rx="6"/>
+  <path class="linea" fill="none" d="M127 96 V86 H160"/>
+  <rect class="box-ambra" x="164" y="68" width="58" height="36" rx="6"/>
+  <path class="linea" fill="none" d="M193 64 V54 H226"/>
+  <rect class="pieno-verde" x="230" y="36" width="58" height="36" rx="6"/>
+</svg>

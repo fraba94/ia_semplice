@@ -1,0 +1,29 @@
+<svg class="schema" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ca-t ca-d">
+  <title id="ca-t">Cifra generata dal modello e calcolo eseguito da uno strumento</title>
+  <desc id="ca-d">La stessa domanda sulla copertura complessiva segue due vie. In alto il modello genera direttamente un numero, per esempio la media semplice delle tre percentuali, 93,0 per cento, che è errata. In basso il modello scrive l’istruzione di calcolo, un programma la esegue sui dati e il risultato, 93,7 per cento, si può ricontrollare.</desc>
+  <text class="t-mono" x="24" y="22">Domanda</text>
+  <rect class="box" x="24" y="92" width="168" height="112" rx="6"/>
+  <text class="t-forte" x="36" y="130">Qual è la copertura</text>
+  <text class="t-forte" x="36" y="152">complessiva dei</text>
+  <text class="t-forte" x="36" y="174">distretti nel 2023?</text>
+  <path class="linea-ambra" d="M196 128 H210 V86 H222" marker-end="url(#freccia-ambra)"/>
+  <path class="linea-verde" d="M196 168 H210 V222 H222" marker-end="url(#freccia-verde)"/>
+  <text class="t-mono" x="228" y="22">Cifra generata dal modello</text>
+  <rect class="box-ambra" x="228" y="36" width="340" height="100" rx="6"/>
+  <text class="t-forte" x="244" y="66">Il modello scrive un numero plausibile</text>
+  <text class="t-piccolo" x="244" y="90">Errore possibile: media delle percentuali</text>
+  <text class="t-numero" x="244" y="116">(94,0 + 95,0 + 90,0) / 3</text>
+  <line class="linea-ambra" x1="572" y1="86" x2="602" y2="86" marker-end="url(#freccia-ambra)"/>
+  <rect class="box-ambra" x="608" y="36" width="128" height="100" rx="6"/>
+  <text class="t-grande centro t-ambra" x="672" y="84">93,0%</text>
+  <text class="t-piccolo centro" x="672" y="112">errato</text>
+  <text class="t-mono" x="228" y="166">Calcolo eseguito da uno strumento</text>
+  <rect class="box-verde" x="228" y="180" width="340" height="100" rx="6"/>
+  <text class="t-forte" x="244" y="210">Il modello scrive l’istruzione di calcolo</text>
+  <text class="t-numero" x="244" y="234">somma(vaccinati) / somma(target)</text>
+  <text class="t-piccolo" x="244" y="260">Un programma la esegue: 3.280 / 3.500</text>
+  <line class="linea-verde" x1="572" y1="230" x2="602" y2="230" marker-end="url(#freccia-verde)"/>
+  <rect class="box-verde" x="608" y="180" width="128" height="100" rx="6"/>
+  <text class="t-grande centro t-verde" x="672" y="228">93,7%</text>
+  <text class="t-piccolo centro" x="672" y="256">ricontrollabile</text>
+</svg>

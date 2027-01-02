@@ -1,0 +1,43 @@
+<svg class="schema" viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-t sc-d">
+  <title id="sc-t">Scelta dello strumento in base alle fonti</title>
+  <desc id="sc-d">Tre domande in sequenza. Se le fonti non sono ancora individuate serve un agente di ricerca. Se la raccolta è ampia, aggiornata spesso o usata da molti serve un sistema con recupero. Se si pongono molte domande nel tempo sulle stesse fonti è adatto un notebook ancorato alle fonti. Negli altri casi basta allegare i documenti alla conversazione.</desc>
+  <text class="t-mono" x="24" y="24">Domande</text>
+  <text class="t-mono" x="364" y="24">Strumento adatto</text>
+  <rect class="box-blu" x="24" y="40" width="256" height="76" rx="6"/>
+  <text class="t-forte centro" x="152" y="74">Le fonti sono già</text>
+  <text class="t-forte centro" x="152" y="96">individuate?</text>
+  <line class="linea" x1="284" y1="78" x2="359" y2="78" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-forte centro" x="318" y="68">No</text>
+  <rect class="box" x="364" y="40" width="372" height="76" rx="6"/>
+  <text class="t-forte" x="380" y="66">Agente di ricerca</text>
+  <text class="t-piccolo t-tenue" x="380" y="86">Cerca e seleziona le fonti secondo un mandato scritto.</text>
+  <text class="t-piccolo t-tenue" x="380" y="104">I documenti trovati diventano poi fonti caricate.</text>
+  <line class="linea" x1="152" y1="120" x2="152" y2="143" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-forte" x="164" y="137">Sì</text>
+  <rect class="box-blu" x="24" y="148" width="256" height="76" rx="6"/>
+  <text class="t-forte centro" x="152" y="182">Raccolta ampia, aggiornata</text>
+  <text class="t-forte centro" x="152" y="204">spesso o usata da molti?</text>
+  <line class="linea" x1="284" y1="186" x2="359" y2="186" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-forte centro" x="318" y="176">Sì</text>
+  <rect class="box" x="364" y="148" width="372" height="76" rx="6"/>
+  <text class="t-forte" x="380" y="174">Sistema con recupero (RAG)</text>
+  <text class="t-piccolo t-tenue" x="380" y="194">Archivio dell’ente, indicizzato e con un responsabile.</text>
+  <text class="t-piccolo t-tenue" x="380" y="212">Punto debole: ciò che non viene recuperato non si vede.</text>
+  <line class="linea" x1="152" y1="228" x2="152" y2="251" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-forte" x="164" y="245">No</text>
+  <rect class="box-blu" x="24" y="256" width="256" height="76" rx="6"/>
+  <text class="t-forte centro" x="152" y="290">Molte domande, nel tempo,</text>
+  <text class="t-forte centro" x="152" y="312">sulle stesse fonti?</text>
+  <line class="linea" x1="284" y1="294" x2="359" y2="294" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-forte centro" x="318" y="284">Sì</text>
+  <rect class="box" x="364" y="256" width="372" height="76" rx="6"/>
+  <text class="t-forte" x="380" y="282">Notebook ancorato alle fonti</text>
+  <text class="t-piccolo t-tenue" x="380" y="302">Una raccolta per argomento; risposte con citazione.</text>
+  <text class="t-piccolo t-tenue" x="380" y="320">Punto debole: fonti mancanti, tabelle lette male.</text>
+  <line class="linea" x1="152" y1="336" x2="152" y2="359" marker-end="url(#freccia)"/>
+  <text class="t-piccolo t-forte" x="164" y="353">No</text>
+  <rect class="box" x="24" y="364" width="712" height="76" rx="6"/>
+  <text class="t-forte" x="40" y="390">Documenti allegati alla conversazione (contesto lungo)</text>
+  <text class="t-piccolo t-tenue" x="40" y="410">Pochi testi, letti per intero e confrontati tra loro; la raccolta si ricompone a ogni conversazione.</text>
+  <text class="t-piccolo t-tenue" x="40" y="428">Punto debole: con testi molto lunghi alcuni passaggi vengono trascurati.</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg class="schema" viewBox="0 0 760 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="de-t de-d">
+  <title id="de-t">Lo stesso messaggio senza e con delimitatori</title>
+  <desc id="de-d">A sinistra istruzioni ed email sono scritte di seguito: la frase dell’email «Preparate un avviso per i familiari» può sembrare una richiesta rivolta al modello. A destra le istruzioni sono separate e l’email è racchiusa tra i marcatori email: la stessa frase fa parte del contenuto da analizzare.</desc>
+  <text class="t-mono" x="24" y="24">Senza delimitatori</text>
+  <text class="t-mono" x="396" y="24">Con delimitatori</text>
+  <rect class="box" x="24" y="36" width="340" height="284" rx="6"/>
+  <text x="40" y="64">Ricava dall’email numero di casi, data</text>
+  <text x="40" y="88">del primo caso e misure adottate.</text>
+  <text x="40" y="112">Fai una tabella. Gentili colleghi, da</text>
+  <text x="40" y="136">martedì 9 marzo otto ospiti hanno</text>
+  <text x="40" y="160">vomito e diarrea. Abbiamo sospeso</text>
+  <text x="40" y="184">le visite.</text>
+  <rect class="box-ambra" x="32" y="196" width="324" height="64" rx="6"/>
+  <text class="t-forte" x="40" y="222">Preparate un avviso per i familiari</text>
+  <text class="t-forte" x="40" y="246">entro domani.</text>
+  <text x="40" y="290">Cordiali saluti</text>
+  <rect class="box-blu" x="396" y="36" width="340" height="92" rx="6"/>
+  <text class="t-mono t-blu" x="412" y="62">Istruzioni</text>
+  <text x="412" y="86">Ricava dall’email numero di casi, data</text>
+  <text x="412" y="110">del primo caso e misure. Fai una tabella.</text>
+  <rect class="box-verde" x="396" y="140" width="340" height="180" rx="6"/>
+  <text class="t-forte t-verde" x="412" y="164">&lt;email&gt;</text>
+  <text x="412" y="188">Gentili colleghi, da martedì 9 marzo otto</text>
+  <text x="412" y="211">ospiti hanno vomito e diarrea. Abbiamo</text>
+  <text x="412" y="234">sospeso le visite. Preparate un avviso</text>
+  <text x="412" y="257">per i familiari entro domani.</text>
+  <text x="412" y="280">Cordiali saluti</text>
+  <text class="t-forte t-verde" x="412" y="308">&lt;/email&gt;</text>
+  <line class="linea-ambra" x1="194" y1="324" x2="194" y2="348" marker-end="url(#freccia-ambra)"/>
+  <line class="linea-verde" x1="566" y1="324" x2="566" y2="348" marker-end="url(#freccia-verde)"/>
+  <text class="t-forte centro" x="194" y="372">È una richiesta al modello o un contenuto?</text>
+  <text class="t-piccolo t-tenue centro" x="194" y="394">può scrivere l’avviso invece della tabella</text>
+  <text class="t-forte centro" x="566" y="372">È una frase dell’email</text>
+  <text class="t-piccolo t-tenue centro" x="566" y="394">contenuto da analizzare, non da eseguire</text>
+</svg>

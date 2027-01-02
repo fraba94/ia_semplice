@@ -1,0 +1,160 @@
+---
+titolo: "Modelli locali e open-weight: requisiti, limiti e usi in sanità"
+sottotitolo: "Che cosa significa eseguire un modello linguistico su un computer o un server dell'ente, quanta memoria occorre, come accorgersi dei testi troncati e quali compiti sono adatti, secondo gli studi disponibili."
+percorso: prompting
+ordine: 9
+livello: intermedio
+data: 2027-01-02
+inBreve:
+  - "Un modello è locale quando è eseguito su hardware controllato dall'ente. I modelli a pesi aperti (<em>open-weight</em>) si possono scaricare, ma vengono offerti anche come servizi in cloud."
+  - "L'esecuzione locale evita la trasmissione dei dati al fornitore, ma resta un trattamento di dati personali: servono base giuridica, misure di sicurezza e una decisione dell'ente."
+  - "Un testo più lungo della finestra di contesto configurata può essere troncato senza avviso: la finestra va impostata in modo esplicito e il numero di token letti va controllato."
+  - "Negli studi i modelli locali più piccoli danno buoni risultati nella ricerca di informazioni semplici, insufficienti in compiti complessi come la sintesi o il supporto alla decisione clinica."
+prerequisiti: [come-funziona-un-llm, privacy-e-dati]
+fonti:
+  - testo: "Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio, del 27 aprile 2016 (regolamento generale sulla protezione dei dati), articoli 4, 24, 32 e 35. Gazzetta ufficiale dell'Unione europea, L 119, 4 maggio 2016."
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  - testo: "llama.cpp. Documentazione dello strumento di quantizzazione: requisiti di memoria e bit per peso. Consultata il 2 gennaio 2027."
+    url: "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md"
+  - testo: "Ollama. Documentazione (docs/context-length.mdx, docs/faq.mdx, docs/api.md) e codice sorgente (server/prompt.go, llm/llama_server.go). Consultati il 2 gennaio 2027."
+    url: "https://github.com/ollama/ollama"
+  - testo: "Google. MedGemma model card. Health AI Developer Foundations. Aggiornata il 17 dicembre 2026, consultata il 2 gennaio 2027."
+    url: "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"
+  - testo: "Xu HA, Pythoud R, Thorball CW, et al. “Small” large language models in the hospital: evaluation study on real-world data in a resource-constrained setting. Journal of Medical Internet Research. 2026;28:e86453."
+    url: "https://doi.org/10.2196/86453"
+  - testo: "Mahmoudi E, Vahdati S, Chao CJ, et al. A comparative analysis of privacy-preserving large language models for automated echocardiography report analysis. Journal of the American Medical Informatics Association. 2025;32(7):1120-1129."
+    url: "https://doi.org/10.1093/jamia/ocaf056"
+  - testo: "Jabal MS, Warman P, Zhang J, et al. Open-weight language models and retrieval-augmented generation for automated structured data extraction from diagnostic reports: assessment of approaches and parameters. Radiology: Artificial Intelligence. 2025;7(3):e240551."
+    url: "https://doi.org/10.1148/ryai.240551"
+  - testo: "Torri V, Ieva F. Polimi at CRF Filling 2026: prompt-based information extraction from Italian clinical notes. Proceedings of the Third Workshop on Patient-Oriented Language Processing (CL4Health) @ LREC 2026. 2026:412-427."
+    url: "https://doi.org/10.63317/5moj6trbujsb"
+---
+
+import dove from './dove.svg?raw';
+import memoria from './memoria.svg?raw';
+import troncamento from './troncamento.svg?raw';
+
+La direzione sanitaria di un ospedale vuole stimare la frequenza delle infezioni del sito chirurgico nell'ultimo anno. Le informazioni ci sono, ma nel testo libero di alcune migliaia di lettere di dimissione. Un modello linguistico potrebbe proporre una prima classificazione; le lettere, però, contengono dati sanitari e l'ente non dispone di un servizio in rete autorizzato a riceverle.
+
+L'ufficio informatico propone di portare il modello in ospedale, anziché inviare le lettere all'esterno. La soluzione è praticabile, ma cambia che cosa ci si può attendere dal modello, come si scrive il *prompt* e chi risponde del funzionamento.
+
+## Significato di «locale» e di «open-weight»
+
+I due termini vengono spesso confusi. Un modello è **a pesi aperti** (*open-weight*) quando chi lo ha sviluppato ne rende scaricabili i **pesi**, cioè i parametri numerici appresi durante l'addestramento. Di solito non sono pubblici i dati di addestramento, e la licenza può porre limiti d'uso. Un modello è **locale** quando viene eseguito su un computer o su un server controllato da chi lo usa. Il primo termine riguarda la distribuzione del modello, il secondo il luogo di esecuzione: un modello a pesi aperti può essere offerto anche come servizio in cloud, e in quel caso i testi escono dall'ente come con qualsiasi altro fornitore.
+
+<Figura svg={dove} didascalia="Percorso dei dati (in ambra) e posizione del modello (in blu). Nel servizio in cloud il testo supera il confine dell'ente; nell'esecuzione locale lo supera soltanto il modello, al momento dell'installazione." />
+
+L'esecuzione locale elimina la trasmissione al fornitore del modello, non gli obblighi. Per il GDPR anche la consultazione, l'estrazione e l'uso di dati personali sono un trattamento, ovunque avvengano. Restano quindi necessari una base giuridica, misure di sicurezza adeguate al rischio e, se il rischio è elevato, una valutazione d'impatto preliminare. Un portatile non cifrato con un archivio di lettere di dimissione può essere meno sicuro di un servizio in cloud regolato da un contratto. La scelta spetta all'ente, titolare del trattamento, e non al singolo professionista. Le regole sono descritte negli articoli su [dati sanitari e GDPR](/articoli/privacy-e-dati/) e sul [quadro normativo](/articoli/ai-act-e-regole/).
+
+## Parametri, quantizzazione e memoria
+
+Per rispondere con tempi accettabili un modello va caricato per intero in memoria, di preferenza in quella della scheda grafica (GPU). La memoria necessaria dipende dal numero di parametri e dalla precisione con cui ciascuno è registrato. La **quantizzazione** riduce questa precisione, per esempio da 16 a circa 4 bit per peso: il modello occupa meno spazio, ma può perdere parte dell'accuratezza. Con 4 bit, una stima approssimativa è di 0,6 GB per miliardo di parametri.
+
+<Figura svg={memoria} didascalia="Ordini di grandezza calcolati dai bit per peso indicati nella documentazione di llama.cpp a fine 2026 (16, 8,5 e 4,9). Al valore va aggiunta la memoria per il contesto, che cresce con la lunghezza del testo." />
+
+A fine 2026 un buon portatile può quindi eseguire modelli di pochi miliardi di parametri; quelli di alcune decine richiedono una workstation, quelli più grandi un server. I modelli più avanzati dei servizi commerciali di norma non sono scaricabili.
+
+La perdita dovuta alla quantizzazione va misurata sul proprio compito. In uno studio su circa 9.400 referti radiologici e di anatomia patologica l'effetto sull'accuratezza dell'estrazione è stato minimo, mentre contavano di più la dimensione del modello e la presenza di esempi nel *prompt*. Il risultato non si estende automaticamente ad altri compiti.
+
+In pratica si installa un programma che scarica i pesi, li carica in memoria e offre una finestra di dialogo o un collegamento per altri software. Tra i progetti *open source* più noti ci sono llama.cpp e Ollama. Occorre verificarne la configurazione: alcuni, tra cui Ollama, danno accesso anche a modelli in cloud, una funzione che si può disattivare.
+
+## Il troncamento silenzioso del testo
+
+La [**finestra di contesto**](/articoli/contesto-e-scelta-del-modello/) è la quantità massima di testo, misurata in *token*, che il modello può considerare in una volta. In un'installazione locale conta quella configurata nel programma, che può essere molto inferiore a quella dichiarata per il modello, perché una finestra più ampia richiede più memoria. Secondo la documentazione di Ollama consultata a inizio 2027, sui computer con meno di 24 GB di memoria grafica il valore predefinito è di circa 4.000 token: poche pagine, anche per modelli che ne ammettono oltre 100.000.
+
+Se il testo supera la finestra, il programma può eliminarne una parte e generare comunque una risposta. L'operazione è annotata al più nei registri tecnici, che l'utente di solito non consulta.
+
+<Figura svg={troncamento} didascalia="Schema semplificato del comportamento di Ollama, ricavato dal codice sorgente a inizio 2027. Altri programmi, e alcuni modelli nello stesso programma, segnalano invece un errore." />
+
+Il sintomo è una risposta che ignora le istruzioni o la prima parte del documento. Nell'esempio iniziale una lettera lunga potrebbe essere classificata «senza infezione» perché il passaggio decisivo non è mai stato letto. Tre accorgimenti riducono il rischio:
+
+- impostare in modo esplicito la finestra (in Ollama il parametro `num_ctx`), lasciando spazio per la risposta;
+- confrontare la lunghezza del testo con il numero di token elaborati, che il programma può riportare (in Ollama la voce `prompt_eval_count`);
+- inserire una domanda di controllo sulla prima riga di un testo lungo.
+
+## Evidenze in ambito sanitario
+
+Gli studi riguardano soprattutto l'estrazione di informazioni da testi clinici, come quello tedesco citato nell'articolo sul [*prompt*](/articoli/prompt/), e mostrano che i risultati dipendono dal compito e dalla dimensione del modello.
+
+Su 1.000 referti ecocardiografici, due modelli a pesi aperti di circa 70 miliardi di parametri hanno classificato la gravità delle valvulopatie con un'accuratezza vicina al 99%. I modelli più piccoli si sono fermati tra il 54% e l'86%, ma hanno riconosciuto la presenza di una protesi valvolare in oltre il 96% dei casi. Tra le cause di errore c'erano informazioni irrilevanti nel testo e istruzioni non rispettate.
+
+L'ospedale universitario di Losanna ha valutato sei modelli, da 8 a 24 miliardi di parametri, su testi clinici in francese. I risultati erano ottimi nella ricerca di una singola informazione, scarsi nella sintesi delle lettere di dimissione, nell'individuazione dei dati identificativi e nell'estrazione degli eventi avversi. Nel supporto alla decisione clinica nessun modello è stato giudicato stabilmente soddisfacente. Per l'italiano le prove sono ancora poche: in una competizione del 2026 un sistema basato su modelli locali, che doveva ricavare 134 variabili da note cliniche, ha ottenuto un punteggio F1 (la media armonica di sensibilità e valore predittivo positivo) del 63%.
+
+Esistono anche modelli a pesi aperti **di ambito medico**, ottenuti proseguendo l'addestramento su testi o immagini cliniche. L'aggettivo descrive i dati di addestramento, non una validazione. Gli autori di MedGemma, uno dei più noti, lo presentano come punto di partenza per sviluppatori: i risultati non sono destinati a orientare direttamente diagnosi o terapie, richiedono una verifica indipendente e le versioni quantizzate vanno validate a parte. Un modello non diventa un dispositivo medico perché è «medico»; può rientrare in quella normativa, invece, il software che lo impiega con una destinazione d'uso clinica. Né il vantaggio è garantito: nello studio sui referti radiologici il migliore era un modello adattato alla medicina, a Losanna un modello medico è stato il peggiore nella traduzione, con affermazioni inventate nel 55% dei testi esaminati.
+
+<Confronto
+  colonne={[
+    { etichetta: 'Presso il fornitore', titolo: 'Servizio in cloud', punti: [
+      '<strong>Qualità</strong>: accesso ai modelli più grandi e recenti.',
+      '<strong>Riservatezza</strong>: i testi escono dall’ente; contano contratto e garanzie.',
+      '<strong>Costo</strong>: canone o tariffa in base all’uso.',
+      '<strong>Manutenzione</strong>: a carico del fornitore, che può modificare o ritirare un modello.',
+      '<strong>Responsabilità</strong>: l’ente sceglie e controlla il fornitore.',
+    ] },
+    { etichetta: 'Presso l’ente', titolo: 'Modello locale', colore: 'blu', punti: [
+      '<strong>Qualità</strong>: modelli di solito più piccoli, da valutare sul singolo compito.',
+      '<strong>Riservatezza</strong>: i testi restano nell’ente; contano accessi, cifratura e registri.',
+      '<strong>Costo</strong>: hardware, energia e personale, anche con poco uso.',
+      '<strong>Manutenzione</strong>: a carico dell’ente, che può mantenere stabile la versione.',
+      '<strong>Responsabilità</strong>: l’ente risponde anche di installazione e aggiornamenti.',
+    ] },
+  ]}
+  didascalia="Confronto qualitativo. Nessuna delle due soluzioni è preferibile in assoluto: dipende dal compito, dai dati e dalle competenze disponibili."
+/>
+
+## Il prompt per un modello piccolo
+
+Un modello piccolo tollera meno le richieste ambigue o composite. Le indicazioni che seguono derivano in parte dagli studi citati (esempi, divisione del compito, regole esplicite), in parte dalla pratica d'uso: vanno verificate sul modello scelto.
+
+<Tabella
+  colonne={['Aspetto', 'Con un modello di grandi dimensioni', 'Con un modello piccolo']}
+  righe={[
+    ['Compito', 'Più richieste collegate possono stare nello stesso <em>prompt</em>', 'Un compito per volta; i passaggi si eseguono in sequenza'],
+    ['Istruzioni', 'Spesso basta indicare l’obiettivo e i criteri', 'Regole brevi ed esplicite, casi dubbi compresi'],
+    ['Esempi', 'Utili per criteri propri dell’ente', 'Quasi sempre opportuni: uno o due, nel formato esatto'],
+    ['Formato', 'Di solito rispettato se descritto', 'Rigido e minimo; se possibile imposto dal programma'],
+    ['Lingua', 'Di norma quella della richiesta', 'Da indicare in modo esplicito'],
+    ['Controllo', 'Verifica su un campione', 'Campione più ampio, conteggio dei token letti, controllo del formato'],
+  ]}
+  didascalia="Adattamento del <em>prompt</em> alla dimensione del modello. La verifica da parte di un professionista resta necessaria in entrambi i casi."
+/>
+
+Applicate all'esempio iniziale, queste regole producono un *prompt* più rigido di quello che si scriverebbe per un modello grande.
+
+```text
+Classifica una lettera di dimissione. Rispondi in italiano.
+
+Regole:
+- INFEZIONE: la lettera riporta un'infezione della ferita
+  o del sito chirurgico.
+- NO_INFEZIONE: la lettera descrive la ferita e non riporta infezione.
+- NON_VALUTABILE: la lettera non descrive la ferita o è ambigua.
+
+Scrivi una sola riga: etichetta | frase copiata dalla lettera.
+Se manca una frase pertinente, scrivi: NON_VALUTABILE | nessuna
+
+Esempio:
+NO_INFEZIONE | Ferita asciutta e pulita in decima giornata.
+
+Lettera:
+<<<
+[testo della lettera]
+>>>
+```
+
+Le etichette servono a una prima selezione, non applicano la definizione di caso della sorveglianza. La citazione permette di controllare ogni risposta. Le istruzioni si possono salvare nella configurazione del modello insieme alla finestra di contesto e a una [temperatura](/articoli/come-funziona-un-llm/) pari a 0, che riduce la variabilità delle risposte: tutti gli operatori lavorano così nelle stesse condizioni.
+
+<Nota tipo="esempio" titolo="Esercizio guidato: prova di un modello locale">
+Serve un computer su cui sia consentito installare software, senza dati di pazienti.
+
+1. Scrivere dieci brevi lettere inventate, due delle quali ambigue, e assegnare a ciascuna l'etichetta corretta prima di iniziare.
+2. Installare un programma per modelli locali e scaricare un modello che occupi non più di metà della memoria disponibile.
+3. Applicare il *prompt* a una lettera per volta, ciascuna in una conversazione nuova, e annotare etichetta, frase citata e rispetto del formato.
+4. Incollare un testo pubblico di molte pagine e porre una domanda sulla prima riga; controllare i token letti, ampliare la finestra e ripetere.
+
+Criterio di giudizio: formato rispettato in dieci casi su dieci, frasi realmente presenti nelle lettere, nessuna infezione mancata, lettere ambigue riconosciute. Dieci casi inventati servono a scoprire difetti evidenti: prima di un uso reale occorrono l'autorizzazione dell'ente e un campione più ampio, annotato da professionisti.
+</Nota>
+
+## In sintesi
+
+Eseguire un modello in locale significa portare il modello dove sono i dati. Si evita la trasmissione al fornitore e si può mantenere stabile la versione, in cambio di modelli di solito più piccoli e di una gestione a carico dell'ente; gli obblighi sulla protezione dei dati restano. Le evidenze sono favorevoli per compiti circoscritti, come la ricerca di un'informazione in un referto, e deboli per la sintesi e il supporto alla decisione clinica. Istruzioni brevi, un compito per volta e un formato rigido aiutano; l'affidabilità si stabilisce però soltanto misurandola su casi propri, dopo aver verificato che il modello abbia letto il testo per intero.

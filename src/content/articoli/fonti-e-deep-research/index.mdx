@@ -1,0 +1,162 @@
+---
+titolo: "Risposte ancorate alle fonti: contesto lungo, notebook, deep research"
+sottotitolo: "Come scegliere tra documenti allegati, notebook, sistemi con recupero e agenti di ricerca, come scrivere il mandato e come controllare le citazioni: indicazioni per la sanità pubblica."
+percorso: prompting
+ordine: 7
+livello: intermedio
+data: 2027-01-02
+inBreve:
+  - "La scelta dello strumento dipende dalle fonti: se sono già individuate, quante sono, ogni quanto cambiano e quante volte verranno consultate."
+  - "Caricare le fonti rende controllabile la risposta ma non elimina gli errori: la raccolta va dichiarata, la citazione puntuale va richiesta e il brano citato va letto nel testo originale."
+  - "Un agente di ricerca (<em>deep research</em>) richiede un mandato scritto: domanda, perimetro, fonti ammesse ed escluse, periodo, formato, gestione delle discordanze e dei risultati mancanti."
+  - "In due studi gli agenti hanno rintracciato tra il 38% e il 48% circa degli articoli inclusi in revisioni sistematiche già pubblicate: il rapporto che producono è una ricognizione, non una revisione sistematica."
+prerequisiti: [rag]
+fonti:
+  - testo: "Chan BJ, Chen CT, Cheng JH, Huang HH. Don't do RAG: when cache-augmented generation is all you need for knowledge tasks. In: Companion Proceedings of the ACM on Web Conference 2025. 2025. p. 893-897. arXiv:2412.15605."
+    url: "https://doi.org/10.1145/3701716.3715490"
+  - testo: "Dufey-Portilla N, Abella Sans F, Duran-Sindreu F, Salagaray MT, Nagendrababu V, Abbott PV, et al. Evaluating guideline adherence in Gemini-powered dental trauma workflows: standalone Gemini chat vs. document-grounded NotebookLM. Dental Traumatology. 2026;42(5):659-667."
+    url: "https://doi.org/10.1111/edt.70065"
+  - testo: "Joren H, Zhang J, Ferng CS, Juan DC, Taly A, Rashtchian C. Sufficient context: a new lens on retrieval augmented generation systems. International Conference on Learning Representations (ICLR 2025). arXiv:2411.06037."
+    url: "https://doi.org/10.48550/arXiv.2411.06037"
+  - testo: "Şengül HB, Akın B, Kayaalp ME, Sezgin EA. Deep research capabilities in GPT-5 thinking and Gemini 2.5 Pro improve citation integrity and concordance with American Academy of Orthopaedic Surgeons anterior cruciate ligament and rotator cuff guidelines. Knee Surgery, Sports Traumatology, Arthroscopy. 2026;34(4):1504-1512."
+    url: "https://doi.org/10.1002/ksa.70315"
+  - testo: "Wu K, Wu E, Wei K, Zhang A, Casasola A, Nguyen T, et al. An automated framework for assessing how well LLMs cite relevant medical references. Nature Communications. 2025;16:3615."
+    url: "https://doi.org/10.1038/s41467-025-58551-6"
+  - testo: "Carrier R, Lopez L, Moya A, Hernandez VH, D'Apuzzo MR, McNamara CA. Evaluating the utility of artificial intelligence in conducting systematic reviews. Arthroplasty Today. 2026;39:102035."
+    url: "https://doi.org/10.1016/j.artd.2026.102035"
+  - testo: "Taloni A, Romeo MA, Sangregorio AC, Muttuvelu DV, Coco G, Busin LML, et al. Automating systematic reviews in ophthalmology with the use of large language model deep research tools. Acta Ophthalmologica. 2026."
+    url: "https://doi.org/10.1111/aos.70277"
+  - testo: "Flemyng E, Noel-Storr A, Macura B, Gartlehner G, Thomas J, Meerpohl JJ, et al. Position statement on artificial intelligence (AI) use in evidence synthesis across Cochrane, the Campbell Collaboration, JBI and the Collaboration for Environmental Evidence 2025. Environmental Evidence. 2025;14:20."
+    url: "https://doi.org/10.1186/s13750-025-00374-5"
+---
+
+import scelta from './scelta.svg?raw';
+import treModi from './tre-modi.svg?raw';
+import citazione from './citazione.svg?raw';
+import copertura from './copertura.svg?raw';
+
+Un servizio vaccinale deve aggiornare il documento regionale sull'offerta contro il virus respiratorio sinciziale (VRS) alle persone anziane. Servono tre cose: confrontare due versioni della stessa circolare, rispondere per alcune settimane ai dubbi degli ambulatori sulla base di cinque documenti, sapere che cosa raccomandano gli altri Paesi europei.
+
+Sono tre richieste a un modello linguistico e in tutte la risposta deve poggiare su fonti verificabili. Nella prima i testi sono due e si allegano; nella seconda la raccolta è definita e verrà interrogata molte volte; nella terza le fonti sono ancora da trovare. Ciascuna richiede uno strumento diverso.
+
+## Le fonti determinano lo strumento
+
+Le soluzioni disponibili si distinguono per il modo in cui i documenti arrivano al modello. Con il **contesto lungo** si allegano i testi alla conversazione e il modello li elabora per intero, entro i limiti della sua [finestra di contesto](/articoli/contesto-e-scelta-del-modello/). Un **notebook ancorato alle fonti** è un'applicazione in cui l'utente carica una raccolta e pone domande; le risposte sono costruite su quei documenti e rimandano ai brani. Un sistema [RAG](/articoli/rag/) dell'ente applica lo stesso principio a un archivio ampio, curato da un responsabile. Un **agente di ricerca** cerca le fonti da sé.
+
+<Figura svg={scelta} didascalia="Tre domande sulle fonti e quattro soluzioni. Le categorie non sono esclusive: i documenti trovati da un agente, una volta controllati, possono diventare la raccolta di un notebook." />
+
+Il vantaggio del notebook è stato misurato su compiti circoscritti. In uno studio su 99 domande a risposta «sì o no», ricavate da linee guida sui traumi dentari, uno strumento di questo tipo con le linee guida caricate ha risposto correttamente nel 92,9% dei casi, contro l'83,8% di un assistente generico senza documenti: una differenza non statisticamente significativa (p = 0,076). Era invece netta la differenza di riproducibilità: interrogato da tre account diversi, il notebook ha dato sempre la stessa risposta, l'assistente nel 74,7% delle domande. Anche i sette errori del notebook, però, si sono ripetuti identici. Ripetere la domanda, quindi, non basta a scoprirli: occorre aprire la fonte.
+
+## Recupero, precaricamento, collegamento a strumenti
+
+Tre sigle vengono spesso confuse. Il RAG recupera, a ogni domanda, i brani più pertinenti. La **CAG** (*cache-augmented generation*, generazione con contesto precaricato), proposta nel 2024, elimina il recupero: l'intera raccolta viene elaborata una sola volta e lo stato interno del modello è conservato in una memoria temporanea (*cache*), riutilizzata per tutte le domande successive. L'**MCP** (*Model Context Protocol*) non è un modo di fornire documenti, ma un protocollo per collegare il modello a strumenti e archivi esterni, trattato nell'articolo sugli [agenti](/articoli/agenti-ia/).
+
+<Figura svg={treModi} didascalia="Che cosa entra nel contesto del modello nei tre casi. Le fonti sono in verde, il modello in viola. Le soluzioni si possono combinare: uno strumento collegato può a sua volta interrogare un sistema RAG." />
+
+Nello studio che ha introdotto la CAG, su due raccolte di domande generali e con testi fino a circa 85.000 token, il precaricamento ha dato nella maggior parte delle prove risposte più simili a quelle di riferimento rispetto al RAG. Sulla raccolta più ampia ha generato la risposta in 2,3 secondi, contro i 92 necessari a rielaborare ogni volta tutti i testi. I limiti sono espliciti: un solo modello di piccole dimensioni, nessun contenuto sanitario, una misura di somiglianza e non di correttezza clinica. Gli autori stessi indicano la tecnica per raccolte di dimensioni contenute.
+
+Per chi usa uno strumento già pronto, la sigla conta meno della domanda a cui risponde: il modello ha davanti tutta la raccolta o solo una parte? Nel secondo caso «non trovato» può significare soltanto «non recuperato», e prima di concludere che un'informazione manca conviene riformulare con i termini usati nei documenti.
+
+<Tabella
+  colonne={['Scenario (esempi ipotetici)', 'Soluzione adatta', 'Controllo necessario']}
+  righe={[
+    ['Farmacia ospedaliera: molte domande sul prontuario aziendale, aggiornato a scadenze note', 'Precaricamento, oppure notebook con il solo prontuario', 'Edizione in vigore; lettura della voce originale per ogni dose'],
+    ['Comitato per le infezioni correlate all’assistenza: trovare le procedure che citano la clorexidina, tra centinaia di documenti', 'Sistema con recupero (RAG)', 'Confronto con una ricerca per parola esatta: il recupero non garantisce un elenco completo'],
+    ['Osservatorio epidemiologico: aggiungere ogni giorno al registro i nuovi articoli segnalati', 'Collegamento a banca dati e registro', 'Permessi minimi; approvazione delle righe prima della scrittura'],
+    ['Servizio vaccinale: raccomandazioni di altri Paesi, non ancora raccolte', 'Agente di ricerca', 'Apertura di ogni documento citato; verifica dei Paesi «senza risultato»'],
+  ]}
+  didascalia="Quattro compiti di sanità pubblica. Il controllo cambia con lo strumento, perché cambia il punto in cui l’informazione può andare perduta."
+/>
+
+## Il lavoro con le fonti caricate
+
+Quando le fonti sono note, il lavoro si organizza in cinque passaggi, due dei quali servono a verificare.
+
+<Flusso
+  passi={[
+    { titolo: 'Scelta', testo: 'Poche fonti su un solo argomento, nella versione in vigore.', colore: 'verde' },
+    { titolo: 'Elenco', testo: 'Raccolta dichiarata per iscritto; nomi con ente, titolo, anno.', colore: 'verde' },
+    { titolo: 'Domanda', testo: 'Citazione di documento e pagina per ogni affermazione.', colore: 'blu' },
+    { titolo: 'Controllo', testo: 'Il brano citato si legge nel testo originale.', colore: 'ambra' },
+    { titolo: 'Domanda di prova', testo: 'Un quesito a cui le fonti non rispondono.', colore: 'ambra' },
+  ]}
+  didascalia="Il ciclo di lavoro. Se il controllo fallisce si torna alla raccolta o alla domanda; quando una fonte cambia, il ciclo ricomincia."
+/>
+
+Le istruzioni valide per tutte le domande si scrivono una volta, nella configurazione dello strumento o all'inizio della conversazione.
+
+```text
+Assisti un servizio vaccinale sull'offerta contro il VRS
+alle persone anziane. Rispondi solo in base ai documenti caricati.
+
+- Dopo ogni affermazione indica documento e pagina e riporta
+  tra virgolette la frase su cui si basa.
+- Se i documenti discordano, riporta entrambe le posizioni
+  con le rispettive date; non scegliere.
+- Se i documenti non rispondono, scrivi «Non presente nelle fonti».
+- Se aggiungi conoscenze generali, mettile in un paragrafo separato
+  intitolato «Fuori dalle fonti».
+```
+
+Gli ultimi due punti rispondono a un rischio documentato. In uno studio del 2025, i modelli di maggiori dimensioni rispondevano bene quando il contesto conteneva l'informazione necessaria; quando non bastava, spesso davano una risposta sbagliata invece di astenersi. La presenza di documenti, anzi, riduceva la frequenza delle astensioni. Un'istruzione non elimina il problema: per questo serve la domanda di prova. Altri segnali che la risposta è uscita dalle fonti sono una frase senza citazione, una formula generica («di norma si raccomanda»), un numero assente dal brano citato.
+
+<Figura svg={citazione} didascalia="Una citazione esatta nella forma può essere errata nella sostanza (esempio inventato). Il secondo controllo è possibile solo leggendo il brano." />
+
+Con i servizi in rete anche i documenti caricati vengono trasmessi al fornitore: documenti riservati e dati di pazienti si inseriscono solo negli [strumenti autorizzati dall'ente](/articoli/privacy-e-dati/).
+
+## Il mandato per un agente di ricerca
+
+La funzione di ***deep research*** affida a un agente una ricerca in più passaggi: il sistema scompone la domanda, interroga il web, legge le pagine, decide se cercare ancora e scrive un rapporto con citazioni. La richiesta è un incarico: ciò che non è scritto, l'agente lo decide da sé.
+
+```text
+DOMANDA. Quali Paesi raccomandano la vaccinazione contro il VRS
+alle persone anziane, da quale età e con quale offerta
+(gratuita, parziale, a pagamento)?
+PERIMETRO. Unione europea, Regno Unito, Svizzera, Norvegia, Islanda.
+FONTI AMMESSE. Ministeri, istituti nazionali di sanità pubblica,
+comitati tecnici per le vaccinazioni, gazzette ufficiali.
+FONTI ESCLUSE. Siti di aziende produttrici, blog, notizie di stampa
+(utilizzabili solo per risalire al documento ufficiale).
+PERIODO. Documenti in vigore oggi; indica la data di ciascuno.
+DISCORDANZE. Se due fonti ufficiali divergono, riporta entrambe,
+con data ed ente, e segnala il conflitto.
+SE NON TROVI. Scrivi «nessuna raccomandazione trovata», con la data
+della ricerca e le fonti consultate. Non dedurre da Paesi simili.
+FORMATO. Tabella: Paese | ente | data | età | condizioni | offerta |
+frase originale | indirizzo. Poi 200 parole di sintesi.
+Includi solo documenti che hai aperto.
+```
+
+La tabella rende il rapporto controllabile riga per riga. La voce sui risultati mancanti distingue «non esiste» da «non trovato», che in un testo discorsivo si confondono. Se lo strumento propone un piano prima di iniziare, conviene correggerlo in quel momento.
+
+## Citazioni e copertura: i limiti documentati
+
+Gli errori di citazione sono di due tipi. Il primo riguarda il **riferimento**: inesistente, o con dati sbagliati. In uno studio su 46 quesiti ortopedici, l'attivazione della ricerca approfondita ha portato le citazioni integre (esistenti, esatte, pertinenti e tratte da riviste con revisione tra pari) dal 64,6% al 98,6% in un assistente; in un altro, che partiva da circa il 97%, al 100%. Il risultato non è generalizzabile: in cento revisioni di oftalmologia prodotte nel settembre 2026 da due agenti più recenti, i riferimenti validi erano il 79,2% e il 91,4%.
+
+Il secondo tipo riguarda il **sostegno**: la fonte esiste, ma non afferma ciò che le viene attribuito. In uno studio su sette modelli, tra il 50% e il 90% delle risposte a domande mediche non era pienamente sostenuto dalle fonti citate. Lo studio non ha valutato agenti di ricerca approfondita, ma l'errore può sfuggire a chi si limita a controllare che il collegamento funzioni.
+
+Resta la **copertura**, cioè la quota di studi pertinenti effettivamente trovata.
+
+<Figura svg={copertura} didascalia="Studi inclusi in revisioni pubblicate e rintracciati da ricercatori (blu) e da agenti di ricerca (viola). Due studi diversi, non confrontabili tra loro. Elaborazione su dati di Carrier e colleghi e di Taloni e colleghi, 2026." />
+
+Nello studio di chirurgia protesica l'agente impiegava in media 12 minuti per ricerca, contro 268 ore complessive di lavoro dei ricercatori, e ha segnalato anche studi idonei assenti dalle revisioni originali. Ha però incluso articoli che non rispettavano criteri espliciti, come la numerosità minima o la lingua. È utile per orientarsi, non per affermare che «non esistono altri studi».
+
+Una revisione sistematica applica metodi sistematici e replicabili a tutte le evidenze disponibili su una domanda. La presa di posizione comune di Cochrane, Campbell Collaboration, JBI e Collaboration for Environmental Evidence ammette l'IA a condizioni precise: gli autori restano responsabili, dimostrano che l'uso non compromette il rigore del metodo, mantengono la supervisione umana e dichiarano ogni impiego che formuli o suggerisca un giudizio. Il rapporto di un agente, da solo, non soddisfa questi requisiti.
+
+<Nota tipo="esempio" titolo="Esercizio guidato: una raccolta, poi un mandato">
+Servono da tre a cinque documenti pubblici su un tema del proprio lavoro.
+
+1. Caricare i documenti con nomi riconoscibili e adattare le istruzioni riportate sopra.
+2. Porre tre domande a cui le fonti rispondono; per ciascuna aprire una citazione e applicare i tre controlli.
+3. Porre una domanda a cui le fonti non rispondono.
+4. Scrivere un mandato sullo stesso tema e avviare un agente di ricerca; nel rapporto verificare due riferimenti, scelti tra quelli decisivi.
+5. Confrontare i due risultati: quali fonti ha trovato l'agente che mancavano nella raccolta, e viceversa?
+
+**Criterio di giudizio.** La raccolta funziona se le tre citazioni sostengono le frasi e la quarta risposta dichiara l'assenza dell'informazione. Il mandato funziona se ogni riga della tabella si può controllare senza rifare la ricerca.
+</Nota>
+
+## In sintesi
+
+Prima di scrivere la richiesta conviene descrivere le fonti: se sono pochi testi si allegano; se sono una raccolta stabile da interrogare più volte si usa un notebook; se sono un archivio ampio e mutevole serve un sistema con recupero; se sono da trovare, un agente con un mandato scritto. In tutti i casi una citazione indica dove controllare e non sostituisce il controllo: il documento esiste, dice ciò che gli viene attribuito, è ancora valido. Per una sintesi delle evidenze che orienti decisioni, il rapporto di un agente è un punto di partenza, a cui deve seguire una ricerca condotta con metodo.
+
+Le istruzioni e le raccolte che si riutilizzano ogni settimana meritano una sede stabile: è il tema dell'articolo sul [context engineering](/articoli/context-engineering/).

@@ -1,0 +1,41 @@
+<svg class="schema" viewBox="0 0 760 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tr-t tr-d">
+  <title id="tr-t">Due modi in cui un testo troppo lungo viene tagliato</title>
+  <desc id="tr-d">In alto, una conversazione troppo lunga: restano le istruzioni di sistema, il messaggio più recente e quelli che rientrano nella finestra; i messaggi più vecchi, tra cui quello con i criteri da seguire, sono scartati. In basso, un solo testo di 12.000 token con una finestra di 4.000: le istruzioni iniziali e la prima parte del documento sono scartate, il modello legge circa gli ultimi 2.000 token e il resto della finestra serve per la risposta.</desc>
+  <text class="t-mono" x="24" y="22">Conversazione che supera la finestra</text>
+  <rect class="box-verde" x="24" y="36" width="136" height="60" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="92" y="62">Istruzioni</text>
+  <text class="t-piccolo t-tenue centro" x="92" y="81">di sistema</text>
+  <text class="t-piccolo t-forte centro t-verde" x="92" y="116">lette</text>
+  <rect class="linea-rosso tratteggio vuoto" x="168" y="36" width="136" height="60" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="236" y="62">Messaggio 1</text>
+  <text class="t-piccolo t-tenue centro" x="236" y="81">criteri da seguire</text>
+  <text class="t-piccolo t-forte centro t-rosso" x="236" y="116">scartato</text>
+  <rect class="linea-rosso tratteggio vuoto" x="312" y="36" width="136" height="60" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="380" y="62">Messaggio 2</text>
+  <text class="t-piccolo t-tenue centro" x="380" y="81">primo documento</text>
+  <text class="t-piccolo t-forte centro t-rosso" x="380" y="116">scartato</text>
+  <rect class="box-verde" x="456" y="36" width="136" height="60" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="524" y="62">Messaggio 3</text>
+  <text class="t-piccolo t-tenue centro" x="524" y="81">altro documento</text>
+  <text class="t-piccolo t-forte centro t-verde" x="524" y="116">letto</text>
+  <rect class="box-verde" x="600" y="36" width="136" height="60" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="668" y="62">Ultimo messaggio</text>
+  <text class="t-piccolo t-tenue centro" x="668" y="81">la richiesta</text>
+  <text class="t-piccolo t-forte centro t-verde" x="668" y="116">letto</text>
+  <line class="griglia" x1="24" y1="144" x2="736" y2="144"/>
+  <text class="t-mono" x="24" y="176">Un solo testo di 12.000 token, finestra di 4.000</text>
+  <rect class="linea-rosso tratteggio vuoto" x="24" y="228" width="508.571" height="60" rx="6"/>
+  <rect class="box-rosso" x="32" y="236" width="104" height="44" rx="4"/>
+  <text class="t-piccolo t-forte centro" x="84" y="263">istruzioni</text>
+  <text class="centro" x="340" y="254">prima parte del documento</text>
+  <text class="t-piccolo t-forte t-rosso centro" x="340" y="274">scartata</text>
+  <rect class="box-verde" x="534.571" y="228" width="97.7143" height="60" rx="6"/>
+  <text class="t-piccolo t-forte centro" x="583.429" y="254">fine</text>
+  <text class="t-piccolo t-forte t-verde centro" x="583.429" y="273">letta</text>
+  <rect class="linea tratteggio vuoto" x="636.286" y="228" width="97.7143" height="60" rx="6"/>
+  <text class="t-piccolo t-tenue centro" x="685.143" y="254">spazio per</text>
+  <text class="t-piccolo t-tenue centro" x="685.143" y="273">la risposta</text>
+  <path class="linea" d="M536 218 v-8 H733 v8"/>
+  <text class="t-piccolo t-forte centro" x="634.286" y="202">finestra: 4.000 token</text>
+  <text class="t-piccolo t-tenue" x="24" y="314">Sono andati persi i primi 10.000 token, istruzioni comprese. Il modello risponde comunque.</text>
+</svg>

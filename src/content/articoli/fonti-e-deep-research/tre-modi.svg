@@ -1,0 +1,96 @@
+<svg class="schema" viewBox="0 0 760 488" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tm-t tm-d">
+  <title id="tm-t">Recupero, precaricamento e collegamento a confronto</title>
+  <desc id="tm-d">Nel recupero entrano nel contesto solo alcuni brani scelti da un archivio ampio. Nel precaricamento entra una volta sola l’intera raccolta, piccola e stabile. Nel collegamento il modello invia richieste a strumenti esterni, come una banca dati o un registro, e riceve i risultati al momento dell’uso.</desc>
+  <text class="t-titolo" x="24" y="26">Recupero</text>
+  <text class="t-piccolo t-tenue" x="24" y="46">RAG</text>
+  <rect class="sfondo" x="24" y="60" width="224" height="110" rx="6"/>
+  <rect class="box-viola" x="24" y="216" width="224" height="104" rx="6"/>
+  <text class="t-piccolo t-forte" x="36" y="238">Contesto del modello</text>
+  <rect class="box-blu" x="36" y="250" width="200" height="22" rx="4"/>
+  <text class="t-piccolo centro" x="136.0" y="266">domanda</text>
+  <text class="t-titolo" x="268" y="26">Precaricamento</text>
+  <text class="t-piccolo t-tenue" x="268" y="46">CAG</text>
+  <rect class="sfondo" x="268" y="60" width="224" height="110" rx="6"/>
+  <rect class="box-viola" x="268" y="216" width="224" height="104" rx="6"/>
+  <text class="t-piccolo t-forte" x="280" y="238">Contesto del modello</text>
+  <rect class="box-blu" x="280" y="250" width="200" height="22" rx="4"/>
+  <text class="t-piccolo centro" x="380.0" y="266">domanda</text>
+  <text class="t-titolo" x="512" y="26">Collegamento</text>
+  <text class="t-piccolo t-tenue" x="512" y="46">per esempio tramite MCP</text>
+  <rect class="sfondo" x="512" y="60" width="224" height="110" rx="6"/>
+  <rect class="box-viola" x="512" y="216" width="224" height="104" rx="6"/>
+  <text class="t-piccolo t-forte" x="524" y="238">Contesto del modello</text>
+  <rect class="box-blu" x="524" y="250" width="200" height="22" rx="4"/>
+  <text class="t-piccolo centro" x="624.0" y="266">domanda</text>
+  <rect class="pieno-tenue" x="36" y="68" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="62" y="68" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="88" y="68" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="114" y="68" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="140" y="68" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="166" y="68" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="192" y="68" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="218" y="68" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="36" y="100" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="62" y="100" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="88" y="100" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="114" y="100" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="140" y="100" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="166" y="100" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="192" y="100" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="218" y="100" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="36" y="132" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="62" y="132" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="88" y="132" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="114" y="132" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="140" y="132" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="166" y="132" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="192" y="132" width="18" height="24" rx="3"/>
+  <rect class="pieno-tenue" x="218" y="132" width="18" height="24" rx="3"/>
+  <line class="linea" x1="64" y1="174" x2="64" y2="211" marker-end="url(#freccia)"/>
+  <text class="t-piccolo" x="76" y="190">solo i brani pertinenti,</text>
+  <text class="t-piccolo" x="76" y="206">a ogni domanda</text>
+  <rect class="pieno-verde" x="36" y="284" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="62" y="284" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="88" y="284" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="305" y="103" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="331" y="103" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="357" y="103" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="383" y="103" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="409" y="103" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="435" y="103" width="18" height="24" rx="3"/>
+  <line class="linea" x1="308" y1="174" x2="308" y2="211" marker-end="url(#freccia)"/>
+  <text class="t-piccolo" x="320" y="190">tutti i documenti,</text>
+  <text class="t-piccolo" x="320" y="206">una volta sola</text>
+  <rect class="pieno-verde" x="280" y="284" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="306" y="284" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="332" y="284" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="358" y="284" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="384" y="284" width="18" height="24" rx="3"/>
+  <rect class="pieno-verde" x="410" y="284" width="18" height="24" rx="3"/>
+  <rect class="box" x="524" y="68" width="200" height="26" rx="4"/>
+  <text class="t-piccolo centro" x="624.0" y="86">Banca dati</text>
+  <rect class="box" x="524" y="100" width="200" height="26" rx="4"/>
+  <text class="t-piccolo centro" x="624.0" y="118">Registro</text>
+  <rect class="box" x="524" y="132" width="200" height="26" rx="4"/>
+  <text class="t-piccolo centro" x="624.0" y="150">Calendario</text>
+  <line class="linea" x1="540" y1="211" x2="540" y2="175" marker-end="url(#freccia)"/>
+  <line class="linea" x1="556" y1="174" x2="556" y2="210" marker-end="url(#freccia)"/>
+  <text class="t-piccolo" x="570" y="190">richiesta e risultato,</text>
+  <text class="t-piccolo" x="570" y="206">al momento dell’uso</text>
+  <rect class="pieno-verde" x="524" y="284" width="200" height="24" rx="4"/>
+  <text class="t-piccolo t-bianco centro" x="624.0" y="301">risultato della richiesta</text>
+  <text class="t-mono" x="24" y="350">Che cosa vede il modello</text>
+  <text x="24" y="372">Una selezione</text>
+  <text x="24" y="392">dell’archivio</text>
+  <text x="268" y="372">L’intera raccolta, purché</text>
+  <text x="268" y="392">entri nel contesto</text>
+  <text x="512" y="372">Ciò che lo strumento</text>
+  <text x="512" y="392">gli restituisce</text>
+  <text class="t-mono" x="24" y="426">Errore tipico</text>
+  <text x="24" y="448">Il brano decisivo non</text>
+  <text x="24" y="468">viene recuperato</text>
+  <text x="268" y="448">La copia precaricata</text>
+  <text x="268" y="468">non è più in vigore</text>
+  <text x="512" y="448">Un permesso troppo ampio:</text>
+  <text x="512" y="468">può anche modificare dati</text>
+</svg>

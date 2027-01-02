@@ -1,0 +1,48 @@
+<svg class="schema" viewBox="0 0 760 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="po-t po-d">
+  <title id="po-t">Risposte corrette secondo la posizione del documento utile</title>
+  <desc id="po-d">Grafico con dati di Liu e colleghi. Il documento che contiene la risposta è posto in cinque posizioni diverse tra venti documenti. GPT-3.5-Turbo risponde correttamente nel 75,8% dei casi se il documento è il primo, nel 57,2% se è il quinto, nel 53,8% se è il decimo, nel 55,4% se è il quindicesimo e nel 63,2% se è l’ultimo; senza alcun documento il valore è 56,1%. Claude-1.3 va dal 59,9% al 55,9%, 56,8%, 57,2% e 60,1%: la curva è meno profonda.</desc>
+  <rect class="velo-rosso" x="197.053" y="56" width="252.632" height="260"/>
+  <line class="asse" x1="96" y1="316" x2="576" y2="316"/>
+  <text class="t-numero t-piccolo t-tenue fine" x="84" y="321">50%</text>
+  <line class="griglia" x1="96" y1="229.333" x2="576" y2="229.333"/>
+  <text class="t-numero t-piccolo t-tenue fine" x="84" y="234.333">60%</text>
+  <line class="griglia" x1="96" y1="142.667" x2="576" y2="142.667"/>
+  <text class="t-numero t-piccolo t-tenue fine" x="84" y="147.667">70%</text>
+  <line class="griglia" x1="96" y1="56" x2="576" y2="56"/>
+  <text class="t-numero t-piccolo t-tenue fine" x="84" y="61">80%</text>
+  <line class="asse" x1="96" y1="56" x2="96" y2="316"/>
+  <line class="asse" x1="96" y1="316" x2="96" y2="322"/>
+  <text class="t-numero t-piccolo centro" x="96" y="340">1°</text>
+  <line class="asse" x1="197.053" y1="316" x2="197.053" y2="322"/>
+  <text class="t-numero t-piccolo centro" x="197.053" y="340">5°</text>
+  <line class="asse" x1="323.368" y1="316" x2="323.368" y2="322"/>
+  <text class="t-numero t-piccolo centro" x="323.368" y="340">10°</text>
+  <line class="asse" x1="449.684" y1="316" x2="449.684" y2="322"/>
+  <text class="t-numero t-piccolo centro" x="449.684" y="340">15°</text>
+  <line class="asse" x1="576" y1="316" x2="576" y2="322"/>
+  <text class="t-numero t-piccolo centro" x="576" y="340">20°</text>
+  <text class="t-mono" x="24" y="26">Risposte corrette</text>
+  <text class="t-mono centro" x="336" y="366">Posizione del documento utile, su 20</text>
+  <text class="t-piccolo t-rosso centro" x="323.368" y="48">parte centrale</text>
+  <line class="linea-tenue tratteggio" x1="96" y1="263.133" x2="576" y2="263.133"/>
+  <path class="linea vuoto" d="M96.0 230.2 L197.1 264.9 L323.4 257.1 L449.7 253.6 L576.0 228.5"/>
+  <path class="linea-blu spessa vuoto" d="M96.0 92.4 L197.1 253.6 L323.4 283.1 L449.7 269.2 L576.0 201.6"/>
+  <circle class="pieno" cx="96.0" cy="230.2" r="3.5"/>
+  <circle class="pieno" cx="197.1" cy="264.9" r="3.5"/>
+  <circle class="pieno" cx="323.4" cy="257.1" r="3.5"/>
+  <circle class="pieno" cx="449.7" cy="253.6" r="3.5"/>
+  <circle class="pieno" cx="576.0" cy="228.5" r="3.5"/>
+  <circle class="pieno-blu" cx="96.0" cy="92.4" r="5"/>
+  <circle class="pieno-blu" cx="197.1" cy="253.6" r="5"/>
+  <circle class="pieno-blu" cx="323.4" cy="283.1" r="5"/>
+  <circle class="pieno-blu" cx="449.7" cy="269.2" r="5"/>
+  <circle class="pieno-blu" cx="576.0" cy="201.6" r="5"/>
+  <text class="t-numero t-blu t-forte" x="110" y="94.4">75,8%</text>
+  <text class="t-numero t-blu t-forte centro" x="323.368" y="305.067">53,8%</text>
+  <text class="t-numero t-blu t-forte fine" x="570" y="187.6">63,2%</text>
+  <text class="t-forte t-blu" x="592" y="202.6">GPT-3.5-Turbo</text>
+  <text class="t-forte" x="592" y="235.467">Claude-1.3</text>
+  <text class="t-piccolo t-tenue" x="592" y="265.133">GPT-3.5-Turbo senza</text>
+  <text class="t-piccolo t-tenue" x="592" y="282.133">documenti: 56,1%</text>
+  <text class="t-piccolo t-tenue" x="24" y="396">Modelli del 2023. La scala verticale parte dal 50%. Dati: Liu e colleghi, 2024.</text>
+</svg>

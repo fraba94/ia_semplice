@@ -1,0 +1,36 @@
+<svg class="schema" viewBox="0 0 760 328" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ci-t ci-d">
+  <title id="ci-t">Il ciclo di revisione del prompt</title>
+  <desc id="ci-d">Il prompt produce una risposta, confrontata con criteri scritti in anticipo. Se non è conforme si passa alla diagnosi e alla correzione del prompt, poi a una nuova prova in una nuova conversazione. Se è conforme il prompt si prova su altri casi e, se regge, si conserva; se un caso non regge si torna alla diagnosi.</desc>
+  <rect class="box-blu" x="24" y="24" width="184" height="92" rx="6"/>
+  <text class="t-forte t-blu centro" x="116" y="53">Prompt</text>
+  <text class="t-piccolo t-tenue centro" x="116" y="74">la richiesta completa,</text>
+  <text class="t-piccolo t-tenue centro" x="116" y="92">in un solo messaggio</text>
+  <rect class="box" x="288" y="24" width="184" height="92" rx="6"/>
+  <text class="t-forte centro" x="380" y="53">Risposta</text>
+  <text class="t-piccolo t-tenue centro" x="380" y="74">confrontata con criteri</text>
+  <text class="t-piccolo t-tenue centro" x="380" y="92">scritti in anticipo</text>
+  <rect class="box-verde" x="552" y="24" width="184" height="92" rx="6"/>
+  <text class="t-forte t-verde centro" x="644" y="53">Prova su altri casi</text>
+  <text class="t-piccolo t-tenue centro" x="644" y="74">se regge, il prompt</text>
+  <text class="t-piccolo t-tenue centro" x="644" y="92">si conserva</text>
+  <rect class="box-ambra" x="288" y="212" width="184" height="92" rx="6"/>
+  <text class="t-forte t-ambra centro" x="380" y="241">Diagnosi</text>
+  <text class="t-piccolo t-tenue centro" x="380" y="262">quale indicazione</text>
+  <text class="t-piccolo t-tenue centro" x="380" y="280">mancava o era ambigua?</text>
+  <rect class="box-blu" x="24" y="212" width="184" height="92" rx="6"/>
+  <text class="t-forte t-blu centro" x="116" y="241">Correzione</text>
+  <text class="t-piccolo t-tenue centro" x="116" y="262">una modifica alla volta,</text>
+  <text class="t-piccolo t-tenue centro" x="116" y="280">nel prompt</text>
+  <path class="linea" d="M208 70 H282" marker-end="url(#freccia)"/>
+  <path class="linea-verde" d="M472 70 H546" marker-end="url(#freccia-verde)"/>
+  <path class="linea-ambra" d="M380 116 V206" marker-end="url(#freccia-ambra)"/>
+  <path class="linea" d="M288 258 H214" marker-end="url(#freccia)"/>
+  <path class="linea-blu" d="M116 212 V122" marker-end="url(#freccia-blu)"/>
+  <text class="t-piccolo t-verde centro" x="509" y="58">conforme</text>
+  <text class="t-piccolo t-ambra" x="392" y="158">non conforme</text>
+  <text class="t-piccolo t-blu" x="128" y="158">nuova prova,</text>
+  <text class="t-piccolo t-blu" x="128" y="175">nuova conversazione</text>
+  <path class="linea-ambra" d="M644 116 V258 H478" marker-end="url(#freccia-ambra)"/>
+  <text class="t-piccolo t-ambra" x="656" y="180">un caso</text>
+  <text class="t-piccolo t-ambra" x="656" y="197">non regge</text>
+</svg>

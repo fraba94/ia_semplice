@@ -19,7 +19,7 @@ Il sito è statico, costruito con [Astro](https://astro.build). Gli articoli son
 
 ## Contenuti
 
-26 articoli in cinque percorsi di lettura (le fondamenta, i modelli linguistici, la valutazione, le applicazioni in corsia e sul territorio, rischi e regole). Ogni articolo ha da tre a cinque disegni originali e un elenco di fonti verificate.
+34 articoli in sei percorsi di lettura (fondamenti di IA, modelli linguistici, valutazione e validazione, clinica e sanità pubblica, rischi e normativa, prompt engineering). Ogni articolo ha da tre a cinque disegni originali e un elenco di fonti verificate.
 
 ## Lavorare al sito
 

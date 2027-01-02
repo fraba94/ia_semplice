@@ -1,0 +1,43 @@
+<svg class="schema" viewBox="0 0 760 488" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cv-t cv-d">
+  <title id="cv-t">Correzioni accumulate e ripartenza</title>
+  <desc id="cv-d">A sinistra una conversazione con tre bozze insoddisfacenti e due correzioni, tutte presenti nel testo che il modello elabora. A destra una nuova conversazione con un solo prompt che riunisce tutte le indicazioni e una nuova bozza.</desc>
+  <text class="t-mono" x="24" y="26">Correzioni accumulate</text>
+  <text class="t-mono" x="400" y="26">Ripartenza con un prompt completo</text>
+  <rect class="sfondo" x="24" y="40" width="336" height="388" rx="6"/>
+  <rect class="box-blu" x="72" y="52" width="276" height="54" rx="6"/>
+  <text class="t-forte t-blu" x="86" y="74">Richiesta iniziale</text>
+  <text class="t-piccolo" x="86" y="94">«Sintetizza la relazione.»</text>
+  <rect class="box-ambra" x="36" y="114" width="276" height="54" rx="6"/>
+  <text class="t-forte t-ambra" x="50" y="136">Bozza 1</text>
+  <text class="t-piccolo" x="50" y="156">troppo lunga, tono generico</text>
+  <rect class="box-blu" x="72" y="176" width="276" height="54" rx="6"/>
+  <text class="t-forte t-blu" x="86" y="198">Correzione</text>
+  <text class="t-piccolo" x="86" y="218">«Più breve, per i medici di famiglia.»</text>
+  <rect class="box-ambra" x="36" y="238" width="276" height="54" rx="6"/>
+  <text class="t-forte t-ambra" x="50" y="260">Bozza 2</text>
+  <text class="t-piccolo" x="50" y="280">unisce i dati di due anni</text>
+  <rect class="box-blu" x="72" y="300" width="276" height="54" rx="6"/>
+  <text class="t-forte t-blu" x="86" y="322">Correzione</text>
+  <text class="t-piccolo" x="86" y="342">«Separa il 2024 dal 2025.»</text>
+  <rect class="box-ambra" x="36" y="362" width="276" height="54" rx="6"/>
+  <text class="t-forte t-ambra" x="50" y="384">Bozza 3</text>
+  <text class="t-piccolo" x="50" y="404">di nuovo troppo lunga</text>
+  <rect class="sfondo" x="400" y="40" width="336" height="388" rx="6"/>
+  <rect class="box-blu" x="448" y="52" width="276" height="192" rx="6"/>
+  <text class="t-forte t-blu" x="462" y="76">Prompt consolidato</text>
+  <text class="t-piccolo" x="462" y="106">Sintetizza la relazione.</text>
+  <text class="t-piccolo" x="462" y="132">Destinatari: medici di famiglia.</text>
+  <text class="t-piccolo" x="462" y="158">Lunghezza: al massimo cinque punti.</text>
+  <text class="t-piccolo" x="462" y="184">Dati del 2024 e del 2025 separati.</text>
+  <text class="t-piccolo" x="462" y="210">Pagina di origine per ogni dato.</text>
+  <path class="linea" d="M586 244 V276" marker-end="url(#freccia)"/>
+  <rect class="box" x="412" y="282" width="276" height="54" rx="6"/>
+  <text class="t-forte" x="426" y="304">Nuova bozza</text>
+  <text class="t-piccolo" x="426" y="324">da verificare sui criteri</text>
+  <text class="t-piccolo t-tenue" x="24" y="454">Ogni nuova risposta tiene conto anche</text>
+  <text class="t-piccolo t-tenue" x="24" y="472">delle bozze errate che la precedono.</text>
+  <text class="t-piccolo t-tenue" x="400" y="454">Il modello riceve solo le indicazioni valide,</text>
+  <text class="t-piccolo t-tenue" x="400" y="472">tutte insieme, senza le bozze errate.</text>
+  <rect class="linea-tenue tratteggio vuoto sottile" x="412" y="360" width="312" height="54" rx="6"/>
+  <text class="t-piccolo t-tenue centro" x="568" y="392">bozze e correzioni precedenti: escluse</text>
+</svg>

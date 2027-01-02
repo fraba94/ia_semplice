@@ -1,0 +1,37 @@
+<svg class="schema" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nr-t nr-d">
+  <title id="nr-t">Riconoscimento delle domande senza risposta con quattro istruzioni diverse</title>
+  <desc id="nr-d">Grafico a barre orizzontali. Quota di domande senza risposta riconosciute come tali da GPT-4o: 3,7% senza indicazioni, 6,2% con il solo ruolo, 8,6% con ruolo e appello alla prudenza, 44,4% con ruolo e avvertenza che alcune domande possono essere impossibili. Accuratezza complessiva: 73,3, 72,5, 73,2 e 77,4%.</desc>
+  <text class="t-mono" x="24" y="24">Istruzione</text>
+  <text class="t-mono" x="288" y="24">Domande senza risposta riconosciute</text>
+  <text class="t-mono fine" x="736" y="24">Accuratezza</text>
+  <line class="asse" x1="288.0" y1="40" x2="288.0" y2="356"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="288.0" y="378">0%</text>
+  <line class="griglia" x1="373.0" y1="40" x2="373.0" y2="356"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="373.0" y="378">25%</text>
+  <line class="griglia" x1="458.0" y1="40" x2="458.0" y2="356"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="458.0" y="378">50%</text>
+  <line class="griglia" x1="543.0" y1="40" x2="543.0" y2="356"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="543.0" y="378">75%</text>
+  <line class="griglia" x1="628.0" y1="40" x2="628.0" y2="356"/>
+  <text class="t-piccolo t-tenue t-numero centro" x="628.0" y="378">100%</text>
+  <text class="t-forte" x="24" y="81">Nessuna indicazione</text>
+  <rect class="pieno-tenue" x="288" y="60" width="12.6" height="32" rx="2"/>
+  <text class="t-forte t-numero" x="311" y="82">3,7%</text>
+  <text class="t-numero fine" x="736" y="82">73,3%</text>
+  <text class="t-forte" x="24" y="148">Ruolo</text>
+  <text class="t-piccolo t-tenue" x="24" y="168">«Sei un assistente medico…»</text>
+  <rect class="pieno-tenue" x="288" y="136" width="21.1" height="32" rx="2"/>
+  <text class="t-forte t-numero" x="319" y="158">6,2%</text>
+  <text class="t-numero fine" x="736" y="158">72,5%</text>
+  <text class="t-forte" x="24" y="224">Ruolo e appello alla prudenza</text>
+  <text class="t-piccolo t-tenue" x="24" y="244">«… ne dipendono delle vite»</text>
+  <rect class="pieno-tenue" x="288" y="212" width="29.2" height="32" rx="2"/>
+  <text class="t-forte t-numero" x="327" y="234">8,6%</text>
+  <text class="t-numero fine" x="736" y="234">73,2%</text>
+  <text class="t-forte t-blu" x="24" y="300">Ruolo e limite dichiarato</text>
+  <text class="t-piccolo t-tenue" x="24" y="320">«… alcune domande possono</text>
+  <text class="t-piccolo t-tenue" x="24" y="338">essere impossibili per te»</text>
+  <rect class="pieno-blu" x="288" y="288" width="151.0" height="32" rx="2"/>
+  <text class="t-forte t-numero t-bianco fine" x="427" y="310">44,4%</text>
+  <text class="t-numero fine" x="736" y="310">77,4%</text>
+</svg>

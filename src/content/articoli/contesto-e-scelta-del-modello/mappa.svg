@@ -1,0 +1,35 @@
+<svg class="schema" viewBox="0 0 760 342" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ma-t ma-d">
+  <title id="ma-t">Frontiera, piccolo, pesi aperti, locale: quattro termini su due assi</title>
+  <desc id="ma-d">Griglia con la dimensione del modello in orizzontale e la disponibilità dei pesi in verticale. In alto, con pesi non distribuiti: modelli piccoli usati in rete e modelli di frontiera. In basso, con pesi aperti: modelli piccoli che possono funzionare su un computer personale e modelli grandi che richiedono server. Una fascia verde comprende tutta la riga dei pesi aperti: solo lì è possibile l’esecuzione locale.</desc>
+  <text class="t-mono" x="184" y="24">Dimensione del modello</text>
+  <text class="t-piccolo t-tenue" x="184" y="48">piccola</text>
+  <text class="t-piccolo t-tenue fine" x="736" y="48">grande</text>
+  <line class="linea-tenue" x1="240" y1="43" x2="680" y2="43" marker-end="url(#freccia-tenue)"/>
+  <text class="t-forte" x="24" y="90">Pesi non</text>
+  <text class="t-forte" x="24" y="110">distribuiti</text>
+  <text class="t-piccolo t-tenue" x="24" y="131">si usano solo</text>
+  <text class="t-piccolo t-tenue" x="24" y="148">come servizio</text>
+  <text class="t-piccolo t-tenue" x="24" y="165">in rete</text>
+  <rect class="box" x="184" y="64" width="268" height="92" rx="6"/>
+  <text class="t-forte" x="200" y="94">Piccoli, in rete</text>
+  <text class="t-piccolo t-tenue" x="200" y="118">versioni rapide e a basso</text>
+  <text class="t-piccolo t-tenue" x="200" y="136">costo offerte dai fornitori</text>
+  <rect class="box" x="468" y="64" width="268" height="92" rx="6"/>
+  <text class="t-forte" x="484" y="94">Di frontiera</text>
+  <text class="t-piccolo t-tenue" x="484" y="118">i più capaci del momento;</text>
+  <text class="t-piccolo t-tenue" x="484" y="136">richiedono centri di calcolo</text>
+  <rect class="velo-verde" x="172" y="172" width="576" height="154" rx="8"/>
+  <text class="t-forte" x="24" y="214">Pesi aperti</text>
+  <text class="t-piccolo t-tenue" x="24" y="236">si scaricano, con</text>
+  <text class="t-piccolo t-tenue" x="24" y="253">i limiti della</text>
+  <text class="t-piccolo t-tenue" x="24" y="270">licenza</text>
+  <rect class="box-verde" x="184" y="184" width="268" height="92" rx="6"/>
+  <text class="t-forte" x="200" y="214">Piccoli, a pesi aperti</text>
+  <text class="t-piccolo t-tenue" x="200" y="238">possono funzionare su</text>
+  <text class="t-piccolo t-tenue" x="200" y="256">un computer personale</text>
+  <rect class="box" x="468" y="184" width="268" height="92" rx="6"/>
+  <text class="t-forte" x="484" y="214">Grandi, a pesi aperti</text>
+  <text class="t-piccolo t-tenue" x="484" y="238">servono i server dell’ente</text>
+  <text class="t-piccolo t-tenue" x="484" y="256">o quelli di un fornitore</text>
+  <text class="t-forte t-verde centro" x="460" y="307">Esecuzione locale possibile: su macchine proprie</text>
+</svg>

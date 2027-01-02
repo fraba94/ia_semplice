@@ -1,0 +1,31 @@
+<svg class="schema" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <line class="linea-tenue" x1="80" y1="36" x2="80" y2="100"/>
+  <line class="linea-tenue" x1="80" y1="36" x2="160" y2="100"/>
+  <line class="linea-tenue" x1="80" y1="36" x2="240" y2="100"/>
+  <line class="linea-tenue" x1="160" y1="36" x2="80" y2="100"/>
+  <line class="linea-tenue" x1="160" y1="36" x2="160" y2="100"/>
+  <line class="linea-tenue" x1="160" y1="36" x2="240" y2="100"/>
+  <line class="linea-tenue" x1="240" y1="36" x2="80" y2="100"/>
+  <line class="linea-tenue" x1="240" y1="36" x2="160" y2="100"/>
+  <line class="linea-tenue" x1="240" y1="36" x2="240" y2="100"/>
+  <line class="linea-tenue" x1="80" y1="100" x2="80" y2="164"/>
+  <line class="linea-tenue" x1="80" y1="100" x2="160" y2="164"/>
+  <line class="linea-tenue" x1="80" y1="100" x2="240" y2="164"/>
+  <line class="linea-tenue" x1="160" y1="100" x2="80" y2="164"/>
+  <line class="linea-tenue" x1="160" y1="100" x2="160" y2="164"/>
+  <line class="linea-tenue" x1="160" y1="100" x2="240" y2="164"/>
+  <line class="linea-tenue" x1="240" y1="100" x2="80" y2="164"/>
+  <line class="linea-tenue" x1="240" y1="100" x2="160" y2="164"/>
+  <line class="linea-tenue" x1="240" y1="100" x2="240" y2="164"/>
+  <line class="linea-blu spessa" x1="160" y1="36" x2="240" y2="100"/>
+  <line class="linea-blu spessa" x1="240" y1="100" x2="80" y2="164"/>
+  <rect class="box" x="52" y="22" width="56" height="28" rx="6"/>
+  <rect class="pieno-blu" x="132" y="22" width="56" height="28" rx="6"/>
+  <rect class="box" x="212" y="22" width="56" height="28" rx="6"/>
+  <rect class="box" x="52" y="86" width="56" height="28" rx="6"/>
+  <rect class="box" x="132" y="86" width="56" height="28" rx="6"/>
+  <rect class="pieno-blu" x="212" y="86" width="56" height="28" rx="6"/>
+  <rect class="pieno-blu" x="52" y="150" width="56" height="28" rx="6"/>
+  <rect class="box" x="132" y="150" width="56" height="28" rx="6"/>
+  <rect class="box" x="212" y="150" width="56" height="28" rx="6"/>
+</svg>
