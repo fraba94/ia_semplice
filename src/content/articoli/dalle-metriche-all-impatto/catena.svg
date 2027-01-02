@@ -1,7 +1,7 @@
 <svg class="schema" viewBox="0 0 760 444" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ct-t ct-d">
   <title id="ct-t">Dalla previsione all’esito: dove si perde il beneficio</title>
-  <desc id="ct-d">Esempio inventato. Di 100 pazienti che stanno per peggiorare, il modello ne segnala 80; per 60 l’allarme arriva in tempo utile; per 30 il clinico interviene; in 15 il peggioramento è evitato. AUC e sensibilità descrivono solo il primo passaggio, uno studio sugli esiti clinici misura il risultato dell’intera catena.</desc>
-  <text class="t-mono" x="24" y="24">Esempio inventato: 100 pazienti che stanno per peggiorare</text>
+  <desc id="ct-d">Esempio ipotetico. Di 100 pazienti che stanno per peggiorare, il modello ne segnala 80; per 60 l’alert arriva in tempo utile; per 30 il clinico interviene; in 15 il peggioramento è evitato. AUC e sensibilità descrivono solo il primo passaggio, uno studio sugli esiti clinici misura il risultato dell’intera catena.</desc>
+  <text class="t-mono" x="24" y="24">Esempio ipotetico: 100 pazienti che stanno per peggiorare</text>
   <text class="t-piccolo t-tenue fine" x="736" y="24">tratteggio: i pazienti persi</text>
   <line class="asse" x1="24" y1="276" x2="736" y2="276"/>
   <rect class="pieno-tenue" x="64" y="76" width="72" height="200" rx="3"/>
@@ -21,7 +21,7 @@
   <rect class="pieno-ambra" x="344" y="156" width="72" height="120" rx="3"/>
   <text class="t-titolo t-numero centro" x="380" y="106">60</text>
   <text class="t-forte centro" x="380" y="302">In tempo utile</text>
-  <text class="t-piccolo t-tenue centro" x="380" y="322">l’allarme arriva presto</text>
+  <text class="t-piccolo t-tenue centro" x="380" y="322">l’alert arriva presto</text>
   <text class="t-piccolo t-tenue centro" x="380" y="340">3 volte su 4</text>
   <line class="linea-tenue" x1="426" y1="266" x2="472" y2="266" marker-end="url(#freccia-tenue)"/>
   <rect class="linea-tenue tratteggio sottile vuoto" x="484" y="156" width="72" height="60" rx="3"/>
@@ -29,7 +29,7 @@
   <text class="t-titolo t-numero centro" x="520" y="146">30</text>
   <text class="t-forte centro" x="520" y="302">Con intervento</text>
   <text class="t-piccolo t-tenue centro" x="520" y="322">il clinico agisce su</text>
-  <text class="t-piccolo t-tenue centro" x="520" y="340">un allarme su due</text>
+  <text class="t-piccolo t-tenue centro" x="520" y="340">un alert su due</text>
   <line class="linea-tenue" x1="566" y1="266" x2="612" y2="266" marker-end="url(#freccia-tenue)"/>
   <rect class="linea-tenue tratteggio sottile vuoto" x="624" y="216" width="72" height="30" rx="3"/>
   <rect class="pieno-verde" x="624" y="246" width="72" height="30" rx="3"/>
@@ -38,7 +38,7 @@
   <text class="t-piccolo t-tenue centro" x="660" y="322">la cura funziona</text>
   <text class="t-piccolo t-tenue centro" x="660" y="340">una volta su due</text>
   <path class="linea-blu vuoto" d="M36 356 V364 H304 V356"/>
-  <text class="t-piccolo t-blu centro" x="170" y="384">AUC e sensibilità guardano fin qui</text>
+  <text class="t-piccolo t-blu centro" x="170" y="384">AUC e sensibilità arrivano fin qui</text>
   <path class="linea-verde vuoto" d="M36 400 V408 H724 V400"/>
-  <text class="t-piccolo t-verde centro" x="380" y="428">Uno studio sugli esiti guarda tutta la catena</text>
+  <text class="t-piccolo t-verde centro" x="380" y="428">Uno studio sugli esiti valuta tutta la catena</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-t sc-d">
-  <title id="sc-t">Come nasce una scorciatoia: il modello impara il contrassegno invece della malattia</title>
-  <desc id="sc-d">Durante l’addestramento le radiografie dell’ospedale A, dove la polmonite è frequente, hanno tutte un contrassegno nell’angolo; quelle dell’ospedale B, dove la polmonite è rara, non lo hanno. Il modello può imparare la regola «contrassegno uguale polmonite». In un altro ospedale la regola fallisce: una polmonite senza contrassegno viene giudicata normale, un torace sano con il contrassegno viene segnalato come polmonite.</desc>
+  <title id="sc-t">Come nasce una scorciatoia: il modello apprende il contrassegno invece della malattia</title>
+  <desc id="sc-d">Durante l’addestramento le radiografie dell’ospedale A, dove la polmonite è frequente, hanno tutte un contrassegno nell’angolo; quelle dell’ospedale B, dove la polmonite è rara, non lo hanno. Il modello può apprendere la regola «contrassegno uguale polmonite». In un altro ospedale la regola fallisce: una polmonite senza contrassegno viene giudicata normale, un torace sano con il contrassegno viene segnalato come polmonite.</desc>
   <text class="t-mono" x="24" y="28">Durante l’addestramento</text>
   <rect class="sfondo" x="24" y="42" width="352" height="124" rx="6"/>
   <text class="t-forte" x="36" y="68">Ospedale A</text>
@@ -57,7 +57,7 @@
   <path class="pieno-tenue" d="M702.9 113.6 C707.2 112.2, 712 117.4, 713.9 125.6 C715.4 131.8, 715.8 137.6, 714.9 142.4 C711 144.3, 706.2 143.4, 702.9 140.5 C701.9 132.8, 701.9 121.3, 702.9 113.6 Z"/>
   <line class="linea" x1="380" y1="172" x2="380" y2="194" marker-end="url(#freccia)"/>
   <rect class="box-ambra" x="200" y="200" width="360" height="60" rx="6"/>
-  <text class="t-mono centro" x="380" y="224">La regola più facile da imparare</text>
+  <text class="t-mono centro" x="380" y="224">La regola appresa dalla rete</text>
   <text class="t-forte centro" x="380" y="246">contrassegno nell’angolo = polmonite</text>
   <line class="linea" x1="380" y1="266" x2="380" y2="288" marker-end="url(#freccia)"/>
   <text class="t-mono" x="24" y="306">In un altro ospedale</text>
@@ -68,12 +68,12 @@
   <circle class="pieno" cx="83" cy="372.8" r="7.9"/>
   <text x="132" y="344">Polmonite, senza contrassegno</text>
   <text class="t-forte t-rosso" x="132" y="370">Risposta: «normale»</text>
-  <text class="t-piccolo t-tenue" x="132" y="392">un malato sfugge</text>
+  <text class="t-piccolo t-tenue" x="132" y="392">falso negativo</text>
   <rect class="box" x="384" y="320" width="88" height="88" rx="4"/>
   <path class="pieno-tenue" d="M422.7 337.6 C414.8 335, 406 344.6, 402.5 359.6 C399.8 371, 399 381.6, 400.7 390.4 C407.8 393.9, 416.6 392.2, 422.7 386.9 C424.5 372.8, 424.5 351.7, 422.7 337.6 Z"/>
   <path class="pieno-tenue" d="M433.3 337.6 C441.2 335, 450 344.6, 453.5 359.6 C456.2 371, 457 381.6, 455.3 390.4 C448.2 393.9, 439.4 392.2, 433.3 386.9 C431.5 372.8, 431.5 351.7, 433.3 337.6 Z"/>
   <rect class="pieno-ambra" x="452.6" y="327" width="12.3" height="12.3" rx="1.5"/>
   <text x="492" y="344">Torace sano, con contrassegno</text>
   <text class="t-forte t-ambra" x="492" y="370">Risposta: «polmonite»</text>
-  <text class="t-piccolo t-tenue" x="492" y="392">un falso allarme</text>
+  <text class="t-piccolo t-tenue" x="492" y="392">falso positivo</text>
 </svg>

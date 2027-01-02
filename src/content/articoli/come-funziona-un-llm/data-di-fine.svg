@@ -1,9 +1,9 @@
 <svg class="schema" viewBox="0 0 760 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="df-t df-d">
   <title id="df-t">La data di fine addestramento su una linea del tempo</title>
-  <desc id="df-d">Il modello ha letto testi fino alla data di fine addestramento. Tra quella data e il momento in cui riceve la domanda possono uscire una nuova linea guida, il ritiro di un farmaco, un nuovo calendario vaccinale: il modello non può conoscerli, a meno che non gli vengano forniti nel prompt.</desc>
+  <desc id="df-d">Il modello è stato addestrato su testi raccolti fino alla data di fine addestramento. Tra quella data e il momento in cui riceve la domanda possono uscire una nuova linea guida, il ritiro di un farmaco, un nuovo calendario vaccinale: il modello non ne dispone, a meno che non gli vengano forniti nel prompt.</desc>
   <rect class="velo-blu" x="32" y="124" width="312" height="40" rx="0"/>
   <rect class="velo-ambra" x="344" y="124" width="304" height="40" rx="0"/>
-  <text class="t-blu" x="44" y="149">Testi letti durante l’addestramento</text>
+  <text class="t-blu" x="44" y="149">Testi usati per l’addestramento</text>
   <line class="asse" x1="32" y1="164" x2="724" y2="164" marker-end="url(#freccia)"/>
   <text class="t-mono fine" x="728" y="186">tempo</text>
   <line class="linea-blu spessa" x1="344" y1="44" x2="344" y2="172"/>
@@ -19,9 +19,9 @@
   <text class="t-piccolo" x="360" y="110">nuova linea guida</text>
   <text class="t-piccolo centro" x="496" y="86">ritiro di un farmaco</text>
   <text class="t-piccolo fine" x="636" y="62">nuovo calendario vaccinale</text>
-  <text class="t-piccolo t-tenue centro" x="188" y="192">ciò che il modello ha potuto imparare</text>
-  <text class="t-piccolo t-ambra t-forte centro" x="496" y="192">ciò che il modello non può sapere</text>
+  <text class="t-piccolo t-tenue centro" x="188" y="192">informazioni apprese dal modello</text>
+  <text class="t-piccolo t-ambra t-forte centro" x="496" y="192">informazioni non disponibili</text>
   <line class="griglia" x1="24" y1="212" x2="736" y2="212"/>
-  <text class="t-piccolo t-tenue" x="24" y="236">Le novità entrano nella risposta solo se qualcuno le scrive nel prompt</text>
+  <text class="t-piccolo t-tenue" x="24" y="236">Le novità entrano nella risposta solo se vengono inserite nel prompt</text>
   <text class="t-piccolo t-tenue" x="24" y="255">o se un sistema le recupera da documenti aggiornati e le aggiunge al testo che il modello legge.</text>
 </svg>

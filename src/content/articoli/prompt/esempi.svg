@@ -34,5 +34,5 @@
   <line class="linea-blu" x1="528" y1="383" x2="592" y2="383" marker-end="url(#freccia-blu)"/>
   <rect class="linea-blu tratteggio vuoto" x="600" y="369" width="120" height="28" rx="4"/>
   <text class="t-forte t-blu centro" x="660" y="387">?</text>
-  <text class="t-piccolo t-tenue" x="24" y="438">Il modello può seguire la regola dell’ente mostrata dal primo esempio: l’acqua potabile va con gli alimenti.</text>
+  <text class="t-piccolo t-tenue" x="24" y="438">Il modello può seguire la regola dell’ente mostrata dal primo esempio: l’acqua potabile è «alimentare».</text>
 </svg>

@@ -1,7 +1,7 @@
 <svg class="schema" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gr-t gr-d">
-  <title id="gr-t">Quanti studi di deep learning sulle immagini salgono la scala delle prove</title>
-  <desc id="gr-d">Revisione sistematica di Nagendran e colleghi, 2020. Su 81 studi non randomizzati che confrontano un algoritmo di deep learning con clinici esperti, 72 non sono prospettici e 9 lo sono; di questi 9, 6 sono condotti dentro un percorso clinico reale. Gli studi randomizzati registrati sono 10: 2 pubblicati e 8 in corso al momento della revisione.</desc>
-  <text class="t-mono" x="24" y="24">Deep learning contro clinici nella lettura di immagini: studi dal 2010 al 2019</text>
+  <title id="gr-t">Gli studi di deep learning sulle immagini per fase della valutazione</title>
+  <desc id="gr-d">Revisione sistematica di Nagendran e colleghi, 2020. Su 81 studi non randomizzati che confrontano un algoritmo di deep learning con clinici esperti, 72 non sono prospettici e 9 lo sono; di questi 9, 6 sono condotti nella pratica clinica. Gli studi randomizzati registrati sono 10: 2 pubblicati e 8 in corso al momento della revisione.</desc>
+  <text class="t-mono" x="24" y="24">Deep learning e clinici nella lettura di immagini: studi dal 2010 al 2019</text>
   <rect class="box-blu" x="48" y="52" width="22" height="22" rx="4"/>
   <rect class="box-blu" x="74" y="52" width="22" height="22" rx="4"/>
   <rect class="box-blu" x="100" y="52" width="22" height="22" rx="4"/>
@@ -99,7 +99,7 @@
   <text class="t-piccolo t-tenue" x="412" y="172">il confronto è fatto su dati già raccolti</text>
   <text class="t-grande t-numero t-ambra fine" x="400" y="279">9</text>
   <text class="t-forte" x="412" y="269">studi prospettici</text>
-  <text class="t-piccolo t-tenue" x="412" y="289">solo 6 (pieni) dentro un percorso clinico reale</text>
+  <text class="t-piccolo t-tenue" x="412" y="289">solo 6 (pieni) nella pratica clinica</text>
   <text class="t-grande t-numero t-verde fine" x="400" y="341">10</text>
   <text class="t-forte" x="412" y="331">studi randomizzati registrati</text>
   <text class="t-piccolo t-tenue" x="412" y="351">solo 2 (pieni) pubblicati, 8 in corso nel 2019</text>

@@ -5,12 +5,12 @@ import { PERCORSI, LIVELLI, url } from '../lib/sito';
 const articoli = await articoliOrdinati();
 const percorsi = PERCORSI.map((p) => ({ ...p, articoli: articoli.filter((a) => a.data.percorso === p.id) }));
 ---
-<Base titolo="Percorsi di lettura" descrizione="Cinque percorsi per leggere gli articoli di IA semplice in ordine: fondamenta, modelli linguistici, valutazione, applicazioni, rischi e regole.">
+<Base titolo="Percorsi di lettura" descrizione="Gli articoli di IA semplice ordinati in cinque percorsi: fondamenti, modelli linguistici, valutazione e validazione, clinica e sanità pubblica, rischi e normativa.">
   <div class="contenitore">
     <header class="intestazione-pagina">
       <span class="mono">Percorsi</span>
       <h1>Cinque percorsi di lettura</h1>
-      <p>Gli articoli sono indipendenti, ma letti in ordine costruiscono un discorso. Chi parte da zero può seguire i percorsi dalla A alla E; chi ha fretta può andare dritto a quello che gli serve.</p>
+      <p>Ogni articolo può essere letto in modo indipendente. A chi si avvicina all’argomento per la prima volta si consiglia di seguire i percorsi dalla A alla E; chi ha già le nozioni di base può passare direttamente al tema di interesse.</p>
     </header>
 
     <nav class="salti" aria-label="Vai al percorso">

@@ -1,15 +1,15 @@
 ---
-titolo: "Come una rete «vede» una radiografia"
-sottotitolo: "Per una rete neurale un'immagine è una griglia di numeri. Piccoli filtri la percorrono e rispondono dove trovano un bordo, poi una curva, poi una forma. Che cosa sa fare, con quali prove, e come si inganna."
+titolo: "Reti convoluzionali nella diagnostica per immagini"
+sottotitolo: "Come una rete convoluzionale analizza radiografie, mammografie e immagini della retina, quali evidenze ne sostengono l'impiego e perché può basarsi su indizi estranei alla malattia."
 percorso: pratica
 ordine: 1
 livello: intermedio
 data: 2026-12-29
 inBreve:
-  - "Un'immagine digitale è una griglia di numeri, uno per pixel. Una rete convoluzionale la esamina con filtri di pochi pixel per lato, che scorrono su tutta l'immagine."
-  - "Ogni filtro risponde con un valore alto dove trova il suo motivo, per esempio un bordo. I pesi dei filtri non li scrive nessuno: li regola l'addestramento."
-  - "Strato dopo strato le risposte si combinano, dai bordi alle curve alle forme. Alla fine esce una probabilità, non una diagnosi."
-  - "Le prove più solide riguardano lo screening mammografico. Il rischio tipico è la <em>scorciatoia</em>: la rete impara un indizio dell'ospedale o dell'apparecchio invece della malattia."
+  - "Un'immagine digitale è una griglia di numeri, uno per pixel. Una rete convoluzionale la analizza con filtri di piccole dimensioni, applicati in successione a tutta l'immagine."
+  - "Ogni filtro risponde a una caratteristica specifica, per esempio un bordo. I pesi dei filtri non sono programmati, ma appresi durante l'addestramento."
+  - "Strato dopo strato le caratteristiche si combinano, dai bordi alle forme complesse. Il risultato finale è una probabilità, non una diagnosi."
+  - "Tra gli ambiti esaminati, le prove più solide riguardano lo screening mammografico. Il rischio tipico è la <em>scorciatoia</em>: la rete riconosce l'ospedale o l'apparecchio invece della malattia."
 prerequisiti: [rete-neurale]
 fonti:
   - testo: "LeCun Y, Bengio Y, Hinton G. Deep learning. Nature. 2015;521(7553):436-444."
@@ -33,85 +33,85 @@ import convoluzione from './convoluzione.svg?raw';
 import strati from './strati.svg?raw';
 import scorciatoia from './scorciatoia.svg?raw';
 
-Sul monitor c'è la radiografia del torace di un uomo di settant'anni con febbre e tosse. Accanto, un software ha scritto: «polmonite, probabilità 87%». Il radiologo che legge la stessa immagine guarda i campi polmonari, cerca un addensamento, confronta i due lati.
+Un uomo di settant'anni con febbre e tosse esegue una radiografia del torace. Accanto all'immagine, sul monitor di refertazione, un software riporta: «polmonite, probabilità 87%». Il radiologo che legge lo stesso esame valuta i campi polmonari, cerca un addensamento, confronta i due lati.
 
-Il programma non ha fatto niente di simile. Non sa che cosa sia un polmone. Ha ricevuto una tabella di numeri e l'ha fatta passare per una lunga catena di moltiplicazioni e di somme. Le reti che lavorano così si chiamano **reti convoluzionali** (*convolutional neural networks*, CNN), e in alcune prove su immagini hanno risposto come gli specialisti.
+Il software segue un procedimento del tutto diverso: non possiede la nozione di polmone, ma riceve una tabella di numeri e la elabora con una lunga sequenza di moltiplicazioni e di somme. Le reti di questo tipo si chiamano **reti convoluzionali** (*convolutional neural networks*, CNN) e, in alcuni studi su immagini, hanno raggiunto prestazioni paragonabili a quelle degli specialisti.
 
-Per capire quando fidarsi conviene sapere che cosa fanno quei calcoli. L'idea di partenza si può seguire con carta e penna.
+Per interpretarne correttamente i risultati è utile conoscere la logica di questi calcoli, che nei suoi elementi di base è semplice.
 
-## Un'immagine è una griglia di numeri
+## L'immagine digitale come griglia di numeri
 
-Un'immagine digitale è fatta di **pixel**, i quadratini che compaiono quando la si ingrandisce molto. Per il calcolatore ogni pixel è un numero, che dice quanto quel punto è chiaro o scuro. Una radiografia è quindi una griglia di numeri e nient'altro: alla rete non arrivano né contorni né organi.
+Un'immagine digitale è composta da **pixel**, i piccoli quadrati che diventano visibili a forte ingrandimento. Per il calcolatore ogni pixel è un numero, che esprime quanto quel punto è chiaro o scuro. Una radiografia è quindi una griglia di valori numerici: la rete non riceve alcuna informazione esplicita su contorni o organi.
 
-<Figura svg={pixel} didascalia="Un ritaglio di 8 × 8 pixel e gli stessi pixel scritti come numeri. Qui la scala va da 0 a 9 e le caselle più marcate hanno i valori più alti; nelle immagini vere i livelli sono molti di più." />
+<Figura svg={pixel} didascalia="Un ritaglio di 8 × 8 pixel e i valori numerici corrispondenti. Qui la scala va da 0 a 9 e le caselle più marcate hanno i valori più alti; nelle immagini diagnostiche i livelli sono molti di più." />
 
-I numeri sono tanti. Un'immagine di 1.000 pixel per lato ne contiene un milione. In una [rete neurale](/articoli/rete-neurale/) ordinaria ogni neurone è collegato a tutti gli ingressi: ciascun neurone del primo strato avrebbe un milione di pesi, e mille neuroni ne avrebbero un miliardo. Una rete così sarebbe enorme e imparerebbe con fatica, perché dovrebbe scoprire da capo lo stesso nodulo in ogni punto dell'immagine in cui può comparire. Le reti convoluzionali risolvono i due problemi con una sola idea.
+La quantità di dati è elevata: un'immagine di 1.000 pixel per lato contiene un milione di valori. In una [rete neurale](/articoli/rete-neurale/) ordinaria ogni neurone è collegato a tutti gli ingressi: ciascun neurone del primo strato avrebbe un milione di pesi, e mille neuroni ne avrebbero un miliardo. Una rete simile sarebbe enorme e difficile da addestrare, perché dovrebbe apprendere separatamente lo stesso nodulo in ogni posizione in cui può comparire. Le reti convoluzionali risolvono entrambi i problemi con un'unica soluzione.
 
-## Un filtro che scorre
+## Filtri e convoluzione
 
-L'idea è guardare l'immagine un pezzetto alla volta, sempre con lo stesso strumento. Lo strumento è un **filtro** (*kernel*): una griglia piccola di pesi, per esempio 3 × 3. Lo si appoggia su un angolo dell'immagine, si moltiplica ogni pixel per il peso che gli sta sopra e si sommano i nove prodotti. Esce un solo numero. Poi il filtro si sposta di un pixel e si ripete, fino a coprire tutta l'immagine. L'operazione si chiama **convoluzione**; la griglia dei risultati è una **mappa delle risposte** (*feature map*).
+L'immagine viene analizzata per piccole porzioni, applicando a tutte lo stesso **filtro** (*kernel*), cioè una piccola griglia di pesi, per esempio 3 × 3. Il filtro si sovrappone a un angolo dell'immagine, ogni pixel viene moltiplicato per il peso corrispondente e i nove prodotti si sommano, ottenendo un solo numero. Il filtro si sposta poi di un pixel e il calcolo si ripete, fino a coprire l'intera immagine. L'operazione si chiama **convoluzione**; la griglia dei risultati è una **mappa delle risposte** (*feature map*).
 
-<Figura svg={convoluzione} didascalia="Un filtro che cerca i bordi verticali, applicato a un'immagine di 6 × 6 pixel. Le risposte sono calcolate davvero: 0 dove l'immagine è uniforme, fino a 21 dove i valori salgono andando da sinistra a destra." />
+<Figura svg={convoluzione} didascalia="Un filtro per i bordi verticali applicato a un'immagine di 6 × 6 pixel, con i valori effettivamente calcolati: la risposta è 0 dove l'immagine è uniforme e arriva a 21 dove i valori aumentano da sinistra a destra." />
 
-Il filtro della figura ha pesi negativi a sinistra e positivi a destra. Su una zona uniforme i prodotti si compensano e la risposta è 0. A cavallo del bordo verticale no: la risposta sale fino a 21. Il bordo orizzontale in cima al blocco, invece, passa inosservato: nell'ultima colonna della mappa, che lo attraversa, la risposta resta 0. Per vederlo serve un altro filtro, con i pesi disposti per righe. Ogni filtro rivela un solo motivo.
+Il filtro della figura ha pesi negativi a sinistra e positivi a destra. In una zona uniforme i prodotti si compensano e la risposta è 0; in corrispondenza del bordo verticale, invece, la risposta sale fino a 21. Il bordo orizzontale in cima al blocco non viene rilevato: nell'ultima colonna della mappa, che lo attraversa, la risposta resta 0. Per individuarlo serve un altro filtro, con i pesi disposti per righe. Ogni filtro risponde a un solo motivo.
 
-Due proprietà rendono utile questa operazione. La prima: i nove pesi sono gli stessi in ogni posizione, quindi il filtro trova il suo motivo ovunque sia, e i numeri da imparare sono nove invece di un milione. La seconda: i pesi non li sceglie un programmatore. Si parte da valori provvisori, che l'[addestramento](/articoli/discesa-del-gradiente/) corregge poco alla volta, finché i filtri rispondono ai motivi che servono a distinguere le immagini etichettate «polmonite» dalle altre. Una rete usa molti filtri in parallelo, e ciascuno produce la sua mappa.
+L'operazione è efficace per due ragioni. Anzitutto i nove pesi sono gli stessi in ogni posizione: il filtro riconosce il proprio motivo ovunque si trovi, e i valori da apprendere sono nove invece di un milione. Inoltre i pesi non sono definiti da un programmatore: si parte da valori provvisori, che l'[addestramento](/articoli/discesa-del-gradiente/) corregge progressivamente, finché i filtri rispondono ai motivi utili a distinguere le immagini etichettate «polmonite» dalle altre. Una rete usa molti filtri in parallelo, ciascuno dei quali produce la propria mappa.
 
-## Strato dopo strato
+## Dai bordi alle forme: la gerarchia degli strati
 
-Una mappa delle risposte è a sua volta una griglia di numeri, e le si può applicare un secondo strato di filtri. Un filtro del secondo strato non guarda i pixel: guarda le risposte del primo, e può segnalare per esempio due bordi che si incontrano. Salendo, ogni unità dipende da una zona dell'immagine sempre più ampia e risponde a motivi sempre più complessi.
+Una mappa delle risposte è a sua volta una griglia di numeri, alla quale si può applicare un secondo strato di filtri. Questi non elaborano più i pixel, ma le risposte del primo strato, e possono segnalare per esempio l'incontro di due bordi. Negli strati successivi ogni unità dipende da una zona dell'immagine sempre più ampia e risponde a motivi sempre più complessi.
 
-<Figura svg={strati} didascalia="La stessa immagine a tre profondità della rete. Più lo strato è profondo, più è ampia la zona da cui dipende ogni sua unità: un tratto di bordo, poi una curva, poi la forma intera. È uno schema: nelle reti vere i passaggi sono sfumati e molti motivi non hanno un nome." />
+<Figura svg={strati} didascalia="La stessa immagine a tre profondità della rete. Più lo strato è profondo, più è ampia la zona da cui dipende ogni sua unità: un tratto di bordo, poi una curva, poi la forma intera. È uno schema: nelle reti reali i passaggi sono graduali e molti motivi non corrispondono a un elemento riconoscibile." />
 
-Questa gerarchia, dai bordi ai motivi e poi alle parti degli oggetti, è stata descritta nelle reti addestrate su fotografie comuni. Nessuno la programma: emerge dall'addestramento.
+Questa gerarchia, dai bordi ai motivi e poi alle parti degli oggetti, è stata descritta nelle reti addestrate su fotografie comuni. Non è programmata, ma emerge dall'addestramento.
 
-Tra uno strato di filtri e il successivo le risposte passano per una funzione di attivazione, come nei neuroni ordinari, e di solito per una **riduzione** (*pooling*). La mappa si divide in blocchi, per esempio di 2 × 2 caselle, e di ogni blocco si tiene solo il valore più alto. La mappa si dimezza per lato e conserva ciò che conta: il motivo c'è, più o meno qui. In fondo alla catena le mappe sono piccole e numerose. Gli ultimi strati sono neuroni ordinari, che pesano le risposte e producono il risultato.
+Tra uno strato di filtri e il successivo le risposte passano per una funzione di attivazione, come nei neuroni ordinari, e di solito per una **riduzione** (*pooling*). La mappa si divide in blocchi, per esempio di 2 × 2 caselle, e di ogni blocco si conserva solo il valore più alto. Le dimensioni della mappa si dimezzano per lato, ma resta l'informazione essenziale: la presenza del motivo e la sua posizione approssimativa. Al termine della sequenza le mappe sono piccole e numerose; gli ultimi strati, formati da neuroni ordinari, ne pesano le risposte e producono il risultato.
 
 <Flusso
   passi={[
     { titolo: 'Immagine', testo: 'Una griglia di numeri, uno per ogni pixel.' },
     { titolo: 'Filtri', testo: 'Ogni filtro scorre sull’immagine e produce una mappa di risposte.', colore: 'blu' },
-    { titolo: 'Riduzione', testo: 'Di ogni blocco di caselle resta il valore più alto.', colore: 'blu' },
+    { titolo: 'Riduzione', testo: 'Di ogni blocco di caselle si conserva il valore più alto.', colore: 'blu' },
     { titolo: 'Altri strati', testo: 'Filtri e riduzioni si ripetono: mappe più piccole, motivi più complessi.', colore: 'blu' },
-    { titolo: 'Risposta', testo: 'Gli ultimi neuroni pesano le mappe e danno una probabilità.', colore: 'verde' },
+    { titolo: 'Risultato', testo: 'Gli ultimi neuroni pesano le mappe e calcolano una probabilità.', colore: 'verde' },
   ]}
-  didascalia="Il percorso di un'immagine in una rete convoluzionale. Il numero finale è una stima di probabilità: sopra quale soglia agire resta una decisione clinica."
+  didascalia="L'elaborazione di un'immagine in una rete convoluzionale. Il risultato è una stima di probabilità: la soglia oltre la quale intervenire resta una decisione clinica."
 />
 
-Per dare una misura: la rete usata nello studio sulle radiografie del torace descritto più avanti ha circa 7 milioni di parametri e riceve immagini ridotte a 224 × 224 pixel. Rimpicciolire rende il calcolo praticabile, ma cancella i dettagli fini, e gli stessi autori lo indicano come un limite. Le reti convoluzionali non sono l'unica architettura in uso: alle immagini si applicano oggi anche i [transformer](/articoli/transformer-e-attenzione/), nati per il testo. Ingresso e uscita restano gli stessi, una griglia di numeri e una probabilità.
+A titolo di esempio, la rete usata nello studio sulle radiografie del torace descritto più avanti ha circa 7 milioni di parametri e riceve immagini ridotte a 224 × 224 pixel. La riduzione rende il calcolo praticabile, ma elimina i dettagli fini, e gli stessi autori la indicano come un limite. Le reti convoluzionali non sono l'unica architettura in uso: alle immagini si applicano oggi anche i [transformer](/articoli/transformer-e-attenzione/), nati per il testo. Ingresso e uscita restano gli stessi: una griglia di numeri e una probabilità.
 
-## Dove ci sono prove
+## Evidenze in dermatologia, oculistica e mammografia
 
-Una rete che ha imparato a leggere immagini va provata come qualunque test diagnostico, e le prove non hanno tutte lo stesso peso. I primi due studi della tabella qui sotto sono confronti a tavolino: la rete e gli specialisti guardano immagini già raccolte, di cui si conosce la diagnosi. Nel primo una rete convoluzionale, addestrata su 129.450 immagini di lesioni della pelle, ha separato carcinomi da cheratosi seborroiche e melanomi da nevi alla pari di 21 dermatologi. Nel secondo una rete addestrata su 128.175 fotografie del fondo oculare ha cercato la retinopatia diabetica da inviare all'oculista in due archivi di immagini. Studi così dicono che la rete sa leggere quelle immagini, non che cosa succede in ambulatorio.
+Una rete addestrata a classificare immagini va valutata come qualunque test diagnostico, e le prove disponibili hanno peso diverso. I primi due studi della tabella sono confronti retrospettivi: la rete e gli specialisti valutano immagini già raccolte, di cui è nota la diagnosi. Nel primo una rete convoluzionale, addestrata su 129.450 immagini di lesioni cutanee, ha distinto i carcinomi dalle cheratosi seborroiche e i melanomi dai nevi con prestazioni pari a quelle di 21 dermatologi. Nel secondo una rete addestrata su 128.175 fotografie del fondo oculare ha ricercato la retinopatia diabetica da inviare all'oculista in due archivi di immagini. Studi di questo tipo documentano l'accuratezza su quelle immagini, non gli effetti dell'impiego in ambulatorio.
 
 <Tabella
-  colonne={['Ambito e tipo di prova', 'Che cosa è emerso', 'Che cosa resta aperto']}
+  colonne={['Ambito e tipo di studio', 'Risultati', 'Limiti']}
   righe={[
-    ['Pelle: confronto su immagini', 'Rete alla pari di 21 dermatologi', 'Immagini con diagnosi già nota, non pazienti visitati'],
-    ['Retina: verifica su due archivi', 'Sensibilità 90,3% e 87,0%; specificità 98,1% e 98,5%', 'Studio retrospettivo, fuori dal percorso di cura'],
-    ['Mammografia: studio randomizzato', 'Meno letture, tumori d’intervallo non aumentati, sensibilità più alta', 'Un solo paese, un solo sistema; misurati i tumori d’intervallo, non la mortalità'],
+    ['Cute: confronto su immagini', 'Prestazioni pari a quelle di 21 dermatologi', 'Immagini con diagnosi già nota, non pazienti visitati'],
+    ['Retina: verifica su due archivi', 'Sensibilità 90,3% e 87,0%; specificità 98,1% e 98,5%', 'Studio retrospettivo, al di fuori del percorso assistenziale'],
+    ['Mammografia: studio randomizzato', 'Meno letture, tumori d’intervallo non aumentati, sensibilità più alta', 'Un solo Paese, un solo sistema; misurati i tumori d’intervallo, non la mortalità'],
   ]}
-  didascalia="Tre ambiti in ordine di solidità delle prove. Per la retina i due valori si riferiscono ai due archivi, alla soglia scelta per avere alta specificità."
+  didascalia="Tre ambiti in ordine crescente di solidità delle prove. Per la retina i due valori si riferiscono ai due archivi, alla soglia scelta per ottenere un'alta specificità."
 />
 
-Per la retina il passo successivo è stato fatto con uno studio prospettico negli ambulatori di medicina generale, raccontato nell'articolo sulla [matrice di confusione](/articoli/matrice-di-confusione/). La prova più solida riguarda però la mammografia. In Svezia lo studio MASAI ha assegnato a sorte le donne dello screening a due percorsi: la doppia lettura abituale, oppure una lettura assistita da un sistema commerciale di IA. Il sistema non sostituiva il radiologo. Dava a ogni esame un punteggio di rischio da 1 a 10: gli esami con punteggio 10 venivano letti da due radiologi, gli altri da uno. Negli esami più sospetti indicava anche le zone da guardare.
+Per la retina la fase successiva è stata uno studio prospettico negli ambulatori di medicina generale, descritto nell'articolo sulla [matrice di confusione](/articoli/matrice-di-confusione/). Le prove più solide riguardano però la mammografia. In Svezia lo studio randomizzato MASAI ha assegnato le donne dello screening a due percorsi: la doppia lettura abituale oppure una lettura assistita da un sistema commerciale di IA. Il sistema non sostituiva il radiologo, ma attribuiva a ogni esame un punteggio di rischio da 1 a 10: gli esami con punteggio 10 erano letti da due radiologi, gli altri da uno. Negli esami più sospetti indicava anche le aree da valutare.
 
-Nella prima analisi, su 80.033 donne, le letture sono state 46.345 con l'IA e 83.231 senza: il 44% in meno. Nell'analisi finale, su 105.934 donne, i tumori d'intervallo (quelli che emergono tra un turno di screening e il successivo) sono stati 1,55 per 1.000 con l'IA e 1,76 senza, un risultato non inferiore. La sensibilità è stata dell'80,5% contro il 73,8%; la specificità del 98,5% in entrambi i gruppi.
+Nella prima analisi, su 80.033 donne, le letture sono state 46.345 con l'IA e 83.231 senza: il 44% in meno. Nell'analisi finale, su 105.934 donne, i tumori d'intervallo (quelli che emergono tra un turno di screening e il successivo) sono stati 1,55 per 1.000 con l'IA e 1,76 senza, un risultato di non inferiorità. La sensibilità è stata dell'80,5% contro il 73,8%; la specificità del 98,5% in entrambi i gruppi.
 
-## La scorciatoia
+## Scorciatoie e associazioni spurie
 
-Una rete convoluzionale cerca i motivi che, nei dati di addestramento, accompagnano l'etichetta. Non sa quali appartengano alla malattia e quali al contorno. Se un indizio estraneo aiuta a indovinare, lo usa: è una **scorciatoia**.
+Una rete convoluzionale individua i motivi che, nei dati di addestramento, si associano all'etichetta, senza distinguere quelli propri della malattia da quelli legati al contesto. Se un elemento estraneo alla malattia migliora la classificazione, la rete lo utilizza: è una **scorciatoia** (*shortcut*).
 
-<Figura svg={scorciatoia} didascalia="Il meccanismo, semplificato all'estremo: in addestramento il contrassegno accompagna quasi sempre la polmonite, e la rete impara il contrassegno. In un altro ospedale la regola sbaglia nei due sensi. Nelle reti reali la scorciatoia si mescola ai segni veri della malattia, e per questo è difficile accorgersene." />
+<Figura svg={scorciatoia} didascalia="Il meccanismo in forma semplificata: nei dati di addestramento il contrassegno è quasi sempre associato alla polmonite, e la rete apprende il contrassegno. In un altro ospedale la regola produce sia falsi negativi sia falsi positivi. Nelle reti reali la scorciatoia si combina con i segni della malattia, e per questo è difficile da riconoscere." />
 
-Lo ha mostrato uno studio su 158.323 radiografie del torace di tre sistemi ospedalieri statunitensi. In uno la polmonite era segnalata nel 34% delle immagini, negli altri due in circa l'1%. Una rete addestrata apposta riconosceva da quale dei due ospedali maggiori veniva una radiografia in più del 99,9% dei casi. Tra gli indizi più influenti c'erano gli angoli dell'immagine, dove i tecnici di radiologia mettono un contrassegno metallico che indica il lato e che cambiava da un ospedale all'altro. Ma anche senza contrassegno la provenienza si leggeva in gran parte dell'immagine. Sapere da dove arriva una radiografia vuol dire sapere quanto è probabile la polmonite, senza guardare i polmoni.
+Lo ha documentato uno studio su 158.323 radiografie del torace di tre sistemi ospedalieri statunitensi. In uno la polmonite era segnalata nel 34% delle immagini, negli altri due in circa l'1%. Una rete addestrata allo scopo riconosceva da quale dei due ospedali maggiori provenisse una radiografia in più del 99,9% dei casi. Tra gli elementi più influenti c'erano gli angoli dell'immagine, dove i tecnici di radiologia collocano un contrassegno metallico che indica il lato e che differiva da un ospedale all'altro. Anche senza contrassegno, però, la provenienza era riconoscibile in gran parte dell'immagine. Conoscere la provenienza di una radiografia equivale a conoscere la probabilità di polmonite in quella sede, senza analizzare i polmoni.
 
-Il danno compare quando si cambia ospedale: il modello addestrato sui dati di due ospedali ha funzionato peggio nel terzo, come racconta l'articolo sulla [validazione esterna](/articoli/validazione-e-deriva/). Sui dati di sviluppo una scorciatoia non si vede, perché lì funziona. La si scopre provando il modello altrove, oppure con le mappe che evidenziano le zone dell'immagine più influenti sulla risposta. Gli autori hanno individuato il contrassegno in questo modo, e avvertono che sono metodi ancora imprecisi: se ne occupa l'articolo sulla [spiegabilità](/articoli/spiegabilita/).
+Le conseguenze emergono quando si cambia ospedale: il modello addestrato sui dati di due ospedali ha avuto prestazioni inferiori nel terzo, come descritto nell'articolo sulla [validazione esterna](/articoli/validazione-e-deriva/). Sui dati di sviluppo una scorciatoia non si rileva, perché in quella sede è efficace. La si individua valutando il modello in altre sedi, oppure con le mappe che evidenziano le zone dell'immagine più influenti sul risultato. Gli autori hanno individuato il contrassegno in questo modo, pur avvertendo che si tratta di metodi ancora imprecisi: li approfondisce l'articolo sulla [spiegabilità](/articoli/spiegabilita/).
 
-<Nota tipo="clinica" titolo="Tre domande per un software che legge immagini">
-Con quali immagini è stato addestrato: di quali ospedali, di quali apparecchi, di quali pazienti? È stato provato su immagini di centri che non hanno partecipato allo sviluppo? La prova è stata fatta su archivi già raccolti oppure nel percorso di cura reale, con un gruppo di confronto?
+<Nota tipo="clinica" titolo="Valutazione di un software per la diagnostica per immagini">
+Tre aspetti da verificare. I dati di addestramento: da quali ospedali, apparecchi e pazienti provengono le immagini. La validazione esterna: se il software è stato valutato su immagini di centri che non hanno partecipato allo sviluppo. Il disegno dello studio: se la valutazione è avvenuta su archivi già raccolti oppure nel percorso assistenziale reale, con un gruppo di controllo.
 </Nota>
 
 ## In sintesi
 
-Una rete convoluzionale tratta l'immagine come una griglia di numeri e la percorre con piccoli filtri, che l'addestramento regola perché rispondano ai motivi utili. Strato dopo strato i motivi si compongono, dai bordi alle forme, fino a una probabilità. La rete impara ciò che nei dati accompagna la diagnosi e non distingue il segno della malattia dal contrassegno nell'angolo: per questo conta dove e come è stata provata. Per lo screening mammografico esiste uno studio randomizzato; per la pelle la prova vista qui è un confronto su immagini già raccolte. Le due cose non pesano allo stesso modo.
+Una rete convoluzionale tratta l'immagine come una griglia di numeri e la analizza con piccoli filtri, che l'addestramento adatta ai motivi utili. Strato dopo strato i motivi si combinano, dai bordi alle forme, fino a una stima di probabilità. La rete apprende ciò che nei dati si associa alla diagnosi e non distingue il segno della malattia dal contrassegno nell'angolo: per questo è essenziale sapere dove e come è stata valutata. Per lo screening mammografico esiste uno studio randomizzato; per le lesioni cutanee la prova qui descritta è un confronto su immagini già raccolte, di peso ben diverso.

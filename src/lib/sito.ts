@@ -1,9 +1,9 @@
 // Dati generali del sito e dei cinque percorsi.
 export const SITO = {
   nome: 'IA semplice',
-  motto: "L'intelligenza artificiale in medicina, spiegata semplice.",
+  motto: "Intelligenza artificiale per la clinica e la sanità pubblica.",
   descrizione:
-    "Spiegazioni brevi e illustrate per capire come funziona l'intelligenza artificiale in medicina e in sanità pubblica: dalle reti neurali ai modelli linguistici, dalla valutazione alle regole.",
+    "Articoli brevi e illustrati sull'intelligenza artificiale in medicina e in sanità pubblica, per medici e professionisti sanitari: reti neurali, modelli linguistici, validazione, applicazioni e normativa.",
   lingua: 'it',
   repo: 'https://github.com/fraba94/ia_semplice',
 };
@@ -11,38 +11,38 @@ export const SITO = {
 export const PERCORSI = [
   {
     id: 'fondamenta',
-    nome: 'Le fondamenta',
+    nome: 'Fondamenti di IA',
     colore: 'blu',
     sigla: 'A',
-    descrizione: 'Che cosa vuol dire che una macchina «impara»: dati, modelli, reti neurali e addestramento.',
+    descrizione: 'Machine learning, deep learning, reti neurali, addestramento e overfitting: i concetti di base.',
   },
   {
     id: 'linguaggio',
     nome: 'Modelli linguistici',
     colore: 'viola',
     sigla: 'B',
-    descrizione: 'Come funzionano ChatGPT e gli altri: token, attenzione, allucinazioni, prompt, RAG e agenti.',
+    descrizione: 'Large language model (LLM): architettura, limiti, allucinazioni, prompt, RAG e agenti.',
   },
   {
     id: 'valutazione',
-    nome: 'Valutare un modello',
+    nome: 'Valutazione e validazione',
     colore: 'verde',
     sigla: 'C',
-    descrizione: 'Sensibilità, curva ROC, calibrazione, validazione esterna: leggere uno studio sull’IA con occhio clinico.',
+    descrizione: 'Accuratezza diagnostica, curva ROC, calibrazione, validazione esterna ed esiti clinici: la lettura critica degli studi sull’IA.',
   },
   {
     id: 'pratica',
-    nome: 'In corsia e sul territorio',
+    nome: 'Clinica e sanità pubblica',
     colore: 'ambra',
     sigla: 'D',
-    descrizione: 'Dove l’IA è già al lavoro: immagini, modelli predittivi, sorveglianza epidemiologica, documentazione.',
+    descrizione: 'Diagnostica per immagini, sistemi di allerta precoce, sorveglianza epidemiologica e documentazione clinica: applicazioni ed evidenze.',
   },
   {
     id: 'regole',
-    nome: 'Rischi e regole',
+    nome: 'Rischi e normativa',
     colore: 'rosso',
     sigla: 'E',
-    descrizione: 'Bias, automazione, spiegabilità, dati personali e norme europee: usare l’IA in modo responsabile.',
+    descrizione: 'Bias ed equità, supervisione umana, spiegabilità, protezione dei dati, AI Act e dispositivi medici.',
   },
 ] as const;
 

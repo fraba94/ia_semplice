@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="par-t par-d">
-  <title id="par-t">Le parti di un agente</title>
-  <desc id="par-d">Dentro un ambiente isolato stanno la memoria, il modello e gli strumenti. Il modello scambia informazioni con la memoria e chiama gli strumenti. Solo gli strumenti raggiungono i sistemi reali, e solo dove c'è un permesso: lettura dell'archivio delle notifiche, scrittura nella cartella delle bozze. Lo strumento per inviare email non è concesso e la posta resta irraggiungibile. Le barriere sono permessi, conferme, limiti e registro.</desc>
+  <title id="par-t">I componenti di un agente</title>
+  <desc id="par-d">Dentro un ambiente isolato stanno la memoria, il modello e gli strumenti. Il modello scambia informazioni con la memoria e chiama gli strumenti. Solo gli strumenti raggiungono i sistemi reali, e solo dove c'è un permesso: lettura dell'archivio delle notifiche, scrittura nella cartella delle bozze. Lo strumento per inviare email non è concesso e la posta resta inaccessibile. I vincoli di sicurezza sono permessi, conferme, limiti e registro.</desc>
   <text class="t-mono t-ambra" x="24" y="28">Ambiente isolato</text>
   <text class="t-mono" x="612" y="28">Sistemi reali</text>
   <rect class="sfondo" x="24" y="44" width="536" height="324" rx="10"/>
@@ -43,7 +43,7 @@
   <line class="linea-tenue tratteggio" x1="543" y1="324" x2="552" y2="324"/>
   <line class="linea-ambra spessa" x1="560" y1="308" x2="560" y2="340"/>
 
-  <text class="t-mono t-ambra" x="48" y="258">Barriere</text>
+  <text class="t-mono t-ambra" x="48" y="258">Vincoli</text>
   <text class="t-piccolo t-forte" x="48" y="282">Permessi</text>
   <text class="t-piccolo t-tenue" x="128" y="282">solo ciò che serve al compito</text>
   <text class="t-piccolo t-forte" x="48" y="304">Conferme</text>

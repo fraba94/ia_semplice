@@ -1,15 +1,15 @@
 ---
-titolo: "IA, machine learning, deep learning: chi contiene chi"
-sottotitolo: "Quattro nomi usati come sinonimi indicano scatole messe una dentro l'altra. Sapere in quale sta uno strumento dice come funziona, come sbaglia e che cosa chiedere a chi lo propone."
+titolo: "IA, machine learning e deep learning: definizioni e differenze"
+sottotitolo: "Intelligenza artificiale, machine learning, deep learning e IA generativa non sono sinonimi. Distinguerli serve a capire come funziona uno strumento, quali errori può commettere e con quali criteri va valutato."
 percorso: fondamenta
 ordine: 1
 livello: base
 data: 2026-12-29
 inBreve:
-  - "L'intelligenza artificiale è il contenitore più grande: comprende anche i programmi che applicano regole scritte da esperti, come i sistemi esperti degli anni Settanta."
-  - "Nel <em>machine learning</em> le regole non si scrivono: un algoritmo le ricava dai dati. Il <em>deep learning</em> è machine learning fatto con reti neurali a molti strati."
-  - "L'IA generativa, con i modelli linguistici, sta dentro il deep learning: invece di classificare o stimare un rischio, produce testi e immagini."
-  - "Ogni scatola ha il suo modo di sbagliare e i suoi controlli: per questo «usa l'IA» non basta a descrivere uno strumento."
+  - "L'intelligenza artificiale è la categoria più ampia: comprende anche i programmi che applicano regole scritte da esperti, come i sistemi esperti degli anni Settanta."
+  - "Nel <em>machine learning</em> le regole non vengono scritte: un algoritmo le ricava dai dati. Il <em>deep learning</em> è machine learning basato su reti neurali a molti strati."
+  - "L'IA generativa, di cui fanno parte i modelli linguistici, è un'applicazione del deep learning: invece di classificare o stimare un rischio, produce testi e immagini."
+  - "A ogni categoria corrispondono errori tipici e controlli specifici: la sola dicitura «basato sull'IA» non è sufficiente a descrivere uno strumento."
 prerequisiti: []
 fonti:
   - testo: "Turing AM. Computing machinery and intelligence. Mind. 1950;59(236):433-460."
@@ -35,92 +35,92 @@ import regole from './regole.svg?raw';
 import caratteristiche from './caratteristiche.svg?raw';
 import tempo from './tempo.svg?raw';
 
-Immaginiamo la commissione di un ospedale che deve valutare tre proposte. La prima è un programma che confronta ogni prescrizione con un elenco di interazioni note e avvisa il medico. La seconda è un algoritmo che guarda le fotografie della retina dei pazienti diabetici e segnala chi va inviato all'oculista. La terza è un assistente che prepara la bozza della lettera di dimissione a partire dalla cartella clinica.
+La commissione di un ospedale deve valutare tre proposte. La prima è un programma che confronta ogni prescrizione con un elenco di interazioni note e genera un alert per il medico. La seconda è un algoritmo che analizza le fotografie della retina dei pazienti diabetici e segnala chi inviare all'oculista. La terza è un assistente che prepara la bozza della lettera di dimissione a partire dalla cartella clinica elettronica.
 
-Tutte e tre arrivano con la stessa etichetta: «intelligenza artificiale». Eppure funzionano in modi diversi, sbagliano in modi diversi e vanno controllate in modi diversi.
+Tutte e tre sono presentate come «intelligenza artificiale», ma hanno principi di funzionamento, errori tipici e modalità di controllo diversi.
 
-Per distinguerle bastano quattro nomi, che spesso vengono usati come sinonimi e non lo sono: intelligenza artificiale, *machine learning*, *deep learning*, IA generativa.
+Per distinguerle servono quattro termini, spesso usati come sinonimi senza esserlo: intelligenza artificiale, *machine learning*, *deep learning* e IA generativa.
 
-## Scatole una dentro l'altra
+## Quattro categorie annidate
 
-L'**intelligenza artificiale** (IA) è il nome più largo. Indica i programmi che svolgono compiti per i quali, se li svolgesse una persona, diremmo che serve intelligenza: riconoscere un'immagine, capire una frase, proporre una terapia. Una definizione condivisa da tutti non esiste, e il confine si sposta a ogni progresso tecnico.
+L'**intelligenza artificiale** (IA) è la categoria più ampia. Comprende i programmi che svolgono compiti per i quali, se affidati a una persona, si direbbe che serve intelligenza: riconoscere un'immagine, comprendere una frase, proporre una terapia. Non esiste una definizione condivisa da tutti, e il confine si sposta a ogni progresso tecnico.
 
-Gli altri tre nomi indicano parti di questo insieme, ciascuna contenuta nella precedente.
+Gli altri tre termini indicano sottoinsiemi, ciascuno contenuto nel precedente.
 
-<Figura svg={scatole} didascalia="Quattro nomi, quattro scatole annidate, più i modelli linguistici nella più interna. Ogni scatola è un caso particolare di quella che la contiene." />
+<Figura svg={scatole} didascalia="Le quattro categorie annidate, con i modelli linguistici all'interno dell'IA generativa. Ogni categoria è un caso particolare di quella che la contiene." />
 
-Lo schema si legge in una sola direzione. Un modello linguistico è IA generativa, che è *deep learning*, che è *machine learning*, che è IA. Il contrario non vale: esiste IA che non impara dai dati, ed esiste *machine learning* che non usa reti neurali. Chi dice «il nostro prodotto usa l'IA» ha indicato solo la scatola più grande. Le informazioni utili stanno nei tre confini interni.
+La relazione vale in una sola direzione. Un modello linguistico è IA generativa, che è *deep learning*, che è *machine learning*, che è IA. Il contrario non vale: esiste IA che non apprende dai dati, ed esiste *machine learning* che non usa reti neurali. Dichiarare che un prodotto «usa l'IA» ne indica solo la categoria più ampia; le informazioni utili vengono dalle tre distinzioni successive.
 
-## Regole scritte, regole imparate
+## Sistemi esperti e machine learning
 
-Il primo confine separa i programmi che seguono regole scritte da quelli che imparano. Negli anni Settanta, all'Università di Stanford, nacque MYCIN, un programma che consigliava la terapia antibiotica nelle malattie infettive. Il suo sapere stava in regole del tipo «se… allora…», ricavate una per una dal ragionamento degli specialisti. Era un **sistema esperto**: un programma che applica regole dettate da persone competenti.
+La prima distinzione separa i programmi che applicano regole scritte da quelli che apprendono dai dati. Negli anni Settanta, all'Università di Stanford, nacque MYCIN, un programma che consigliava la terapia antibiotica nelle malattie infettive. Le sue conoscenze erano codificate in regole del tipo «se… allora…», ricavate una per una dal ragionamento degli specialisti. Era un **sistema esperto**: un programma che applica regole definite da persone competenti.
 
-Alla prova reggeva il confronto con gli specialisti. In uno studio del 1979 otto esperti valutarono alla cieca le terapie proposte per dieci casi di meningite: quelle di MYCIN ottennero un giudizio di accettabilità del 65%, quelle di cinque specialisti universitari tra il 42,5% e il 62,5%. Eppure sistemi di questo tipo in corsia sono entrati poco. I medici avevano poco tempo per dialogare con un computer, e tenere aggiornate a mano le regole richiedeva un lavoro enorme.
+Le sue prestazioni erano paragonabili a quelle degli specialisti. In uno studio del 1979 otto esperti valutarono alla cieca le terapie proposte per dieci casi di meningite: quelle di MYCIN ottennero un giudizio di accettabilità del 65%, quelle di cinque specialisti universitari tra il 42,5% e il 62,5%. Nella pratica clinica, tuttavia, i sistemi di questo tipo si sono diffusi poco: i medici avevano poco tempo per interagire con un computer, e l'aggiornamento manuale delle regole richiedeva un lavoro enorme.
 
-Il ***machine learning***, in italiano **apprendimento automatico**, rovescia il procedimento. Nessuno scrive le regole. Nel caso più comune si raccolgono molti casi di cui si conosce già la risposta, e un algoritmo cerca da solo la relazione tra i dati e l'esito. Ciò che ne esce è un **modello**: un insieme di numeri, i **parametri**, regolati sugli esempi.
+Il ***machine learning***, in italiano **apprendimento automatico**, inverte il procedimento: le regole non vengono scritte. Nella situazione più comune si raccolgono molti casi di cui è già nota la risposta, e un algoritmo ricava la relazione tra i dati e l'esito. Il risultato è un **modello**: un insieme di numeri, i **parametri**, stimati sugli esempi.
 
-<Figura svg={regole} didascalia="Chi scrive le regole. In alto le dettano gli esperti, e si possono leggere. In basso le ricava un algoritmo dai casi già risolti, e sono numeri. La regola dell'esempio è inventata e semplificata: non è una regola originale di MYCIN." />
+<Figura svg={regole} didascalia="L'origine delle regole. In alto le definiscono gli esperti e sono leggibili; in basso le ricava un algoritmo dai casi già risolti e sono numeri. La regola dell'esempio è inventata e semplificata: non è una regola originale di MYCIN." />
 
-Per chi viene dall'epidemiologia l'idea è meno nuova di quanto sembri. Un punteggio di rischio cardiovascolare ottenuto con una regressione su una coorte impara già dai dati: i suoi coefficienti sono parametri. Il *machine learning* prosegue sulla stessa strada con più dati, più calcolo e algoritmi più flessibili, come gli alberi decisionali e le foreste casuali.
+Per chi si occupa di epidemiologia l'idea non è nuova. Uno score di rischio cardiovascolare ottenuto con una regressione su una coorte apprende già dai dati: i suoi coefficienti sono parametri. Il *machine learning* estende lo stesso approccio con più dati, maggiore potenza di calcolo e algoritmi più flessibili, come gli alberi decisionali e le foreste casuali (*random forest*).
 
-Più flessibile non significa migliore. Una revisione sistematica di 71 studi su modelli di previsione clinica ha confrontato la regressione logistica con algoritmi di *machine learning* come alberi, foreste casuali e reti neurali: nei confronti a basso rischio di distorsione la capacità di distinguere i casi è risultata, in media, la stessa.
+Una maggiore flessibilità non garantisce prestazioni migliori. Una revisione sistematica di 71 studi su modelli di previsione clinica ha confrontato la regressione logistica con algoritmi di *machine learning* come alberi, foreste casuali e reti neurali: nei confronti a basso rischio di bias la capacità discriminante è risultata, in media, la stessa.
 
-## Che cosa aggiunge il deep learning
+## Deep learning: dai dati grezzi alle caratteristiche
 
-Con gli algoritmi classici resta un lavoro da fare a mano: decidere che cosa misurare. Davanti a una fotografia della retina qualcuno deve stabilire che contano i microaneurismi, le emorragie, gli essudati, e trovare il modo di contarli. Il modello riceve una tabella, non l'immagine.
+Con gli algoritmi classici la scelta delle variabili da misurare resta affidata a una persona. Per una fotografia della retina occorre stabilire che sono rilevanti i microaneurismi, le emorragie, gli essudati, e definire come quantificarli. Il modello riceve una tabella, non l'immagine.
 
-Il ***deep learning***, o apprendimento profondo, toglie anche questo passaggio. Usa [reti neurali](/articoli/rete-neurale/) con molti strati di calcolo messi in fila. La rete riceve i dati grezzi, cioè i pixel, e durante l'addestramento trova da sola le caratteristiche utili, sempre più astratte da uno strato al successivo.
+Il ***deep learning***, o apprendimento profondo, elimina anche questo passaggio. Usa [reti neurali](/articoli/rete-neurale/) con molti strati di calcolo in sequenza. La rete riceve i dati grezzi, cioè i pixel, e durante l'addestramento ricava le caratteristiche (*feature*) utili, sempre più astratte da uno strato al successivo.
 
-<Figura svg={caratteristiche} didascalia="La stessa fotografia, due strade. In alto una persona decide che cosa misurare e un modello semplice lavora sulla tabella. In basso la rete profonda parte dai pixel e sostituisce entrambi i passaggi." />
+<Figura svg={caratteristiche} didascalia="Due approcci alla stessa fotografia. In alto una persona sceglie le variabili e un modello semplice elabora la tabella. In basso la rete profonda parte dai pixel e sostituisce entrambi i passaggi." />
 
-Nel 2016 un gruppo di ricerca ha addestrato una rete di questo tipo su 128.175 fotografie della retina, ciascuna valutata da tre a sette volte da oculisti o specializzandi. Su due raccolte di immagini mai viste prima, con una delle due soglie provate, la rete ha riconosciuto la retinopatia da inviare allo specialista con una sensibilità tra l'87% e il 90% e una specificità intorno al 98% (il significato di queste due misure è spiegato nell'articolo sulla [matrice di confusione](/articoli/matrice-di-confusione/)). Era una prova su immagini d'archivio: gli stessi autori scrivevano che l'utilità in ambulatorio restava da dimostrare.
+Nel 2016 un gruppo di ricerca ha addestrato una rete di questo tipo su 128.175 fotografie della retina, ciascuna valutata da tre a sette volte da oculisti o specializzandi. Su due raccolte di immagini non usate per l'addestramento, con uno dei due valori soglia (*cut-off*) valutati, la rete ha riconosciuto la retinopatia da inviare allo specialista con una sensibilità tra l'87% e il 90% e una specificità intorno al 98% (il significato di queste due misure è spiegato nell'articolo sulla [matrice di confusione](/articoli/matrice-di-confusione/)). La valutazione era condotta su immagini d'archivio: gli stessi autori precisavano che l'utilità in ambulatorio restava da dimostrare.
 
-Fare a meno della tabella ha tre costi. Servono moltissimi esempi. Serve molta potenza di calcolo. E i milioni di parametri di una rete non si leggono come si legge una regola: per questo si parla di «scatola nera».
+L'uso diretto dei dati grezzi ha tre costi: richiede moltissimi esempi, richiede molta potenza di calcolo e produce un modello i cui milioni di parametri non sono interpretabili come una regola scritta. Per questo si parla di *black box*, o «scatola nera».
 
-## Prevedere o generare
+## IA predittiva e IA generativa
 
-Fin qui tutti gli esempi rispondevano a una domanda chiusa: quale terapia, quale rischio, retinopatia sì o no. È l'IA **predittiva**: dato un caso, restituisce una classe o un numero.
+Gli esempi precedenti rispondono tutti a una domanda chiusa: quale terapia, quale rischio, retinopatia presente o assente. È l'IA **predittiva**: dato un caso, restituisce una classe o un numero.
 
-L'**IA generativa** fa un'altra cosa: produce un contenuto che prima non esisteva, come un testo, un'immagine, una voce. I **modelli linguistici di grandi dimensioni** (LLM, dall'inglese *large language model*) sono IA generativa per il testo. Sono reti profonde di un tipo particolare, il *transformer*, proposto nel 2017, e vengono addestrate su enormi raccolte di testi a prevedere il frammento di parola successivo. L'IA generativa di oggi è fatta di reti profonde: per questo, nello schema, sta dentro il *deep learning*.
+L'**IA generativa** produce invece un contenuto nuovo, come un testo, un'immagine o una voce. I **modelli linguistici di grandi dimensioni** (LLM, dall'inglese *large language model*) sono IA generativa per il testo. Sono reti profonde di un tipo particolare, il *transformer*, proposto nel 2017, e vengono addestrate su enormi raccolte di testi a prevedere il frammento di parola successivo. L'IA generativa attuale si basa su reti profonde: per questo nello schema è collocata all'interno del *deep learning*.
 
 <Confronto
   colonne={[
     { etichetta: 'Risponde a una domanda chiusa', titolo: 'IA predittiva', colore: 'blu', punti: [
       'Restituisce una classe o un numero: «retinopatia sì», «rischio 12%».',
-      'Impara da casi di cui si conosce già l’esito.',
-      'In sanità: lettura di immagini, punteggi di rischio, triage.',
-      'Sbaglia con falsi positivi e falsi negativi, che si possono contare.',
-      'Si controlla misurando gli errori su pazienti nuovi.',
+      'È addestrata su casi di cui è già noto l’esito.',
+      'In sanità: lettura di immagini, score di rischio, triage.',
+      'Errori tipici: falsi positivi e falsi negativi, che si possono contare.',
+      'Si valuta misurando l’accuratezza su nuovi pazienti.',
     ] },
     { etichetta: 'Produce un contenuto nuovo', titolo: 'IA generativa', colore: 'verde', punti: [
-      'Restituisce un testo, un’immagine, un audio che prima non esisteva.',
-      'Impara da enormi raccolte di testi o immagini a produrne di simili.',
+      'Restituisce un testo, un’immagine o un audio nuovi.',
+      'È addestrata su enormi raccolte di testi o immagini, per produrne di simili.',
       'In sanità: riassunti, bozze di lettere, materiali per i pazienti.',
-      'Sbaglia con affermazioni plausibili ma false, più difficili da contare.',
-      'Si controlla verificando le fonti e rileggendo ciò che produce.',
+      'Errori tipici: affermazioni plausibili ma false, più difficili da contare.',
+      'Si valuta verificando le fonti e revisionando il contenuto prodotto.',
     ] },
   ]}
-  didascalia="Due famiglie di strumenti. La differenza che conta in pratica è nelle ultime due righe: come sbagliano e come si controllano."
+  didascalia="IA predittiva e IA generativa a confronto. Le differenze più rilevanti per la pratica sono nelle ultime due righe: errori tipici e modalità di valutazione."
 />
 
-Il confine riguarda l'uso più che la tecnica. Un modello linguistico può anche classificare un referto, e una rete che genera immagini è fatta degli stessi mattoni di una che le riconosce. Cambia però il modo di sbagliare: un classificatore mette un caso nella casella sbagliata, un modello generativo può scrivere con sicurezza una cosa falsa. Sono le [allucinazioni](/articoli/allucinazioni/).
+La distinzione riguarda l'uso più che la tecnica. Un modello linguistico può anche classificare un referto, e una rete che genera immagini ha gli stessi componenti di base di una che le riconosce. Cambia però il tipo di errore: un classificatore attribuisce un caso alla classe sbagliata, un modello generativo può produrre un'affermazione falsa in forma del tutto plausibile. Sono le [allucinazioni](/articoli/allucinazioni/).
 
-## Settant'anni, e gli ultimi quindici
+## Le tappe principali
 
-Le scatole più interne sono anche quelle arrivate per ultime nella pratica. La domanda «le macchine possono pensare?» è del 1950, e il nome «intelligenza artificiale» si afferma pochi anni dopo. Seguono decenni in cui l'entusiasmo si alterna alla delusione, i cosiddetti «inverni dell'IA». Gran parte degli strumenti di cui si discute oggi nasce invece da tre passaggi molto più vicini: la svolta del *deep learning* nel riconoscimento delle immagini, nel 2012; il *transformer*, nel 2017; l'arrivo dei modelli linguistici al grande pubblico, nel 2022.
+Le categorie più interne sono anche le più recenti nell'applicazione pratica. La domanda «le macchine possono pensare?» è del 1950, e il nome «intelligenza artificiale» si afferma pochi anni dopo. Seguono decenni in cui grandi aspettative si alternano a fasi di disinteresse, i cosiddetti «inverni dell'IA». Gran parte degli strumenti oggi in discussione deriva invece da tre passaggi molto più recenti: la svolta del *deep learning* nel riconoscimento delle immagini, nel 2012; il *transformer*, nel 2017; la diffusione dei modelli linguistici presso il grande pubblico, nel 2022.
 
-<Figura svg={tempo} didascalia="Poche date, in scala. Sull'asse in alto gli ultimi quindici anni occupano un tratto breve; ingranditi, in basso, contengono le tappe da cui vengono gli strumenti di oggi. Viola: deep learning. Verde: IA generativa." />
+<Figura svg={tempo} didascalia="Cronologia in scala. Sull'asse in alto gli ultimi quindici anni occupano un tratto breve; ingranditi, in basso, contengono le tappe da cui derivano gli strumenti attuali. Viola: deep learning. Verde: IA generativa." />
 
-<Nota tipo="clinica" titolo="Tre domande davanti a uno strumento">
-**Le regole sono scritte o imparate?** Se sono scritte, bisogna sapere chi le aggiorna. Se sono imparate, su quali pazienti.
+<Nota tipo="clinica" titolo="Tre domande per valutare uno strumento">
+**Le regole sono scritte o apprese dai dati?** Nel primo caso occorre sapere chi le aggiorna; nel secondo, su quale popolazione il modello è stato addestrato.
 
-**Il modello è una rete profonda?** Se sì, non spiega da solo le proprie risposte, e ha avuto bisogno di moltissimi esempi: conviene chiedere da dove vengono.
+**Il modello è una rete profonda?** Se sì, le sue risposte non sono direttamente interpretabili e l'addestramento ha richiesto moltissimi esempi: conviene chiederne la provenienza.
 
-**Classifica o genera?** Nel primo caso si chiedono gli errori contati su pazienti nuovi. Nel secondo, chi rilegge ciò che il sistema scrive.
+**Classifica o genera?** Nel primo caso si chiedono le prestazioni misurate su nuovi pazienti; nel secondo, chi è responsabile della revisione dei testi prodotti.
 </Nota>
 
 ## In sintesi
 
-Torniamo alle tre proposte. L'avviso sulle interazioni applica un elenco scritto da esperti: è IA solo nel senso più largo, quello dei sistemi a regole. L'algoritmo della retina è *deep learning* predittivo: ha imparato da immagini già valutate e risponde con un sì o un no. L'assistente per le lettere è un modello linguistico, cioè IA generativa: produce un testo che qualcuno deve rileggere. Tre scatole, tre modi di funzionare e di sbagliare, tre gruppi di domande da fare.
+Le tre proposte iniziali appartengono a categorie diverse. L'alert sulle interazioni applica un elenco scritto da esperti: è IA solo nel senso più ampio, quello dei sistemi a regole. L'algoritmo per la retina è *deep learning* predittivo: è stato addestrato su immagini già valutate e risponde con un sì o un no. L'assistente per le lettere è un modello linguistico, cioè IA generativa: produce una bozza che il medico deve rivedere e firmare. A ogni categoria corrispondono un principio di funzionamento, errori tipici e domande specifiche da porre.
 
-Resta da capire che cosa significa, per un algoritmo, «imparare» dai dati. È il tema del prossimo articolo: [Tre modi di imparare](/articoli/come-impara-una-macchina/).
+Come un algoritmo apprende dai dati è il tema dell'articolo successivo: [Apprendimento supervisionato, non supervisionato e per rinforzo](/articoli/come-impara-una-macchina/).

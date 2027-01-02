@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tn-t tn-d">
   <title id="tn-t">Tre regolamenti europei che si sovrappongono sullo stesso software clinico</title>
-  <desc id="tn-d">Tre cerchi che si intersecano. Il regolamento sui dispositivi medici guarda il prodotto, il regolamento sull'IA guarda il sistema di IA, il GDPR guarda i dati personali. Un software di IA che legge una TC sta nella zona comune ai tre. Nelle altre zone ci sono esempi soggetti a una o due norme soltanto.</desc>
+  <desc id="tn-d">Tre cerchi che si intersecano. Il regolamento sui dispositivi medici disciplina il prodotto, il regolamento sull'IA disciplina il sistema di IA, il GDPR disciplina i dati personali. Un software di IA che legge una TC sta nella zona comune ai tre. Nelle altre zone ci sono esempi soggetti a una o due norme soltanto.</desc>
   <circle class="velo-viola" cx="305" cy="166" r="132"/>
   <circle class="velo-blu" cx="455" cy="166" r="132"/>
   <circle class="velo-verde" cx="380" cy="295.9" r="132"/>
@@ -10,13 +10,13 @@
   <path class="pieno" d="M380 274.6 A132 132 0 0 0 436.6 176.6 A132 132 0 0 0 323.4 176.6 A132 132 0 0 0 380 274.6 Z"/>
   <text class="t-titolo t-viola" x="24" y="34">Dispositivi medici</text>
   <text class="t-piccolo t-numero t-tenue" x="24" y="56">Reg. (UE) 2017/745</text>
-  <text class="t-piccolo" x="24" y="78">guarda il prodotto</text>
+  <text class="t-piccolo" x="24" y="78">regola il prodotto</text>
   <text class="t-titolo t-blu fine" x="736" y="34">AI Act</text>
   <text class="t-piccolo t-numero t-tenue fine" x="736" y="56">Reg. (UE) 2024/1689</text>
-  <text class="t-piccolo fine" x="736" y="78">guarda il sistema di IA</text>
+  <text class="t-piccolo fine" x="736" y="78">regola il sistema di IA</text>
   <text class="t-titolo t-verde" x="24" y="384">GDPR</text>
   <text class="t-piccolo t-numero t-tenue" x="24" y="406">Reg. (UE) 2016/679</text>
-  <text class="t-piccolo" x="24" y="428">guarda i dati personali</text>
+  <text class="t-piccolo" x="24" y="428">regola i dati personali</text>
   <text class="t-piccolo t-forte t-bianco centro" x="380" y="203.3">IA che legge</text>
   <text class="t-piccolo t-forte t-bianco centro" x="380" y="221.3">una TC</text>
   <text class="t-piccolo t-corsivo centro" x="253" y="132">bisturi,</text>

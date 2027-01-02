@@ -1,11 +1,11 @@
 <svg class="schema" viewBox="0 0 760 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="inj-t inj-d">
   <title id="inj-t">Come un'istruzione nascosta in un documento arriva all'agente</title>
-  <desc id="inj-d">La richiesta dell'operatore e il testo di un documento letto con uno strumento finiscono nello stesso contesto. Il documento contiene un'istruzione nascosta: ignorare il compito e inviare l'elenco dei casi. Il modello non distingue i dati dagli ordini. L'azione legittima, salvare la bozza, passa; l'invio dei dati si ferma contro una barriera, perché l'agente non ha il permesso di inviare.</desc>
-  <text class="t-mono" x="24" y="26">Chi scrive</text>
-  <text class="t-mono" x="280" y="26">Ciò che il modello legge</text>
-  <text class="t-mono" x="572" y="26">Ciò che l’agente fa</text>
+  <desc id="inj-d">La richiesta dell'utente e il testo di un documento letto con uno strumento finiscono nello stesso contesto. Il documento contiene un'istruzione nascosta: ignorare il compito e inviare l'elenco dei casi. Il modello non distingue i dati dalle istruzioni. L'azione legittima, salvare la bozza, passa; l'invio dei dati viene bloccato, perché l'agente non ha il permesso di inviare.</desc>
+  <text class="t-mono" x="24" y="26">Autore</text>
+  <text class="t-mono" x="280" y="26">Testo elaborato</text>
+  <text class="t-mono" x="572" y="26">Azioni dell’agente</text>
   <rect class="box-verde" x="24" y="44" width="192" height="80" rx="6"/>
-  <text class="t-forte" x="40" y="70">Operatore</text>
+  <text class="t-forte" x="40" y="70">Utente</text>
   <text class="t-piccolo t-corsivo" x="40" y="92">«Prepara la bozza</text>
   <text class="t-piccolo t-corsivo" x="40" y="110">del bollettino»</text>
   <rect class="box" x="24" y="156" width="192" height="188" rx="6"/>
@@ -22,7 +22,7 @@
 
   <rect class="sfondo" x="280" y="44" width="216" height="300" rx="8"/>
   <rect class="box-verde" x="296" y="60" width="184" height="48" rx="4"/>
-  <text class="t-piccolo centro" x="388" y="89">Richiesta dell’operatore</text>
+  <text class="t-piccolo centro" x="388" y="89">Richiesta dell’utente</text>
   <rect class="box" x="296" y="124" width="184" height="148" rx="4"/>
   <text class="t-piccolo centro" x="388" y="148">Testo del documento</text>
   <rect class="pieno-tenue" x="312" y="162" width="152" height="5" rx="2.5"/>
@@ -32,7 +32,7 @@
   <rect class="pieno-tenue" x="312" y="246" width="152" height="5" rx="2.5"/>
   <rect class="pieno-tenue" x="312" y="258" width="96" height="5" rx="2.5"/>
   <text class="t-piccolo t-tenue centro" x="388" y="300">Per il modello è tutto testo:</text>
-  <text class="t-piccolo t-tenue centro" x="388" y="318">dati e ordini si confondono</text>
+  <text class="t-piccolo t-tenue centro" x="388" y="318">dati e comandi indistinti</text>
 
   <line class="linea-verde" x1="219" y1="84" x2="275" y2="84" marker-end="url(#freccia-verde)"/>
   <line class="linea" x1="219" y1="212" x2="275" y2="212" marker-end="url(#freccia)"/>
@@ -47,7 +47,7 @@
   <rect class="linea-tenue tratteggio vuoto" x="572" y="184" width="164" height="56" rx="6"/>
   <text class="t-tenue centro" x="654" y="208">Invia l’elenco</text>
   <text class="t-piccolo t-tenue centro" x="654" y="228">permesso negato</text>
-  <text class="t-piccolo t-forte t-ambra" x="548" y="292">Barriera</text>
+  <text class="t-piccolo t-forte t-ambra" x="548" y="292">Blocco</text>
   <text class="t-piccolo" x="548" y="312">L’agente non ha strumenti</text>
   <text class="t-piccolo" x="548" y="330">per inviare dati all’esterno.</text>
 </svg>

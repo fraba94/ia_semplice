@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="duem-t duem-d">
   <title id="duem-t">Due modelli con la stessa AUC e curve ROC che si incrociano</title>
-  <desc id="duem-d">Due curve ROC con AUC 0,85 che si incrociano. Se serve una sensibilità del 90%, il modello 1 allarma il 33% dei sani e il modello 2 il 55%. Se serve una specificità del 90%, il modello 1 trova il 45% dei malati e il modello 2 il 67%.</desc>
+  <desc id="duem-d">Due curve ROC con AUC 0,85 che si incrociano. Se serve una sensibilità del 90%, il modello 1 segnala per errore il 33% dei sani e il modello 2 il 55%. Se serve una specificità del 90%, il modello 1 trova il 45% dei malati e il modello 2 il 67%.</desc>
   <line class="griglia" x1="64" y1="226" x2="404" y2="226"/>
   <line class="griglia" x1="234" y1="56" x2="234" y2="396"/>
   <line class="griglia" x1="64" y1="56" x2="404" y2="56"/>
@@ -30,12 +30,12 @@
   <text class="t-piccolo t-numero t-tenue centro" x="404" y="416">100%</text>
   <text class="t-mono" x="64" y="36">Sensibilità</text>
   <text class="t-mono centro" x="234" y="440">1 − specificità</text>
-  <text class="t-piccolo t-tenue" x="246" y="246">chi tira a sorte</text>
+  <text class="t-piccolo t-tenue" x="246" y="246">scelta casuale</text>
   <text class="t-mono" x="456" y="72">Due modelli, una sola AUC</text>
   <text class="t-grande" x="456" y="104">0,85</text>
   <line class="griglia" x1="456" y1="128" x2="736" y2="128"/>
   <text class="t-forte" x="456" y="156">Se serve sensibilità 90%</text>
-  <text class="t-piccolo t-tenue" x="456" y="176">sani allarmati per errore</text>
+  <text class="t-piccolo t-tenue" x="456" y="176">sani segnalati per errore</text>
   <line class="linea-blu spessa" x1="456" y1="201" x2="480" y2="201"/>
   <text x="492" y="206">Modello 1</text>
   <text class="t-titolo t-numero t-forte t-blu fine" x="736" y="206">33%</text>

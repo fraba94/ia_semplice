@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tk-t tk-d">
   <title id="tk-t">Una frase clinica divisa in token</title>
-  <desc id="tk-d">La frase «Paziente con ortopnea, in terapia con apixaban.» è divisa in dodici token. Le parole comuni sono un token ciascuna; «ortopnea» è spezzata in due pezzi e «apixaban» in tre; virgola e punto sono token a sé. Sotto ogni token c'è il suo numero nel vocabolario: la parola «con», che compare due volte, ha lo stesso numero. La divisione è un esempio illustrativo.</desc>
+  <desc id="tk-d">La frase «Paziente con ortopnea, in terapia con apixaban.» è divisa in dodici token. Le parole comuni sono un token ciascuna; «ortopnea» è divisa in due frammenti e «apixaban» in tre; virgola e punto sono token a sé. Sotto ogni token c'è il suo numero nel vocabolario: la parola «con», che compare due volte, ha lo stesso numero. La divisione è un esempio illustrativo.</desc>
   <text class="t-mono" x="24" y="41">Testo</text>
   <text class="t-titolo" x="92" y="42">Paziente con ortopnea, in terapia con apixaban.</text>
   <text class="t-mono" x="24" y="129">Token</text>
@@ -51,7 +51,7 @@
   <rect class="box" x="92" y="242" width="16" height="16" rx="4"/>
   <text class="t-piccolo" x="116" y="255">parola comune: un solo token</text>
   <rect class="box-ambra" x="314" y="242" width="16" height="16" rx="4"/>
-  <text class="t-piccolo" x="338" y="255">termine raro: più pezzi</text>
+  <text class="t-piccolo" x="338" y="255">termine raro: più token</text>
   <rect class="sfondo" x="504" y="242" width="16" height="16" rx="4"/>
   <text class="t-piccolo" x="528" y="255">punteggiatura: un token a sé</text>
 </svg>

@@ -1,8 +1,8 @@
 <svg class="schema" viewBox="0 0 760 436" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tp-t tp-d">
-  <title id="tp-t">Quanto tempo fa risparmiare lo scriba in due studi randomizzati</title>
-  <desc id="tp-d">Due grafici con stime e intervalli di confidenza al 95%. Primo studio: tempo di scrittura della nota rispetto al gruppo senza scriba, meno 9,5% con il sistema A (da meno 17,2 a meno 1,8) e meno 1,7% con il sistema B (da meno 9,4 a più 5,9, intervallo che comprende lo zero). Secondo studio: tempo sulle note meno 0,36 ore al giorno (da meno 0,55 a meno 0,17); lavoro fuori orario meno 0,50 ore al giorno (da meno 0,90 a meno 0,09), risultato che non regge togliendo i valori estremi.</desc>
+  <title id="tp-t">Quanto tempo fa risparmiare l'ambient scribe in due studi randomizzati</title>
+  <desc id="tp-d">Due grafici con stime e intervalli di confidenza al 95%. Primo studio: tempo di scrittura della nota rispetto al gruppo di controllo, meno 9,5% con il sistema A (da meno 17,2 a meno 1,8) e meno 1,7% con il sistema B (da meno 9,4 a più 5,9, intervallo che comprende lo zero). Secondo studio: tempo sulle note meno 0,36 ore al giorno (da meno 0,55 a meno 0,17); lavoro fuori orario meno 0,50 ore al giorno (da meno 0,90 a meno 0,09), risultato non più significativo se si escludono i valori estremi.</desc>
   <text class="t-mono" x="24" y="22">Primo studio · 238 medici, due mesi</text>
-  <text class="t-piccolo t-tenue" x="24" y="42">Tempo di scrittura della nota, rispetto al gruppo senza scriba</text>
+  <text class="t-piccolo t-tenue" x="24" y="42">Tempo di scrittura della nota, rispetto al gruppo di controllo</text>
   <text class="t-piccolo t-tenue fine" x="446" y="74">meno tempo</text>
   <text class="t-piccolo t-tenue" x="466" y="74">più tempo</text>
   <line class="griglia" x1="256" y1="62" x2="256" y2="174"/>
@@ -31,7 +31,7 @@
   <text class="t-numero t-forte fine" x="736" y="143">−1,7%</text>
   <text class="t-piccolo t-tenue fine" x="736" y="162">da −9,4% a +5,9%</text>
   <text class="t-mono" x="24" y="222">Secondo studio · 66 professionisti, 24 settimane</text>
-  <text class="t-piccolo t-tenue" x="24" y="242">Ore al giorno, nei periodi con lo scriba rispetto a quelli senza</text>
+  <text class="t-piccolo t-tenue" x="24" y="242">Ore al giorno: periodi con il sistema rispetto a quelli senza</text>
   <text class="t-piccolo t-tenue fine" x="446" y="274">meno tempo</text>
   <text class="t-piccolo t-tenue" x="466" y="274">più tempo</text>
   <line class="griglia" x1="256" y1="262" x2="256" y2="374"/>
@@ -52,7 +52,7 @@
   <text class="t-numero t-forte fine" x="736" y="297">−0,36 ore</text>
   <text class="t-piccolo t-tenue fine" x="736" y="316">da −0,55 a −0,17</text>
   <text class="t-forte" x="24" y="343">Lavoro fuori orario</text>
-  <text class="t-piccolo t-tenue" x="24" y="362">non regge senza i valori estremi</text>
+  <text class="t-piccolo t-tenue" x="24" y="362">non significativo senza outlier</text>
   <line class="linea-blu" x1="276" y1="346" x2="438" y2="346"/>
   <line class="linea-blu" x1="276" y1="341" x2="276" y2="351"/>
   <line class="linea-blu" x1="438" y1="341" x2="438" y2="351"/>

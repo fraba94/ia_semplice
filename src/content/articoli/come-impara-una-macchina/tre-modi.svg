@@ -1,13 +1,13 @@
 <svg class="schema" viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tm-t tm-d">
-  <title id="tm-t">I tre modi di imparare di un algoritmo</title>
+  <title id="tm-t">Le tre modalità di apprendimento di un algoritmo</title>
   <desc id="tm-d">Tre pannelli. Supervisionato: punti di due classi, lesione e normale, separati da un confine; due punti cadono dal lato sbagliato. Non supervisionato: punti senza etichetta raccolti in tre gruppi, con un caso isolato. Per rinforzo: un agente compie un’azione sull’ambiente e riceve in cambio il nuovo stato e una ricompensa.</desc>
   <text class="t-titolo centro" x="128" y="28">Supervisionato</text>
   <rect class="sfondo" x="16" y="44" width="224" height="208" rx="6"/>
-  <text class="t-forte centro" x="128" y="280">Dati con la risposta</text>
-  <text class="t-piccolo t-tenue centro" x="128" y="301">Impara il confine tra le classi</text>
+  <text class="t-forte centro" x="128" y="280">Dati con etichetta</text>
+  <text class="t-piccolo t-tenue centro" x="128" y="301">Stima il confine tra le classi</text>
   <text class="t-titolo centro" x="380" y="28">Non supervisionato</text>
   <rect class="sfondo" x="268" y="44" width="224" height="208" rx="6"/>
-  <text class="t-forte centro" x="380" y="280">Dati senza risposta</text>
+  <text class="t-forte centro" x="380" y="280">Dati senza etichetta</text>
   <text class="t-piccolo t-tenue centro" x="380" y="301">Cerca gruppi di casi simili</text>
   <text class="t-titolo centro" x="632" y="28">Per rinforzo</text>
   <rect class="sfondo" x="520" y="44" width="224" height="208" rx="6"/>

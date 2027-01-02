@@ -1,8 +1,8 @@
 <svg class="schema" viewBox="0 0 760 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ma-t ma-d">
   <title id="ma-t">Matrice di attenzione della frase di esempio: otto token, sessantaquattro pesi</title>
-  <desc id="ma-d">Griglia otto per otto. Ogni riga è un token che legge, ogni colonna un token che viene guardato; un quadrato più grande indica un peso più alto e ogni riga somma al 100%. Nella riga di «dolore» il quadrato più grande è sotto «nega»; nella riga di «dispnea» è sotto «riferisce». I pesi sono inventati per l'esempio.</desc>
-  <text class="t-mono centro" x="380.0" y="24">Chi viene guardato</text>
-  <text class="t-mono fine" x="104" y="50">Chi legge</text>
+  <desc id="ma-d">Griglia otto per otto. Ogni riga è il token in esame, ogni colonna un token considerato; un quadrato più grande indica un peso più alto e ogni riga somma al 100%. Nella riga di «dolore» il quadrato più grande è sotto «nega»; nella riga di «dispnea» è sotto «riferisce». I pesi sono inventati per l'esempio.</desc>
+  <text class="t-mono centro" x="380.0" y="24">Token considerati</text>
+  <text class="t-mono fine" x="104" y="50">In esame</text>
   <text class="t-mono centro" x="684" y="50">Somma</text>
   <text class="t-piccolo centro" x="149.0" y="50">La</text>
   <text class="t-piccolo centro" x="215.0" y="50">paziente</text>

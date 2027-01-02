@@ -5,12 +5,12 @@ import { articoliOrdinati } from '../../lib/articoli';
 import { PERCORSI, LIVELLI } from '../../lib/sito';
 const articoli = await articoliOrdinati();
 ---
-<Base titolo="Tutti gli articoli" descrizione="L'elenco completo degli articoli di IA semplice, da filtrare per percorso e per livello.">
+<Base titolo="Tutti gli articoli" descrizione="Elenco completo degli articoli di IA semplice, con filtri per percorso e per livello.">
   <div class="contenitore">
     <header class="intestazione-pagina">
       <span class="mono">Archivio</span>
       <h1>Tutti gli articoli</h1>
-      <p>{articoli.length} spiegazioni illustrate, ordinate per percorso. Ogni articolo si legge in pochi minuti e sta in piedi da solo.</p>
+      <p>{articoli.length} articoli illustrati, ordinati per percorso. Ciascuno tratta un solo argomento, richiede pochi minuti di lettura e può essere letto in modo indipendente.</p>
     </header>
 
     <div class="filtri" role="group" aria-label="Filtra gli articoli">
@@ -19,7 +19,7 @@ const articoli = await articoliOrdinati();
         {PERCORSI.map((p) => <button class="filtro" type="button" data-percorso={p.id} data-colore={p.colore}>{p.nome}</button>)}
       </div>
       <div class="filtro-gruppo">
-        <button class="filtro attivo" type="button" data-livello="">Ogni livello</button>
+        <button class="filtro attivo" type="button" data-livello="">Tutti i livelli</button>
         {Object.entries(LIVELLI).map(([id, nome]) => <button class="filtro" type="button" data-livello={id}>{nome}</button>)}
       </div>
     </div>
@@ -27,7 +27,7 @@ const articoli = await articoliOrdinati();
     <ul class="griglia-schede" id="elenco">
       {articoli.map((a) => <li data-percorso={a.data.percorso} data-livello={a.data.livello}><Scheda articolo={a} numero /></li>)}
     </ul>
-    <p class="vuoto" id="vuoto" hidden>Nessun articolo con questi filtri.</p>
+    <p class="vuoto" id="vuoto" hidden>Nessun articolo corrisponde ai filtri selezionati.</p>
   </div>
 </Base>
 

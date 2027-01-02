@@ -1,5 +1,5 @@
 <svg class="schema" viewBox="0 0 760 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ds-t ds-d">
-  <title id="ds-t">Modello interpretabile e scatola nera con spiegazione aggiunta dopo</title>
+  <title id="ds-t">Modello interpretabile e black box con spiegazione a posteriori</title>
   <desc id="ds-d">Due percorsi dagli stessi dati alla stessa risposta. Nel primo il modello è un punteggio a punti, inventato per l’esempio, le cui righe si leggono una per una: la spiegazione coincide con il modello. Nel secondo il modello è una rete neurale con milioni di parametri non leggibili; la spiegazione, una mappa o un grafico a barre, è calcolata dopo da un secondo metodo ed è un’approssimazione.</desc>
 
   <text class="t-mono" x="24" y="24">1 · Interpretabile per costruzione (punteggio inventato)</text>
@@ -23,7 +23,7 @@
   <text class="t-forte centro" x="670" y="110">alto</text>
   <text class="t-piccolo t-verde centro" x="380" y="170">Il calcolo si legge riga per riga: la spiegazione è il modello.</text>
   <line class="griglia" x1="24" y1="192" x2="736" y2="192"/>
-  <text class="t-mono" x="24" y="222">2 · Scatola nera, con spiegazione aggiunta dopo</text>
+  <text class="t-mono" x="24" y="222">2 · Black box, con spiegazione aggiunta dopo</text>
   <rect class="box" x="24" y="246" width="132" height="60" rx="6"/>
   <text class="centro" x="90" y="272">Dati del</text>
   <text class="centro" x="90" y="292">paziente</text>

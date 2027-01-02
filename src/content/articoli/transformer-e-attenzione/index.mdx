@@ -1,15 +1,15 @@
 ---
-titolo: "L'attenzione e il transformer"
-sottotitolo: "Per capire una parola bisogna guardare le altre. Il meccanismo di attenzione lo fa con una tabella di pesi, e il transformer lo ripete strato dopo strato: è l'architettura dei modelli linguistici di oggi."
+titolo: "Transformer e meccanismo di attenzione"
+sottotitolo: "L'architettura alla base dei modelli linguistici attuali e il meccanismo con cui interpreta ogni termine in base al contesto: ciò che permette, per esempio, di distinguere un sintomo riferito da uno negato."
 percorso: linguaggio
 ordine: 2
 livello: intermedio
 data: 2026-12-29
 inBreve:
-  - "Il significato di una parola dipende dalle altre: in «nega dolore toracico» la parola «dolore» c'è, il dolore no."
-  - "L'<strong>attenzione</strong> calcola, per ogni token, quanto contano tutti gli altri, e con quei pesi ne aggiorna il vettore."
-  - "Il <em>transformer</em> alterna l'attenzione a una piccola rete e ripete il blocco molte volte; più «teste» in parallelo seguono relazioni diverse."
-  - "Collega direttamente parole lontane e si addestra in parallelo; in cambio il calcolo cresce con il quadrato della lunghezza del testo."
+  - "Il significato di un termine clinico dipende dal contesto: in «nega dolore toracico» il sintomo è citato, ma è assente."
+  - "Il meccanismo di <strong>attenzione</strong> calcola, per ogni token, il peso di ciascun altro token del testo e ne aggiorna di conseguenza la rappresentazione."
+  - "Il <em>transformer</em> alterna l'attenzione a una piccola rete neurale e ripete il blocco per molti strati; più «teste di attenzione» in parallelo colgono relazioni diverse."
+  - "Rispetto alle reti ricorrenti collega direttamente parole lontane e si addestra in parallelo, ma il costo di calcolo cresce con il quadrato della lunghezza del testo."
 prerequisiti: [token-ed-embedding, rete-neurale]
 fonti:
   - testo: "Vaswani A, Shazeer N, Parmar N, Uszkoreit J, Jones L, Gomez AN, Kaiser Ł, Polosukhin I. Attention is all you need. Advances in Neural Information Processing Systems 30 (NIPS 2017). 2017. arXiv:1706.03762."
@@ -29,104 +29,104 @@ import matriceAttenzione from './matrice-attenzione.svg?raw';
 import blocco from './blocco.svg?raw';
 import filaOInsieme from './fila-o-insieme.svg?raw';
 
-«La paziente nega dolore toracico ma riferisce dispnea.» Chi lavora in pronto soccorso legge una frase così senza pensarci: il dolore non c'è, la dispnea sì. Per un programma è meno ovvio. Se cerca nel testo le parole «dolore toracico» le trova, e rischia di registrare un sintomo che il medico ha escluso.
+«La paziente nega dolore toracico ma riferisce dispnea.» In pronto soccorso il significato di una frase simile è immediato: il dolore è assente, la dispnea è presente. Per un programma lo è meno. Se cerca nel testo le parole «dolore toracico» le trova, e rischia di registrare un sintomo che il medico ha escluso.
 
-Il problema è noto da tempo. Nel 2001 un gruppo dell'Università di Pittsburgh propose NegEx, un algoritmo fatto di regole scritte a mano: un elenco di espressioni che indicano una negazione e un limite a quanto lontano arriva il loro effetto. Provato su 1.000 frasi tratte da lettere di dimissione, riconosceva il 77,8% dei reperti negati, e quando segnalava una negazione aveva ragione nell'84,5% dei casi. È molto per un metodo così semplice, ma non è tutto: la lingua ha troppi modi di negare, rimandare e precisare perché un elenco li contenga.
+Il problema è noto da tempo. Nel 2001 un gruppo dell'Università di Pittsburgh propose NegEx, un algoritmo basato su regole scritte manualmente: un elenco di espressioni di negazione e un limite all'ampiezza del testo su cui agiscono. Valutato su 1.000 frasi tratte da lettere di dimissione, riconosceva il 77,8% dei reperti negati, e quando segnalava una negazione era corretto nell'84,5% dei casi. È un buon risultato per un metodo così semplice, ma parziale: i modi di negare, rinviare e precisare sono troppo numerosi perché un elenco li comprenda tutti.
 
-I modelli linguistici di oggi seguono un'altra strada. Non hanno regole sulla negazione: per interpretare una parola guardano tutte le altre e decidono quali contano. Questa operazione si chiama **attenzione** ed è il cuore del *transformer*, un tipo di rete neurale proposto nel 2017, che oggi fa da base alla quasi totalità dei grandi modelli linguistici.
+Gli attuali modelli linguistici (*large language model*, LLM) seguono un approccio diverso. Non contengono regole sulla negazione: per interpretare una parola considerano tutte le altre e assegnano a ciascuna un peso. Questa operazione si chiama **attenzione** ed è l'elemento centrale del *transformer*, un tipo di rete neurale proposto nel 2017, su cui si basa oggi la quasi totalità dei grandi modelli linguistici.
 
-## Ogni parola guarda le altre
+## Il meccanismo di attenzione
 
-Un modello non lavora sulle parole ma sui [token](/articoli/token-ed-embedding/), i pezzi in cui il testo viene diviso, e rappresenta ogni token con un vettore, cioè un elenco di numeri. Qui, per semplicità, facciamo coincidere token e parole.
+Un modello non elabora parole ma [token](/articoli/token-ed-embedding/), i frammenti in cui il testo viene diviso, e rappresenta ogni token con un vettore, cioè un elenco di numeri. Qui, per semplicità, si fanno coincidere token e parole.
 
-Il vettore di partenza di «dolore» è lo stesso in qualunque frase. Non sa se il dolore è presente, negato, pregresso o riferito a un familiare. L'attenzione serve a precisarlo. Per ogni token il modello calcola un **peso** per ciascun token della frase: un numero tra 0 e 1 che dice quanto quel token conta per interpretare quello che si sta leggendo. I pesi di ogni token sommano a 1, come le quote di un 100%.
+Il vettore di partenza di «dolore» è lo stesso in qualunque frase: non indica se il dolore è presente, negato, pregresso o riferito a un familiare. L'attenzione serve a precisarlo. Per ogni token in esame il modello calcola un **peso** da attribuire a ciascun token della frase: un numero tra 0 e 1 che esprime quanto quel token conta per l'interpretazione. I pesi relativi a ogni token hanno somma 1, cioè 100%.
 
-<Figura svg={fraseArchi} didascalia="La stessa frase letta da due parole. «dolore» dà quasi metà della sua attenzione a «nega»; «dispnea» guarda soprattutto «riferisce» e quasi ignora «nega». I pesi sono inventati per mostrare il meccanismo." />
+<Figura svg={fraseArchi} didascalia="Pesi di attenzione di due parole della stessa frase. Per «dolore» quasi metà del peso va a «nega»; per «dispnea» prevale «riferisce», mentre «nega» ha un peso minimo. I pesi sono inventati per mostrare il meccanismo." />
 
-Con questi pesi il vettore di «dolore» viene aggiornato: riceve informazioni dagli altri token, da ciascuno in proporzione al suo peso. Nell'esempio il 45% arriva da «nega» e il 20% da «toracico»; un altro 20% resta su «dolore» stesso. Dopo il passaggio il vettore non rappresenta più il dolore in generale, ma qualcosa come «dolore, al torace, negato».
+Con questi pesi il vettore di «dolore» viene aggiornato: riceve informazioni dagli altri token, in proporzione al peso di ciascuno. Nell'esempio il 45% proviene da «nega» e il 20% da «toracico»; un altro 20% resta su «dolore» stesso. Dopo questo passaggio il vettore non rappresenta più il dolore in generale, ma qualcosa come «dolore, al torace, negato».
 
-Lo stesso accade a «dispnea», che però attinge da altre parole: per questa parola conta «riferisce», non «nega». Nessuno ha scritto una regola sulla portata della negazione. Il modello ha imparato durante l'addestramento come assegnare i pesi, perché assegnarli così lo aiutava a sbagliare meno.
+Lo stesso avviene per «dispnea», che però dipende da altre parole: conta «riferisce», non «nega». Nessuna regola sulla portata della negazione è stata programmata: il modello ha appreso ad assegnare i pesi durante l'addestramento, perché questa distribuzione riduceva gli errori.
 
-<Nota tipo="clinica" titolo="Non solo negazioni">
-In una cartella la stessa parola può indicare una malattia presente («polmonite»), esclusa («non segni di polmonite»), sospettata («da escludere polmonite»), passata («pregressa polmonite») o di un'altra persona («madre deceduta per polmonite»). Un sistema che estrae diagnosi dal testo libero deve distinguere questi casi, e può farlo solo guardando le parole intorno.
+<Nota tipo="clinica" titolo="Negazione, sospetto, anamnesi">
+In una cartella clinica la stessa parola può indicare una malattia presente («polmonite»), esclusa («non segni di polmonite»), sospettata («da escludere polmonite»), pregressa («pregressa polmonite») o riferita a un'altra persona («madre deceduta per polmonite»). Un sistema che estrae diagnosi dal testo libero deve distinguere questi casi, e può farlo solo considerando il contesto.
 </Nota>
 
-## Una tabella di pesi
+## La matrice di attenzione
 
-Quello che abbiamo visto per due parole avviene per tutte, nello stesso momento. Ogni token ha la sua riga di pesi. Mettendo le righe una sotto l'altra si ottiene una tabella quadrata, la **matrice di attenzione**.
+Il calcolo descritto per due parole avviene per tutte, contemporaneamente. A ogni token corrisponde una riga di pesi; l'insieme delle righe forma una tabella quadrata, la **matrice di attenzione**.
 
-<Figura svg={matriceAttenzione} didascalia="La matrice di attenzione dell'esempio. Ogni riga è un token che legge, e somma al 100%. Le due righe evidenziate corrispondono agli archi della figura precedente." />
+<Figura svg={matriceAttenzione} didascalia="La matrice di attenzione dell'esempio. Ogni riga riporta i pesi calcolati per il token in esame e ha somma 100%. Le due righe evidenziate corrispondono agli archi della figura precedente." />
 
-La tabella fa vedere due cose. La prima è che l'attenzione non è simmetrica: «toracico» guarda molto «dolore», la parola a cui si riferisce, più di quanto «dolore» guardi «toracico».
+La matrice evidenzia due aspetti. Il primo è che l'attenzione non è simmetrica: il peso che «toracico» assegna a «dolore», la parola a cui si riferisce, è maggiore di quello che «dolore» assegna a «toracico».
 
-La seconda riguarda il costo. Con 8 token i pesi sono 64. Con 1.000 token sono un milione, con 10.000 sono cento milioni: il numero cresce con il quadrato della lunghezza del testo. È una delle ragioni per cui ogni modello ha una finestra di contesto limitata, cioè un numero massimo di token che può considerare insieme.
+Il secondo riguarda il costo di calcolo. Con 8 token i pesi sono 64. Con 1.000 token sono un milione, con 10.000 sono cento milioni: il numero cresce con il quadrato della lunghezza del testo. È una delle ragioni per cui ogni modello ha una finestra di contesto limitata, cioè un numero massimo di token che può considerare in una volta.
 
-Un'avvertenza. Nelle nostre figure ogni parola guarda sia a sinistra sia a destra, come nei modelli costruiti per analizzare un testo già scritto. Nei modelli che generano testo ogni token può guardare solo quelli che lo precedono, perché gli altri non esistono ancora: della tabella resterebbe piena solo la metà in basso a sinistra.
+Un'avvertenza: nelle figure di questo articolo ogni parola tiene conto sia di quelle che la precedono sia di quelle che la seguono, come nei modelli costruiti per analizzare un testo già scritto. Nei modelli che generano testo ogni token può tenere conto solo di quelli precedenti, perché i successivi non esistono ancora: della matrice resterebbe compilata solo la metà in basso a sinistra.
 
-## Più teste
+## Le teste di attenzione
 
-Una sola tabella di pesi è poco. In una frase convivono relazioni diverse: che cosa viene negato, a quale nome si riferisce un aggettivo, a chi rimanda un pronome. Per questo il transformer calcola più tabelle in parallelo, ciascuna con pesi propri. Sono le **teste di attenzione** (*attention heads*): il modello del 2017 ne aveva 8 per ogni strato.
+Una sola matrice di pesi non è sufficiente. In una frase coesistono relazioni diverse: che cosa viene negato, a quale nome si riferisce un aggettivo, a chi rimanda un pronome. Per questo il transformer calcola più matrici in parallelo, ciascuna con pesi propri. Sono le **teste di attenzione** (*attention heads*): il modello del 2017 ne aveva 8 per ogni strato.
 
-Che cosa segue ciascuna testa non lo stabilisce nessuno: emerge dall'addestramento. Uno studio del 2019 ha esaminato le 144 teste di BERT, un transformer molto studiato, e ne ha trovate alcune che seguono relazioni grammaticali precise.
+La funzione di ciascuna testa non è stabilita a priori: emerge dall'addestramento. Uno studio del 2019 ha esaminato le 144 teste di BERT, un transformer molto studiato, e ne ha individuate alcune che seguono relazioni grammaticali precise.
 
 <Tabella
-  colonne={['La testa collega', 'Nel nostro esempio', 'Accuratezza']}
+  colonne={['La testa collega', 'Nell’esempio', 'Accuratezza']}
   righe={[
-    ['Il complemento oggetto al suo verbo', '«dolore» guarda «nega»', '87%'],
-    ['L’articolo, o un altro determinante, al suo nome', '«La» guarda «paziente»', '94%'],
-    ['Una parola a quella, già comparsa, che indica la stessa persona o cosa', '«lei», in una frase successiva, guarda «paziente»', '65%'],
+    ['Il complemento oggetto al suo verbo', 'da «dolore» a «nega»', '87%'],
+    ['L’articolo, o un altro determinante, al suo nome', 'da «La» a «paziente»', '94%'],
+    ['Una parola a quella, già comparsa, che indica la stessa persona o cosa', 'da «lei», in una frase successiva, a «paziente»', '65%'],
   ]}
-  didascalia="Tre teste di attenzione individuate in BERT su testi in inglese (Clark e colleghi, 2019). L'accuratezza è la quota di casi in cui la parola più guardata è quella giusta. Gli esempi in italiano sono nostri: mostrano il tipo di relazione, non sono stati misurati."
+  didascalia="Tre teste di attenzione individuate in BERT su testi in inglese (Clark e colleghi, 2019). L'accuratezza è la quota di casi in cui la parola con il peso maggiore è quella corretta. Gli esempi in italiano illustrano il tipo di relazione e non provengono dallo studio."
 />
 
-Il quadro non va abbellito. Nello stesso studio nessuna testa, da sola, ricostruisce la sintassi nel suo insieme, e molte fanno cose meno leggibili: guardano il token accanto, i segni di separazione, o un po' tutta la frase. Nei modelli veri, poi, i pesi non sono mai netti come nei nostri disegni.
+Questi risultati non vanno sopravvalutati. Nello stesso studio nessuna testa, da sola, ricostruisce la sintassi nel suo insieme, e molte hanno un comportamento meno interpretabile: danno peso al token adiacente, ai segni di separazione o, in modo diffuso, a tutta la frase. Nei modelli reali, inoltre, i pesi non sono mai netti come nelle figure.
 
-<Nota tipo="attenzione" titolo="I pesi non sono una spiegazione">
-Una mappa di attenzione è suggestiva: sembra mostrare dove «guardava» il modello quando ha risposto. Uno studio del 2019, condotto su reti ricorrenti dotate di attenzione, ha trovato che i pesi spesso non concordano con altre misure dell'importanza delle parole, e che pesi molto diversi possono portare alla stessa risposta. Altri autori hanno contestato in parte queste conclusioni e la questione resta discussa. In un transformer, inoltre, le tabelle sono decine o centinaia, distribuite tra teste e strati: guardarne una non dice perché il modello ha risposto in un certo modo. Che cosa una spiegazione può garantire, e che cosa no, è il tema dell'articolo sulla [spiegabilità](/articoli/spiegabilita/).
+<Nota tipo="attenzione" titolo="Pesi di attenzione e spiegabilità">
+Una mappa di attenzione sembra indicare su quali parole il modello ha basato la risposta, ma l'interpretazione richiede cautela. Uno studio del 2019, condotto su reti ricorrenti dotate di attenzione, ha trovato che i pesi spesso non concordano con altre misure dell'importanza delle parole, e che pesi molto diversi possono portare alla stessa risposta. Altri autori hanno contestato in parte queste conclusioni e la questione resta discussa. In un transformer, inoltre, le matrici sono decine o centinaia, distribuite tra teste e strati: esaminarne una non chiarisce perché il modello ha risposto in un certo modo. Che cosa una spiegazione può garantire è il tema dell'articolo sulla [spiegabilità](/articoli/spiegabilita/).
 </Nota>
 
-## Più strati
+## Blocchi e strati
 
-Il secondo ingrediente è la profondità. L'attenzione è metà di un **blocco**; l'altra metà è una piccola rete neurale, detta *feed-forward*, che rielabora ogni vettore per conto suo. Il blocco si ripete più volte, uno dopo l'altro: 6 nel modello del 2017, 12 nella versione di BERT analizzata in quello studio, molte di più nei modelli attuali.
+Il secondo elemento è la profondità. L'attenzione è metà di un **blocco**; l'altra metà è una piccola rete neurale, detta *feed-forward*, che rielabora ogni vettore separatamente. Il blocco si ripete più volte in sequenza: 6 nel modello del 2017, 12 nella versione di BERT analizzata in quello studio, molte di più nei modelli attuali.
 
-<Figura svg={blocco} didascalia="Il blocco del transformer, semplificato. Nell'attenzione i vettori si scambiano informazioni; nella rete feed-forward ciascuno viene rielaborato da solo. Mancano alcuni dettagli tecnici, come le operazioni di somma e normalizzazione tra un passaggio e l'altro." />
+<Figura svg={blocco} didascalia="Il blocco del transformer, semplificato. Nell'attenzione i vettori si scambiano informazioni; nella rete feed-forward ciascuno viene rielaborato separatamente. Sono omessi alcuni dettagli tecnici, come le operazioni di somma e normalizzazione tra un passaggio e l'altro." />
 
-La ripetizione ha un effetto preciso. Nel secondo blocco l'attenzione non lavora più su parole isolate, ma su vettori che contengono già un po' di contesto: quando «ma» guarda «dolore», trova un dolore che è già stato negato. Strato dopo strato le relazioni si compongono.
+La ripetizione ha un effetto preciso. Nel secondo blocco l'attenzione non lavora più su parole isolate, ma su vettori che contengono già informazioni sul contesto: quando si calcola il peso di «dolore» per un'altra parola, il suo vettore incorpora già la negazione. Di strato in strato si costruiscono relazioni più complesse.
 
-Resta un problema: i pesi, da soli, non sanno in che ordine stanno le parole. Per questo, prima del primo blocco, a ogni vettore viene aggiunta un'informazione sulla sua posizione nella frase (*positional encoding*).
+I pesi, da soli, non tengono conto dell'ordine delle parole. Per questo, prima del primo blocco, a ogni vettore viene aggiunta un'informazione sulla sua posizione nella frase (*positional encoding*).
 
-## In fila o tutti insieme
+## Confronto con le reti ricorrenti
 
-Prima del transformer i modelli per tradurre e generare testo si basavano soprattutto sulle **reti ricorrenti** (*recurrent neural networks*). Una rete ricorrente legge un token alla volta e tiene una memoria che aggiorna a ogni passo. Quando arriva a «riferisce», tutto ciò che sa di «paziente» è quello che è rimasto in quella memoria dopo cinque aggiornamenti.
+Prima del transformer i modelli per tradurre e generare testo si basavano soprattutto sulle **reti ricorrenti** (*recurrent neural networks*). Una rete ricorrente elabora un token alla volta e mantiene una memoria che aggiorna a ogni passo. Quando arriva a «riferisce», l'informazione disponibile su «paziente» è quella conservata in memoria dopo cinque aggiornamenti.
 
-<Figura svg={filaOInsieme} didascalia="Lo stesso collegamento, due strade. La rete ricorrente passa l'informazione di mano in mano; il transformer collega direttamente le due parole. Il quadrato blu che rimpicciolisce è una rappresentazione schematica, non una misura." />
+<Figura svg={filaOInsieme} didascalia="Lo stesso collegamento nelle due architetture. La rete ricorrente trasmette l'informazione da un passo al successivo; il transformer collega direttamente le due parole. Il quadrato blu che rimpicciolisce è una rappresentazione schematica, non una misura." />
 
-Gli autori del transformer indicano due limiti di questa lettura in fila. Il primo: più due parole sono lontane, più passaggi le separano, e più è difficile per il modello imparare a collegarle. Il secondo è pratico: il sesto passo non può cominciare prima che finisca il quinto, quindi il calcolo su una frase non si può dividere tra molti processori.
+Gli autori del transformer indicano due limiti di questa elaborazione sequenziale. Il primo: più due parole sono lontane, più passaggi le separano, e più è difficile per il modello apprendere a collegarle. Il secondo è computazionale: il sesto passo non può cominciare prima che finisca il quinto, quindi il calcolo su una frase non si può distribuire tra molti processori.
 
-Il transformer toglie la fila. Ogni token raggiunge qualunque altro in un solo passaggio e i pesi di tutte le coppie si calcolano insieme. Nell'articolo del 2017 il modello più grande fu addestrato in tre giorni e mezzo su otto schede grafiche e, nella traduzione dall'inglese al tedesco, ottenne un punteggio migliore di tutti i sistemi pubblicati fino ad allora. La possibilità di lavorare in parallelo ha poi reso praticabile l'addestramento di modelli assai più grandi, su quantità enormi di testo.
+Il transformer elimina la sequenza. Ogni token è collegato a qualunque altro in un solo passaggio e i pesi di tutte le coppie si calcolano insieme. Nell'articolo del 2017 il modello più grande fu addestrato in tre giorni e mezzo su otto schede grafiche e, nella traduzione dall'inglese al tedesco, ottenne un punteggio migliore di tutti i sistemi pubblicati fino ad allora. Il calcolo in parallelo ha poi reso praticabile l'addestramento di modelli assai più grandi, su quantità enormi di testo.
 
 <Confronto
   colonne={[
     { etichetta: 'Prima', titolo: 'Rete ricorrente', punti: [
-      'Legge un token alla volta, in ordine',
+      'Elabora un token alla volta, in ordine',
       'Tra due parole lontane ci sono molti passaggi',
-      'I passi si fanno in fila: il calcolo si distribuisce male su più processori',
+      'I passi sono sequenziali: il calcolo si distribuisce male su più processori',
       'Il calcolo cresce in proporzione alla lunghezza del testo',
     ] },
     { etichetta: 'Dal 2017', titolo: 'Transformer', colore: 'blu', punti: [
-      'Guarda tutti i token insieme',
+      'Elabora tutti i token insieme',
       'Tra due parole qualsiasi c’è un solo passaggio',
       'I pesi si calcolano in parallelo: il calcolo si distribuisce bene su più processori',
       'Il calcolo cresce con il quadrato della lunghezza del testo',
     ] },
   ]}
-  didascalia="Che cosa si guadagna e che cosa si paga passando dalla lettura in fila alla lettura d'insieme, secondo il confronto proposto dagli autori del transformer."
+  didascalia="Vantaggi e svantaggi del passaggio dall'elaborazione sequenziale a quella in parallelo, secondo il confronto proposto dagli autori del transformer."
 />
 
 ## In sintesi
 
-Per interpretare una parola il transformer guarda tutte le altre e assegna a ciascuna un peso; con quei pesi aggiorna il vettore della parola. Lo fa con più teste in parallelo e lo ripete per molti strati, alternando l'attenzione a una piccola rete che rielabora ogni vettore. Rispetto alle reti ricorrenti collega direttamente parole lontane e si addestra in parallelo; il prezzo è un calcolo che cresce con il quadrato della lunghezza del testo.
+Per interpretare una parola il transformer considera tutte le altre e assegna a ciascuna un peso; con quei pesi aggiorna il vettore della parola. L'operazione è svolta da più teste in parallelo e ripetuta per molti strati, alternando l'attenzione a una piccola rete che rielabora ogni vettore. Rispetto alle reti ricorrenti il transformer collega direttamente parole lontane e si addestra in parallelo; lo svantaggio è un costo di calcolo che cresce con il quadrato della lunghezza del testo.
 
-I pesi non sono regole scritte da qualcuno: sono numeri imparati dai dati. Anche quando un modello distingue bene «nega dolore» da «riferisce dolore», nulla garantisce che lo faccia sempre: va verificato sui testi su cui sarà usato.
+I pesi non sono regole programmate: sono valori appresi dai dati. Anche quando un modello distingue bene «nega dolore» da «riferisce dolore», nulla garantisce che lo faccia sempre: le prestazioni vanno verificate sui testi su cui sarà impiegato.
 
-Resta da vedere che cosa esce in fondo alla pila di blocchi quando il modello deve scrivere: una probabilità per ogni possibile token successivo. È il tema di [come funziona un modello linguistico](/articoli/come-funziona-un-llm/).
+Nei modelli che generano testo, il risultato dell'ultimo blocco è una probabilità per ogni possibile token successivo: è il tema dell'articolo su [funzionamento e limiti dei modelli linguistici](/articoli/come-funziona-un-llm/).

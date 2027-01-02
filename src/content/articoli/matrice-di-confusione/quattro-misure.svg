@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="qm-t qm-d">
   <title id="qm-t">Le quattro misure ricavate dalla matrice di confusione</title>
-  <desc id="qm-d">Sensibilità e specificità si leggono per colonne, cioè partendo dalla realtà. I valori predittivi si leggono per righe, cioè partendo dal risultato del test.</desc>
+  <desc id="qm-d">Sensibilità e specificità si leggono per colonne, cioè partendo dallo stato di malattia. I valori predittivi si leggono per righe, cioè partendo dal risultato del test.</desc>
   <text class="t-mono centro" x="98" y="40">Sensibilità</text>
   <rect class="linea tratteggio vuoto sottile" x="32" y="58" width="68" height="108" rx="8"/>
   <rect class="pieno-verde" x="38" y="64" width="56" height="44" rx="5"/>

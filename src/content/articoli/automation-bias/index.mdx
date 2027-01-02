@@ -1,15 +1,15 @@
 ---
-titolo: "Automation bias: fidarsi troppo, o troppo poco"
-sottotitolo: "Un suggerimento sbagliato trascina anche i medici esperti; uno giusto può essere scartato per diffidenza. Che cosa distingue una supervisione vera da una firma."
+titolo: "Automation bias e supervisione umana"
+sottotitolo: "L'eccesso di fiducia nei sistemi automatici e il suo opposto, l'avversione all'algoritmo: effetti sulle decisioni cliniche, rischio di perdita di competenze e condizioni per una supervisione umana efficace."
 percorso: regole
 ordine: 2
 livello: base
 data: 2026-12-29
 inBreve:
-  - "Il <em>bias di automazione</em> è la tendenza a seguire un sistema automatico anche quando sbaglia. In un esperimento ha fatto crollare le letture corrette di mammografie anche tra i radiologi più esperti."
-  - "Esiste l'errore opposto, l'<em>avversione all'algoritmo</em>: scartare un aiuto valido, più facilmente dopo averlo visto sbagliare."
-  - "La fiducia giusta è proporzionata all'affidabilità reale del sistema in quel compito, e va mantenuta nel tempo, perché cambiano sia il sistema sia chi lo usa."
-  - "Mettere una persona a firmare non basta: la supervisione funziona se chi controlla ha tempo, informazioni e la possibilità reale di dissentire."
+  - "L'<em>automation bias</em> è la tendenza a seguire un sistema automatico anche quando sbaglia. In uno studio sperimentale i suggerimenti errati hanno ridotto le letture mammografiche corrette anche tra i radiologi più esperti."
+  - "L'errore opposto è l'<em>avversione all'algoritmo</em>: rifiutare un supporto valido, più facilmente dopo averne osservato un errore."
+  - "La fiducia è appropriata quando è proporzionata all'affidabilità reale del sistema in quel compito; va rivista nel tempo, perché cambiano sia il sistema sia le competenze di chi lo usa."
+  - "La presenza di un professionista che convalida il risultato non è sufficiente: la supervisione è efficace se chi controlla dispone di tempo, informazioni e autorità per dissentire."
 prerequisiti: []
 fonti:
   - testo: "Goddard K, Roudsari A, Wyatt JC. Automation bias: a systematic review of frequency, effect mediators, and mitigators. Journal of the American Medical Informatics Association. 2012;19(1):121-127."
@@ -35,86 +35,86 @@ import quattroEsiti from './quattro-esiti.svg?raw';
 import fiducia from './fiducia.svg?raw';
 import livelli from './livelli.svg?raw';
 
-Ventisette radiologi leggono cinquanta mammografie. Accanto a ogni immagine compare la categoria BI-RADS, cioè il grado di sospetto, suggerita da un sistema che viene presentato come intelligenza artificiale. In dodici delle quaranta mammografie di prova il suggerimento è sbagliato: lo hanno voluto i ricercatori, per vedere che cosa succede.
+In uno studio sperimentale ventisette radiologi leggono cinquanta mammografie. Accanto a ogni immagine compare la categoria BI-RADS, cioè il grado di sospetto, suggerita da un sistema presentato come intelligenza artificiale. In dodici delle quaranta mammografie di prova il suggerimento è volutamente errato, per misurarne l'effetto sulle decisioni dei lettori.
 
-Succede questo. Quando il suggerimento è corretto, i radiologi classificano bene circa otto mammografie su dieci, qualunque sia la loro esperienza. Quando è sbagliato, i meno esperti scendono al 19,8% e i più esperti al 45,5%. L'esperienza attenua il danno, non lo evita.
+Quando il suggerimento è corretto, i radiologi classificano correttamente circa otto mammografie su dieci, indipendentemente dall'esperienza. Quando è errato, la quota scende al 19,8% tra i meno esperti e al 45,5% tra i più esperti. L'esperienza attenua il danno, ma non lo evita.
 
-Il fenomeno si chiama **bias di automazione** (*automation bias*) ed è metà del problema. L'altra metà è l'errore opposto: non fidarsi di un sistema che lo meriterebbe. Resta poi la domanda pratica: che cosa serve perché il controllo di una persona su una macchina sia un controllo vero.
+Il fenomeno si chiama ***automation bias*** (bias di automazione). Esiste anche l'errore opposto, che consiste nel non seguire un sistema affidabile. Entrambi pongono una questione pratica: a quali condizioni la supervisione umana di un sistema automatico è efficace.
 
-## Fidarsi troppo
+## Automation bias: definizione e fattori di rischio
 
-<Figura svg={suggerimento} didascalia="L'esperimento di Dratsch e colleghi (2023). Con un suggerimento corretto i tre gruppi di radiologi si equivalgono; con uno sbagliato le letture corrette crollano in tutti, meno tra i più esperti." />
+<Figura svg={suggerimento} didascalia="Lo studio sperimentale di Dratsch e colleghi (2023). Con un suggerimento corretto i tre gruppi di radiologi hanno risultati simili; con uno errato le letture corrette si riducono nettamente in tutti i gruppi, meno tra i più esperti." />
 
-Il bias di automazione è la tendenza a fare troppo affidamento su un sistema automatico. Non è nato con l'IA. Una revisione sistematica del 2012 ha raccolto 74 studi, provenienti da campi diversi, con un'attenzione particolare ai sistemi di supporto alle decisioni cliniche. La sua osservazione di fondo vale ancora: questi sistemi di solito migliorano le prestazioni di chi li usa, ma introducono errori nuovi, che spesso non vengono riconosciuti.
+L'automation bias è la tendenza ad affidarsi in misura eccessiva a un sistema automatico, e precede l'IA. Una revisione sistematica del 2012 ha raccolto 74 studi, provenienti da campi diversi, con particolare attenzione ai sistemi di supporto alla decisione clinica. La sua osservazione generale resta attuale: questi sistemi di solito migliorano le prestazioni di chi li utilizza, ma introducono errori nuovi, che spesso non vengono riconosciuti.
 
-Gli errori nuovi hanno due forme. Nella prima si fa una cosa sbagliata perché il sistema l'ha suggerita: è il caso delle mammografie. Nella seconda non si fa una cosa giusta perché il sistema non l'ha segnalata. Immaginiamo un programma di prescrizione che di solito avvisa delle interazioni tra farmaci: il giorno in cui l'avviso non compare, il silenzio viene letto come un via libera.
+Questi errori sono di due tipi. Negli errori di commissione si compie un'azione sbagliata perché il sistema l'ha suggerita: è il caso delle mammografie. Negli errori di omissione non si compie un'azione necessaria perché il sistema non l'ha segnalata. Consideriamo un programma di prescrizione che di norma segnala le interazioni tra farmaci: se in un caso l'alert non compare, la sua assenza viene interpretata come una conferma di sicurezza.
 
-La stessa revisione elenca i fattori che pesano sul bias: l'esperienza di chi decide, la fiducia che ripone nel sistema, il carico di lavoro, la complessità del compito, la pressione del tempo. Sono le condizioni ordinarie di un reparto.
+La stessa revisione elenca i fattori che influenzano il bias: l'esperienza di chi decide, la fiducia riposta nel sistema, il carico di lavoro, la complessità del compito, la pressione del tempo. Sono le condizioni ordinarie di un reparto.
 
-## Quattro esiti, due errori
+## Avversione all'algoritmo: l'errore opposto
 
-Ogni volta che un sistema propone e un medico decide, le combinazioni possibili sono quattro.
+Quando un sistema formula un suggerimento e un medico decide, le combinazioni possibili sono quattro.
 
-<Figura svg={quattroEsiti} didascalia="Le quattro combinazioni. Le due caselle verdi sono decisioni giuste; le altre due sono errori di segno opposto. È per la casella in basso a destra che si chiede a una persona di controllare." />
+<Figura svg={quattroEsiti} didascalia="Le quattro combinazioni. Le due caselle verdi sono decisioni corrette; le altre due sono errori di segno opposto. La casella in basso a destra è il caso per cui è prevista la supervisione umana." />
 
-In alto a destra sta l'errore che abbiamo visto. In basso a sinistra sta il suo contrario, l'**avversione all'algoritmo** (*algorithm aversion*). Il nome viene da cinque esperimenti di psicologia, non clinici: i partecipanti dovevano scegliere se affidare una previsione a un algoritmo o a una persona. Chi aveva visto l'algoritmo al lavoro, errori compresi, lo sceglieva meno spesso, anche quando lo aveva visto fare meglio della persona. Alla macchina si perdona meno: dopo lo stesso errore, la fiducia in un algoritmo cala più in fretta di quella in un essere umano.
+In alto a destra si trova l'errore descritto finora; in basso a sinistra il suo contrario, l'**avversione all'algoritmo** (*algorithm aversion*). L'espressione deriva da cinque esperimenti di psicologia, non clinici, in cui i partecipanti dovevano scegliere se affidare una previsione a un algoritmo o a una persona. Chi aveva osservato l'algoritmo all'opera, errori compresi, lo sceglieva meno spesso, anche dopo averlo visto ottenere risultati migliori della persona. A parità di errore, la fiducia in un algoritmo si riduce più rapidamente di quella in un essere umano.
 
-In corsia l'avversione potrebbe avere questa forma: un sistema di allerta ben validato lancia due falsi allarmi nella stessa settimana, e da quel momento nessuno lo guarda più. Anche questo ha un costo, solo meno visibile: gli errori che il sistema avrebbe evitato.
+In reparto l'avversione potrebbe manifestarsi così: un sistema di allerta precoce ben validato genera due falsi positivi nella stessa settimana, e da quel momento i suoi alert vengono ignorati. Anche questo comportamento ha un costo, sebbene meno visibile: gli errori che il sistema avrebbe permesso di evitare.
 
-## La fiducia giusta è proporzionata
+## Fiducia calibrata e perdita di competenze
 
-Il rimedio, quindi, non è fidarsi «di più» o «di meno». Chi studia il rapporto tra persone e automazione parla di **fiducia calibrata**: la fiducia è appropriata quando corrisponde a ciò che il sistema sa fare davvero. È la stessa idea di [calibrazione](/articoli/calibrazione/) che si applica ai modelli, rivolta questa volta a chi li usa.
+L'obiettivo, quindi, non è aumentare o ridurre la fiducia in assoluto. Negli studi sul rapporto tra persone e automazione si parla di **fiducia calibrata**: la fiducia è appropriata quando è proporzionata all'affidabilità reale del sistema. Il concetto è analogo a quello di [calibrazione](/articoli/calibrazione/) dei modelli, riferito in questo caso a chi li utilizza.
 
-<Figura svg={fiducia} didascalia="Fiducia e affidabilità a confronto. Lo stesso livello di fiducia è troppo per il sistema A, giusto per B, poco per C. Schema costruito sul concetto di fiducia calibrata di Lee e See (2004)." />
+<Figura svg={fiducia} didascalia="Fiducia e affidabilità a confronto. Lo stesso livello di fiducia è eccessivo per il sistema A, appropriato per B, insufficiente per C. Schema costruito sul concetto di fiducia calibrata di Lee e See (2004)." />
 
-Lo schema mostra una cosa che una scala da «poca» a «troppa» non mostrerebbe: non esiste una quantità giusta di fiducia valida per ogni sistema. E l'affidabilità non è un numero solo. Lo stesso strumento può lavorare bene su un tipo di paziente e male su un altro, e può [peggiorare nel tempo](/articoli/validazione-e-deriva/).
+Lo schema mostra che non esiste un livello di fiducia appropriato per ogni sistema. L'affidabilità, inoltre, non si riassume in un unico valore: lo stesso strumento può avere buone prestazioni in una popolazione e scarse in un'altra, e può [peggiorare nel tempo](/articoli/validazione-e-deriva/).
 
-Nel tempo cambia anche chi lo usa. La **perdita di competenze** (*deskilling*) è l'indebolirsi di una capacità che si esercita meno perché la esercita la macchina. In quattro centri di endoscopia polacchi è stato misurato il tasso di individuazione degli adenomi, cioè la quota di colonscopie in cui se ne trova almeno uno, negli esami eseguiti senza IA, prima e dopo l'arrivo di un sistema che aiuta a riconoscere i polipi. Nei tre mesi precedenti era del 28,4%. Nei tre mesi successivi, quando una parte degli esami si faceva con l'IA, in quelli fatti senza è sceso al 22,4%: sei punti percentuali in meno, con un intervallo di confidenza al 95% da 1,6 a 10,5. È uno studio osservazionale e retrospettivo, e gli autori stessi parlano di un effetto possibile, non dimostrato. Il rischio che indica è però preciso: la competenza che si consuma è la stessa che serve per controllare la macchina.
+Nel tempo cambiano anche le competenze di chi lo utilizza. La **perdita di competenze** (*deskilling*) è la riduzione di una capacità esercitata meno spesso perché affidata a un sistema automatico. In quattro centri di endoscopia polacchi è stato misurato il tasso di individuazione degli adenomi, cioè la quota di colonscopie in cui se ne trova almeno uno, negli esami eseguiti senza IA, prima e dopo l'introduzione di un sistema di supporto al riconoscimento dei polipi. Nei tre mesi precedenti era del 28,4%. Nei tre mesi successivi, quando una parte degli esami era eseguita con l'IA, in quelli eseguiti senza è sceso al 22,4%: sei punti percentuali in meno, con un intervallo di confidenza al 95% da 1,6 a 10,5. Lo studio è osservazionale e retrospettivo, e gli autori stessi parlano di un effetto possibile, non dimostrato. Il rischio segnalato è però preciso: la competenza che si riduce è la stessa necessaria per controllare il sistema.
 
-## Una firma non è un controllo
+## Forme di supervisione umana e approvazione meccanica
 
-La risposta abituale a questi rischi è mettere una persona tra il sistema e la decisione. Le linee guida etiche pubblicate nel 2019 dal gruppo di esperti sull'IA della Commissione europea distinguono tre forme di supervisione.
+La risposta abituale a questi rischi è interporre una persona tra il sistema e la decisione. Le linee guida etiche pubblicate nel 2019 dal gruppo di esperti sull'IA della Commissione europea distinguono tre forme di supervisione.
 
-<Figura svg={livelli} didascalia="Le tre forme di supervisione umana descritte dal gruppo di esperti della Commissione europea. Cambia il punto in cui sta la persona: dentro ogni decisione, sopra il sistema che funziona, attorno all'intero uso." />
+<Figura svg={livelli} didascalia="Le tre forme di supervisione umana descritte dal gruppo di esperti della Commissione europea. Cambia il ruolo della persona: intervenire in ogni decisione, sorvegliare il sistema in funzione, governarne l'impiego nel suo insieme." />
 
-La prima sembra la più sicura, ma è facile che si svuoti. Lo stesso documento avverte che intervenire in ogni decisione, in molti casi, non è né possibile né desiderabile. Se le proposte sono centinaia al giorno e quasi tutte corrette, chi le esamina rischia di approvarle senza guardarle: è l'**approvazione meccanica** (*rubber-stamping*). Sulla carta c'è una persona nel ciclo, nei fatti c'è una firma. Si parla allora di **illusione della supervisione umana**.
+La prima sembra la più sicura, ma può ridursi facilmente a un adempimento formale. Lo stesso documento avverte che intervenire in ogni decisione, in molti casi, non è né possibile né desiderabile. Se le proposte sono centinaia al giorno e quasi tutte corrette, chi le esamina rischia di approvarle senza valutarle: è l'**approvazione meccanica** (*rubber-stamping*). Formalmente la persona è nel ciclo, di fatto si limita a firmare. Si parla allora di **illusione della supervisione umana**.
 
-Non è un timore astratto. Uno studio ha esaminato 41 politiche pubbliche che prescrivono la supervisione umana degli algoritmi usati dalle amministrazioni; riguarda il settore pubblico in generale, non la sanità in particolare. Le conclusioni sono due. Le prove disponibili indicano che le persone, in genere, non riescono a svolgere il controllo che viene loro chiesto. E la supervisione scritta nelle regole dà un falso senso di sicurezza, mentre permette a fornitori e amministrazioni di sottrarsi alla responsabilità dei danni.
+Il problema è documentato. Uno studio ha esaminato 41 politiche pubbliche che prescrivono la supervisione umana degli algoritmi usati dalle amministrazioni; riguarda il settore pubblico in generale, non la sanità in particolare. Le conclusioni sono due. Le prove disponibili indicano che le persone, in genere, non riescono a svolgere il controllo che viene loro richiesto. Inoltre la supervisione prescritta dalle norme genera un falso senso di sicurezza e permette a fornitori e amministrazioni di sottrarsi alla responsabilità dei danni.
 
-## Progettare una supervisione che funziona
+## Condizioni per una supervisione efficace
 
-Perché una firma diventi un controllo servono tre cose, semplici da dire e costose da garantire: tempo, informazioni e la possibilità reale di dissentire.
+Una supervisione efficace richiede tre condizioni, semplici da enunciare e onerose da garantire: tempo, informazioni e autorità per dissentire.
 
 <Confronto
   colonne={[
-    { etichetta: 'Supervisione sulla carta', titolo: 'Una firma', colore: 'rosso', punti: [
-      'Pochi secondi per caso, con volumi decisi da altri',
-      'Sullo schermo compare solo la risposta del sistema',
-      'Dissentire costa: rallenta il lavoro e va giustificato',
-      'Nessuno sa quante volte il sistema viene corretto',
-      'Se qualcosa va storto, risponde chi ha firmato',
+    { etichetta: 'Supervisione formale', titolo: 'Firma senza verifica', colore: 'rosso', punti: [
+      'Pochi secondi per caso, con volumi stabiliti da altri',
+      'Sullo schermo compare solo il risultato del sistema',
+      'Il dissenso rallenta il lavoro e va giustificato',
+      'Non si rileva quante volte il sistema viene corretto',
+      'In caso di danno risponde chi ha firmato',
     ] },
-    { etichetta: 'Supervisione vera', titolo: 'Un controllo', colore: 'verde', punti: [
+    { etichetta: 'Supervisione efficace', titolo: 'Controllo effettivo', colore: 'verde', punti: [
       'Tempo proporzionato al rischio del caso',
-      'Accanto alla risposta ci sono i dati di partenza e i limiti noti del sistema',
-      'Dissentire è previsto, e qualcuno legge i dissensi',
-      'Correzioni ed esiti si contano e si riesaminano',
+      'Accanto al risultato compaiono i dati di partenza e i limiti noti del sistema',
+      'Il dissenso è previsto e viene esaminato',
+      'Correzioni ed esiti sono registrati e riesaminati',
       'Risponde anche chi ha organizzato il percorso',
     ] },
   ]}
-  didascalia="La stessa persona, lo stesso sistema, due organizzazioni del lavoro. La differenza non sta nella buona volontà di chi firma."
+  didascalia="Lo stesso professionista e lo stesso sistema in due organizzazioni del lavoro. La differenza non dipende dall'impegno di chi firma."
 />
 
-La revisione del 2012 indica alcune misure che attenuano il bias: la formazione, il richiamo alla responsabilità di chi decide e alcune scelte di progetto, come la posizione del consiglio sullo schermo, un livello di confidenza aggiornato accanto alla risposta, il dare informazioni anziché raccomandazioni.
+La revisione del 2012 indica alcune misure che attenuano il bias: la formazione, la responsabilizzazione di chi decide e alcune scelte di progettazione, come la posizione del suggerimento sullo schermo, l'indicazione di un livello di confidenza aggiornato, la presentazione di informazioni anziché di raccomandazioni.
 
-Il regolamento europeo sull'IA, che chiama la supervisione «sorveglianza umana», va nella stessa direzione, con obblighi che entreranno in applicazione nei prossimi anni. Per i sistemi ad alto rischio chiede che chi sorveglia possa comprenderne capacità e limiti, tenga presente il rischio di affidarsi troppo ai risultati (che il testo chiama «distorsione dell'automazione») e possa decidere di non usare il sistema o di ignorarne il risultato (articolo 14). A chi adotta il sistema chiede di affidare la sorveglianza a persone che abbiano competenza, formazione, autorità e il sostegno necessario (articolo 26). Il quadro completo, con le date, è nella [mappa delle regole](/articoli/ai-act-e-regole/).
+Il regolamento europeo sull'IA, che usa l'espressione «sorveglianza umana», va nella stessa direzione, con obblighi che si applicheranno nei prossimi anni. Per i sistemi ad alto rischio richiede che chi sorveglia possa comprenderne capacità e limiti, tenga presente il rischio di affidarsi eccessivamente ai risultati (che il testo chiama «distorsione dell'automazione») e possa decidere di non usare il sistema o di ignorarne il risultato (articolo 14). A chi adotta il sistema richiede di affidare la sorveglianza a persone dotate della competenza, della formazione, dell'autorità e del sostegno necessari (articolo 26). Obblighi e scadenze sono riportati nell'articolo sul [quadro normativo](/articoli/ai-act-e-regole/).
 
-<Nota tipo="clinica" titolo="Tre domande prima di confermare">
-Avrei deciso così anche senza il suggerimento? Ho guardato i dati del paziente o soltanto la risposta del sistema? Se non sono d'accordo, so come dirlo e a chi? Se la terza domanda non ha risposta, il problema è dell'organizzazione, non di chi firma.
+<Nota tipo="clinica" titolo="Tre domande prima della convalida">
+La decisione sarebbe stata la stessa senza il suggerimento? Sono stati esaminati i dati del paziente o soltanto il risultato del sistema? In caso di disaccordo, è chiaro come segnalarlo e a chi? Se la terza domanda non ha risposta, il problema è dell'organizzazione, non di chi firma.
 </Nota>
 
 ## In sintesi
 
-Davanti a un sistema di IA si può sbagliare in due modi: seguirlo quando ha torto, scartarlo quando ha ragione. Il primo errore colpisce anche gli esperti e cresce con la fretta e il carico di lavoro; il secondo nasce spesso dalla delusione per un errore visto. La fiducia appropriata segue l'affidabilità reale del sistema e va rivista nel tempo, perché il sistema può peggiorare e chi lo usa può perdere la mano. La presenza di una persona, da sola, non garantisce nulla: conta che abbia il tempo, le informazioni e l'autorità per dire di no.
+Nell'uso di un sistema di IA sono possibili due errori opposti: seguirlo quando sbaglia e scartarlo quando è corretto. Il primo riguarda anche gli esperti ed è favorito dalla fretta e dal carico di lavoro; il secondo segue spesso l'osservazione di un errore. La fiducia appropriata è proporzionata all'affidabilità reale del sistema e va rivista nel tempo, perché le prestazioni del sistema possono peggiorare e le competenze di chi lo utilizza possono ridursi. La presenza di un professionista, da sola, non è una garanzia: servono tempo, informazioni e autorità per dissentire.
 
-Tra le informazioni che servono a chi controlla c'è il perché di una risposta. È il tema dell'articolo sulla [spiegabilità](/articoli/spiegabilita/).
+Tra le informazioni necessarie a chi controlla vi sono le ragioni di un risultato: è il tema dell'articolo sulla [spiegabilità](/articoli/spiegabilita/).

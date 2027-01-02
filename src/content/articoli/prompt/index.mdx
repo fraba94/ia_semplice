@@ -1,15 +1,15 @@
 ---
-titolo: "Il prompt: come si parla a un modello"
-sottotitolo: "Un modello linguistico risponde a ciò che legge, non a ciò che avevamo in mente. Come è fatta una richiesta ben scritta, che cosa aggiungono esempi e istruzioni di sistema, e che cosa non va incollato."
+titolo: "Prompt: struttura della richiesta e tecniche di formulazione"
+sottotitolo: "Gli elementi di una richiesta efficace a un modello linguistico, il ruolo degli esempi e delle istruzioni di sistema e i dati da non inserire: indicazioni per l'uso nei servizi sanitari."
 percorso: linguaggio
 ordine: 5
 livello: base
 data: 2026-12-29
 inBreve:
-  - "Il <em>prompt</em> è il testo che si consegna a un modello linguistico. Il modello legge anche i documenti incollati, la conversazione precedente e le istruzioni di sistema scritte da chi ha configurato lo strumento."
-  - "Una richiesta utile dichiara compito, contesto, vincoli e formato della risposta: ogni cosa non scritta è una cosa che il modello deve indovinare."
-  - "Pochi esempi e la richiesta di procedere per passi aiutano nei compiti con regole precise. Nessuna formulazione, però, rende affidabile un modello che non lo è: il risultato va verificato."
-  - "Ciò che si incolla in un <em>prompt</em> esce dal proprio computer e arriva a chi gestisce il servizio: i dati personali e sanitari entrano solo negli strumenti autorizzati dall'ente."
+  - "Il <em>prompt</em> è il testo fornito a un modello linguistico. Insieme alla richiesta il modello elabora i documenti allegati, la conversazione precedente e le istruzioni di sistema definite da chi ha configurato lo strumento."
+  - "Una richiesta efficace specifica compito, contesto, vincoli e formato della risposta: ciò che non è indicato viene completato dal modello con la soluzione più probabile."
+  - "Gli esempi e il ragionamento per passi sono utili nei compiti con regole definite. Nessuna formulazione, però, rende affidabile un modello che non lo è: il risultato va sempre verificato."
+  - "Con i servizi in rete il testo inserito viene trasmesso al fornitore: dati personali e sanitari vanno usati soltanto negli strumenti autorizzati dall'ente."
 prerequisiti: [come-funziona-un-llm]
 fonti:
   - testo: "Meskó B. Prompt engineering as an important emerging skill for medical professionals: tutorial. Journal of Medical Internet Research. 2023;25:e50638."
@@ -34,29 +34,29 @@ import anatomia from './anatomia.svg?raw';
 import contesto from './contesto.svg?raw';
 import esempi from './esempi.svg?raw';
 
-Al Dipartimento di prevenzione arriva la circolare regionale sulle ondate di calore: quattro pagine fitte, scritte per gli uffici. Entro sera serve un avviso da affiggere in farmacie e ambulatori. Un'operatrice apre l'assistente di IA adottato dall'azienda, incolla la circolare e scrive:
+Un dipartimento di prevenzione riceve la circolare regionale sulle ondate di calore: quattro pagine dense, destinate agli uffici. In giornata occorre ricavarne un avviso da affiggere in farmacie e ambulatori. Un'assistente sanitaria apre lo strumento di IA adottato dall'azienda sanitaria, vi copia la circolare e scrive:
 
 ```text
 Riscrivi questa circolare in modo più semplice.
 ```
 
-Immaginiamo la risposta: una pagina e mezza, tono da comunicato stampa, i numeri di telefono sepolti nell'ultimo paragrafo. Il modello non ha disobbedito. Ha risposto alla richiesta che ha letto, e quella richiesta non diceva per chi fosse il testo, quanto dovesse essere lungo, che cosa non si potesse toccare.
+La risposta potrebbe essere questa: una pagina e mezza, tono da comunicato stampa, i numeri di telefono relegati nell'ultimo paragrafo. Il modello non ha commesso un errore: ha risposto alla richiesta ricevuta, che non specificava a chi fosse destinato il testo, quanto dovesse essere lungo, quali contenuti non si potessero modificare.
 
-Il testo che si consegna a un modello linguistico si chiama ***prompt***. Per scriverlo bene non servono formule: serve mettere per iscritto ciò che a un collega nuovo dell'ufficio diremmo a voce.
+Il testo fornito a un modello linguistico (*large language model*, LLM) si chiama ***prompt***. Per formularlo bene non servono competenze informatiche: occorre mettere per iscritto le indicazioni che si darebbero a voce a un collega appena arrivato nel servizio.
 
-## Sei blocchi, uno solo indispensabile
+## Gli elementi della richiesta
 
-Un [modello linguistico](/articoli/come-funziona-un-llm/) prosegue il testo che riceve, un frammento di parola (*token*) alla volta. Non conosce l'ufficio, i lettori, le abitudini dell'ente: ha davanti solo il *prompt*. Ciò che manca lo completa con la soluzione più probabile, che di rado è quella che serviva.
+Un [modello linguistico](/articoli/come-funziona-un-llm/) prosegue il testo che riceve, un frammento di parola (*token*) alla volta. Non conosce il servizio, i destinatari, le consuetudini dell'ente: dispone solo del *prompt*. Ciò che manca viene completato con la soluzione più probabile, che di rado è quella desiderata.
 
-La guida dell'Organizzazione panamericana della sanità (PAHO) elenca le parti essenziali di un *prompt*: obiettivo, destinatari, formato, tono e contesto. Un tutorial scritto per i professionisti sanitari raccomanda anche di assegnare un ruolo e di dare esempi. Qui ordiniamo questi elementi in sei blocchi, più il materiale su cui lavorare.
+La guida dell'Organizzazione panamericana della sanità (PAHO) elenca le parti essenziali di un *prompt*: obiettivo, destinatari, formato, tono e contesto. Un tutorial scritto per i professionisti sanitari raccomanda anche di assegnare un ruolo e di dare esempi. Questi elementi si possono ordinare in sei blocchi, più il materiale su cui lavorare.
 
-<Figura svg={anatomia} didascalia="La richiesta dell'operatrice riscritta e divisa in blocchi. Ogni frase toglie al modello qualcosa da indovinare; in evidenza il compito, l'unico blocco che non può mancare." />
+<Figura svg={anatomia} didascalia="La richiesta dell'esempio riscritta e suddivisa in blocchi. Ogni frase riduce ciò che il modello deve ipotizzare; in evidenza il compito, l'unico blocco indispensabile." />
 
-Il **compito** dice che cosa fare. Il **contesto** dice chi leggerà e dove. I **vincoli** fissano i limiti e, cosa spesso dimenticata, indicano come comportarsi quando un'informazione manca: senza questa via d'uscita il modello tende a riempire il vuoto con un dato plausibile, cioè con un'[allucinazione](/articoli/allucinazioni/). Il **formato** stabilisce forma e lunghezza. Gli **esempi** mostrano ciò che a parole è difficile descrivere, come un tono. Il **ruolo** orienta registro e lessico, ma non dà al modello competenze che non ha.
+Il **compito** specifica che cosa fare. Il **contesto** precisa i destinatari e la sede d'uso. I **vincoli** fissano i limiti e, aspetto spesso trascurato, indicano come procedere quando un'informazione manca: senza questa indicazione il modello tende a colmare la lacuna con un dato plausibile, cioè con un'[allucinazione](/articoli/allucinazioni/). Il **formato** stabilisce forma e lunghezza. Gli **esempi** mostrano ciò che è difficile descrivere, come un tono. Il **ruolo** orienta registro e lessico, ma non conferisce al modello competenze che non possiede.
 
-## Prima e dopo
+## Un esempio di riformulazione
 
-Messi in fila, i blocchi danno questo *prompt*.
+Dall'insieme dei blocchi si ottiene il *prompt* seguente.
 
 ```text
 Sei un medico di sanità pubblica esperto di comunicazione ai cittadini.
@@ -82,31 +82,31 @@ Circolare:
 """
 ```
 
-Le etichette e le virgolette triple non sono obbligatorie. Servono a separare le istruzioni dal materiale, perché il modello non scambi una frase della circolare per un ordine.
+Le etichette e le virgolette triple non sono obbligatorie. Servono a separare le istruzioni dal materiale, perché il modello non interpreti una frase della circolare come un'istruzione.
 
 <Confronto
   colonne={[
     { etichetta: 'Prima', titolo: 'Richiesta vaga', colore: 'ambra', punti: [
-      'Il lettore non è indicato: il modello scrive per un lettore medio.',
-      'La lunghezza non è indicata: il modello sceglie la sua.',
-      'Le fonti non sono delimitate: il modello può aggiungere consigli di suo.',
+      'Il destinatario non è indicato: il modello scrive per un lettore generico.',
+      'La lunghezza non è indicata: la stabilisce il modello.',
+      'Le fonti non sono delimitate: il modello può aggiungere consigli propri.',
       'Se un dato manca, nulla vieta di completarlo con uno plausibile.',
     ] },
     { etichetta: 'Dopo', titolo: 'Richiesta precisa', colore: 'verde', punti: [
-      'Il lettore è dichiarato: persone sopra i 75 anni e chi le assiste.',
+      'Il destinatario è indicato: persone sopra i 75 anni e chi le assiste.',
       'La lunghezza è fissata: un titolo e sei punti brevi.',
       'Le fonti sono delimitate: solo ciò che dice la circolare.',
-      'Se un dato manca, c’è un’uscita: scrivere «da verificare».',
+      'Se un dato manca, c’è un’istruzione: scrivere «da verificare».',
     ] },
   ]}
-  didascalia="Che cosa cambia tra le due richieste. La seconda non è più «intelligente»: lascia meno decisioni al caso."
+  didascalia="Le due richieste a confronto. La seconda lascia meno scelte al modello."
 />
 
-Di rado la prima versione basta: si legge la risposta, si capisce che cosa mancava nella richiesta, si corregge. Quando un *prompt* funziona e il compito si ripete, conviene conservarlo. La guida della PAHO propone di trattare i *prompt* ricorrenti come «protocolli vivi», da provare, correggere nel tempo e raccogliere in una biblioteca dell'ente. La stessa guida ricorda che ogni testo prodotto dall'IA va letto e approvato da una persona prima di essere usato: l'avviso dell'esempio resta una bozza finché qualcuno non lo ha confrontato con la circolare.
+Di rado la prima versione è sufficiente: si legge la risposta, si individua che cosa mancava nella richiesta e la si corregge. Quando un *prompt* funziona e il compito si ripete, conviene conservarlo. La guida della PAHO propone di trattare i *prompt* ricorrenti come «protocolli vivi», da provare, correggere nel tempo e raccogliere in una biblioteca dell'ente. La stessa guida ricorda che ogni testo prodotto dall'IA va letto e approvato da una persona prima dell'uso: l'avviso dell'esempio resta una bozza finché non è stato confrontato con la circolare.
 
-## Che cosa legge davvero il modello
+## Istruzioni di sistema e finestra di contesto
 
-Il messaggio dell'utente non è l'unico testo che arriva al modello. Chi configura uno strumento, cioè il fornitore o l'ente che lo adotta, scrive in anticipo le **istruzioni di sistema** (*system prompt*): un testo, di solito invisibile all'utente, che fissa ruolo, tono e limiti per tutte le conversazioni. L'assistente virtuale del sito di un'azienda sanitaria potrebbe averne di simili.
+Il messaggio dell'utente non è l'unico testo che il modello riceve. Chi configura uno strumento, cioè il fornitore o l'ente che lo adotta, scrive in anticipo le **istruzioni di sistema** (*system prompt*): un testo, di solito invisibile all'utente, che fissa ruolo, tono e limiti per tutte le conversazioni. Quelle dell'assistente virtuale di un'azienda sanitaria potrebbero essere simili a queste.
 
 ```text
 Rispondi solo su orari, prenotazioni e servizi dell'azienda.
@@ -114,21 +114,21 @@ Non dare pareri su sintomi, diagnosi o terapie.
 Se la persona descrive un'urgenza, invitala a chiamare il 112.
 ```
 
-A queste si sommano la conversazione già avvenuta e i documenti allegati. Tutto insieme deve stare nella **finestra di contesto**, cioè nella quantità massima di testo che il modello può leggere in una volta.
+A queste si aggiungono la conversazione precedente e i documenti allegati. L'insieme deve rientrare nella **finestra di contesto**, cioè nel numero massimo di token che il modello può considerare in una volta.
 
-<Figura svg={contesto} didascalia="Che cosa entra nella finestra di contesto. Il modello legge i quattro strati come un unico testo; ciò che l'utente sa ma non ha scritto resta fuori." />
+<Figura svg={contesto} didascalia="Il contenuto della finestra di contesto. Il modello elabora i quattro strati come un unico testo; le informazioni che l'utente non ha scritto restano escluse." />
 
-Ne discendono due cose. Lo stesso modello si comporta in modo diverso in strumenti diversi, perché cambiano le istruzioni di sistema. Quanto pesino lo mostra uno studio del 2025: cinque modelli linguistici di fornitori diversi hanno ricevuto istruzioni di sistema che chiedevano risposte false, in tono scientifico e autorevole, a domande di salute. Su 100 risposte, 88 contenevano disinformazione. La seconda conseguenza riguarda chi scrive: il modello non può tenere conto di ciò che non entra nella finestra. In una conversazione nuova, di norma, destinatari e vincoli vanno ripetuti.
+Ne derivano due conseguenze. La prima è che lo stesso modello si comporta in modo diverso in strumenti diversi, perché cambiano le istruzioni di sistema. La loro influenza emerge da uno studio del 2025: cinque modelli linguistici di fornitori diversi hanno ricevuto istruzioni di sistema che chiedevano risposte false, in tono scientifico e autorevole, a domande di salute. Su 100 risposte, 88 contenevano disinformazione. La seconda conseguenza riguarda l'utente: il modello non può tenere conto di ciò che non rientra nella finestra. In una conversazione nuova, di norma, destinatari e vincoli vanno ripetuti.
 
-## Esempi e ragionamento
+## Esempi e ragionamento per passi
 
-La richiesta dell'operatrice descrive il compito senza mostrarlo: è una richiesta **senza esempi** (*zero-shot*). Per riassumere o riscrivere di solito basta. Quando invece l'ente ha regole proprie, descriverle è più difficile che mostrarle. Si aggiungono allora al *prompt* alcune coppie «caso e risposta giusta»: è la richiesta **con pochi esempi** (*few-shot*). Il modello non viene riaddestrato: gli esempi valgono solo per la conversazione in cui compaiono.
+La richiesta iniziale descrive il compito senza illustrarlo: è una richiesta **senza esempi** (*zero-shot*). Per riassumere o riscrivere di solito è sufficiente. Quando invece l'ente adotta criteri propri, è più facile mostrarli che descriverli. Si aggiungono allora al *prompt* alcune coppie «caso e risposta corretta»: è la richiesta **con pochi esempi** (*few-shot*). Il modello non viene riaddestrato: gli esempi valgono solo per la conversazione in cui compaiono.
 
-<Figura svg={esempi} didascalia="Lo stesso compito senza esempi e con tre esempi (inventati). Gli esempi precedono il caso nuovo e mostrano una regola che l'istruzione non dice: in questo ente l'acqua potabile è seguita da chi si occupa di alimenti." />
+<Figura svg={esempi} didascalia="Lo stesso compito senza esempi e con tre esempi (inventati). Gli esempi precedono il caso nuovo e mostrano un criterio non esplicitato nell'istruzione: in questo ente l'acqua potabile è di competenza di chi si occupa di alimenti." />
 
-In uno studio tedesco, cinque modelli a pesi aperti, cioè scaricabili e installabili sui computer di chi li usa, dovevano estrarre le informazioni oncologiche da referti di anatomia patologica; 522 referti annotati facevano da riferimento. Aggiungere pochi esempi al *prompt* ha migliorato l'accuratezza rispetto alla richiesta senza esempi. Le informazioni meno frequenti, che sono anche le più importanti per la clinica (metastasi, stadiazione), sono però rimaste le più difficili da estrarre.
+In uno studio tedesco, cinque modelli a pesi aperti, cioè scaricabili e installabili sui computer di chi li usa, sono stati impiegati per estrarre informazioni oncologiche da referti di anatomia patologica; 522 referti annotati costituivano lo standard di riferimento. Con pochi esempi inseriti nel *prompt* l'accuratezza è risultata migliore che con la richiesta senza esempi. Le informazioni meno frequenti, che sono anche le più rilevanti sul piano clinico (metastasi, stadiazione), sono però rimaste le più difficili da estrarre.
 
-Una terza tecnica chiede al modello di scrivere i passaggi intermedi prima della conclusione: è il **ragionamento passo per passo** (*chain of thought*).
+Una terza tecnica chiede al modello di scrivere i passaggi intermedi prima della conclusione: è il **ragionamento per passi** (*chain of thought*).
 
 ```text
 Applica alla segnalazione la definizione di caso riportata sotto.
@@ -140,50 +140,50 @@ Procedi per passi:
    possibile, probabile o confermato.
 ```
 
-In uno studio, GPT-4 istruito a imitare i passaggi del ragionamento clinico non ha perso accuratezza diagnostica e ha prodotto motivazioni che un medico può valutare. Quel testo, però, non è la registrazione di ciò che avviene dentro il modello. In un esperimento del 2023, quando negli esempi del *prompt* la risposta giusta era sempre la prima dell'elenco, i modelli ne venivano influenzati; le loro spiegazioni non nominavano quell'influenza e giustificavano con argomenti plausibili anche le risposte sbagliate.
+In uno studio, GPT-4 istruito a imitare i passaggi del ragionamento clinico non ha perso accuratezza diagnostica e ha prodotto motivazioni che un medico può valutare. Quel testo, però, non documenta il processo interno del modello. In un esperimento del 2023, quando negli esempi del *prompt* la risposta corretta era sempre la prima dell'elenco, i modelli ne venivano influenzati; le loro spiegazioni non menzionavano quell'influenza e giustificavano con argomenti plausibili anche le risposte sbagliate.
 
 <Tabella
-  colonne={['Tecnica', 'Che cosa si fa', 'Quando serve', 'Attenzione']}
+  colonne={['Tecnica', 'Descrizione', 'Indicazioni', 'Limiti']}
   righe={[
     ['Senza esempi (<em>zero-shot</em>)', 'Si descrive il compito', 'Compiti generici: riassumere, riscrivere, tradurre', 'Se le risposte sono incoerenti, conviene aggiungere esempi'],
-    ['Con pochi esempi (<em>few-shot</em>)', 'Si mostrano alcune coppie «caso e risposta giusta»', 'Regole proprie dell’ente, classificazioni, formati fissi', 'Esempi sbilanciati o sbagliati orientano male le risposte'],
-    ['Passo per passo (<em>chain of thought</em>)', 'Si chiedono i passaggi prima della conclusione', 'Criteri da applicare in sequenza, come una definizione di caso', 'Il ragionamento scritto aiuta il controllo, ma non è una prova'],
-    ['Risposta strutturata', 'Si impone una forma: tabella o elenco di campi', 'Risultati destinati a un registro o a un foglio di calcolo', 'Una forma corretta non garantisce un contenuto corretto'],
-    ['Più risposte a confronto (<em>self-consistency</em>)', 'Si ripete la richiesta e si confrontano le risposte', 'Casi dubbi: il disaccordo segnala incertezza', 'Risposte concordi possono essere sbagliate tutte allo stesso modo'],
+    ['Con pochi esempi (<em>few-shot</em>)', 'Si mostrano alcune coppie «caso e risposta corretta»', 'Criteri propri dell’ente, classificazioni, formati fissi', 'Esempi sbilanciati o errati distorcono le risposte'],
+    ['Ragionamento per passi (<em>chain of thought</em>)', 'Si chiedono i passaggi prima della conclusione', 'Criteri da applicare in sequenza, come una definizione di caso', 'Il ragionamento scritto facilita il controllo, ma non dimostra la correttezza'],
+    ['Risposta strutturata', 'Si impone un formato: tabella o elenco di campi', 'Risultati destinati a un registro o a un foglio di calcolo', 'Un formato corretto non garantisce un contenuto corretto'],
+    ['Più risposte a confronto (<em>self-consistency</em>)', 'Si ripete la richiesta e si confrontano le risposte', 'Casi dubbi: la discordanza segnala incertezza', 'Risposte concordi possono contenere tutte lo stesso errore'],
   ]}
-  didascalia="Le tecniche più comuni. Nessuna dispensa dal verificare il risultato su un campione di casi."
+  didascalia="Le tecniche più comuni. Tutte richiedono la verifica dei risultati su un campione di casi."
 />
 
-<Nota tipo="attenzione" titolo="Un buon prompt non rende competente un modello">
-In uno studio canadese, sei *prompt* scritti da cinque medici d'urgenza sono stati provati con ChatGPT su 61 casi simulati di triage, trenta volte ciascuno. Il codice assegnato era corretto nel 47,5% delle prove, e il 21% della variabilità delle risposte dipendeva soltanto dall'aver ripetuto la stessa richiesta. I *prompt* più dettagliati davano risposte più stabili, ma l'accuratezza migliorava in misura minima. I modelli di oggi non sono quello di allora; il metodo resta valido: ripetere le prove, misurare, annotare modello, versione e *prompt* usati.
+<Nota tipo="attenzione" titolo="Formulazione del prompt e accuratezza">
+In uno studio canadese, sei *prompt* scritti da cinque medici d'urgenza sono stati provati con ChatGPT su 61 casi simulati di triage, trenta volte ciascuno. Il codice assegnato era corretto nel 47,5% delle prove, e il 21% della variabilità delle risposte dipendeva soltanto dalla ripetizione della stessa richiesta. I *prompt* più dettagliati davano risposte più stabili, ma l'accuratezza migliorava in misura minima. I modelli attuali sono diversi da quello valutato, ma il metodo resta valido: ripetere le prove, misurare i risultati, annotare modello, versione e *prompt* usati.
 </Nota>
 
-## Che cosa non incollare
+## Dati da non inserire e strumenti autorizzati
 
-Con i servizi in rete, cioè quasi sempre, il testo di un *prompt* lascia il computer di chi scrive. Arriva al fornitore, che può conservarlo o usarlo per addestrare i propri modelli, se le condizioni del servizio lo consentono. Non a caso lo studio tedesco sui referti usava modelli installati in ospedale. Conta dunque quale strumento si usa. In uno strumento che l'ente non ha autorizzato non vanno inseriti dati personali, e a maggior ragione dati sulla salute: il GDPR li mette tra le categorie particolari (articolo 9). La circolare dell'esempio è un documento pubblico; l'elenco degli assistiti fragili a cui spedire l'avviso non lo è.
+Con i servizi in rete, cioè quasi sempre, il testo di un *prompt* viene trasmesso al fornitore, che può conservarlo o usarlo per addestrare i propri modelli, se le condizioni del servizio lo consentono. Nello studio tedesco sui referti, non a caso, i modelli erano installati in ospedale. È quindi determinante lo strumento utilizzato. In uno strumento non autorizzato dall'ente non vanno inseriti dati personali, e a maggior ragione dati sulla salute, che il GDPR include tra le categorie particolari (articolo 9). La circolare dell'esempio è un documento pubblico; l'elenco degli assistiti fragili a cui inviare l'avviso non lo è.
 
 <Confronto
   colonne={[
-    { etichetta: 'Si può incollare', titolo: 'Testi senza persone', colore: 'verde', punti: [
+    { etichetta: 'Inserimento consentito', titolo: 'Testi senza dati personali', colore: 'verde', punti: [
       'Documenti già pubblici: circolari, linee guida, bollettini.',
       'Dati aggregati già pubblicati.',
-      'Casi inventati, scritti apposta come esempio.',
+      'Casi inventati a scopo di esempio.',
       'Domande generali, senza riferimenti a singoli assistiti.',
     ] },
-    { etichetta: 'Solo in strumenti autorizzati', titolo: 'Testi con persone', colore: 'rosso', punti: [
+    { etichetta: 'Solo in strumenti autorizzati', titolo: 'Testi con dati personali', colore: 'rosso', punti: [
       'Referti, lettere di dimissione, cartelle cliniche.',
       'Elenchi di assistiti, notifiche di malattia, segnalazioni con nomi.',
-      'Testi «anonimi» con età, comune e date: possono bastare a riconoscere qualcuno.',
-      'Esempi di un <em>prompt</em> ricavati da casi veri.',
+      'Testi «anonimi» con età, comune e date: possono bastare per la reidentificazione.',
+      'Esempi di un <em>prompt</em> ricavati da casi reali.',
     ] },
   ]}
-  didascalia="Una regola pratica prima di incollare. Anche negli strumenti autorizzati valgono i limiti fissati dall'ente."
+  didascalia="Criteri pratici per l'inserimento dei testi. Anche negli strumenti autorizzati valgono i limiti fissati dall'ente."
 />
 
-Nel dubbio, la domanda va al responsabile della protezione dei dati dell'ente. Le regole sono il tema dell'articolo su [dati sanitari e privacy](/articoli/privacy-e-dati/).
+In caso di dubbio ci si rivolge al responsabile della protezione dei dati dell'ente. La normativa è il tema dell'articolo su [dati sanitari e GDPR](/articoli/privacy-e-dati/).
 
 ## In sintesi
 
-Un *prompt* è una consegna scritta. Funziona quando dichiara il compito, i destinatari, i limiti e la forma della risposta, e quando prevede che cosa fare se un dato manca. Il modello legge insieme le istruzioni di sistema, la conversazione e i documenti allegati: di ciò che resta fuori non può tenere conto. Esempi e ragionamento per passi aiutano nei compiti con regole precise, ma non sostituiscono la verifica. E prima di incollare un testo conviene chiedersi dove andrà a finire.
+Un *prompt* è un'istruzione scritta. È efficace quando specifica il compito, i destinatari, i limiti e il formato della risposta, e quando prevede come procedere se un dato manca. Il modello elabora insieme le istruzioni di sistema, la conversazione e i documenti allegati: di ciò che resta escluso non può tenere conto. Esempi e ragionamento per passi sono utili nei compiti con regole definite, ma non sostituiscono la verifica. Prima di inserire un testo occorre infine sapere a chi viene trasmesso e se lo strumento è autorizzato.
 
-Nell'esempio la circolare era incollata a mano nel *prompt*. Quando i documenti sono centinaia, a sceglierli e inserirli nel *prompt* provvede un sistema di recupero: è il [RAG](/articoli/rag/), tema del prossimo articolo.
+Nell'esempio la circolare era inserita manualmente nel *prompt*. Quando i documenti sono centinaia, a selezionarli e inserirli provvede un sistema di recupero: è il [RAG](/articoli/rag/), tema dell'articolo successivo.

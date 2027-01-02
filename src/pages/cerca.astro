@@ -2,15 +2,15 @@
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/sito';
 ---
-<Base titolo="Cerca" descrizione="Cerca negli articoli di IA semplice.">
+<Base titolo="Cerca" descrizione="Ricerca nel testo degli articoli di IA semplice.">
   <div class="contenitore">
     <header class="intestazione-pagina">
       <span class="mono">Ricerca</span>
       <h1>Cerca nel sito</h1>
-      <p>La ricerca guarda nel testo di tutti gli articoli.</p>
+      <p>La ricerca comprende il testo completo di tutti gli articoli.</p>
     </header>
     <div id="ricerca" data-base={url('/pagefind/')}></div>
-    <noscript><p>La ricerca richiede JavaScript. In alternativa si può sfogliare l’<a href={url('/articoli/')}>elenco degli articoli</a>.</p></noscript>
+    <noscript><p>La ricerca richiede JavaScript. In alternativa si può consultare l’<a href={url('/articoli/')}>elenco degli articoli</a>.</p></noscript>
   </div>
 </Base>
 

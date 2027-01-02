@@ -1,10 +1,10 @@
 <svg class="schema" viewBox="0 0 760 408" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tc-t tc-d">
   <title id="tc-t">Tre modelli adattati agli stessi pazienti: troppo rigido, giusto, troppo flessibile</title>
-  <desc id="tc-d">Esempio inventato: dose di un farmaco e calo della pressione in 7 pazienti. La retta sbaglia in media di 2,5 mmHg sui pazienti già visti e di 2,8 su quelli mai visti. La curva dolce sbaglia di 1,6 e di 1,9. La curva che passa per tutti i punti non sbaglia mai sui pazienti già visti, ma sbaglia di 3,6 mmHg su quelli mai visti.</desc>
+  <desc id="tc-d">Esempio inventato: dose di un farmaco e calo della pressione in 7 pazienti. La retta sbaglia in media di 2,5 mmHg sui pazienti già visti e di 2,8 sui nuovi pazienti. La curva regolare sbaglia di 1,6 e di 1,9. La curva che passa per tutti i punti non sbaglia mai sui pazienti già visti, ma sbaglia di 3,6 mmHg sui nuovi pazienti.</desc>
   <text class="t-piccolo t-tenue fine" x="48" y="98">mmHg</text>
   <text class="t-mono" x="66" y="102">Calo della pressione</text>
   <text class="t-mono" x="56" y="24">Sottoadattamento</text>
-  <text class="t-titolo" x="56" y="50">Una retta</text>
+  <text class="t-titolo" x="56" y="50">Retta</text>
   <text class="t-piccolo t-tenue" x="56" y="70">2 parametri</text>
   <line class="griglia" x1="56" y1="225.9" x2="256" y2="225.9"/>
   <text class="t-piccolo t-numero t-tenue fine" x="48" y="230.4">10</text>
@@ -36,10 +36,10 @@
   <text class="t-piccolo" x="76" y="368.5">sui pazienti già visti</text>
   <text class="t-numero t-forte fine" x="256" y="369">2,5</text>
   <circle class="linea-ambra vuoto" cx="62" cy="388" r="4.5"/>
-  <text class="t-piccolo" x="76" y="392.5">sui pazienti mai visti</text>
+  <text class="t-piccolo" x="76" y="392.5">sui nuovi pazienti</text>
   <text class="t-numero t-forte fine" x="256" y="393">2,8</text>
   <text class="t-mono" x="288" y="24">Adattamento giusto</text>
-  <text class="t-titolo" x="288" y="50">Una curva dolce</text>
+  <text class="t-titolo" x="288" y="50">Curva regolare</text>
   <text class="t-piccolo t-tenue" x="288" y="70">3 parametri</text>
   <line class="griglia" x1="288" y1="225.9" x2="488" y2="225.9"/>
   <line class="griglia" x1="288" y1="171.8" x2="488" y2="171.8"/>
@@ -68,10 +68,10 @@
   <text class="t-piccolo" x="308" y="368.5">sui pazienti già visti</text>
   <text class="t-numero t-forte fine" x="488" y="369">1,6</text>
   <circle class="linea-ambra vuoto" cx="294" cy="388" r="4.5"/>
-  <text class="t-piccolo" x="308" y="392.5">sui pazienti mai visti</text>
+  <text class="t-piccolo" x="308" y="392.5">sui nuovi pazienti</text>
   <text class="t-numero t-forte fine" x="488" y="393">1,9</text>
   <text class="t-mono" x="520" y="24">Sovradattamento</text>
-  <text class="t-titolo" x="520" y="50">Una curva tortuosa</text>
+  <text class="t-titolo" x="520" y="50">Curva tortuosa</text>
   <text class="t-piccolo t-tenue" x="520" y="70">7 parametri: uno per paziente</text>
   <line class="griglia" x1="520" y1="225.9" x2="720" y2="225.9"/>
   <line class="griglia" x1="520" y1="171.8" x2="720" y2="171.8"/>
@@ -100,6 +100,6 @@
   <text class="t-piccolo" x="540" y="368.5">sui pazienti già visti</text>
   <text class="t-numero t-forte fine" x="720" y="369">0,0</text>
   <circle class="linea-ambra vuoto" cx="526" cy="388" r="4.5"/>
-  <text class="t-piccolo" x="540" y="392.5">sui pazienti mai visti</text>
+  <text class="t-piccolo" x="540" y="392.5">sui nuovi pazienti</text>
   <text class="t-numero t-forte fine" x="720" y="393">3,6</text>
 </svg>

@@ -52,5 +52,5 @@
   <text class="t-titolo t-numero t-verde centro" x="700" y="166">0,88</text>
   <text class="t-piccolo centro" x="700" y="214">rischio stimato</text>
   <line class="griglia" x1="24" y1="276" x2="736" y2="276"/>
-  <text class="t-piccolo t-tenue" x="24" y="300">Valori e pesi sono inventati per l’esempio. In un neurone vero i pesi escono dall’addestramento.</text>
+  <text class="t-piccolo t-tenue" x="24" y="300">Valori e pesi inventati per l’esempio. In una rete reale i pesi derivano dall’addestramento.</text>
 </svg>

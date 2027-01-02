@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 334" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fc-t fc-d">
   <title id="fc-t">Una cartella clinica più lunga della finestra di contesto</title>
-  <desc id="fc-d">Esempio con una finestra di contesto di 8.000 token. Istruzioni (500), domanda (500) e spazio per la risposta (1.000) ne occupano 2.000: per i documenti ne restano 6.000. Una cartella clinica di 10.000 token entra solo per i primi 6.000; gli ultimi 4.000 restano fuori dalla finestra e il modello non li vede.</desc>
+  <desc id="fc-d">Esempio con una finestra di contesto di 8.000 token. Istruzioni (500), domanda (500) e spazio per la risposta (1.000) ne occupano 2.000: per i documenti ne restano 6.000. Una cartella clinica di 10.000 token entra solo per i primi 6.000; gli ultimi 4.000 restano fuori dalla finestra e il modello non li elabora.</desc>
   <text class="t-mono" x="24" y="26">La finestra di contesto: 8.000 token</text>
   <rect class="sfondo" x="24" y="40" width="112" height="48" rx="6"/>
   <rect class="box vuoto" x="24" y="40" width="448" height="48" rx="6"/>
@@ -26,8 +26,8 @@
   <text class="t-numero t-piccolo t-rosso centro" x="584" y="260">4.000 token</text>
   <line class="linea-rosso tratteggio" x1="472" y1="14" x2="472" y2="282"/>
   <text class="t-piccolo t-forte" x="484" y="60">Limite della finestra:</text>
-  <text class="t-piccolo" x="484" y="79">ciò che sta oltre, per il modello</text>
-  <text class="t-piccolo" x="484" y="98">non esiste.</text>
+  <text class="t-piccolo" x="484" y="79">ciò che la supera non viene</text>
+  <text class="t-piccolo" x="484" y="98">elaborato.</text>
   <line class="griglia" x1="24" y1="294" x2="736" y2="294"/>
   <text class="t-piccolo t-tenue" x="24" y="318">Numeri di esempio. Ogni modello ha una finestra di ampiezza diversa.</text>
 </svg>

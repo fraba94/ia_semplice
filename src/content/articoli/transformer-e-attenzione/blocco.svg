@@ -216,7 +216,7 @@
   <rect class="sfondo" x="28" y="420" width="416" height="40" rx="6"/>
   <text class="centro" x="236" y="445">Uscita: dipende dal compito del modello</text>
   <text class="t-forte" x="480" y="38">Token</text>
-  <text class="t-piccolo t-tenue" x="480" y="58">il testo, diviso in pezzi</text>
+  <text class="t-piccolo t-tenue" x="480" y="58">il testo suddiviso</text>
   <text class="t-forte" x="480" y="93">Vettori di partenza</text>
   <text class="t-forte t-blu" x="480" y="166">1 · Attenzione</text>
   <text class="t-piccolo t-tenue" x="480" y="186">ogni vettore riceve informazioni</text>

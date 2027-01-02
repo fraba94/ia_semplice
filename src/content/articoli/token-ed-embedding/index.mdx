@@ -1,15 +1,15 @@
 ---
-titolo: "Token ed embedding: come un modello legge"
-sottotitolo: "Un modello linguistico non vede parole ma numeri. Token, embedding e finestra di contesto spiegano come il testo viene trasformato, e perché una cartella clinica lunga può non entrarci tutta."
+titolo: "Token, embedding e finestra di contesto"
+sottotitolo: "Come un modello linguistico converte il testo in numeri e quanto testo può considerare in una volta. Le ricadute pratiche riguardano la terminologia medica, i testi in italiano e le cartelle cliniche lunghe."
 percorso: linguaggio
 ordine: 1
 livello: base
 data: 2026-12-29
 inBreve:
-  - "Un modello linguistico divide il testo in <em>token</em>: le parole comuni restano intere, i termini rari, come molti nomi di farmaci, vengono spezzati in più pezzi."
-  - "Ogni token ha un numero, e a ogni numero corrisponde un <em>embedding</em>: una lista di centinaia o migliaia di valori imparati durante l'addestramento."
-  - "I token usati in contesti simili hanno embedding vicini: così il modello tratta «dispnea» e «affanno» come parenti senza che nessuno glielo abbia insegnato."
-  - "La finestra di contesto è la quantità massima di token che il modello può tenere davanti a sé: ciò che resta fuori, per il modello, non esiste."
+  - "Un modello linguistico suddivide il testo in <em>token</em>: le parole comuni restano intere, i termini rari, come molti nomi di farmaci, vengono divisi in più frammenti."
+  - "A ogni token corrisponde un <em>embedding</em>, cioè un vettore di centinaia o migliaia di valori appresi durante l'addestramento."
+  - "I token usati in contesti simili hanno embedding vicini: il modello ricava così dall'uso l'affinità tra termini come «dispnea» e «affanno»."
+  - "La finestra di contesto è il numero massimo di token che il modello può considerare in una volta: la parte di documento che la supera non viene letta, e il modello può non segnalarlo."
 prerequisiti: [rete-neurale]
 fonti:
   - testo: "Gu Y, Tinn R, Cheng H, Lucas M, Usuyama N, Liu X, Naumann T, Gao J, Poon H. Domain-Specific Language Model Pretraining for Biomedical Natural Language Processing. ACM Transactions on Computing for Healthcare. 2021;3(1):1-23."
@@ -33,89 +33,89 @@ import tabellaEmbedding from './tabella-embedding.svg?raw';
 import mappa from './mappa.svg?raw';
 import finestra from './finestra.svg?raw';
 
-«Paziente con ortopnea, in terapia con apixaban.» Un medico incolla questa riga, insieme al resto di una lettera di dimissione, in un modello linguistico e chiede un riassunto. Per chi legge sono sette parole. Per il modello non sono ancora niente: un modello linguistico è una [rete neurale](/articoli/rete-neurale/), e una rete neurale sa fare una cosa sola, calcoli su numeri.
+«Paziente con ortopnea, in terapia con apixaban.» Un medico inserisce questa riga, con il resto di una lettera di dimissione, in un modello linguistico (*large language model*, LLM) e chiede un riassunto. Per chi legge sono sette parole. Il modello non può elaborarle così come sono: è una [rete neurale](/articoli/rete-neurale/), e una rete neurale esegue soltanto calcoli su numeri.
 
-Prima di ogni altra operazione, quindi, il testo deve diventare una sequenza di numeri. Il modo in cui questo avviene non interessa solo gli informatici. Spiega perché i limiti e i costi di questi strumenti si misurano in *token* e non in parole, perché il nome di un farmaco poco comune viene trattato diversamente da una parola di tutti i giorni, e perché una cartella clinica lunga può essere letta solo in parte.
+Prima di ogni altra operazione, quindi, il testo viene convertito in una sequenza di numeri. Il modo in cui avviene la conversione ha ricadute pratiche: spiega perché i limiti e i costi di questi strumenti si misurano in *token* e non in parole, perché il nome di un farmaco poco comune viene trattato diversamente da una parola di uso corrente e perché una cartella clinica lunga può essere letta solo in parte.
 
 <Flusso
   passi={[
-    { titolo: 'Dividere', testo: 'Il testo è tagliato in pezzi: i token.', colore: 'ambra' },
-    { titolo: 'Numerare', testo: 'Ogni token è sostituito dal suo numero nel vocabolario.' },
-    { titolo: 'Trasformare in vettori', testo: 'A ogni numero corrisponde una lista di valori: l’embedding.', colore: 'viola' },
+    { titolo: 'Suddivisione', testo: 'Il testo è diviso in frammenti: i token.', colore: 'ambra' },
+    { titolo: 'Numerazione', testo: 'Ogni token è sostituito dal suo numero nel vocabolario.' },
+    { titolo: 'Conversione in vettori', testo: 'A ogni numero corrisponde un elenco di valori: l’embedding.', colore: 'viola' },
   ]}
-  didascalia="Dal testo ai numeri in tre passi. Solo dopo il terzo cominciano i calcoli veri e propri."
+  didascalia="Dal testo ai numeri in tre passaggi. L'elaborazione vera e propria comincia dopo il terzo."
 />
 
-## Il testo a pezzi
+## Tokenizzazione e vocabolario
 
-Il primo passo si chiama **tokenizzazione**. Il testo viene diviso in **token**: un token può essere una parola intera, un pezzo di parola o un segno di punteggiatura. I pezzi ammessi sono elencati in un **vocabolario**, fissato prima dell'addestramento. Non lo scrive un linguista: lo costruisce una procedura automatica, che parte dai singoli caratteri e unisce via via quelli che in una grande raccolta di testi compaiono più spesso insieme, finché l'elenco raggiunge la dimensione voluta. In BERT, un modello molto usato nella ricerca, le voci sono circa 30.000.
+Il primo passaggio si chiama **tokenizzazione**. Il testo viene diviso in **token**: un token può essere una parola intera, un frammento di parola o un segno di punteggiatura. I token ammessi sono elencati in un **vocabolario**, fissato prima dell'addestramento. A costruirlo è una procedura automatica, che parte dai singoli caratteri e unisce progressivamente quelli che in una grande raccolta di testi compaiono più spesso insieme, finché l'elenco raggiunge la dimensione voluta. In BERT, un modello molto usato nella ricerca, le voci sono circa 30.000.
 
-Ne segue che le parole frequenti entrano nel vocabolario intere e quelle rare no. Una parola assente viene composta con pezzi più piccoli, al limite un carattere alla volta. In questo modo quasi nessuna parola resta «sconosciuta», ma alcune richiedono più token di altre.
+Le parole frequenti entrano quindi nel vocabolario intere, quelle rare no. Una parola assente viene composta con frammenti più piccoli, al limite un carattere alla volta. In questo modo quasi nessuna parola resta «sconosciuta», ma alcune richiedono più token di altre.
 
-<Figura svg={token} didascalia="Una frase clinica divisa in token. Sette parole e due segni di punteggiatura diventano dodici token: «ortopnea» e «apixaban» non sono nel vocabolario e vengono composte con pezzi più piccoli." />
+<Figura svg={token} didascalia="Una frase clinica divisa in token. Sette parole e due segni di punteggiatura diventano dodici token: «ortopnea» e «apixaban» non sono nel vocabolario e vengono composte con frammenti più piccoli." />
 
-<Nota tipo="attenzione" titolo="Gli esempi sono illustrativi">
-Ogni modello ha il suo vocabolario, e la stessa parola può essere divisa in modi diversi da modelli diversi. La divisione e i numeri delle figure di questo articolo sono inventati per mostrare il principio: non descrivono un modello in particolare.
+<Nota tipo="attenzione" titolo="Carattere illustrativo degli esempi">
+Ogni modello ha un proprio vocabolario, e la stessa parola può essere divisa in modo diverso da modelli diversi. La divisione e i numeri delle figure di questo articolo sono inventati per mostrare il principio: non descrivono un modello in particolare.
 </Nota>
 
-Per chi lavora in sanità le conseguenze sono due. La prima riguarda il lessico. Un vocabolario costruito su testi generici, come pagine web e notizie, non contiene molti termini medici, anche comuni. Gli autori di un modello addestrato sulla letteratura biomedica riportano che il vocabolario generico di BERT divideva in quattro frammenti il nome di un farmaco comune come il naloxone, presente invece per intero nel loro. I frammenti da soli non significano nulla: il modello deve imparare a ricostruire il farmaco dai pezzi.
+In ambito sanitario le conseguenze sono due. La prima riguarda la terminologia. Un vocabolario costruito su testi generici, come pagine web e notizie, non contiene molti termini medici, anche comuni. Gli autori di un modello addestrato sulla letteratura biomedica riportano che il vocabolario generico di BERT divideva in quattro frammenti il nome di un farmaco comune come il naloxone, presente invece per intero nel loro. I singoli frammenti non hanno un significato proprio: il modello deve apprendere a riconoscere il farmaco dalla loro combinazione.
 
-La seconda riguarda la lingua. Un'analisi del 2023 ha confrontato lo stesso testo tradotto in molte lingue: il tokenizzatore usato allora da ChatGPT e GPT-4, pensato soprattutto per l'inglese, impiegava in italiano circa 1,6 volte i token necessari in inglese. Poiché limiti e costi si contano in token, la stessa lettera di dimissione «pesa» di più in italiano.
+La seconda riguarda la lingua. Un'analisi del 2023 ha confrontato lo stesso testo tradotto in molte lingue: il tokenizzatore usato allora da ChatGPT e GPT-4, pensato soprattutto per l'inglese, impiegava in italiano circa 1,6 volte i token necessari in inglese. Poiché limiti e costi si contano in token, la stessa lettera di dimissione ne richiede di più in italiano.
 
-## Da un numero a una lista di numeri
+## Dai token agli embedding
 
-Ogni voce del vocabolario ha un numero d'ordine. Dopo la tokenizzazione la frase è una fila di numeri interi: 8342, 412, 2051 e così via. Sono soltanto etichette, come i numeri dei letti in un reparto: il letto 12 non somiglia al letto 13 più di quanto somigli al letto 40. Per calcolare serve qualcosa di più ricco.
+Ogni voce del vocabolario ha un numero d'ordine. Dopo la tokenizzazione la frase è una sequenza di numeri interi: 8342, 412, 2051 e così via. Sono semplici identificativi, come i numeri dei letti in un reparto: il letto 12 non somiglia al letto 13 più di quanto somigli al letto 40. Per l'elaborazione serve una rappresentazione più ricca.
 
-Il passo successivo sostituisce ogni etichetta con un **embedding**, cioè con un **vettore**: una lista ordinata di numeri che rappresenta quel token. Il modello conserva una grande tabella con una riga per ogni voce del vocabolario, e l'operazione consiste nel prendere la riga giusta. Una parola divisa in tre token usa tre righe, una per pezzo. In BERT ogni riga contiene 768 numeri, che diventano 1.024 nella versione maggiore; i modelli linguistici più grandi usano vettori ancora più lunghi.
+Il passaggio successivo sostituisce ogni identificativo con un **embedding**, cioè con un **vettore**: un elenco ordinato di numeri che rappresenta quel token. Il modello conserva una grande tabella con una riga per ogni voce del vocabolario, e l'operazione consiste nel selezionare la riga corrispondente. Una parola divisa in tre token usa tre righe, una per frammento. In BERT ogni riga contiene 768 numeri, che diventano 1.024 nella versione maggiore; i modelli linguistici più grandi usano vettori ancora più lunghi.
 
 <Figura svg={tabellaEmbedding} didascalia="La tabella degli embedding. Il numero del token indica la riga, e la riga è il vettore. Due token con numeri d'ordine vicini non hanno per questo significati vicini. I valori sono inventati." />
 
-Nessuno sceglie quei valori a mano. All'inizio dell'addestramento sono casuali; poi vengono corretti poco per volta, insieme a tutti gli altri parametri della rete, ogni volta che il modello sbaglia una previsione.
+I valori non sono stabiliti a priori. All'inizio dell'addestramento sono casuali; vengono poi corretti gradualmente, insieme a tutti gli altri parametri della rete, in base agli errori di previsione del modello.
 
-## Parole vicine, vettori vicini
+## Distanza tra vettori e affinità di significato
 
-Una lista di numeri si può leggere come le coordinate di un punto. Con due numeri il punto sta su un foglio; con 768 sta in uno spazio che non sappiamo disegnare, ma in cui la distanza tra due punti si calcola allo stesso modo. Alla fine dell'addestramento, i token che compaiono in contesti simili si ritrovano vicini.
+Un vettore si può leggere come l'insieme delle coordinate di un punto. Con due numeri il punto sta su un piano; con 768 sta in uno spazio che non si può disegnare, ma in cui la distanza tra due punti si calcola allo stesso modo. Al termine dell'addestramento, i token che compaiono in contesti simili occupano posizioni vicine.
 
-La ragione è nel modo in cui il modello impara, cioè prevedendo un token a partire da quelli che gli stanno intorno. «Dispnea» e «affanno» compaiono accanto alle stesse parole (sforzo, riposo, saturazione), quindi le stesse correzioni spingono i loro vettori nella stessa direzione. Nessuno ha detto al modello che sono quasi sinonimi: lo ricava dall'uso.
+La ragione sta nella modalità di apprendimento, che consiste nel prevedere un token a partire da quelli che lo circondano. «Dispnea» e «affanno» compaiono accanto alle stesse parole (sforzo, riposo, saturazione), quindi le stesse correzioni spostano i loro vettori nella stessa direzione. Che siano quasi sinonimi non è un'informazione fornita al modello: emerge dall'uso.
 
-<Figura svg={mappa} didascalia="Una mappa di embedding ridotta a due dimensioni. Le parole dello stesso tipo formano gruppi, e dentro i gruppi stanno più vicine quelle di significato simile: «dispnea» è accanto ad «affanno» e lontana da «metformina»." />
+<Figura svg={mappa} didascalia="Una mappa di embedding ridotta a due dimensioni. Le parole della stessa categoria formano gruppi, e all'interno dei gruppi sono più vicine quelle di significato simile: «dispnea» è accanto ad «affanno» e lontana da «metformina»." />
 
-La qualità della mappa dipende dai testi da cui è ricavata. Un gruppo della Mayo Clinic ha confrontato embedding di parole ottenuti da quattro fonti: note cliniche, articoli biomedici, Wikipedia e notizie. Quelli ricavati da note cliniche e articoli biomedici coglievano meglio il significato dei termini medici, e i loro giudizi di somiglianza erano più vicini a quelli degli esperti. Il vantaggio però non si traduceva sempre in risultati migliori nei compiti pratici messi alla prova.
+La qualità di questa rappresentazione dipende dai testi da cui è ricavata. Un gruppo della Mayo Clinic ha confrontato embedding di parole ottenuti da quattro fonti: note cliniche, articoli biomedici, Wikipedia e notizie. Quelli ricavati da note cliniche e articoli biomedici coglievano meglio il significato dei termini medici, e i loro giudizi di somiglianza erano più vicini a quelli degli esperti. Il vantaggio però non si traduceva sempre in prestazioni migliori nei compiti applicativi valutati.
 
-Due avvertenze. «Vicino» significa «usato in contesti simili», non «equivalente»: due anticoagulanti stanno vicini sulla mappa, ma non sono intercambiabili al letto del paziente. Inoltre il vettore preso dalla tabella è sempre lo stesso, in qualunque frase compaia il token: è solo il punto di partenza, e a tener conto delle parole intorno provvedono gli strati successivi della rete.
+Sono necessarie due avvertenze. «Vicino» significa «usato in contesti simili», non «equivalente»: due anticoagulanti hanno embedding vicini, ma nella pratica clinica non sono intercambiabili. Inoltre il vettore ricavato dalla tabella è sempre lo stesso, in qualunque frase compaia il token: è solo il punto di partenza, e del contesto tengono conto gli strati successivi della rete.
 
-La stessa idea si applica a testi interi. Un paragrafo o un documento possono essere rappresentati da un solo vettore, e questo permette di cercare per significato e non per parole esatte: è il principio su cui si basa la [RAG](/articoli/rag/). Con una cautela: dai vettori si può risalire, almeno in parte, ai testi di partenza. Uno studio del 2023 ha ricostruito parola per parola gran parte di un insieme di testi brevi a partire dai soli vettori e, da una raccolta di note cliniche, ha recuperato nomi e cognomi. I vettori ricavati da documenti clinici vanno quindi protetti come i documenti stessi.
+Lo stesso principio si applica a testi interi. Un paragrafo o un documento possono essere rappresentati da un solo vettore, e questo permette di cercare per significato e non per parole esatte: è la base del [RAG](/articoli/rag/). Occorre però una cautela: dai vettori si può risalire, almeno in parte, ai testi di partenza. Uno studio del 2023 ha ricostruito parola per parola gran parte di un insieme di testi brevi a partire dai soli vettori e, da una raccolta di note cliniche, ha recuperato nomi e cognomi. I vettori ricavati da documenti clinici vanno quindi protetti come i documenti stessi.
 
 ## La finestra di contesto
 
-Un modello non può ricevere un numero illimitato di token. La **finestra di contesto** (*context window*) è la quantità massima che considera in una volta, e dentro deve starci tutto: le istruzioni, i documenti allegati, la conversazione precedente e anche la risposta che il modello sta scrivendo.
+Un modello non può ricevere un numero illimitato di token. La **finestra di contesto** (*context window*) è il numero massimo di token che può considerare in una volta e comprende tutto: le istruzioni, i documenti allegati, la conversazione precedente e anche la risposta in corso di generazione.
 
-Facciamo un conto con numeri di comodo. Un modello ha una finestra di 8.000 token. Istruzioni e domanda ne occupano 500 ciascuna, e ne vanno lasciati 1.000 per la risposta: per i documenti ne restano 6.000. Se la cartella clinica ne richiede 10.000, gli ultimi 4.000 non entrano.
+Consideriamo un esempio con numeri tondi. Un modello ha una finestra di 8.000 token. Istruzioni e domanda ne occupano 500 ciascuna, e ne vanno riservati 1.000 alla risposta: per i documenti ne restano 6.000. Se la cartella clinica ne richiede 10.000, gli ultimi 4.000 restano esclusi.
 
-<Figura svg={finestra} didascalia="La finestra di contesto come una barra di lunghezza fissa. Tolto lo spazio già occupato, la cartella entra solo per i primi 6.000 token; il resto non arriva al modello." />
+<Figura svg={finestra} didascalia="La finestra di contesto rappresentata come una barra di lunghezza fissa. Detratto lo spazio già occupato, rientrano solo i primi 6.000 token della cartella; gli altri non vengono elaborati." />
 
-La parte in eccesso, secondo il sistema, viene tagliata o riassunta. Il modello risponde comunque, con lo stesso tono sicuro, e chi legge può non accorgersi che le ultime pagine non sono state considerate.
+La parte in eccesso, a seconda del sistema, viene tagliata o riassunta. Il modello risponde comunque, con la stessa sicurezza, e chi legge può non accorgersi che le ultime pagine non sono state considerate.
 
-Il problema è concreto perché i documenti clinici sono lunghi. I modelli della famiglia di BERT, molto usati nella ricerca sui testi clinici, accettano al massimo 512 token; un gruppo di ricerca ha adattato ai testi clinici modelli capaci di arrivare a 4.096, proprio perché le note cliniche sono per lo più lunghe. I modelli linguistici generalisti di oggi hanno finestre molto più ampie, ma il limite esiste sempre.
+Il problema è rilevante perché i documenti clinici sono spesso lunghi. I modelli della famiglia di BERT, molto usati nella ricerca sui testi clinici, accettano al massimo 512 token; un gruppo di ricerca ha adattato ai testi clinici modelli in grado di elaborarne fino a 4.096, proprio perché le note cliniche sono per lo più lunghe. Gli attuali modelli linguistici generalisti hanno finestre molto più ampie, ma il limite esiste sempre.
 
-Una finestra ampia, poi, non risolve tutto. In uno studio su compiti che richiedevano di trovare un'informazione dentro un testo lungo, i modelli usavano meglio le informazioni poste all'inizio o alla fine e peggio quelle collocate nel mezzo. Entrare nella finestra è necessario per essere letti, ma non basta per essere usati bene.
+Una finestra ampia, inoltre, non è sufficiente. In uno studio su compiti che richiedevano di individuare un'informazione in un testo lungo, i modelli utilizzavano meglio le informazioni poste all'inizio o alla fine e peggio quelle collocate nel mezzo. Che un'informazione rientri nella finestra è quindi necessario, ma non garantisce che venga utilizzata correttamente.
 
-<Nota tipo="clinica" titolo="Prima di affidare un documento lungo a un modello">
-Conviene sapere tre cose dello strumento che si usa: quanto è ampia la sua finestra, che cosa fa quando un testo la supera, e se avvisa quando taglia. In ogni caso è prudente fornire solo le parti pertinenti e controllare che la risposta tenga conto anche delle ultime pagine.
+<Nota tipo="clinica" titolo="Elaborazione di documenti lunghi">
+Dello strumento in uso conviene conoscere tre aspetti: l'ampiezza della finestra, il comportamento quando un testo la supera e l'eventuale segnalazione del taglio. In ogni caso è prudente fornire solo le parti pertinenti e controllare che la risposta tenga conto anche delle ultime pagine.
 </Nota>
 
 ## In sintesi
 
-Un modello linguistico non legge parole. Divide il testo in token, sostituisce ogni token con un numero e ogni numero con un vettore; tutto ciò che fa dopo sono calcoli su quei vettori. I token spiegano come si misurano limiti e costi, gli embedding come il modello riesca a trattare da simili parole diverse, la finestra di contesto perché di un documento conosca solo la parte che gli è stata messa davanti.
+Un modello linguistico non elabora direttamente le parole. Divide il testo in token, sostituisce ogni token con un numero e ogni numero con un vettore; tutte le operazioni successive sono calcoli su quei vettori. I token determinano la misura di limiti e costi, gli embedding permettono di trattare come affini parole diverse, la finestra di contesto stabilisce quanta parte di un documento viene effettivamente considerata.
 
 <Tabella
-  colonne={['Concetto', 'Che cos’è', 'Perché conta per chi lo usa']}
+  colonne={['Concetto', 'Che cos’è', 'Rilevanza pratica']}
   righe={[
-    ['<em>Token</em>', 'Un pezzo di testo: parola, parte di parola o segno di punteggiatura', 'Limiti e costi si contano in token; termini rari e testi in italiano ne richiedono di più'],
-    ['<em>Embedding</em>', 'La lista di numeri che rappresenta un token (o un testo)', 'Significati simili hanno vettori vicini: è la base della ricerca per significato'],
+    ['<em>Token</em>', 'Un frammento di testo: parola, parte di parola o segno di punteggiatura', 'Limiti e costi si contano in token; termini rari e testi in italiano ne richiedono di più'],
+    ['<em>Embedding</em>', 'Il vettore di numeri che rappresenta un token (o un testo)', 'Significati simili hanno vettori vicini: è la base della ricerca per significato'],
     ['Finestra di contesto', 'Il numero massimo di token considerati in una volta', 'Ciò che non entra non viene letto, e il modello può non segnalarlo'],
   ]}
   didascalia="I tre concetti dell'articolo e la loro conseguenza pratica."
 />
 
-Fin qui ogni token ha un vettore fisso, uguale in ogni frase. Ma «apixaban» può essere la terapia in corso oppure un farmaco sospeso, e a deciderlo sono le parole intorno. Il meccanismo che permette al modello di tenerne conto si chiama attenzione ed è il tema dell'[articolo successivo](/articoli/transformer-e-attenzione/).
+Gli embedding descritti finora sono fissi, uguali in ogni frase. «Apixaban», però, può indicare la terapia in corso oppure un farmaco sospeso, e a stabilirlo è il contesto. Il meccanismo che permette al modello di tenerne conto si chiama attenzione ed è il tema dell'articolo su [transformer e meccanismo di attenzione](/articoli/transformer-e-attenzione/).

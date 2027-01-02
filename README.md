@@ -1,6 +1,6 @@
 # IA semplice
 
-L'intelligenza artificiale in medicina, spiegata semplice: articoli brevi e illustrati, in italiano, per medici, professionisti sanitari e studenti.
+Intelligenza artificiale per la clinica e la sanità pubblica: articoli brevi e illustrati, in italiano, per medici, professionisti sanitari e studenti.
 
 Il sito è statico, costruito con [Astro](https://astro.build). Gli articoli sono file MDX, gli schemi sono SVG o componenti HTML che seguono un unico sistema grafico (tema chiaro e scuro).
 
@@ -11,7 +11,8 @@ Il sito è statico, costruito con [Astro](https://astro.build). Gli articoli son
 | `src/content/articoli/<id>/` | un articolo: `index.mdx`, `copertina.svg`, un file SVG per ogni disegno |
 | `src/components/` | componenti per gli schemi (`Figura`, `Flusso`, `Confronto`, `Tabella`, `Nota`, `Formula`) e parti del sito |
 | `src/styles/` | `tokens.css` (colori e caratteri), `schemi.css` (classi degli schemi), `base.css` (pagine) |
-| `src/pages/` | pagina iniziale, archivio, percorsi, ricerca, informazioni, feed RSS |
+| `src/pages/` | pagina iniziale, archivio, percorsi, ricerca, informazioni, crediti e note legali, dati personali e cookie, feed RSS |
+| `src/lib/crediti.ts` | autore, contatto per le segnalazioni e licenza dei contenuti |
 | `scripts/` | controlli per chi scrive |
 | `docs/guida-redazionale.md` | come si scrive un articolo e come si disegna uno schema |
 | `docs/punti-da-controllare.md` | ciò che la revisione non ha potuto verificare fino in fondo, articolo per articolo |
@@ -48,4 +49,4 @@ Con le impostazioni predefinite il sito risponde a `https://fraba94.github.io/ia
 
 ## Licenza
 
-Codice con licenza MIT (vedi `LICENSE`). Testi e schemi degli articoli: © degli autori.
+Codice con licenza MIT (vedi `LICENSE`). Testi e schemi: © fraba94, licenza CC BY 4.0 (vedi `LICENSE-CONTENUTI.md`).

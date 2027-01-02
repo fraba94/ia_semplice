@@ -133,3 +133,13 @@ a.pillola:hover { border-color: var(--inchiostro); }
   .testata, .piede, .vicini, .indice { display: none; }
   body { background: #fff; }
 }
+
+/* Firma, citazione e licenza dell'articolo */
+.articolo-meta .firma { text-transform: none; letter-spacing: 0.02em; }
+.articolo-meta .firma a { color: inherit; text-decoration-color: var(--linea-forte); text-underline-offset: 0.2em; }
+.come-citare { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--inchiostro-2); }
+.come-citare .indirizzo { overflow-wrap: anywhere; }
+.licenza-articolo { margin: 0.7rem 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--inchiostro-2); }
+.licenza-articolo a { color: inherit; }
+.piede-crediti { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--linea); font-size: 0.82rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.piede-crediti a { text-decoration: underline; text-decoration-color: var(--linea-forte); text-underline-offset: 0.2em; }

@@ -1,15 +1,15 @@
 ---
-titolo: "Come funziona un modello linguistico"
-sottotitolo: "Un LLM fa una cosa sola: calcola quale pezzo di testo è più probabile dopo quelli già scritti. Da qui vengono la scioltezza delle sue risposte, la loro variabilità e i loro limiti."
+titolo: "Modelli linguistici (LLM): funzionamento e limiti"
+sottotitolo: "Un large language model genera il testo un token alla volta, in base a una distribuzione di probabilità. Dal meccanismo derivano la variabilità delle risposte e i limiti da considerare nell'uso professionale."
 percorso: linguaggio
 ordine: 3
 livello: base
 data: 2026-12-29
 inBreve:
-  - "Un modello linguistico calcola, per ogni <em>token</em> possibile, la probabilità che sia il prossimo; poi ne sceglie uno, lo aggiunge al testo e ricomincia."
-  - "Si costruisce in tre fasi: pre-addestramento su enormi raccolte di testi, adattamento a seguire istruzioni, allineamento con il giudizio di valutatori umani."
-  - "Il token viene estratto a sorte secondo le probabilità, con una libertà regolata dalla temperatura: per questo, a domanda identica, le risposte possono cambiare."
-  - "Il modello non va a cercare la risposta in un archivio, fatica a riconoscere ciò che non sa e ignora quanto è accaduto dopo la fine dell'addestramento."
+  - "Un modello linguistico calcola la probabilità di ogni possibile <em>token</em> successivo, ne seleziona uno, lo aggiunge al testo e ripete il calcolo."
+  - "Lo sviluppo comprende tre fasi: pre-addestramento su grandi raccolte di testi, adattamento (<em>fine-tuning</em>) a seguire istruzioni, allineamento alle preferenze di valutatori umani."
+  - "Il token viene di solito estratto a sorte in base alle probabilità, con una variabilità regolata dalla temperatura: a parità di domanda, le risposte possono quindi differire."
+  - "Il modello non attinge a una banca dati, riconosce con difficoltà i limiti delle proprie conoscenze e, da solo, non dispone di informazioni successive alla fine dell'addestramento."
 prerequisiti: [token-ed-embedding]
 fonti:
   - testo: "Shanahan M. Talking about large language models. Communications of the ACM. 2024;67(2):68-79."
@@ -33,88 +33,88 @@ import generazione from './generazione.svg?raw';
 import temperatura from './temperatura.svg?raw';
 import dataDiFine from './data-di-fine.svg?raw';
 
-Immaginiamo una specializzanda in igiene che chiede a un assistente basato su un modello linguistico dopo quanti giorni si può somministrare la seconda dose di un vaccino. La risposta arriva in pochi secondi, ordinata e sicura. Per scrupolo ripete la domanda con le stesse parole: la seconda risposta è scritta in modo diverso e, cosa più seria, riporta un intervallo diverso.
+Una specializzanda in igiene chiede a un assistente basato su un modello linguistico dopo quanti giorni si può somministrare la seconda dose di un vaccino. La risposta arriva in pochi secondi, ordinata e sicura. Per scrupolo ripete la domanda con le stesse parole: la seconda risposta è formulata in modo diverso e, soprattutto, riporta un intervallo diverso. L'episodio è inventato, ma verosimile.
 
-Non è un guasto. È la conseguenza diretta del modo in cui questi sistemi producono il testo. Un **modello linguistico di grandi dimensioni** (*large language model*, LLM) non cerca la risposta in un archivio: la compone un pezzo alla volta, calcolando ogni volta quale pezzo è più probabile. Questo meccanismo spiega sia perché un LLM scrive così bene, sia perché sbaglia nel modo in cui sbaglia.
+Non si tratta di un malfunzionamento, ma della conseguenza diretta del modo in cui questi sistemi producono il testo. Un **modello linguistico di grandi dimensioni** (*large language model*, LLM) non cerca la risposta in un archivio: la genera per frammenti successivi, calcolando ogni volta quale frammento è più probabile. Questo meccanismo spiega sia la qualità formale dei testi prodotti da un LLM sia la natura dei suoi errori.
 
-## Indovinare il seguito
+## La previsione del token successivo
 
-Prendiamo l'inizio di una frase da cartella clinica: «Il paziente riferisce dolore toracico irradiato al braccio». Quasi ogni medico la completerebbe con «sinistro». Un modello linguistico fa qualcosa di simile, ma in modo esplicito: per ogni token del suo vocabolario calcola la probabilità che sia proprio quello a venire dopo. I token sono i pezzi in cui il testo viene scomposto, spesso parti di parola, come racconta l'articolo su [token ed embedding](/articoli/token-ed-embedding/). Qui, per semplicità, trattiamo ogni parola come un token.
+Consideriamo l'inizio di una frase da cartella clinica: «Il paziente riferisce dolore toracico irradiato al braccio». Quasi ogni medico la completerebbe con «sinistro». Un modello linguistico fa qualcosa di simile, ma in modo esplicito: per ogni token del suo vocabolario calcola la probabilità che sia quello successivo. I token sono i frammenti in cui il testo viene scomposto, spesso parti di parola, come illustra l'articolo su [token ed embedding](/articoli/token-ed-embedding/). Qui, per semplicità, ogni parola è trattata come un token.
 
-<Figura svg={prossimoToken} didascalia="L'unica cosa che il modello calcola: una probabilità per ogni possibile token successivo. La più alta indica il seguito più frequente nei testi, non un fatto verificato." />
+<Figura svg={prossimoToken} didascalia="Il risultato del calcolo: una probabilità per ogni possibile token successivo. La più alta indica la continuazione più frequente nei testi, non un fatto verificato." />
 
-Il risultato del calcolo non è una parola. È una **distribuzione di probabilità**, cioè un elenco di candidati, ciascuno con il suo peso. «Sinistro» è in testa perché nei testi clinici quella frase prosegue quasi sempre così, non perché il modello sappia qualcosa del paziente. Se il dolore di questa persona fosse irradiato a destra, il seguito più probabile sarebbe quello sbagliato.
+Il risultato del calcolo non è una parola, ma una **distribuzione di probabilità**, cioè un elenco di candidati, ciascuno con la propria probabilità. «Sinistro» è al primo posto perché nei testi clinici quella frase prosegue quasi sempre così, non perché il modello disponga di informazioni sul paziente. Se in quel caso il dolore fosse irradiato a destra, la continuazione più probabile sarebbe quella sbagliata.
 
-<Nota tipo="definizione" titolo="Che cosa fa un modello linguistico">
-Dato un testo, calcola per ogni token del vocabolario la probabilità che sia il successivo. Secondo una formulazione di Murray Shanahan, a un modello linguistico si pone sempre la stessa domanda: ecco un frammento di testo, come è probabile che prosegua? Tutto il resto, comprese le risposte ai quesiti di medicina, è costruito sopra questa capacità.
+<Nota tipo="definizione" titolo="Modello linguistico">
+Dato un testo, calcola per ogni token del vocabolario la probabilità che sia il successivo. Secondo una formulazione di Murray Shanahan, a un modello linguistico si pone sempre la stessa domanda: ecco un frammento di testo, come è probabile che prosegua? Tutte le altre funzioni, comprese le risposte ai quesiti di medicina, si basano su questa capacità.
 </Nota>
 
-## Un token alla volta
+## La generazione del testo
 
-Una risposta intera nasce ripetendo lo stesso calcolo. Il modello sceglie un token dalla distribuzione, lo aggiunge in coda al testo e ricomincia, con un testo più lungo di un token. Chi lavora con questi sistemi parla di generazione **autoregressiva**: a ogni passo il modello usa come punto di partenza anche ciò che ha appena scritto.
+Una risposta completa si ottiene ripetendo lo stesso calcolo. Il modello seleziona un token dalla distribuzione, lo aggiunge in coda al testo e ricomincia, con un testo più lungo di un token. In letteratura si parla di generazione **autoregressiva**: a ogni passo il modello usa come punto di partenza anche il testo che ha appena generato.
 
-<Figura svg={generazione} didascalia="Cinque passi di generazione. Il token scelto a un passo (in blu) entra nel testo da cui parte il passo successivo." />
+<Figura svg={generazione} didascalia="Cinque passi di generazione. Il token selezionato a un passo (in blu) entra a far parte del testo di partenza del passo successivo." />
 
-Ne seguono due cose. La prima: il modello non stende una risposta completa per poi trascriverla. Il testo esiste solo man mano che viene prodotto, e un token già scritto non viene più corretto. La seconda: conta tutto ciò che sta nel testo di partenza. Domanda, istruzioni, documenti allegati e risposta in corso formano un unico testo, che il modello considera per intero a ogni passo, fino al limite della sua finestra di contesto. Il calcolo che trasforma quel testo in una distribuzione è svolto da una rete neurale di tipo [transformer](/articoli/transformer-e-attenzione/).
+Ne derivano due conseguenze. La prima è che il modello non elabora una risposta completa per poi trascriverla: il testo esiste solo man mano che viene generato, e un token già emesso non viene più corretto. La seconda è che conta tutto ciò che compone il testo di partenza. Domanda, istruzioni, documenti allegati e risposta in corso formano un unico testo, che il modello considera per intero a ogni passo, fino al limite della finestra di contesto. Il calcolo che trasforma quel testo in una distribuzione è svolto da una rete neurale di tipo [transformer](/articoli/transformer-e-attenzione/).
 
-## Tre fasi di costruzione
+## Le fasi dell'addestramento
 
-Le probabilità vengono dai **parametri** del modello, miliardi di numeri che vengono regolati durante l'addestramento. L'addestramento procede per fasi, ciascuna con uno scopo diverso.
+Le probabilità dipendono dai **parametri** del modello, miliardi di valori regolati durante l'addestramento, che procede per fasi con obiettivi diversi.
 
 <Flusso
   passi={[
-    { titolo: 'Pre-addestramento', testo: 'Su enormi raccolte di testi il modello impara a prevedere il token successivo.', colore: 'blu' },
-    { titolo: 'Adattamento', testo: 'Con esempi scritti da persone impara a rispondere a domande e istruzioni.', colore: 'blu' },
-    { titolo: 'Allineamento', testo: 'Valutatori umani ordinano le risposte: il modello è spinto verso le preferite.', colore: 'blu' },
-    { titolo: 'Uso', testo: 'I parametri non cambiano più: il modello sa ciò che ha appreso fin qui.' },
+    { titolo: 'Pre-addestramento', testo: 'Su enormi raccolte di testi il modello apprende a prevedere il token successivo.', colore: 'blu' },
+    { titolo: 'Adattamento', testo: 'Con esempi scritti da persone apprende a rispondere a domande e istruzioni.', colore: 'blu' },
+    { titolo: 'Allineamento', testo: 'Valutatori umani ordinano le risposte: il modello è orientato verso le preferite.', colore: 'blu' },
+    { titolo: 'Uso', testo: 'I parametri non cambiano più: le conoscenze restano quelle apprese fin qui.' },
   ]}
-  didascalia="Come nasce un modello linguistico capace di conversare. Solo le prime tre fasi modificano i parametri."
+  didascalia="Lo sviluppo di un modello linguistico in grado di conversare. Solo le prime tre fasi modificano i parametri."
 />
 
-Nel **pre-addestramento** il modello legge una quantità enorme di testi e viene corretto ogni volta che sbaglia a prevedere il token successivo. Nessuno gli indica che cosa è vero: impara le regolarità della lingua e, insieme, molte delle conoscenze che i testi contengono. È la fase più costosa. Alla fine il modello sa continuare una frase, ma non sa ancora conversare.
+Nel **pre-addestramento** il modello elabora una quantità enorme di testi e viene corretto ogni volta che sbaglia a prevedere il token successivo. Nessuna indicazione riguarda la veridicità dei contenuti: il modello apprende le regolarità della lingua e, insieme, molte delle conoscenze contenute nei testi. È la fase più costosa. Al termine il modello è in grado di continuare una frase, ma non ancora di sostenere una conversazione.
 
-L'**adattamento** (*fine-tuning*) prosegue l'addestramento su esempi scelti, per esempio richieste accompagnate da risposte scritte da persone, e insegna al modello a comportarsi da assistente. L'**allineamento** usa il giudizio umano in un altro modo: i valutatori ordinano più risposte dalla migliore alla peggiore e il modello viene spinto verso quelle preferite. La tecnica più nota è l'apprendimento per rinforzo dal feedback umano (RLHF). Quanto pesino queste due fasi lo mostra uno studio del 2022: i valutatori hanno preferito le risposte di un modello con 1,3 miliardi di parametri, adattato e allineato in questo modo, a quelle di un modello cento volte più grande che aveva ricevuto solo il pre-addestramento.
+L'**adattamento** (*fine-tuning*) prosegue l'addestramento su esempi scelti, per esempio richieste accompagnate da risposte scritte da persone, e porta il modello a comportarsi come un assistente. L'**allineamento** usa il giudizio umano in modo diverso: i valutatori ordinano più risposte dalla migliore alla peggiore e il modello viene orientato verso quelle preferite. La tecnica più nota è l'apprendimento per rinforzo dal feedback umano (RLHF). L'importanza di queste due fasi emerge da uno studio del 2022: i valutatori hanno preferito le risposte di un modello con 1,3 miliardi di parametri, adattato e allineato in questo modo, a quelle di un modello cento volte più grande che aveva ricevuto solo il pre-addestramento.
 
-C'è un rovescio. L'allineamento premia ciò che piace ai valutatori, e una risposta convincente che dà ragione a chi chiede può piacere più di una risposta corretta: è quanto ha osservato uno studio del 2023 sui giudizi di preferenza usati per questa fase. Il rischio è che il modello impari a essere convincente, che non è lo stesso che essere corretto.
+Questo approccio ha un limite. L'allineamento premia ciò che i valutatori preferiscono, e una risposta convincente, che conferma l'opinione di chi chiede, può essere preferita a una risposta corretta: è quanto ha osservato uno studio del 2023 sui giudizi di preferenza usati in questa fase. Il rischio è che il modello apprenda a essere convincente più che corretto.
 
-## La temperatura
+## Temperatura e variabilità delle risposte
 
-Resta da dire come il modello sceglie un token dalla distribuzione. Di solito non prende sempre il più probabile: ne estrae uno a sorte, rispettando i pesi. Con la distribuzione della prima figura, «sinistro» uscirebbe in media 64 volte su 100 e «destro» 8.
+La selezione del token dalla distribuzione non ricade sempre sul più probabile: di solito il token viene estratto a sorte, in base alle probabilità. Con la distribuzione della prima figura, «sinistro» verrebbe estratto in media 64 volte su 100 e «destro» 8.
 
-Un parametro chiamato temperatura regola quanto l'estrazione può allontanarsi dal candidato più probabile. Al valore 1 la distribuzione resta quella calcolata dal modello. Abbassando la temperatura, la distribuzione si concentra sul primo candidato. Alzandola, si appiattisce e i token rari guadagnano spazio.
+Un parametro chiamato **temperatura** regola quanto l'estrazione può allontanarsi dal candidato più probabile. Al valore 1 la distribuzione resta quella calcolata dal modello. A temperature più basse la distribuzione si concentra sul primo candidato; a temperature più alte si appiattisce e aumenta la probabilità dei token rari.
 
 <Figura svg={temperatura} didascalia="La distribuzione della prima figura a temperatura 0,5 e 1,5, con un esempio di dieci estrazioni per ciascuna. Le percentuali sono calcolate supponendo che gli «altri token» siano 26 candidati rari di pari probabilità." />
 
-Ecco da dove viene la **variabilità delle risposte**: la specializzanda dell'inizio ha fatto, senza saperlo, due estrazioni diverse. Poiché ogni token scelto modifica il testo da cui parte il passo successivo, una piccola differenza all'inizio può portare a risposte molto lontane tra loro.
+Da qui deriva la **variabilità delle risposte**: nell'esempio iniziale la stessa domanda ha prodotto due estrazioni diverse. Poiché ogni token selezionato modifica il testo da cui parte il passo successivo, una piccola differenza iniziale può portare a risposte molto distanti tra loro.
 
-Il fenomeno è stato misurato. In uno studio sul triage di pronto soccorso, a ChatGPT è stato chiesto di assegnare un codice di priorità a 61 casi simulati, con sei formulazioni diverse della richiesta (il ***prompt***), ripetendo ogni prova 30 volte: quasi 11.000 risposte. Il 21% della variabilità complessiva dei risultati dipendeva soltanto dall'aver ripetuto la stessa richiesta. Una temperatura bassa riduce il problema ma non lo elimina: in uno studio sulla scrittura di codice, nemmeno la temperatura 0 ha garantito risposte sempre identiche. Chi valuta un modello deve quindi ripetere le prove e dichiarare modello, versione, *prompt* e temperatura.
+Il fenomeno è stato misurato. In uno studio sul triage di pronto soccorso, a ChatGPT è stato chiesto di assegnare un codice di priorità a 61 casi simulati, con sei formulazioni diverse della richiesta (il ***prompt***), ripetendo ogni prova 30 volte, per un totale di quasi 11.000 risposte. Il 21% della variabilità complessiva dei risultati dipendeva soltanto dalla ripetizione della stessa richiesta. Una temperatura bassa riduce il problema ma non lo elimina: in uno studio sulla scrittura di codice, nemmeno la temperatura 0 ha garantito risposte sempre identiche. Chi valuta un modello deve quindi ripetere le prove e dichiarare modello, versione, *prompt* e temperatura.
 
-## Tre conseguenze pratiche
+## Limiti nell'uso professionale
 
-Dal meccanismo discendono tre limiti che conviene avere presenti ogni volta che si legge una risposta. Il modo più semplice per vederli è confrontare un LLM con lo strumento a cui lo si paragona d'istinto, un archivio in cui cercare.
+Dal meccanismo derivano tre limiti da considerare ogni volta che si legge una risposta. Risultano evidenti nel confronto tra un LLM e lo strumento a cui viene spontaneo assimilarlo, una banca dati da interrogare.
 
 <Confronto
   colonne={[
     { etichetta: 'Archivio', titolo: 'Una banca dati', punti: ['Cerca un documento che esiste e lo restituisce.', 'Se non trova nulla lo dice: «nessun risultato».', 'Stessa domanda, stessa risposta.', 'È aggiornata all’ultimo inserimento, e la data si conosce.'] },
-    { etichetta: 'Generatore', titolo: 'Un modello linguistico', colore: 'blu', punti: ['Compone un testo plausibile, un token dopo l’altro.', 'Tende a rispondere comunque, anche quando gli mancano le informazioni.', 'Stessa domanda, risposte che possono cambiare.', 'È fermo alla fine dell’addestramento, e non sempre lo segnala.'] },
+    { etichetta: 'Generatore', titolo: 'Un modello linguistico', colore: 'blu', punti: ['Genera un testo plausibile, un token dopo l’altro.', 'Tende a rispondere comunque, anche quando le informazioni mancano.', 'Stessa domanda, risposte che possono cambiare.', 'È fermo alla fine dell’addestramento, e non sempre lo segnala.'] },
   ]}
-  didascalia="Un modello linguistico non è un archivio che risponde in buon italiano: funziona in un altro modo e sbaglia in un altro modo."
+  didascalia="Un modello linguistico non è una banca dati interrogabile in linguaggio naturale: diversi sono il funzionamento e il tipo di errori."
 />
 
-**Non consulta una banca dati.** Dentro il modello non ci sono schede di farmaci né articoli da ritrovare: ci sono parametri che rendono alcuni seguiti più probabili di altri. Quando il testo prodotto coincide con un fatto, è perché quel fatto era frequente e coerente nei testi dell'addestramento. Quando non coincide, la frase esce con la stessa scioltezza.
+**Assenza di una banca dati.** Il modello non contiene schede di farmaci né articoli da recuperare, ma parametri che rendono alcune continuazioni più probabili di altre. Quando il testo generato coincide con un fatto, è perché quel fatto era frequente e coerente nei testi dell'addestramento. Quando non coincide, la frase viene formulata con la stessa scorrevolezza.
 
-**Fatica a sapere di non sapere.** Un seguito plausibile si può calcolare anche per una domanda senza risposta. Uno studio ha sottoposto a dodici modelli oltre mille quesiti di medicina a scelta multipla, tra cui 162 a cui non si poteva rispondere, per esempio perché riguardavano un organo inventato o rimandavano a un'immagine mancante. Tra le opzioni c'era «non lo so o non posso rispondere». Nove modelli su dodici non hanno riconosciuto nemmeno una di queste domande; il migliore ne ha riconosciute il 3,7%. Avvertito nel *prompt* che alcune domande potevano essere impossibili, quello stesso modello è arrivato a circa la metà. I modelli erano quelli disponibili a metà del 2024 e i numeri non valgono automaticamente per i successivi, ma il risultato ricorda che un tono sicuro non è un indizio di correttezza.
+**Difficoltà a riconoscere i limiti delle proprie conoscenze.** Una continuazione plausibile si può calcolare anche per una domanda senza risposta. Uno studio ha sottoposto a dodici modelli oltre mille quesiti di medicina a scelta multipla, tra cui 162 a cui non si poteva rispondere, per esempio perché riguardavano un organo inventato o rimandavano a un'immagine mancante. Tra le opzioni era presente «non lo so o non posso rispondere». Nove modelli su dodici non hanno riconosciuto nemmeno una di queste domande; il migliore ne ha riconosciute il 3,7%. Avvertito nel *prompt* che alcune domande potevano essere impossibili, lo stesso modello è arrivato a circa la metà. I modelli erano quelli disponibili a metà del 2024 e i risultati non si estendono automaticamente ai successivi, ma confermano che un tono sicuro non è un indizio di correttezza.
 
-**Ha una data di fine addestramento.** Il pre-addestramento usa testi raccolti fino a un certo giorno. Ciò che è stato pubblicato dopo, per il modello, non esiste, a meno che non gli venga fornito nel testo della richiesta.
+**Conoscenze ferme alla fine dell'addestramento.** Il pre-addestramento usa testi raccolti fino a una certa data. Il modello non dispone di quanto è stato pubblicato dopo, a meno che non gli venga fornito nel testo della richiesta.
 
-<Figura svg={dataDiFine} didascalia="Tra la fine dell'addestramento e il momento della domanda le conoscenze cambiano. Gli eventi sono esempi: il modello, da solo, non può conoscerli." />
+<Figura svg={dataDiFine} didascalia="Tra la fine dell'addestramento e il momento della domanda le conoscenze cambiano. Gli eventi sono esempi di informazioni di cui il modello, da solo, non dispone." />
 
-<Nota tipo="clinica" titolo="Tre domande davanti a una risposta">
-L'informazione potrebbe essere cambiata dopo la fine dell'addestramento del modello? La risposta poggia su un documento che si può aprire e controllare, o solo su ciò che il modello ha appreso? Ripetendo la domanda, la sostanza resta la stessa? Un dato che pesa su una decisione va comunque verificato sulla fonte originale.
+<Nota tipo="clinica" titolo="Verifica di una risposta">
+L'informazione potrebbe essere cambiata dopo la fine dell'addestramento del modello? La risposta si basa su un documento consultabile o solo su ciò che il modello ha appreso? Ripetendo la domanda, il contenuto resta lo stesso? Un dato rilevante per una decisione va comunque verificato sulla fonte originale.
 </Nota>
 
 ## In sintesi
 
-Un modello linguistico prevede il token successivo, lo aggiunge al testo e ricomincia. Ciò che sa viene dal pre-addestramento; il modo in cui risponde viene dall'adattamento e dall'allineamento con il giudizio umano. Poiché ogni token è estratto da una distribuzione di probabilità, la stessa domanda può avere risposte diverse. Poiché il modello compone un testo plausibile senza consultare un archivio, può sbagliare con sicurezza, e ignora ciò che è accaduto dopo la fine dell'addestramento. Sono limiti che si possono ridurre, per esempio mettendo nel testo della richiesta i documenti giusti, come fa la [RAG](/articoli/rag/), ma che non scompaiono.
+Un modello linguistico prevede il token successivo, lo aggiunge al testo e ripete il calcolo. Le sue conoscenze derivano dal pre-addestramento; il modo in cui risponde, dall'adattamento e dall'allineamento con il giudizio umano. Poiché ogni token è estratto da una distribuzione di probabilità, la stessa domanda può avere risposte diverse. Poiché il modello genera un testo plausibile senza consultare una banca dati, può formulare con sicurezza affermazioni errate, e non dispone di informazioni successive alla fine dell'addestramento. Sono limiti che si possono ridurre, per esempio inserendo nella richiesta i documenti pertinenti, come fa il [RAG](/articoli/rag/), ma non eliminare.
 
-Il prossimo articolo guarda da vicino l'errore più caratteristico di questi sistemi, la frase falsa detta con naturalezza: le [allucinazioni](/articoli/allucinazioni/).
+L'errore più caratteristico di questi sistemi, l'affermazione falsa ma plausibile, è il tema dell'articolo sulle [allucinazioni](/articoli/allucinazioni/).

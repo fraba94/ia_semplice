@@ -1,5 +1,5 @@
 <svg class="schema" viewBox="0 0 760 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rg-t rg-d">
-  <title id="rg-t">Regole scritte da esperti e regole imparate dai dati</title>
+  <title id="rg-t">Regole scritte da esperti e regole apprese dai dati</title>
   <desc id="rg-d">Due righe. In alto un sistema esperto: gli esperti scrivono regole leggibili del tipo «se… allora…» e il programma le applica al nuovo paziente. In basso il machine learning: da casi già risolti un algoritmo ricava regole fatte di numeri, i parametri, con cui si calcola la risposta per il nuovo paziente.</desc>
   <text class="t-mono" x="24" y="28">Regole scritte · un sistema esperto</text>
   <line class="linea" x1="214" y1="110" x2="250" y2="110" marker-end="url(#freccia)"/>
@@ -27,7 +27,7 @@
   <text class="t-titolo centro" x="656" y="112">Risposta</text>
   <text class="t-piccolo t-tenue centro" x="656" y="136">ottenuta applicando</text>
   <text class="t-piccolo t-tenue centro" x="656" y="154">le regole</text>
-  <text class="t-mono" x="24" y="228">Regole imparate · machine learning</text>
+  <text class="t-mono" x="24" y="228">Regole apprese · machine learning</text>
   <line class="linea-blu" x1="214" y1="310" x2="250" y2="310" marker-end="url(#freccia-blu)"/>
   <line class="linea-blu" x1="534" y1="310" x2="570" y2="310" marker-end="url(#freccia-blu)"/>
   <rect class="sfondo" x="24" y="244" width="184" height="132" rx="6"/>
@@ -52,7 +52,7 @@
   <line class="linea-tenue sottile" x1="170" y1="283" x2="182" y2="283"/>
   <text class="t-mono centro" x="179" y="312">sì</text>
   <text class="t-forte centro" x="116" y="340">Casi già risolti</text>
-  <text class="t-piccolo t-tenue centro" x="116" y="360">dati + risposta giusta</text>
+  <text class="t-piccolo t-tenue centro" x="116" y="360">dati + risposta nota</text>
   <rect class="box-blu" x="256" y="244" width="272" height="132" rx="6"/>
   <text class="t-forte t-blu" x="272" y="272">Regole ricavate dai dati</text>
   <text class="t-numero t-piccolo fine" x="312" y="300">0,42</text>

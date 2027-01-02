@@ -1,10 +1,10 @@
 <svg class="schema" viewBox="0 0 760 594" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pz-t pz-d">
-  <title id="pz-t">Una procedura divisa in pezzi</title>
-  <desc id="pz-d">A sinistra una procedura inventata sulla conservazione dei vaccini, con tre paragrafi. A destra i tre pezzi che ne derivano: ciascuno porta l’etichetta con documento, paragrafo e data di revisione. In basso, lo stesso testo tagliato a metà paragrafo: il secondo pezzo contiene l’istruzione ma non dice più a che cosa si riferisce.</desc>
+  <title id="pz-t">Una procedura divisa in frammenti</title>
+  <desc id="pz-d">A sinistra una procedura inventata sulla conservazione dei vaccini, con tre paragrafi. A destra i tre frammenti che ne derivano: ciascuno porta l’etichetta con documento, paragrafo e data di revisione. In basso, lo stesso testo diviso a metà paragrafo: il secondo frammento contiene l’istruzione ma non dice più a che cosa si riferisce.</desc>
   <text class="t-mono" x="24" y="22">Il documento</text>
-  <text class="t-mono" x="356" y="22">I pezzi, ciascuno con la sua etichetta</text>
+  <text class="t-mono" x="356" y="22">I chunk, ciascuno con la sua etichetta</text>
   <rect class="box" x="24" y="36" width="276" height="404" rx="6"/>
-  <text class="t-piccolo t-tenue" x="356" y="64">Il taglio segue i paragrafi. Ogni pezzo conserva il titolo,</text>
+  <text class="t-piccolo t-tenue" x="356" y="64">Divisione per paragrafi. Ogni chunk conserva il titolo,</text>
   <text class="t-piccolo t-tenue" x="356" y="83">il nome del documento e la data di revisione.</text>
   <text class="t-mono" x="44" y="64">Procedura PV-07</text>
   <text class="t-forte" x="44" y="86">Conservazione dei vaccini</text>
@@ -41,14 +41,14 @@
   <text class="t-mono" x="372" y="360">PV-07 · § 4.3 · rev. marzo 2026</text>
   <text class="t-piccolo" x="372" y="390"><tspan class="t-forte">Registrazione e segnalazione.</tspan> L’evento si annota</text>
   <text class="t-piccolo" x="372" y="409">sul registro e si segnala al referente vaccinale.</text>
-  <text class="t-mono" x="24" y="476">Se invece il taglio cade a metà del paragrafo</text>
+  <text class="t-mono" x="24" y="476">Divisione a metà del paragrafo</text>
   <rect class="box" x="24" y="490" width="340" height="64" rx="6"/>
-  <text class="t-mono" x="40" y="514">Un pezzo</text>
+  <text class="t-mono" x="40" y="514">Un chunk</text>
   <text class="t-piccolo" x="40" y="536">…<tspan class="t-forte">Catena del freddo interrotta.</tspan> I vaccini esposti</text>
   <line class="linea-ambra tratteggio" x1="380" y1="482" x2="380" y2="562"/>
   <rect class="box-ambra" x="396" y="490" width="340" height="64" rx="6"/>
-  <text class="t-mono" x="412" y="514">Il pezzo seguente</text>
+  <text class="t-mono" x="412" y="514">Il chunk seguente</text>
   <text class="t-piccolo" x="412" y="536">non si usano e non si eliminano: si isolano…</text>
   <text class="t-piccolo t-tenue" x="40" y="576">Il titolo resta qui, senza l’istruzione.</text>
-  <text class="t-piccolo t-ambra" x="412" y="576">Da solo, non dice più di quali prodotti parla.</text>
+  <text class="t-piccolo t-ambra" x="412" y="576">Manca il riferimento ai prodotti.</text>
 </svg>

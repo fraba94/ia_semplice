@@ -1,7 +1,7 @@
 <svg class="schema" viewBox="0 0 760 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gc-t gc-d">
-  <title id="gc-t">Grafico di calibrazione: rischio previsto e frequenza osservata</title>
-  <desc id="gc-d">Due grafici con il rischio previsto in orizzontale e la frequenza osservata in verticale. La diagonale è la calibrazione perfetta. A sinistra, una curva tutta sotto la diagonale (sovrastima: previsto 30%, osservato 15%) e una tutta sopra (sottostima: previsto 30%, osservato 45%). A destra, una curva più piatta della diagonale che la attraversa: i rischi bassi sono sottostimati e quelli alti sovrastimati.</desc>
-  <text class="t-titolo" x="64" y="24">Troppo alto o troppo basso, ovunque</text>
+  <title id="gc-t">Grafico di calibrazione: rischio stimato e frequenza osservata</title>
+  <desc id="gc-d">Due grafici con il rischio stimato in orizzontale e la frequenza osservata in verticale. La diagonale è la calibrazione perfetta. A sinistra, una curva tutta sotto la diagonale (sovrastima: stimato 30%, osservato 15%) e una tutta sopra (sottostima: stimato 30%, osservato 45%). A destra, una curva più piatta della diagonale che la attraversa: i rischi bassi sono sottostimati e quelli alti sovrastimati.</desc>
+  <text class="t-titolo" x="64" y="24">Sovrastima e sottostima globali</text>
   <text class="t-mono" x="64" y="52">Frequenza osservata</text>
   <line class="griglia" x1="64" y1="262" x2="328" y2="262"/>
   <line class="griglia" x1="130" y1="64" x2="130" y2="328"/>
@@ -12,7 +12,7 @@
   <line class="griglia" x1="64" y1="64" x2="328" y2="64"/>
   <line class="griglia" x1="328" y1="64" x2="328" y2="328"/>
   <path class="asse" d="M64 64 V328 H328"/>
-  <text class="t-mono fine" x="328" y="370">Rischio previsto</text>
+  <text class="t-mono fine" x="328" y="370">Rischio stimato</text>
   <line class="linea puntini sottile" x1="143.2" y1="328" x2="143.2" y2="209.2"/>
   <line class="linea puntini sottile" x1="64" y1="288.4" x2="143.2" y2="288.4"/>
   <line class="linea puntini sottile" x1="64" y1="248.8" x2="143.2" y2="248.8"/>
@@ -37,7 +37,7 @@
   <text class="t-forte t-ambra fine" x="316" y="280">Sovrastima</text>
   <text class="t-piccolo t-tenue fine" x="316" y="299">accade meno spesso</text>
   <text class="t-piccolo t-tenue fine" x="316" y="316">del previsto</text>
-  <text class="t-titolo" x="448" y="24">Troppo estremo</text>
+  <text class="t-titolo" x="448" y="24">Stime estreme</text>
   <text class="t-mono" x="448" y="52">Frequenza osservata</text>
   <line class="griglia" x1="448" y1="262" x2="712" y2="262"/>
   <line class="griglia" x1="514" y1="64" x2="514" y2="328"/>
@@ -48,7 +48,7 @@
   <line class="griglia" x1="448" y1="64" x2="712" y2="64"/>
   <line class="griglia" x1="712" y1="64" x2="712" y2="328"/>
   <path class="asse" d="M448 64 V328 H712"/>
-  <text class="t-mono fine" x="712" y="370">Rischio previsto</text>
+  <text class="t-mono fine" x="712" y="370">Rischio stimato</text>
   <line class="linea-verde tratteggio" x1="448" y1="328" x2="712" y2="64"/>
   <path class="linea-rosso spessa" d="M448.1 322.2 L450 306.7 L451.9 299.2 L453.8 293.6 L455.7 289.1 L457.6 285.2 L459.4 281.7 L461.3 278.5 L463.2 275.7 L465.1 273 L467 270.5 L468.9 268.2 L470.7 266 L472.6 263.9 L474.5 261.9 L476.4 260 L478.3 258.1 L480.2 256.4 L482 254.6 L483.9 253 L485.8 251.4 L487.7 249.8 L489.6 248.3 L491.5 246.8 L493.3 245.4 L495.2 244 L497.1 242.6 L499 241.3 L500.9 239.9 L502.8 238.7 L504.6 237.4 L506.5 236.1 L508.4 234.9 L510.3 233.7 L512.2 232.5 L514.1 231.3 L515.9 230.2 L517.8 229 L519.7 227.9 L521.6 226.8 L523.5 225.7 L525.4 224.6 L527.3 223.5 L529.1 222.5 L531 221.4 L532.9 220.3 L534.8 219.3 L536.7 218.3 L538.6 217.3 L540.4 216.2 L542.3 215.2 L544.2 214.2 L546.1 213.2 L548 212.3 L549.9 211.3 L551.7 210.3 L553.6 209.3 L555.5 208.4 L557.4 207.4 L559.3 206.4 L561.2 205.5 L563 204.5 L564.9 203.6 L566.8 202.6 L568.7 201.7 L570.6 200.7 L572.5 199.8 L574.3 198.8 L576.2 197.9 L578.1 196.9 L580 196"/>
   <path class="linea-ambra spessa" d="M580 196 L581.9 195.1 L583.8 194.1 L585.7 193.2 L587.5 192.2 L589.4 191.3 L591.3 190.3 L593.2 189.4 L595.1 188.4 L597 187.5 L598.8 186.5 L600.7 185.6 L602.6 184.6 L604.5 183.6 L606.4 182.7 L608.3 181.7 L610.1 180.7 L612 179.7 L613.9 178.8 L615.8 177.8 L617.7 176.8 L619.6 175.8 L621.4 174.7 L623.3 173.7 L625.2 172.7 L627.1 171.7 L629 170.6 L630.9 169.5 L632.7 168.5 L634.6 167.4 L636.5 166.3 L638.4 165.2 L640.3 164.1 L642.2 163 L644.1 161.8 L645.9 160.7 L647.8 159.5 L649.7 158.3 L651.6 157.1 L653.5 155.9 L655.4 154.6 L657.2 153.3 L659.1 152.1 L661 150.7 L662.9 149.4 L664.8 148 L666.7 146.6 L668.5 145.2 L670.4 143.7 L672.3 142.2 L674.2 140.6 L676.1 139 L678 137.4 L679.8 135.6 L681.7 133.9 L683.6 132 L685.5 130.1 L687.4 128.1 L689.3 126 L691.1 123.8 L693 121.5 L694.9 119 L696.8 116.3 L698.7 113.5 L700.6 110.3 L702.4 106.8 L704.3 102.9 L706.2 98.4 L708.1 92.8 L710 85.3 L711.9 69.8"/>
@@ -63,5 +63,5 @@
   <text class="t-forte t-ambra fine" x="700" y="297">Rischi alti</text>
   <text class="t-piccolo t-tenue fine" x="700" y="316">sovrastimati</text>
   <line class="linea-verde tratteggio" x1="64" y1="394" x2="100" y2="394"/>
-  <text class="t-piccolo" x="110" y="398">calibrazione perfetta: accade quanto previsto</text>
+  <text class="t-piccolo" x="110" y="398">calibrazione perfetta</text>
 </svg>

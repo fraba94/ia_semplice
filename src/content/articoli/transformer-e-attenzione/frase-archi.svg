@@ -1,7 +1,7 @@
 <svg class="schema" viewBox="0 0 760 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fa-t fa-d">
-  <title id="fa-t">Una frase clinica in cui due parole guardano le altre con pesi diversi</title>
+  <title id="fa-t">Una frase clinica con i pesi di attenzione di due parole</title>
   <desc id="fa-d">Nella frase «La paziente nega dolore toracico ma riferisce dispnea», la parola «dolore» riceve un arco spesso da «nega» (peso 45%) e uno medio da «toracico» (20%); la parola «dispnea» riceve un arco spesso da «riferisce» (45%) e uno sottilissimo da «nega» (3%). I pesi sono inventati per l'esempio.</desc>
-  <text class="t-mono" x="24" y="24">Come «dolore» guarda la frase</text>
+  <text class="t-mono" x="24" y="24">Pesi calcolati per «dolore»</text>
   <text class="t-piccolo t-tenue fine" x="736" y="24">spessore dell'arco = peso</text>
   <path class="pieno-blu" d="M212.1 154 C212.1 122.64 233.41 97.22 259.69 97.22 C285.97 97.22 307.28 122.64 307.28 154 L287.48 154 C287.48 133.57 275.04 117.02 259.69 117.02 C244.34 117.02 231.9 133.57 231.9 154 Z"/>
   <path class="pieno-blu" d="M124.24 154 C124.24 112.46 166.45 78.78 218.52 78.78 C270.59 78.78 312.8 112.46 312.8 154 L309.28 154 C309.28 114.4 268.65 82.3 218.52 82.3 C168.39 82.3 127.76 114.4 127.76 154 Z"/>
@@ -37,6 +37,6 @@
   <text class="t-piccolo t-numero t-blu centro" x="367" y="146">20%</text>
   <text class="t-piccolo t-numero t-blu centro" x="644" y="216">45%</text>
   <text class="t-piccolo t-numero t-tenue fine" x="216" y="216">3%</text>
-  <text class="t-mono" x="24" y="362">Come «dispnea» guarda la stessa frase</text>
+  <text class="t-mono" x="24" y="362">Pesi calcolati per «dispnea»</text>
   <text class="t-piccolo t-tenue fine" x="736" y="362">pesi inventati per l'esempio</text>
 </svg>

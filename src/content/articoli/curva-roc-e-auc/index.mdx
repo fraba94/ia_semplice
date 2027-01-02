@@ -1,15 +1,15 @@
 ---
-titolo: "La curva ROC e l'AUC"
-sottotitolo: "Un modello dà un punteggio, qualcuno sceglie la soglia. La curva ROC mostra tutte le soglie possibili e l'AUC le riassume in un numero: utile per confrontare modelli, insufficiente per decidere come usarli."
+titolo: "Curva ROC e AUC: capacità discriminante e scelta della soglia"
+sottotitolo: "La curva ROC descrive sensibilità e specificità di un modello a ogni valore soglia; l'AUC ne riassume la capacità discriminante. Come interpretarle e perché non bastano a decidere l'impiego clinico."
 percorso: valutazione
 ordine: 2
 livello: intermedio
 data: 2026-12-29
 inBreve:
-  - "Un modello produce un punteggio: è la soglia, scelta da chi lo usa, a trasformarlo in «positivo» o «negativo». Abbassarla aumenta la sensibilità e riduce la specificità, alzarla fa il contrario."
-  - "La curva ROC segna un punto per ogni soglia possibile: mostra tutto ciò che il modello può offrire, prima che qualcuno scelga."
-  - "L'AUC è la probabilità che un malato preso a caso riceva un punteggio più alto di un sano preso a caso: 0,5 equivale al lancio di una moneta, 1 a due gruppi separati senza sovrapposizione."
-  - "L'AUC non dice quale soglia usare, né se le probabilità sono giuste, né quanti positivi saranno falsi allarmi quando la malattia è rara."
+  - "Un modello produce un punteggio, che un valore soglia (<em>cut-off</em>) trasforma in positivo o negativo. Abbassando la soglia aumenta la sensibilità e si riduce la specificità; alzandola accade il contrario."
+  - "La curva ROC rappresenta sensibilità e specificità per tutte le soglie possibili e permette di valutare il modello prima di sceglierne una."
+  - "L'AUC è la probabilità che un soggetto malato, scelto a caso, riceva un punteggio più alto di un soggetto sano: vale 0,5 se il modello non discrimina, 1 se la separazione è completa."
+  - "L'AUC non indica quale soglia adottare, non misura la calibrazione e non informa sulla quota di falsi positivi attesa quando la malattia è rara."
 prerequisiti: [matrice-di-confusione]
 fonti:
   - testo: "Hanley JA, McNeil BJ. The meaning and use of the area under a receiver operating characteristic (ROC) curve. Radiology. 1982;143(1):29-36."
@@ -31,98 +31,98 @@ import costruzioneRoc from './costruzione-roc.svg?raw';
 import dueModelli from './due-modelli.svg?raw';
 import precisionRecall from './precision-recall.svg?raw';
 
-L'algoritmo che legge le fotografie della retina, incontrato nell'articolo sulla [matrice di confusione](/articoli/matrice-di-confusione/), non risponde davvero «retinopatia» o «nessun segno». Produce un **punteggio** tra 0 e 1: più è alto, più l'immagine somiglia a quelle dei malati viste durante l'addestramento. A trasformare il punteggio in una risposta è una **soglia**, cioè il valore sopra il quale il risultato diventa «positivo».
+L'algoritmo per la lettura delle fotografie della retina, descritto nell'articolo sulla [matrice di confusione](/articoli/matrice-di-confusione/), non restituisce direttamente «retinopatia» o «nessun segno». Produce un **punteggio** tra 0 e 1: più è alto, più l'immagine è simile a quelle dei malati inclusi nei dati di addestramento. A trasformare il punteggio in un risultato è un **valore soglia** (*cut-off*), sopra il quale il test è considerato positivo.
 
-La soglia non la sceglie il modello: la sceglie chi lo sviluppa o chi lo adotta. Ogni soglia produce una matrice di confusione diversa, e quindi una sensibilità e una specificità diverse. Per giudicare il modello prima di aver scelto serve un disegno che mostri tutte le soglie insieme: la curva ROC.
+La soglia non è stabilita dal modello, ma da chi lo sviluppa o lo adotta. A ogni soglia corrisponde una matrice di confusione diversa, e quindi una diversa coppia di sensibilità e specificità. Per valutare il modello prima di questa scelta serve una rappresentazione che comprenda tutte le soglie: la curva ROC.
 
-## Due distribuzioni che si sovrappongono
+## Distribuzione dei punteggi e valore soglia
 
-Riprendiamo le 1.000 persone con diabete dell'esempio, 100 delle quali hanno una retinopatia, e immaginiamo di ordinare i loro punteggi lungo una riga. I sani si raccolgono intorno a valori bassi, i malati intorno a valori alti. I due gruppi però non sono separati: nella zona di mezzo si trovano sia sani sia malati.
+Riprendiamo le 1.000 persone con diabete dell'esempio, 100 delle quali hanno una retinopatia, e consideriamo la distribuzione dei loro punteggi. Quelli dei sani si concentrano intorno a valori bassi, quelli dei malati intorno a valori alti. I due gruppi però non sono separati: nella zona intermedia si trovano sia sani sia malati.
 
-<Figura svg={distribuzioni} didascalia="Come si distribuiscono i punteggi nei due gruppi (curve idealizzate, a scopo di esempio). La soglia taglia entrambe: i malati rimasti a sinistra sono i falsi negativi, i sani finiti a destra i falsi positivi." />
+<Figura svg={distribuzioni} didascalia="Distribuzione dei punteggi nei due gruppi (curve idealizzate, a scopo di esempio). La soglia le divide entrambe: i malati a sinistra sono i falsi negativi, i sani a destra i falsi positivi." />
 
-Una soglia è una linea verticale su questo disegno: ciò che sta a destra è «positivo», ciò che sta a sinistra è «negativo». Poiché le due curve si sovrappongono, qualunque linea lascia qualcuno dalla parte sbagliata. Con la soglia a 0,5 ritroviamo i numeri dell'articolo precedente: sensibilità 90%, specificità 90%.
+Nel grafico la soglia è una linea verticale: i punteggi a destra sono classificati come positivi, quelli a sinistra come negativi. Poiché le due curve si sovrappongono, qualunque soglia comporta errori di classificazione. Con la soglia a 0,5 si ottengono i valori dell'articolo precedente: sensibilità 90%, specificità 90%.
 
-Spostando la linea a sinistra si trovano quasi tutti i malati, ma si segnalano anche molti sani. Spostandola a destra i falsi allarmi quasi scompaiono, e in cambio sfuggono più malati.
+Spostando la soglia a sinistra si identificano quasi tutti i malati, ma si segnalano anche molti sani. Spostandola a destra i falsi positivi si riducono a pochi casi, mentre aumentano i falsi negativi.
 
 <Tabella
-  colonne={['Soglia', 'Sensibilità', 'Specificità', 'Malati sfuggiti', 'Sani allarmati']}
+  colonne={['Soglia', 'Sensibilità', 'Specificità', 'Falsi negativi', 'Falsi positivi']}
   righe={[
     ['A, bassa (0,41)', '98%', '70%', '2 su 100', '270 su 900'],
     ['B, intermedia (0,50)', '90%', '90%', '10 su 100', '90 su 900'],
     ['C, alta (0,59)', '70%', '98%', '30 su 100', '18 su 900'],
   ]}
-  didascalia="Lo stesso modello, le stesse 1.000 persone, tre soglie (numeri arrotondati). Ciò che si guadagna su un errore si perde sull'altro."
+  didascalia="Lo stesso modello, le stesse 1.000 persone, tre soglie (numeri arrotondati). La riduzione di un tipo di errore comporta l'aumento dell'altro."
 />
 
-Nessuna soglia riduce insieme i due errori. Per riuscirci serve un modello migliore, cioè uno i cui punteggi separino di più i due gruppi. La soglia decide soltanto come ripartire gli errori che la sovrapposizione rende inevitabili.
+Nessuna soglia riduce insieme i due errori. Per riuscirci serve un modello con una maggiore capacità discriminante, i cui punteggi separino meglio i due gruppi. La soglia determina soltanto come si ripartiscono gli errori che la sovrapposizione rende inevitabili.
 
-## Un punto per ogni soglia
+## Costruzione e lettura della curva ROC
 
-La **curva ROC** (*receiver operating characteristic*) è il disegno di tutti questi scambi. Per ogni soglia possibile si segna un punto: in verticale la sensibilità, cioè la quota di malati trovati; in orizzontale il complemento della specificità (1 − specificità), cioè la quota di sani segnalati per errore. Unendo i punti si ottiene la curva.
+La **curva ROC** (*receiver operating characteristic*) rappresenta l'insieme di questi compromessi. Per ogni soglia possibile si segna un punto: in ordinata la sensibilità, cioè la quota di malati identificati; in ascissa il complemento della specificità (1 − specificità), cioè la quota di sani segnalati per errore. Unendo i punti si ottiene la curva.
 
-<Figura svg={costruzioneRoc} didascalia="Ogni soglia è un punto della curva. Abbassando la soglia, da C ad A, ci si sposta in alto e a destra: più malati trovati, più sani allarmati. L'area colorata è l'AUC." />
+<Figura svg={costruzioneRoc} didascalia="Ogni soglia è un punto della curva. Abbassando la soglia, da C ad A, ci si sposta in alto e a destra: aumentano i veri positivi e, con essi, i falsi positivi. L'area colorata è l'AUC." />
 
-Per leggerla bastano tre riferimenti. L'angolo in alto a sinistra è il test perfetto: tutti i malati trovati, nessun sano allarmato. La diagonale è il risultato di chi assegna i punteggi tirando a sorte: a ogni soglia la quota di malati trovati è uguale alla quota di sani allarmati. Una curva reale sta tra le due, e quanto più i punteggi dei due gruppi sono separati, tanto più si avvicina all'angolo.
+Per interpretarla bastano tre riferimenti. L'angolo in alto a sinistra corrisponde al test perfetto: tutti i malati identificati, nessun falso positivo. La diagonale corrisponde a un punteggio assegnato a caso: a ogni soglia la quota di malati identificati è uguale alla quota di sani segnalati per errore. Le curve reali si collocano tra questi due estremi e si avvicinano all'angolo quanto più i punteggi dei due gruppi sono separati.
 
-La curva non dipende dalla soglia, perché le contiene tutte. In linea di principio non dipende nemmeno dalla prevalenza, perché sensibilità e specificità si calcolano separatamente sui malati e sui sani.
+La curva non dipende dalla scelta di una soglia, perché le comprende tutte. In linea di principio non dipende nemmeno dalla prevalenza, perché sensibilità e specificità si calcolano separatamente sui malati e sui sani.
 
-## Un numero per tutta la curva
+## Significato dell'AUC
 
-L'**AUC** (*area under the curve*) è l'area che resta sotto la curva ROC: vale 1 per il test perfetto e 0,5 per la diagonale. Non è solo una misura geometrica. Come hanno mostrato Hanley e McNeil nel 1982, corrisponde alla probabilità che un malato preso a caso riceva un punteggio più alto di un sano preso a caso.
+L'**AUC** (*area under the curve*) è l'area sotto la curva ROC: vale 1 per il test perfetto e 0,5 per la diagonale. Ha anche un'interpretazione probabilistica: come hanno mostrato Hanley e McNeil nel 1982, corrisponde alla probabilità che un malato scelto a caso riceva un punteggio più alto di un sano scelto a caso.
 
 <Flusso
   passi={[
     { titolo: 'Un malato a caso', testo: 'Si estrae una persona tra i malati e si legge il suo punteggio.' },
     { titolo: 'Un sano a caso', testo: 'Si fa lo stesso con una persona tra i sani.' },
-    { titolo: 'Il confronto', testo: 'Se il punteggio più alto è quello del malato, la coppia è ordinata bene.' },
-    { titolo: 'Molte coppie', testo: 'L’AUC è la quota di coppie ordinate bene.', colore: 'blu' },
+    { titolo: 'Il confronto', testo: 'Se il punteggio più alto è quello del malato, la coppia è ordinata correttamente.' },
+    { titolo: 'Molte coppie', testo: 'L’AUC è la quota di coppie ordinate correttamente.', colore: 'blu' },
   ]}
-  didascalia="L'AUC come esperimento. Nel nostro esempio vale 0,97: su 100 coppie, in media 97 sono ordinate nel modo giusto. Con 0,5 il modello non farebbe meglio del lancio di una moneta."
+  didascalia="L'interpretazione probabilistica dell'AUC. Nell'esempio vale 0,97: su 100 coppie, in media 97 sono ordinate correttamente. Con 0,5 il modello equivarrebbe al lancio di una moneta."
 />
 
-L'AUC misura quindi la capacità di mettere in ordine, cioè di dare ai malati punteggi più alti che ai sani. In statistica questa capacità si chiama **discriminazione**. Un solo numero, che non richiede di fissare una soglia, è comodo per confrontare modelli provati sugli stessi pazienti. Ma un riassunto nasconde sempre qualcosa, e l'AUC nasconde tre cose.
+L'AUC misura quindi la capacità di attribuire ai malati punteggi più alti che ai sani, cioè la **discriminazione** o capacità discriminante. Un solo valore, che non richiede di fissare una soglia, è comodo per confrontare modelli valutati sugli stessi pazienti. Come ogni misura di sintesi, però, trascura alcuni aspetti, e tre sono rilevanti per la pratica clinica.
 
-## Che cosa l'AUC non dice
+## I limiti dell'AUC
 
-Il primo limite: l'AUC non dice in quale tratto della curva il modello è bravo. Fa la media su tutte le soglie, comprese quelle che nessuno userebbe, mentre a chi decide interessa un tratto solo.
+Il primo limite: l'AUC non indica in quale tratto della curva il modello ha le prestazioni migliori. È una media su tutte le soglie, comprese quelle prive di interesse clinico, mentre per la decisione conta soltanto un intervallo ristretto.
 
-<Figura svg={dueModelli} didascalia="Due modelli immaginari con la stessa AUC e curve che si incrociano. Per uno screening, dove conta non perdere malati, è preferibile il modello 1; per un esame di conferma, dove conta non allarmare sani, il modello 2." />
+<Figura svg={dueModelli} didascalia="Due modelli ipotetici con la stessa AUC e curve che si incrociano. Per uno screening, dove conta limitare i falsi negativi, è preferibile il modello 1; per un esame di conferma, dove conta limitare i falsi positivi, il modello 2." />
 
-Il secondo limite: l'AUC non dice se le probabilità sono giuste. Conta soltanto l'ordine dei punteggi. Se un modello dimezzasse tutti i suoi punteggi, l'ordine resterebbe identico e l'AUC pure, ma un rischio dichiarato del 40% diventerebbe del 20%. La corrispondenza tra probabilità previste e frequenze osservate si chiama **calibrazione** e va verificata a parte: un modello mal calibrato può portare a decisioni sbagliate anche quando discrimina bene.
+Il secondo limite: l'AUC non indica se le probabilità stimate sono corrette, perché dipende soltanto dall'ordinamento dei punteggi. Se un modello dimezzasse tutti i punteggi, l'ordinamento e l'AUC resterebbero identici, ma un rischio stimato del 40% diventerebbe del 20%. La corrispondenza tra rischio stimato e frequenza osservata si chiama **calibrazione** e va verificata a parte: un modello mal calibrato può portare a decisioni sbagliate anche quando discrimina bene.
 
-Il terzo limite riguarda le malattie rare. L'asse orizzontale della curva ROC è una quota dei sani: se i sani sono moltissimi, anche una quota piccola corrisponde a molte persone, e il grafico non lo mostra. Per i casi in cui i negativi superano di molto i positivi, la **curva *precision-recall*** è stata indicata come più informativa della ROC: mette in orizzontale la sensibilità e in verticale il valore predittivo positivo.
+Il terzo limite riguarda le malattie rare. L'ascissa della curva ROC è una proporzione calcolata sui sani: se questi sono moltissimi, anche una proporzione piccola corrisponde a molte persone, e il grafico non lo mostra. Quando i negativi superano di molto i positivi, la **curva *precision-recall*** è stata indicata come più informativa della ROC: riporta in ascissa la sensibilità e in ordinata il valore predittivo positivo.
 
 <Figura svg={precisionRecall} didascalia="Il modello dell'esempio in tre popolazioni. La curva ROC è una sola; la curva <em>precision-recall</em> cambia con la prevalenza. Alla soglia B, dove la malattia riguarda una persona su cento, solo 8 positivi su 100 sono malati." />
 
 <Confronto
   colonne={[
-    { etichetta: 'L’AUC dice', titolo: 'Quanto bene il modello ordina', colore: 'blu', punti: [
+    { etichetta: 'Informazione fornita', titolo: 'La capacità discriminante', colore: 'blu', punti: [
       'Se i malati ricevono punteggi più alti dei sani.',
-      'Un valore tra 0,5 (a sorte) e 1 (perfetto), che non dipende dalla soglia scelta.',
+      'Un valore tra 0,5 (nessuna discriminazione) e 1 (perfetta), indipendente dalla soglia scelta.',
       'Quale di due modelli discrimina meglio sugli stessi pazienti.',
     ] },
-    { etichetta: 'L’AUC non dice', titolo: 'Come andrà nell’uso reale', colore: 'ambra', punti: [
-      'Quale soglia usare, e quanti errori si faranno a quella soglia.',
-      'Se un rischio del 30% corrisponde davvero a 30 casi su 100.',
-      'Quanti positivi saranno falsi allarmi dove la malattia è rara.',
+    { etichetta: 'Informazione mancante', titolo: 'Le prestazioni nell’impiego clinico', colore: 'ambra', punti: [
+      'Quale soglia adottare, e quanti errori comporta.',
+      'Se un rischio stimato del 30% corrisponde a 30 casi su 100.',
+      'Quanti positivi saranno falsi dove la malattia è rara.',
     ] },
   ]}
-  didascalia="Come leggere un'AUC dichiarata in un articolo o nella scheda di un prodotto."
+  didascalia="Come interpretare un'AUC riportata in un articolo o nella scheda di un prodotto."
 />
 
-## Scegliere la soglia
+## La scelta della soglia
 
-La scelta della soglia è un giudizio sulle conseguenze dei due errori, e nessuna curva può darlo. Chi si occupa di analisi delle decisioni lo esprime come un tasso di scambio: quante visite inutili si è disposti ad accettare per trovare un malato in più. In uno screening della retinopatia un malato sfuggito arriva tardi alle cure, mentre un sano allarmato fa una visita che non serviva: si tiene la soglia bassa, finché gli ambulatori reggono il carico. Dove un positivo porta a un esame invasivo, il falso allarme pesa di più e la soglia sale.
+La scelta della soglia è un giudizio sulle conseguenze dei due errori, che nessuna curva può fornire. L'analisi delle decisioni lo esprime come un rapporto di scambio: quante visite non necessarie si è disposti ad accettare per identificare un malato in più. Nello screening della retinopatia un falso negativo ritarda le cure, mentre un falso positivo comporta una visita evitabile: si sceglie una soglia bassa, compatibilmente con la capacità degli ambulatori. Se invece un risultato positivo conduce a un esame invasivo, il falso positivo pesa di più e la soglia va innalzata.
 
-Uno studio del 2016 mostra come si procede. Un algoritmo per la retinopatia diabetica è stato valutato su due raccolte di immagini; nella più grande, quasi 10.000 fotografie, ha ottenuto un'AUC di 0,991. Gli autori non si sono fermati lì: hanno riportato due punti di lavoro, fissati in anticipo sui dati di sviluppo. Su quella raccolta, con la soglia pensata per l'alta specificità, sensibilità 90,3% e specificità 98,1%; con quella pensata per l'alta sensibilità, 97,5% e 93,4%. Lo stesso modello, con la stessa AUC, diventa due strumenti diversi.
+Uno studio del 2016 ne offre un esempio. Un algoritmo per la retinopatia diabetica è stato valutato su due raccolte di immagini; nella più grande, quasi 10.000 fotografie, ha ottenuto un'AUC di 0,991. Gli autori hanno riportato anche le prestazioni a due soglie, fissate in anticipo sui dati di sviluppo. Su quella raccolta, con la soglia scelta per l'alta specificità, la sensibilità è stata del 90,3% e la specificità del 98,1%; con quella scelta per l'alta sensibilità, del 97,5% e del 93,4%. Lo stesso modello, con la stessa AUC, si presta così a due impieghi diversi.
 
-<Nota tipo="clinica" titolo="Che cosa chiedere davanti a un'AUC">
-Un'AUC alta è una buona premessa, non una risposta. Conviene chiedere: a quale soglia lavorerà lo strumento, e chi l'ha scelta? Con quella soglia, quali sono sensibilità e specificità? Con la prevalenza dei miei pazienti, quanti positivi saranno veri? Le probabilità sono state confrontate con gli esiti osservati?
+<Nota tipo="clinica" titolo="Dall'AUC dichiarata all'impiego clinico">
+Un'AUC elevata è un buon punto di partenza, ma non basta a decidere. Conviene chiedere: quale soglia adotterà lo strumento, e chi l'ha scelta? Quali sono sensibilità e specificità a quella soglia? Con la prevalenza della popolazione di destinazione, quale sarà il valore predittivo positivo? Le probabilità stimate sono state confrontate con gli esiti osservati?
 </Nota>
 
 ## In sintesi
 
-La curva ROC mostra, soglia per soglia, quanta sensibilità un modello offre e quanta specificità chiede in cambio. L'AUC riassume la curva in un numero: la probabilità di ordinare bene un malato e un sano presi a caso. È una misura di discriminazione, comoda per confrontare modelli. Non sceglie la soglia, non garantisce che le probabilità siano giuste e non dice quanti falsi allarmi arriveranno dove la malattia è rara. Se usare il modello migliori davvero le cure è un'altra domanda ancora, affrontata nell'articolo [Dall'AUC al letto del paziente](/articoli/dalle-metriche-all-impatto/).
+La curva ROC mostra, per ogni soglia, la sensibilità e la specificità corrispondenti. L'AUC la riassume in un solo valore: la probabilità che un malato scelto a caso riceva un punteggio più alto di un sano scelto a caso. È una misura di discriminazione, utile per confrontare modelli. Non indica la soglia da adottare, non garantisce che le probabilità stimate siano corrette e non informa sulla quota di falsi positivi attesa quando la malattia è rara. Se l'uso del modello migliori gli esiti clinici è una questione ulteriore, affrontata nell'articolo [Valutazione clinica dell'IA](/articoli/dalle-metriche-all-impatto/).
 
-Prima però resta da capire se dei numeri prodotti dal modello ci si può fidare alla lettera, cioè se un «30%» vuol dire davvero 30 casi su 100. È il tema dell'articolo sulla [calibrazione](/articoli/calibrazione/).
+Prima occorre stabilire se le probabilità prodotte dal modello sono attendibili, cioè se a un rischio stimato del «30%» corrispondono effettivamente 30 casi su 100. È il tema dell'articolo sulla [calibrazione](/articoli/calibrazione/).

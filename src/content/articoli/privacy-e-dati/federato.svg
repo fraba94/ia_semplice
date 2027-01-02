@@ -2,7 +2,7 @@
   <title id="fd-t">Addestramento centralizzato e apprendimento federato con tre ospedali</title>
   <desc id="fd-d">A sinistra, nell’addestramento centralizzato, i tre ospedali inviano una copia dei dati dei pazienti a un server centrale, dove si addestra il modello. A destra, nell’apprendimento federato, il server invia il modello a ciascun ospedale, ogni ospedale lo addestra sui propri dati e rimanda indietro solo i parametri aggiornati: i dati non escono dagli ospedali.</desc>
   <text class="t-titolo" x="24" y="28">Centralizzato</text>
-  <text class="t-piccolo t-tenue" x="24" y="48">I dati vanno dove sta il modello</text>
+  <text class="t-piccolo t-tenue" x="24" y="48">I dati escono dagli ospedali</text>
   <rect class="box" x="24" y="64" width="328" height="72" rx="6"/>
   <text class="t-forte" x="40" y="94">Server centrale</text>
   <text class="t-piccolo t-tenue" x="40" y="116">qui arrivano tutti i dati</text>
@@ -45,7 +45,7 @@
   <rect class="pieno-ambra" x="312" y="191" width="16" height="5" rx="2"/>
 
   <text class="t-titolo" x="408" y="28">Federato</text>
-  <text class="t-piccolo t-tenue" x="408" y="48">Il modello va dove stanno i dati</text>
+  <text class="t-piccolo t-tenue" x="408" y="48">I dati restano in ogni ospedale</text>
   <rect class="box" x="408" y="64" width="328" height="72" rx="6"/>
   <text class="t-forte" x="424" y="94">Server di coordinamento</text>
   <text class="t-piccolo t-tenue" x="424" y="116">qui arrivano solo i parametri</text>

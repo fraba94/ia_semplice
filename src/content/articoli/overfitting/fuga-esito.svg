@@ -1,5 +1,5 @@
 <svg class="schema" viewBox="0 0 760 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fe-t fe-d">
-  <title id="fe-t">Fuga di informazione: una variabile che contiene già l'esito</title>
+  <title id="fe-t">Data leakage: una variabile che contiene già l'esito</title>
   <desc id="fe-d">Linea del tempo. Prima del momento della previsione sono note età, peso e familiarità: sono le variabili legittime. La diagnosi di ipertensione e la terapia antipertensiva arrivano dopo. Se la terapia, registrata nello stesso archivio, viene data al modello, l'esito rientra tra le informazioni di partenza.</desc>
   <text class="t-mono centro" x="204" y="24">Ciò che si sa quando serve la previsione</text>
   <text class="t-mono centro" x="580" y="24">Ciò che accade dopo</text>
@@ -24,7 +24,7 @@
   <text class="centro" x="670" y="195">Terapia</text>
   <text class="t-piccolo t-tenue centro" x="670" y="230">antipertensivi prescritti</text>
   <path class="linea-rosso tratteggio" d="M670 164 V76 H298" marker-end="url(#freccia-rosso)"/>
-  <text class="t-forte t-rosso" x="424" y="66">La fuga</text>
+  <text class="t-forte t-rosso" x="424" y="66">Leakage</text>
   <text class="t-piccolo" x="424" y="100">La terapia è nello stesso archivio:</text>
   <text class="t-piccolo" x="424" y="118">se entra nel modello,</text>
   <text class="t-piccolo" x="424" y="136">porta con sé l’esito.</text>

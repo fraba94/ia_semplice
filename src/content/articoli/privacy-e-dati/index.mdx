@@ -1,15 +1,15 @@
 ---
-titolo: "Dati sanitari e privacy: togliere il nome non basta"
-sottotitolo: "Dato personale, pseudonimizzato, anonimo: tre condizioni diverse, con regole diverse. Che cosa non incollare in un chatbot, e come si addestra un modello senza far viaggiare i dati."
+titolo: "Dati sanitari: anonimizzazione, GDPR e uso secondario"
+sottotitolo: "Quando un dato sanitario resta un dato personale, quali informazioni non inserire in un chatbot, quali basi giuridiche consentono l'uso secondario e come addestrare un modello senza trasferire i dati dei pazienti."
 percorso: regole
 ordine: 4
 livello: intermedio
 data: 2026-12-29
 inBreve:
-  - "Un dato pseudonimizzato, cioè con un codice al posto del nome, resta un dato personale e il GDPR si applica. Solo l'informazione davvero anonima ne è fuori."
-  - "Cancellare nome e codice fiscale non rende anonimo un archivio: sesso, data di nascita e CAP, incrociati con un altro elenco, possono bastare a ritrovare la persona."
-  - "Per la cura, la sanità pubblica e la ricerca la base giuridica spesso non è il consenso, ma una norma che autorizza il trattamento e ne fissa le garanzie."
-  - "Apprendimento federato, dati sintetici e ambienti di trattamento sicuri riducono il rischio, non lo azzerano: anche un modello può ricordare i dati su cui è stato addestrato."
+  - "Un dato pseudonimizzato, in cui un codice sostituisce il nome, resta un dato personale soggetto al GDPR. Ne è esclusa soltanto l'informazione anonima."
+  - "Eliminare nome e codice fiscale non rende anonimo un archivio: sesso, data di nascita e CAP, incrociati con un altro elenco, possono consentire la reidentificazione."
+  - "Per la cura, la sanità pubblica e la ricerca la base giuridica spesso non è il consenso, ma una norma che autorizza il trattamento e ne stabilisce le garanzie."
+  - "Apprendimento federato, dati sintetici e ambienti di trattamento sicuri riducono il rischio senza annullarlo: anche un modello può memorizzare i dati di addestramento."
 prerequisiti: []
 fonti:
   - testo: "Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio, del 27 aprile 2016, relativo alla protezione delle persone fisiche con riguardo al trattamento dei dati personali, nonché alla libera circolazione di tali dati e che abroga la direttiva 95/46/CE (regolamento generale sulla protezione dei dati), considerando 26 e articoli 4, 9 e 28. Gazzetta ufficiale dell'Unione europea, L 119, 4 maggio 2016."
@@ -34,38 +34,38 @@ import scala from './scala.svg?raw';
 import collegamento from './collegamento.svg?raw';
 import federato from './federato.svg?raw';
 
-In un distretto sanitario una dirigente medica vuole capire quali assistiti con diabete saltano i controlli. Ha un foglio di calcolo con qualche migliaio di righe: nome, codice fiscale, data di nascita, CAP, ultimo valore di emoglobina glicata. Un chatbot troverebbe gli andamenti in pochi minuti. Per prudenza lei cancella le colonne del nome e del codice fiscale, poi si prepara a incollare il resto.
+In un distretto sanitario una dirigente medica vuole individuare gli assistiti con diabete che non eseguono i controlli previsti. Dispone di un foglio di calcolo con qualche migliaio di righe: nome, codice fiscale, data di nascita, CAP, ultimo valore di emoglobina glicata. Un chatbot ne ricaverebbe gli andamenti in pochi minuti. Per prudenza elimina le colonne del nome e del codice fiscale, poi si prepara a incollare il resto.
 
-A quel punto il foglio le sembra anonimo. Non lo è. E la differenza non è una sottigliezza da giuristi: decide quali regole valgono, chi può ricevere quei dati e che cosa può succedere alle persone a cui appartengono.
+A quel punto il foglio sembra anonimo, ma non lo è. La distinzione ha conseguenze concrete: determina quali norme si applicano, chi può ricevere quei dati e quali rischi corrono le persone a cui si riferiscono.
 
-## Tre parole, tre cose diverse
+## Dato personale, pseudonimizzato e anonimo
 
-Il regolamento europeo sulla protezione dei dati (GDPR) chiama **dato personale** qualsiasi informazione che riguarda una persona identificata o identificabile, anche in modo indiretto. I **dati relativi alla salute** sono una categoria particolare, con tutele più strette.
+Il regolamento europeo sulla protezione dei dati (GDPR) definisce **dato personale** qualsiasi informazione riguardante una persona identificata o identificabile, anche in modo indiretto. I **dati relativi alla salute** sono una categoria particolare, soggetta a tutele più rigorose.
 
-La **pseudonimizzazione** sostituisce il nome e gli altri identificativi diretti con un codice, e conserva a parte, protetta, la «chiave» che collega il codice alla persona. Il rischio diminuisce, ma chi ha la chiave torna al nome: per il GDPR il dato pseudonimizzato resta un dato personale.
+La **pseudonimizzazione** sostituisce il nome e gli altri identificativi diretti con un codice e conserva separatamente, protetta, la «chiave» che collega il codice alla persona. Il rischio si riduce, ma chi dispone della chiave può risalire al nome: per il GDPR il dato pseudonimizzato resta un dato personale.
 
-L'**anonimizzazione** è un traguardo diverso. L'informazione è anonima quando nessuno può più risalire alla persona con i mezzi di cui può ragionevolmente servirsi, tenuto conto dei costi, del tempo e della tecnologia disponibile. Solo allora il GDPR smette di applicarsi.
+L'**anonimizzazione** è un requisito più severo. L'informazione è anonima quando nessuno può più risalire alla persona con i mezzi di cui può ragionevolmente avvalersi, tenuto conto dei costi, del tempo e della tecnologia disponibile. Solo in questo caso il GDPR non si applica.
 
-<Figura svg={scala} didascalia="La stessa riga in tre stati (esempio inventato). Nella colonna centrale è cambiato solo il nome: tutto il resto è ancora lì. Nella terza i dettagli sono meno precisi, così che molte persone abbiano la stessa riga." />
+<Figura svg={scala} didascalia="La stessa riga in tre stati (esempio inventato). Nella colonna centrale è cambiato solo il nome, gli altri dati sono invariati. Nella terza i dati sono meno precisi, in modo che la stessa riga possa corrispondere a molte persone." />
 
-Il foglio della dirigente, senza nome e senza codice fiscale, somiglia alla colonna centrale, non alla terza: data di nascita e CAP sono rimasti al loro posto.
+Il foglio della dirigente, privo di nome e codice fiscale, corrisponde alla colonna centrale, non alla terza: data di nascita e CAP sono ancora presenti.
 
-## Perché togliere il nome non basta
+## Quasi-identificatori e rischio di reidentificazione
 
-Una data di nascita non è un nome. Non lo è un CAP, e non lo è il sesso. Ma le persone dello stesso sesso, nate lo stesso giorno e residenti nello stesso CAP sono poche, a volte una sola. Attributi di questo tipo si chiamano **quasi-identificatori**: presi uno alla volta dicono poco, insieme funzionano come un'impronta. Chi possiede un secondo elenco, dove gli stessi attributi stanno accanto a un nome, può incrociare i due archivi. È la **reidentificazione**.
+Data di nascita, CAP e sesso non sono identificativi diretti. Le persone dello stesso sesso, nate lo stesso giorno e residenti nello stesso CAP sono però poche, a volte una sola. Attributi di questo tipo si chiamano **quasi-identificatori**: considerati singolarmente sono poco informativi, combinati possono individuare una persona. Chi possiede un secondo elenco, in cui gli stessi attributi sono associati a un nome, può incrociare i due archivi: è la **reidentificazione**.
 
-<Figura svg={collegamento} didascalia="Un attacco per collegamento (esempio inventato). Nessuno dei due elenchi, da solo, dice chi ha il diabete. Incrociati sulle tre colonne che hanno in comune, lo dicono." />
+<Figura svg={collegamento} didascalia="Un attacco per collegamento (esempio inventato). Nessuno dei due elenchi, da solo, indica chi ha il diabete. L'incrocio sulle tre colonne comuni lo rivela." />
 
-Il rischio è stato misurato. Uno studio del 2019 ha stimato, con un modello statistico, che 15 attributi demografici basterebbero a reidentificare correttamente il 99,98% degli americani in qualsiasi archivio, anche incompleto. Secondo gli autori, togliere gli identificativi e diffondere il resto difficilmente raggiunge lo standard di anonimizzazione chiesto dal GDPR.
+Il rischio è stato quantificato. Uno studio del 2019 ha stimato, con un modello statistico, che 15 attributi demografici sarebbero sufficienti a reidentificare correttamente il 99,98% degli americani in qualsiasi archivio, anche incompleto. Secondo gli autori, eliminare gli identificativi e diffondere gli altri dati difficilmente soddisfa lo standard di anonimizzazione richiesto dal GDPR.
 
-Una cartella clinica è più ricca di un'anagrafe: date di ricovero, diagnosi rare, sequenze di esami. Ogni dettaglio in più restringe il cerchio. Per questo l'anonimizzazione non si ottiene cancellando due colonne: si valuta caso per caso, guardando quanti dettagli restano, quante persone condividono la stessa combinazione e che cosa possiede già chi riceverà i dati.
+Una cartella clinica contiene molte più informazioni di un'anagrafe: date di ricovero, diagnosi rare, sequenze di esami. Ogni dettaglio aggiuntivo riduce il numero di persone a cui la riga può riferirsi. Per questo l'anonimizzazione non si ottiene eliminando due colonne: si valuta caso per caso, considerando quanti dettagli restano, quante persone condividono la stessa combinazione e di quali informazioni dispone già il destinatario.
 
-## Che cosa non incollare in un chatbot
+## Dati da non inserire in un chatbot
 
-Incollare un testo in un servizio in rete significa trasmetterlo a un'altra organizzazione, e trasmettere è già un «trattamento» nel senso del GDPR. Quando lo strumento è stato scelto dall'ente, un contratto stabilisce che cosa il fornitore può fare con quei dati: il regolamento lo impone ogni volta che qualcuno tratta dati per conto del titolare. Se lo strumento è un chatbot aperto con un account personale, quel contratto non c'è, e il testo, a seconda delle condizioni del servizio, può essere conservato e riutilizzato. L'uso di strumenti di IA non autorizzati dall'organizzazione ha un nome, *shadow AI*.
+Inserire un testo in un servizio online significa trasmetterlo a un'altra organizzazione, e la trasmissione è già un «trattamento» ai sensi del GDPR. Quando lo strumento è stato scelto dall'ente, un contratto stabilisce che cosa il fornitore può fare con quei dati: il regolamento lo impone ogni volta che un soggetto tratta dati per conto del titolare. Se lo strumento è un chatbot usato con un account personale, quel contratto manca, e il testo, a seconda delle condizioni del servizio, può essere conservato e riutilizzato. L'uso di strumenti di IA non autorizzati dall'organizzazione è detto *shadow AI*.
 
 <Tabella
-  colonne={['Che cosa', 'Chatbot non autorizzato dall’ente', 'Strumento autorizzato dall’ente']}
+  colonne={['Contenuto', 'Chatbot non autorizzato dall’ente', 'Strumento autorizzato dall’ente']}
   righe={[
     ['Linea guida, circolare, articolo pubblicato', 'Sì', 'Sì'],
     ['Domanda generale, che non riguarda una persona', 'Sì', 'Sì'],
@@ -73,43 +73,43 @@ Incollare un testo in un servizio in rete significa trasmetterlo a un'altra orga
     ['Caso clinico «senza nome», con età, date, luogo, diagnosi', '<strong>No</strong>: la persona può essere ancora riconoscibile', 'Sì, per gli usi che l’ente ha previsto'],
     ['Referto, lettera di dimissione, elenco di assistiti', '<strong>No</strong>', 'Solo per gli usi previsti, con i dati strettamente necessari'],
   ]}
-  didascalia="Una regola pratica, non un parere legale. Nel dubbio si chiede al responsabile della protezione dei dati dell'ente."
+  didascalia="Indicazione pratica, non un parere legale. In caso di dubbio ci si rivolge al responsabile della protezione dei dati dell'ente."
 />
 
-La dirigente dell'esempio non deve rinunciare all'analisi. Può usare lo strumento che l'ente mette a disposizione, oppure cambiare domanda: chiedere al chatbot come si imposta l'analisi, senza dati, e poi eseguirla sul proprio computer.
+La dirigente dell'esempio non deve rinunciare all'analisi. Può usare lo strumento messo a disposizione dall'ente, oppure modificare la richiesta: chiedere al chatbot come impostare l'analisi, senza fornire dati, ed eseguirla poi sul proprio computer.
 
-## Portare il modello ai dati
+## Apprendimento federato e altre soluzioni
 
-Per addestrare un modello che funzioni in ospedali diversi servono dati di ospedali diversi. Riunirli in un unico archivio è la soluzione più semplice, ma obbliga a farli uscire da ogni ospedale e concentra il rischio in un solo punto. Nell'**apprendimento federato** (*federated learning*) i dati restano dove sono: un server invia a ogni ospedale una copia del modello, ciascuno la addestra sui propri pazienti e rimanda indietro solo i parametri aggiornati, che il server combina. Poi il giro ricomincia.
+Per addestrare un modello con buone prestazioni in ospedali diversi servono dati di ospedali diversi. Riunirli in un unico archivio è la soluzione più semplice, ma obbliga a trasferirli da ogni ospedale e concentra il rischio in un solo punto. Nell'**apprendimento federato** (*federated learning*) i dati restano nella sede di origine: un server invia a ogni ospedale una copia del modello, ciascuno la addestra sui propri pazienti e restituisce solo i parametri aggiornati, che il server combina. Poi il ciclo si ripete.
 
-<Figura svg={federato} didascalia="Tre ospedali, due modi di addestrare. A sinistra viaggiano i dati dei pazienti, a destra soltanto i parametri del modello." />
+<Figura svg={federato} didascalia="Tre ospedali, due modalità di addestramento. A sinistra si trasferiscono i dati dei pazienti, a destra soltanto i parametri del modello." />
 
-Durante la pandemia venti centri di diversi Paesi hanno addestrato così un modello che stima di quanto ossigeno avrà bisogno un paziente con COVID-19. Rispetto ai modelli che ogni centro aveva addestrato da solo, l'[AUC](/articoli/curva-roc-e-auc/) media è migliorata del 16%, senza scambio di dati.
+Durante la pandemia venti centri di diversi Paesi hanno addestrato in questo modo un modello che stima di quanto ossigeno avranno bisogno i pazienti con COVID-19. Rispetto ai modelli addestrati dai singoli centri, l'[AUC](/articoli/curva-roc-e-auc/) media è migliorata del 16%, senza scambio di dati.
 
-Federato non vuol dire sicuro per definizione, perché anche i parametri raccontano qualcosa dei dati che li hanno prodotti. In un esperimento del 2026 su referti radiologici e altri testi clinici, nello scenario peggiore (server malevolo, aggiornamenti non protetti) è stato possibile ricostruire parola per parola dal 27% al 75% delle brevi sequenze di testo, a seconda delle condizioni. Anche gli aggiornamenti, quindi, vanno protetti.
+L'apprendimento federato non è sicuro per definizione, perché anche i parametri contengono informazioni sui dati da cui derivano. In un esperimento del 2026 su referti radiologici e altri testi clinici, nello scenario peggiore (server malevolo, aggiornamenti non protetti) è stato possibile ricostruire parola per parola dal 27% al 75% delle brevi sequenze di testo, a seconda delle condizioni. Anche gli aggiornamenti, quindi, vanno protetti.
 
-L'apprendimento federato non è l'unica strada.
+Esistono anche altre soluzioni.
 
 <Confronto
   colonne={[
-    { etichetta: 'Si muove il modello', titolo: 'Apprendimento federato', colore: 'blu', punti: ['I dati restano in ogni ospedale.', 'Viaggiano solo i parametri del modello.', 'Limite: i parametri possono lasciar trapelare informazioni.'] },
-    { etichetta: 'Si muove una copia artificiale', titolo: 'Dati sintetici', colore: 'viola', punti: ['Un modello generativo imita le proprietà statistiche dei dati veri.', 'Si condividono righe che non corrispondono a persone reali.', 'Limite: non sono anonimi per definizione ed ereditano i bias dell’origine.'] },
-    { etichetta: 'Si muove il ricercatore', titolo: 'Ambiente di trattamento sicuro', colore: 'verde', punti: ['I dati stanno in un’infrastruttura controllata.', 'Chi è autorizzato lavora lì dentro, con accessi registrati.', 'Limite: ogni risultato va controllato prima che esca.'] },
+    { etichetta: 'Si trasferisce il modello', titolo: 'Apprendimento federato', colore: 'blu', punti: ['I dati restano in ogni ospedale.', 'Si trasferiscono solo i parametri del modello.', 'Limite: i parametri possono rivelare informazioni.'] },
+    { etichetta: 'Si condivide una copia artificiale', titolo: 'Dati sintetici', colore: 'viola', punti: ['Un modello generativo imita le proprietà statistiche dei dati reali.', 'Si condividono righe che non corrispondono a persone reali.', 'Limite: non sono anonimi per definizione ed ereditano i bias dei dati di origine.'] },
+    { etichetta: 'Accede il ricercatore', titolo: 'Ambiente di trattamento sicuro', colore: 'verde', punti: ['I dati restano in un’infrastruttura controllata.', 'Chi è autorizzato lavora al suo interno, con accessi registrati.', 'Limite: ogni risultato va controllato prima dell’esportazione.'] },
   ]}
-  didascalia="Tre modi di usare i dati senza consegnarli. Si possono combinare, e nessuno dispensa dal valutare il rischio di reidentificazione."
+  didascalia="Tre modalità per usare i dati senza cederli. Si possono combinare, e nessuna esonera dal valutare il rischio di reidentificazione."
 />
 
-<Nota tipo="attenzione" titolo="Anche il modello ricorda">
-Una rete di grandi dimensioni può trattenere interi frammenti dei dati su cui è stata addestrata e riprodurli a richiesta: è un fenomeno parente dell'[overfitting](/articoli/overfitting/). Uno studio del 2026 su modelli linguistici adattati a testi medici, tra cui oltre 13.000 cartelle di ricovero, ha trovato che la memorizzazione è frequente, più che nei testi generali, e che può riguardare contenuti clinici sensibili. Un modello addestrato su dati sanitari va custodito come i dati da cui deriva.
+<Nota tipo="attenzione" titolo="Memorizzazione dei dati di addestramento">
+Una rete di grandi dimensioni può memorizzare interi frammenti dei dati di addestramento e riprodurli su richiesta: è un fenomeno affine all'[overfitting](/articoli/overfitting/). Uno studio del 2026 su modelli linguistici adattati a testi medici, tra cui oltre 13.000 cartelle di ricovero, ha rilevato che la memorizzazione è frequente, più che nei testi generali, e che può riguardare contenuti clinici sensibili. Un modello addestrato su dati sanitari va protetto come i dati da cui deriva.
 </Nota>
 
-## Riusare i dati: il consenso non è l'unica strada
+## Uso secondario dei dati: basi giuridiche e accesso
 
-Chi lavora in sanità pubblica usa ogni giorno dati raccolti per curare: per sorvegliare un'epidemia, valutare un servizio, fare ricerca. È l'**uso secondario**. Si pensa spesso che richieda il consenso di ogni paziente. Nel quadro europeo il consenso è solo una delle basi giuridiche possibili. Il GDPR ne prevede altre: la cura, l'interesse pubblico nel settore della sanità pubblica, la ricerca scientifica, sempre sulla base di una norma che fissi le garanzie.
+In sanità pubblica i dati raccolti per la cura si utilizzano ogni giorno anche per la sorveglianza epidemiologica, la valutazione dei servizi e la ricerca. È l'**uso secondario**. Si ritiene spesso che richieda il consenso di ogni paziente, ma nel quadro europeo il consenso è solo una delle basi giuridiche possibili. Il GDPR ne prevede altre: la cura, l'interesse pubblico nel settore della sanità pubblica, la ricerca scientifica, sempre sulla base di una norma che stabilisca le garanzie.
 
-In Italia, per esempio, la legge 132 del 2025 dichiara di rilevante interesse pubblico i trattamenti di dati per la ricerca sui sistemi di IA in sanità svolti da soggetti pubblici, privati senza scopo di lucro e IRCCS, anche in progetti con partner privati del settore sanitario. Ne autorizza l'uso secondario senza un nuovo consenso, purché i dati siano privi di identificativi diretti, gli interessati siano informati e il trattamento sia comunicato prima al Garante. Niente consenso, dunque, non significa niente regole.
+In Italia, per esempio, la legge 132 del 2025 dichiara di rilevante interesse pubblico i trattamenti di dati per la ricerca sui sistemi di IA in sanità svolti da soggetti pubblici, privati senza scopo di lucro e IRCCS, anche in progetti con partner privati del settore sanitario. Ne autorizza l'uso secondario senza un nuovo consenso, purché i dati siano privi di identificativi diretti, gli interessati siano informati e il trattamento sia comunicato prima al Garante. L'assenza di consenso, dunque, non equivale all'assenza di regole.
 
-Dal 26 marzo 2029 l'uso secondario avrà un percorso comune in tutta l'Unione, quello del regolamento sullo **Spazio europeo dei dati sanitari** (per alcune categorie, come i dati genetici, dal 2031). Tra le finalità ammesse ci sono la sanità pubblica, le statistiche, la ricerca e, in modo esplicito, l'addestramento, la prova e la valutazione di algoritmi e sistemi di IA. Sono vietati gli usi che si ritorcono contro le persone, come la pubblicità o le decisioni su assicurazioni, credito e lavoro. Le domande di accesso passano dagli organismi responsabili dell'accesso ai dati sanitari, che ogni Stato deve designare.
+Dal 26 marzo 2029 l'uso secondario seguirà un percorso comune in tutta l'Unione, definito dal regolamento sullo **Spazio europeo dei dati sanitari** (per alcune categorie, come i dati genetici, dal 2031). Tra le finalità ammesse ci sono la sanità pubblica, le statistiche, la ricerca e, in modo esplicito, l'addestramento, la prova e la valutazione di algoritmi e sistemi di IA. Sono vietati gli usi a danno delle persone, come la pubblicità o le decisioni su assicurazioni, credito e lavoro. Le domande di accesso sono valutate dagli organismi responsabili dell'accesso ai dati sanitari, che ogni Stato deve designare.
 
 <Flusso
   verticale
@@ -118,15 +118,15 @@ Dal 26 marzo 2029 l'uso secondario avrà un percorso comune in tutta l'Unione, q
     { titolo: 'Autorizzazione', testo: 'L’organismo verifica che lo scopo sia ammesso e i dati proporzionati.' },
     { titolo: 'Preparazione', testo: 'L’organismo raccoglie i dati da ospedali e registri: anonimi se bastano, altrimenti pseudonimizzati.', colore: 'ambra' },
     { titolo: 'Ambiente sicuro', testo: 'L’analisi si svolge in un ambiente di trattamento sicuro, con accessi registrati.', colore: 'blu' },
-    { titolo: 'Uscita', testo: 'Si scaricano solo risultati anonimi, da rendere pubblici entro 18 mesi.', colore: 'verde' },
+    { titolo: 'Risultati', testo: 'Si scaricano solo risultati anonimi, da rendere pubblici entro 18 mesi.', colore: 'verde' },
   ]}
   didascalia="Il percorso di un dato per l'uso secondario secondo il regolamento (UE) 2025/327. Il ricercatore non riceve mai una copia dei dati personali."
 />
 
-Chi non vuole che i propri dati entrino in questo percorso può escludersi in qualsiasi momento, senza motivare la scelta; gli Stati possono prevedere eccezioni limitate, per esempio a favore degli enti pubblici con compiti di sanità pubblica. A chi riceve l'accesso è vietato tentare di reidentificare le persone.
+Ogni persona può escludere i propri dati da questo percorso in qualsiasi momento, senza motivare la scelta; gli Stati possono prevedere eccezioni limitate, per esempio a favore degli enti pubblici con compiti di sanità pubblica. A chi riceve l'accesso è vietato tentare di reidentificare le persone.
 
 ## In sintesi
 
-Tra un dato con il nome e un'informazione anonima c'è una terra di mezzo più larga di quanto sembri. Lì stanno i dati pseudonimizzati e gli archivi «ripuliti» cancellando qualche colonna, e lì il GDPR vale per intero. Prima di spostare un dato conviene chiedersi se qualcuno potrebbe risalire alla persona, chi lo riceverà e a quale titolo, e se lo stesso risultato si può ottenere senza spostarlo. Le tecniche per non spostarlo esistono: apprendimento federato, dati sintetici, ambienti sicuri. Nessuna è una garanzia automatica.
+Tra un dato nominativo e un'informazione anonima vi è un'area intermedia più ampia di quanto sembri, che comprende i dati pseudonimizzati e gli archivi da cui è stata eliminata qualche colonna: a questi il GDPR si applica per intero. Prima di trasferire un dato conviene chiedersi se qualcuno potrebbe risalire alla persona, chi lo riceverà e a quale titolo, e se lo stesso risultato si può ottenere senza trasferirlo. Le soluzioni esistono: apprendimento federato, dati sintetici, ambienti di trattamento sicuri. Nessuna offre una garanzia automatica.
 
-Il GDPR è solo una delle norme che riguardano un sistema di IA in sanità. Come si combina con l'AI Act e con le regole sui dispositivi medici è il tema dell'articolo sulla [mappa delle regole](/articoli/ai-act-e-regole/).
+Il GDPR è solo una delle norme che riguardano un sistema di IA in sanità. Il rapporto con l'AI Act e con la normativa sui dispositivi medici è il tema dell'articolo sul [quadro normativo](/articoli/ai-act-e-regole/).

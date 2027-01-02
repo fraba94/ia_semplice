@@ -1,15 +1,15 @@
 ---
-titolo: "Overfitting: quando il modello impara a memoria"
-sottotitolo: "Un modello può essere quasi perfetto sui dati con cui è stato costruito e deludere con i pazienti successivi. Perché succede, come lo si scopre e perché i dati si dividono in tre."
+titolo: "Overfitting e validazione interna dei modelli"
+sottotitolo: "Un modello può avere prestazioni eccellenti sui dati di sviluppo e scadenti sui nuovi pazienti. Come riconoscere l'overfitting, a che cosa serve suddividere i dati e quali errori rendono inattendibile il test."
 percorso: fondamenta
 ordine: 5
 livello: base
 data: 2026-12-29
 inBreve:
-  - "Un modello in <em>overfitting</em> (sovradattamento) ha imparato a memoria i dati di addestramento, rumore compreso: sbaglia pochissimo su quelli e molto di più sui pazienti nuovi."
-  - "Per accorgersene si mettono da parte dei pazienti. I dati si dividono in addestramento, validazione e test, e solo il test dice quanto vale il modello."
-  - "Durante l'addestramento l'errore sui dati già visti scende sempre; quello sui dati di validazione a un certo punto risale. Lì conviene fermarsi."
-  - "La fuga di informazione (<em>data leakage</em>) rende inutile anche il test: basta lo stesso paziente da entrambe le parti, o una variabile che contiene già l'esito."
+  - "Un modello in <em>overfitting</em> (sovradattamento) ha appreso anche il rumore dei dati di addestramento: l'errore è minimo su quei dati e molto più alto sui nuovi pazienti."
+  - "I dati vanno suddivisi in addestramento, validazione e test. Le prestazioni da dichiarare si misurano sul test, usato una sola volta a modello definitivo."
+  - "Con il procedere dell'addestramento l'errore sui dati già visti continua a diminuire, mentre quello di validazione a un certo punto risale: è il momento di interrompere (<em>early stopping</em>)."
+  - "Il <em>data leakage</em> invalida anche il test: accade se lo stesso paziente compare sia nell'addestramento sia nel test, o se una variabile contiene già l'esito."
 prerequisiti: [come-impara-una-macchina]
 fonti:
   - testo: "Andaur Navarro CL, Damen JAA, Takada T, Nijman SWJ, Dhiman P, Ma J, et al. Risk of bias in studies on prediction models developed using supervised machine learning techniques: systematic review. BMJ. 2021;375:n2281."
@@ -28,83 +28,83 @@ import curveErrore from './curve-errore.svg?raw';
 import fugaPazienti from './fuga-pazienti.svg?raw';
 import fugaEsito from './fuga-esito.svg?raw';
 
-Immaginiamo un ospedale che vuole prevedere quali pazienti torneranno in reparto entro trenta giorni dalla dimissione. Un gruppo di lavoro raccoglie le cartelle di 400 ricoveri, con duecento variabili per ciascuno, e addestra un modello. Su quei 400 ricoveri il modello indovina quasi sempre. Sei mesi dopo, sui pazienti dimessi nel frattempo, fa poco meglio di una moneta.
+Un ospedale vuole stimare il rischio di riammissione entro trenta giorni dalla dimissione. Un gruppo di lavoro raccoglie i dati di 400 ricoveri, con duecento variabili per ciascuno, e addestra un modello. Su quei 400 ricoveri le previsioni sono quasi sempre corrette. Sei mesi dopo, sui pazienti dimessi nel frattempo, le prestazioni superano di poco quelle attese per effetto del caso.
 
-Non c'è stato alcun guasto. Il modello ha fatto ciò che fa lo studente che prepara l'esame imparando a memoria le risposte dei quiz degli anni passati: finché le domande sono quelle, non sbaglia; alla prima domanda nuova si ferma. In inglese si chiama *overfitting*, in italiano **sovradattamento**: il modello si è adattato troppo ai dati che ha visto, compresi i dettagli casuali che non si ripeteranno.
+Non si tratta di un malfunzionamento. Il modello ha memorizzato i dati di addestramento, come uno studente che prepara l'esame sulle risposte dei quiz degli anni precedenti: risponde bene alle domande già note, non a quelle nuove. Il fenomeno si chiama *overfitting*, in italiano **sovradattamento**: il modello si è adattato in misura eccessiva ai dati di addestramento, comprese le variazioni casuali che non si ripeteranno.
 
-## Tre modi di adattarsi ai dati
+## Sottoadattamento e sovradattamento
 
-Per vedere che cosa succede prendiamo un esempio inventato, molto più piccolo. Sette pazienti ricevono dosi diverse di un farmaco antipertensivo e per ciascuno si misura di quanto scende la pressione. Vogliamo un modello che, data la dose, preveda l'effetto. Altri otto pazienti restano da parte: il modello non li vedrà durante l'addestramento.
+Consideriamo un esempio inventato, di dimensioni molto più piccole. Sette pazienti ricevono dosi diverse di un farmaco antipertensivo e per ciascuno si misura la riduzione della pressione. L'obiettivo è un modello che, data la dose, preveda l'effetto. I dati di altri otto pazienti sono tenuti separati dall'addestramento.
 
-Proviamo tre modelli sempre più flessibili. La flessibilità cresce con il numero di **parametri**, i valori che il modello regola da solo durante l'addestramento. Una retta ne ha due: la pendenza e il punto di partenza.
+Si confrontano tre modelli di flessibilità crescente. La flessibilità aumenta con il numero di **parametri**, i valori stimati durante l'addestramento. Una retta ne ha due: la pendenza e l'intercetta.
 
-<Figura svg={treCurve} didascalia="Esempio inventato. I punti pieni sono i sette pazienti usati per l'addestramento, i cerchi vuoti gli otto tenuti da parte. La curva tortuosa non sbaglia mai sui primi ed è la peggiore sui secondi." />
+<Figura svg={treCurve} didascalia="Esempio inventato. I punti pieni sono i sette pazienti usati per l'addestramento, i cerchi vuoti gli otto esclusi. La curva tortuosa ha errore nullo sui primi e l'errore più alto sui secondi." />
 
-La retta è troppo rigida. Non può seguire un effetto che alle dosi alte si appiattisce, e sbaglia con tutti, pazienti vecchi e nuovi: è il **sottoadattamento** (*underfitting*). La curva tortuosa ha sette parametri per sette pazienti e passa esattamente per ogni punto. Per riuscirci ha però inseguito anche il **rumore**, cioè le differenze dovute al caso: la variabilità tra una persona e l'altra, l'imprecisione delle misure. Sui pazienti mai visti sbaglia in media di 3,6 mmHg, quasi il doppio della curva dolce.
+La retta è troppo rigida: non può descrivere un effetto che alle dosi alte raggiunge un plateau, e l'errore è elevato in entrambi i gruppi. È il **sottoadattamento** (*underfitting*). La curva tortuosa ha sette parametri per sette pazienti e passa esattamente per ogni punto, ma così riproduce anche il **rumore**, cioè le differenze dovute al caso: la variabilità tra una persona e l'altra, l'imprecisione delle misure. Sui nuovi pazienti l'errore medio è di 3,6 mmHg, quasi il doppio di quello della curva regolare.
 
-Il segnale da cercare è lo scarto tra i due numeri. Un errore basso sui dati già visti, da solo, non dimostra nulla: si può sempre ottenere aggiungendo parametri, e una [rete neurale](/articoli/rete-neurale/) che legge immagini ne ha milioni. Conta l'errore sui dati che il modello non ha visto.
+L'indicatore da valutare è lo scarto tra i due errori. Un errore basso sui dati di addestramento, da solo, non dimostra nulla: si può sempre ottenere aggiungendo parametri, e una [rete neurale](/articoli/rete-neurale/) per l'analisi di immagini ne ha milioni. Il dato rilevante è l'errore sui pazienti esclusi dall'addestramento.
 
 ## Addestramento, validazione, test
 
-Da qui viene la regola di base dell'apprendimento automatico: un modello si giudica su dati che non ha mai incontrato. Per questo l'archivio si divide prima di cominciare.
+Ne deriva la regola di base del *machine learning*: un modello si valuta su dati non usati per svilupparlo. Per questo il *dataset* si suddivide prima dell'addestramento.
 
-La parte più grande serve per l'**addestramento**. Una seconda parte, la **validazione**, serve a scegliere: quale dei tre modelli della figura tenere, quante variabili usare, quando fermarsi. Le scelte di questo tipo, fatte da chi sviluppa e non imparate dai dati, si chiamano iperparametri.
+La parte più ampia è destinata all'**addestramento**. Una seconda parte, la **validazione**, serve a compiere le scelte: quale dei tre modelli della figura adottare, quante variabili usare, quando interrompere. Le impostazioni decise da chi sviluppa il modello, e non apprese dai dati, si chiamano iperparametri.
 
-C'è però un'insidia. Se si provano cento varianti e si tiene quella che va meglio sulla validazione, la vincitrice ha vinto anche per fortuna: un poco si è adattata pure a quei dati. Serve allora una terza parte, il **test**, che resta chiusa fino alla fine e si usa una volta sola, per misurare il risultato da dichiarare.
+Anche la validazione, però, può dare una stima ottimistica. Se si confrontano cento varianti e si sceglie la migliore, il suo risultato dipende in parte dal caso: la variante si è in qualche misura adattata anche a quei dati. Serve quindi una terza parte, il **test**, da non usare fino alla fine e da impiegare una sola volta, per misurare le prestazioni da dichiarare.
 
-<Figura svg={divisione} didascalia="Le proporzioni sono un esempio e cambiano da uno studio all'altro. Conta la regola: il test non partecipa a nessuna scelta." />
+<Figura svg={divisione} didascalia="Le proporzioni sono un esempio e variano da uno studio all'altro. La regola è costante: il test non interviene in nessuna scelta." />
 
-Quando i pazienti sono pochi, tenerne fuori tre su dieci costa caro. Si ricorre allora alla **validazione incrociata** (*cross-validation*): l'archivio si divide in cinque o dieci parti e ciascuna, a turno, fa da validazione mentre le altre addestrano. Tutte queste verifiche usano dati della stessa fonte e vanno sotto il nome di validazione interna.
+Quando la casistica è limitata, escludere tre pazienti su dieci dall'addestramento è una perdita rilevante. Si ricorre allora alla **validazione incrociata** (*cross-validation*): il *dataset* si divide in cinque o dieci parti e ciascuna, a turno, serve da validazione mentre le altre sono usate per l'addestramento. Tutte queste verifiche usano dati della stessa fonte e costituiscono la validazione interna.
 
-## Due curve e un punto in cui fermarsi
+## Curve di apprendimento ed early stopping
 
-L'*overfitting* non dipende solo da quanto è grande il modello: dipende anche da quanto a lungo lo si addestra. Una rete neurale impara per passaggi successivi sui dati, le **epoche**, e a ogni epoca si adatta un po' di più (il meccanismo è descritto nell'articolo sulla [discesa del gradiente](/articoli/discesa-del-gradiente/)). Se lungo il percorso si misura l'errore due volte, sui dati di addestramento e su quelli di validazione, si ottengono due curve.
+L'*overfitting* dipende non solo dalle dimensioni del modello, ma anche dalla durata dell'addestramento. Una rete neurale è addestrata con passaggi successivi sui dati, le **epoche**, e a ogni epoca vi si adatta maggiormente (il meccanismo è descritto nell'articolo sulla [discesa del gradiente](/articoli/discesa-del-gradiente/)). Misurando a ogni epoca l'errore sui dati di addestramento e su quelli di validazione si ottengono due curve.
 
-<Figura svg={curveErrore} didascalia="Le due curve calcolate sull'esempio di prima, addestrando un'epoca alla volta il modello a sette parametri. Dopo il minimo, ogni miglioramento sui pazienti già visti si paga con un peggioramento su quelli nuovi." />
+<Figura svg={curveErrore} didascalia="Le due curve calcolate sull'esempio precedente, addestrando un'epoca alla volta il modello a sette parametri. Dopo il minimo, a ogni miglioramento sui pazienti già visti corrisponde un peggioramento sui nuovi pazienti." />
 
-All'inizio il modello coglie l'andamento generale e migliora con tutti. Poi comincia a inseguire i singoli punti: l'errore di addestramento continua a scendere, quello di validazione risale. Fermarsi al minimo della seconda curva è una tecnica con un nome proprio, **arresto anticipato** (*early stopping*). Lasciato proseguire molto a lungo, il modello dell'esempio finirebbe per coincidere con la curva tortuosa della prima figura.
+Nella fase iniziale il modello apprende l'andamento generale e l'errore diminuisce in entrambi i gruppi. Poi inizia ad adattarsi ai singoli punti: l'errore di addestramento continua a diminuire, quello di validazione risale. Interrompere l'addestramento al minimo della seconda curva è la tecnica detta ***early stopping*** (arresto anticipato). Con un addestramento molto più lungo, il modello dell'esempio finirebbe per coincidere con la curva tortuosa della prima figura.
 
-## Quando il test è truccato senza volerlo
+## Il data leakage
 
-La divisione dei dati protegge solo se è pulita. Si parla di **fuga di informazione** (*data leakage*) quando al modello arriva, per vie traverse, qualcosa che nell'uso reale non avrà. Il risultato sul test diventa ottimo, e falso. Una rassegna del 2023 ha contato 294 articoli scientifici con questo difetto in 17 discipline, con diversi esempi medici. Due forme riguardano da vicino i dati sanitari.
+La suddivisione dei dati è efficace solo se i gruppi sono realmente indipendenti. Si parla di ***data leakage*** (fuga di informazione) quando il modello riceve, in modo indiretto, informazioni che nella pratica clinica non avrebbe. Le prestazioni sul test risultano allora ottime ma inattendibili. Una rassegna del 2023 ha contato 294 articoli scientifici con questo difetto in 17 discipline, con diversi esempi medici. Due forme sono particolarmente rilevanti per i dati sanitari.
 
-La prima è **lo stesso paziente da entrambe le parti**. Una persona occupa spesso più righe dell'archivio: più ricoveri, più radiografie, più sezioni della stessa risonanza. Se le righe si dividono a caso, immagini quasi identiche della stessa persona finiscono sia nell'addestramento sia nel test.
+La prima è **la presenza dello stesso paziente nell'addestramento e nel test**. A una persona corrispondono spesso più record: più ricoveri, più radiografie, più sezioni della stessa risonanza. Se i record sono divisi a caso, immagini quasi identiche della stessa persona si trovano sia nell'addestramento sia nel test.
 
 <Figura svg={fugaPazienti} didascalia="Schema con sei pazienti e otto sezioni ciascuno. A sinistra il test contiene persone che il modello ha già visto. Le percentuali in basso vengono da uno studio su risonanze cerebrali (Yagis e colleghi, 2021)." />
 
-Uno studio del 2021 ha misurato l'effetto su risonanze cerebrali di 100 persone con malattia di Alzheimer e 100 controlli sani. Con la divisione per paziente, tre reti neurali rispondevano bene nel 66–69% dei casi; con la divisione per singola sezione, nel 94–99%. I ricercatori hanno poi assegnato le diagnosi a caso, in modo che non ci fosse nulla da imparare: divise per sezione, le reti «indovinavano» ancora circa 95 volte su 100. Non potevano aver riconosciuto la malattia: riconoscevano sezioni di cervelli già visti in addestramento.
+Uno studio del 2021 ha misurato l'effetto su risonanze cerebrali di 100 persone con malattia di Alzheimer e 100 controlli sani. Con la divisione per paziente, tre reti neurali classificavano correttamente il 66–69% dei casi; con la divisione per singola sezione, il 94–99%. I ricercatori hanno poi assegnato le diagnosi a caso, in modo da eliminare ogni informazione utile: con la divisione per sezione, le risposte corrette erano ancora circa 95 su 100. Le reti non potevano aver riconosciuto la malattia: riconoscevano sezioni di pazienti già presenti nell'addestramento.
 
-La seconda forma è **una variabile che contiene già l'esito**. La stessa rassegna cita un modello per prevedere l'ipertensione che tra i dati di ingresso aveva l'uso di farmaci antipertensivi. La previsione riesce benissimo ed è inutile: nel momento in cui servirebbe, cioè prima della diagnosi, quell'informazione non esiste.
+La seconda forma è **una variabile che contiene già l'esito**. La stessa rassegna cita un modello per prevedere l'ipertensione che tra i dati di ingresso aveva l'uso di farmaci antipertensivi. La previsione è molto accurata ma inutile: nel momento in cui servirebbe, cioè prima della diagnosi, quell'informazione non è disponibile.
 
-<Figura svg={fugaEsito} didascalia="Una variabile è legittima solo se è disponibile nel momento in cui il modello deve rispondere. La terapia viene dopo la diagnosi: usarla significa dare al modello la soluzione." />
+<Figura svg={fugaEsito} didascalia="Una variabile è legittima solo se è disponibile al momento della previsione. La terapia è successiva alla diagnosi: includerla significa fornire al modello l'esito da prevedere." />
 
-Queste fughe sfuggono facilmente a un controllo soltanto statistico. Le riconosce chi conosce la clinica, perché sa come nasce un dato e in quale momento del percorso viene registrato.
+Il *data leakage* sfugge facilmente a un controllo soltanto statistico. Per riconoscerlo servono competenze cliniche: occorre sapere come si genera un dato e in quale momento del percorso assistenziale viene registrato.
 
-## I rimedi, in breve
+## Misure di prevenzione
 
-Non esiste un rimedio unico, ma la direzione è sempre la stessa: proporzionare il modello ai dati e verificarlo su dati indipendenti.
+Non esiste una misura unica, ma i principi sono costanti: proporzionare la complessità del modello ai dati disponibili e verificarlo su dati indipendenti.
 
 <Tabella
-  colonne={['Rimedio', 'Come agisce']}
+  colonne={['Misura', 'Come agisce']}
   righe={[
-    ['Più dati', 'Si raccolgono più pazienti e soprattutto più eventi: il rumore si compensa e la regola emerge.'],
-    ['Modello più semplice', 'Si riducono variabili e parametri: resta meno libertà per inseguire il caso.'],
-    ['Regolarizzazione', 'Durante l’addestramento si penalizzano i parametri troppo grandi: il modello è spinto verso curve più dolci.'],
-    ['Arresto anticipato', 'Ci si ferma al minimo dell’errore di validazione, prima che il modello impari a memoria.'],
-    ['Divisione per paziente', 'Tutti i dati di una persona stanno dalla stessa parte: il test contiene davvero pazienti nuovi.'],
-    ['Test tenuto chiuso', 'Lo si usa una volta, a modello definitivo: il risultato dichiarato non è gonfiato dalle scelte.'],
+    ['Più dati', 'Si includono più pazienti e soprattutto più eventi: il rumore si compensa ed emerge la relazione reale.'],
+    ['Modello più semplice', 'Si riducono variabili e parametri: il modello ha meno margine per adattarsi al rumore.'],
+    ['Regolarizzazione', 'Durante l’addestramento si penalizzano i parametri troppo grandi: il modello tende verso curve più regolari.'],
+    ['<em>Early stopping</em>', 'Si interrompe l’addestramento al minimo dell’errore di validazione, prima che il modello memorizzi i dati.'],
+    ['Divisione per paziente', 'Tutti i dati di una persona sono assegnati allo stesso gruppo: il test contiene solo nuovi pazienti.'],
+    ['Uso unico del test', 'Il test si usa una sola volta, a modello definitivo: le prestazioni dichiarate non sono sovrastimate.'],
   ]}
-  didascalia="I rimedi principali. I primi quattro riducono l'<em>overfitting</em>, gli ultimi due garantiscono che la misura sia onesta."
+  didascalia="Le misure principali. Le prime quattro riducono l'<em>overfitting</em>, le ultime due garantiscono una stima attendibile delle prestazioni."
 />
 
-Il primo rimedio è spesso trascurato. Una revisione sistematica di 152 studi su modelli predittivi clinici costruiti con il *machine learning* ha giudicato ad alto rischio di distorsione l'87% delle analisi. In più di metà dei modelli (56%) gli eventi erano troppo pochi rispetto alle variabili candidate, e nel 39% il controllo dell'*overfitting* era inadeguato. I modelli più flessibili, poi, sono i più affamati di dati: in uno studio di simulazione basato su tre casistiche cliniche, reti neurali e *random forest* (insiemi di alberi decisionali) hanno richiesto oltre dieci volte più eventi per variabile della regressione logistica per dare risultati stabili.
+La numerosità del campione è spesso trascurata. Una revisione sistematica di 152 studi su modelli predittivi clinici costruiti con il *machine learning* ha giudicato ad alto rischio di bias l'87% delle analisi. In più di metà dei modelli (56%) gli eventi erano troppo pochi rispetto alle variabili candidate, e nel 39% il controllo dell'*overfitting* era inadeguato. I modelli più flessibili, inoltre, richiedono più dati: in uno studio di simulazione basato su tre casistiche cliniche, reti neurali e *random forest* (insiemi di alberi decisionali) hanno richiesto oltre dieci volte più eventi per variabile della regressione logistica per dare risultati stabili.
 
-<Nota tipo="clinica" titolo="Che cosa chiedere a chi propone un modello">
-Quanti pazienti e quanti eventi sono stati usati, rispetto al numero di variabili? Il risultato dichiarato è stato misurato su pazienti mai usati né per addestrare né per scegliere? La divisione è stata fatta per paziente? Ogni variabile è disponibile nel momento in cui il modello dovrebbe rispondere? Uno scarto ampio tra il risultato sui dati di sviluppo e quello sul test è la firma dell'*overfitting*.
+<Nota tipo="clinica" titolo="Domande per la valutazione di un modello">
+Quanti pazienti e quanti eventi sono stati usati, rispetto al numero di variabili? Le prestazioni dichiarate sono state misurate su pazienti rimasti estranei sia all'addestramento sia alle scelte di sviluppo? La divisione è stata fatta per paziente? Ogni variabile è disponibile al momento della previsione? Uno scarto ampio tra le prestazioni sui dati di sviluppo e quelle sul test è il segno caratteristico dell'*overfitting*.
 </Nota>
 
 ## In sintesi
 
-Un modello in *overfitting* ha scambiato il rumore per la regola: ricorda i pazienti che ha visto e non sa che cosa fare con gli altri. Lo si riconosce dallo scarto tra l'errore sui dati già visti e quello sui dati nuovi. Lo si previene con dati sufficienti, modelli proporzionati e un test tenuto davvero da parte, senza fughe di informazione.
+Un modello in *overfitting* ha appreso il rumore insieme alla relazione reale: memorizza i dati di addestramento e non generalizza ai nuovi pazienti. Si riconosce dallo scarto tra l'errore sui dati di addestramento e quello su dati nuovi. Si previene con una casistica sufficiente, modelli di complessità proporzionata e un test realmente indipendente, senza *data leakage*.
 
-Resta un limite. Anche il test più pulito viene dallo stesso ospedale, dagli stessi anni e dalle stesse apparecchiature dei dati di addestramento: dice come il modello si comporta con pazienti simili, non che cosa accadrà altrove o tra cinque anni. È il tema dell'articolo sulla [validazione esterna e la deriva](/articoli/validazione-e-deriva/).
+Resta un limite. Anche un test condotto correttamente proviene dallo stesso ospedale, dagli stessi anni e dalle stesse apparecchiature dei dati di addestramento: misura le prestazioni su pazienti simili, non quelle in un'altra sede o a distanza di cinque anni. È il tema dell'articolo sulla [validazione esterna e la deriva](/articoli/validazione-e-deriva/).

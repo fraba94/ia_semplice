@@ -1,37 +1,37 @@
 <svg class="schema" viewBox="0 0 760 436" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vm-t vm-d">
-  <title id="vm-t">Mappa dei tipi di validazione: stessi dati, altro periodo, altro luogo</title>
-  <desc id="vm-d">Una griglia con il tempo in orizzontale e il luogo in verticale. Nell'ospedale dove il modello nasce, durante il periodo di sviluppo, i dati sono divisi in una parte per l'addestramento e una parte per la prova: è la validazione interna. Nello stesso ospedale, anni dopo, si fa la validazione temporale. In un altro ospedale o in un altro contesto di cura si fa la validazione esterna.</desc>
-  <text class="t-mono" x="24" y="28">Luogo</text>
+  <title id="vm-t">Mappa dei tipi di validazione: stessi dati, altro periodo, altra sede</title>
+  <desc id="vm-d">Una griglia con il tempo in orizzontale e la sede in verticale. Nell'ospedale dove il modello è sviluppato, durante il periodo di sviluppo, i dati sono divisi in una parte per l'addestramento e una parte per il test: è la validazione interna. Nello stesso ospedale, anni dopo, si fa la validazione temporale. In un altro ospedale o in un altro setting assistenziale si fa la validazione esterna.</desc>
+  <text class="t-mono" x="24" y="28">Sede</text>
   <text class="t-forte centro" x="335" y="28">Periodo di sviluppo</text>
   <text class="t-forte centro" x="611" y="28">Anni successivi</text>
   <line class="linea-tenue" x1="200" y1="44" x2="730" y2="44" marker-end="url(#freccia-tenue)"/>
   <text class="t-forte" x="24" y="122">Ospedale A</text>
-  <text class="t-piccolo t-tenue" x="24" y="142">dove nasce il modello</text>
+  <text class="t-piccolo t-tenue" x="24" y="142">sede di sviluppo</text>
   <text class="t-forte" x="24" y="252">Ospedale B</text>
   <text class="t-piccolo t-tenue" x="24" y="272">altra città o altro paese</text>
-  <text class="t-forte" x="24" y="352">Altro contesto</text>
+  <text class="t-forte" x="24" y="352">Altro setting</text>
   <text class="t-piccolo t-tenue" x="24" y="372">altro livello di cura</text>
   <rect class="box-blu" x="200" y="60" width="270" height="140" rx="6"/>
   <text class="t-mono t-blu" x="216" y="84">Validazione interna</text>
   <rect class="pieno-blu" x="216" y="98" width="188" height="24" rx="4"/>
   <rect class="box" x="408" y="98" width="46" height="24" rx="4"/>
   <text class="t-piccolo" x="216" y="142">addestramento 80%</text>
-  <text class="t-piccolo fine" x="454" y="142">prova 20%</text>
-  <text class="t-piccolo t-corsivo" x="216" y="170">Ha imparato una regola o ha</text>
-  <text class="t-piccolo t-corsivo" x="216" y="188">solo memorizzato i suoi dati?</text>
+  <text class="t-piccolo fine" x="454" y="142">test 20%</text>
+  <text class="t-piccolo t-corsivo" x="216" y="170">Generalizza o ha soltanto</text>
+  <text class="t-piccolo t-corsivo" x="216" y="188">memorizzato i suoi dati?</text>
   <rect class="box-viola" x="486" y="60" width="250" height="140" rx="6"/>
   <text class="t-mono t-viola" x="502" y="84">Validazione temporale</text>
   <text class="t-forte" x="502" y="114">Stesso ospedale,</text>
   <text class="t-forte" x="502" y="134">pazienti arrivati dopo</text>
-  <text class="t-piccolo t-corsivo" x="502" y="170">Regge al passare</text>
-  <text class="t-piccolo t-corsivo" x="502" y="188">del tempo?</text>
+  <text class="t-piccolo t-corsivo" x="502" y="170">Resta valido</text>
+  <text class="t-piccolo t-corsivo" x="502" y="188">nel tempo?</text>
   <rect class="box-viola" x="200" y="216" width="536" height="84" rx="6"/>
-  <text class="t-mono t-viola" x="216" y="240">Validazione esterna · altro luogo</text>
-  <text class="t-forte" x="216" y="264">Altri pazienti, altri strumenti, altre abitudini di lavoro</text>
-  <text class="t-piccolo t-corsivo" x="216" y="286">Regge lontano da dove è stato costruito?</text>
+  <text class="t-mono t-viola" x="216" y="240">Validazione esterna · altra sede</text>
+  <text class="t-forte" x="216" y="264">Altri pazienti, altri strumenti, altre modalità di lavoro</text>
+  <text class="t-piccolo t-corsivo" x="216" y="286">È trasferibile ad altri ospedali?</text>
   <rect class="box-viola" x="200" y="316" width="536" height="84" rx="6"/>
-  <text class="t-mono t-viola" x="216" y="340">Validazione esterna · altro contesto di cura</text>
+  <text class="t-mono t-viola" x="216" y="340">Validazione esterna · altro setting</text>
   <text class="t-forte" x="216" y="364">Dal centro universitario all'ospedale di zona o al territorio</text>
-  <text class="t-piccolo t-corsivo" x="216" y="386">Regge dove i malati sono meno numerosi o meno gravi?</text>
-  <text class="t-piccolo t-tenue" x="24" y="424">In blu i dati da cui il modello nasce, in viola i dati nuovi: più sono lontani, più la prova è severa.</text>
+  <text class="t-piccolo t-corsivo" x="216" y="386">È valido con malati meno numerosi o meno gravi?</text>
+  <text class="t-piccolo t-tenue" x="24" y="424">In blu i dati di sviluppo, in viola i dati nuovi: più sono lontani, più la prova è severa.</text>
 </svg>

@@ -1,15 +1,15 @@
 <svg class="schema" viewBox="0 0 760 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cv-t cv-d">
-  <title id="cv-t">Le fasi della vita di un sistema di IA e i punti in cui entra il bias</title>
-  <desc id="cv-d">Cinque fasi in sequenza: obiettivo, dati, etichette, addestramento e prova, uso. In ciascuna può entrare una distorsione: un obiettivo che misura una cosa per un’altra, dati in cui un gruppo manca o è misurato peggio, etichette di riferimento già distorte, prestazioni valutate solo in media, uso su pazienti diversi da quelli dello sviluppo. Una linea tratteggiata torna dall’uso ai dati: le decisioni prese diventano nuovi dati.</desc>
+  <title id="cv-t">Le fasi della vita di un sistema di IA e l’origine dei bias</title>
+  <desc id="cv-d">Cinque fasi in sequenza: obiettivo, dati, etichette, addestramento e valutazione, uso. In ciascuna può entrare una distorsione: un obiettivo basato su un indicatore indiretto inadeguato, dati in cui un gruppo manca o è misurato peggio, etichette di riferimento già distorte, prestazioni valutate solo in media, uso su pazienti diversi da quelli dello sviluppo. Una linea tratteggiata torna dall’uso ai dati: le decisioni prese diventano nuovi dati.</desc>
   <text class="t-mono" x="56" y="24">La vita di un sistema</text>
-  <text class="t-mono" x="312" y="24">Che cosa può andare storto</text>
+  <text class="t-mono" x="312" y="24">Origine della distorsione</text>
   <rect class="box" x="56" y="48" width="192" height="60" rx="6"/>
   <text class="t-titolo centro" x="152" y="75">Obiettivo</text>
   <text class="t-piccolo t-tenue centro" x="152" y="95">che cosa prevedere</text>
   <line class="linea" x1="152" y1="111" x2="152" y2="131" marker-end="url(#freccia)"/>
   <circle class="pieno-ambra" cx="296" cy="78" r="5"/>
   <line class="linea-ambra" x1="290" y1="78" x2="254" y2="78" marker-end="url(#freccia-ambra)"/>
-  <text class="t-forte" x="312" y="73">Si misura una cosa per un’altra</text>
+  <text class="t-forte" x="312" y="73">Indicatore indiretto inadeguato</text>
   <text class="t-piccolo t-tenue" x="312" y="93">La spesa sanitaria usata come misura del bisogno di cure.</text>
   <rect class="box" x="56" y="136" width="192" height="60" rx="6"/>
   <text class="t-titolo centro" x="152" y="163">Dati</text>
@@ -17,7 +17,7 @@
   <line class="linea" x1="152" y1="199" x2="152" y2="219" marker-end="url(#freccia)"/>
   <circle class="pieno-ambra" cx="296" cy="166" r="5"/>
   <line class="linea-ambra" x1="290" y1="166" x2="254" y2="166" marker-end="url(#freccia-ambra)"/>
-  <text class="t-forte" x="312" y="152">Qualcuno manca, o è misurato peggio</text>
+  <text class="t-forte" x="312" y="152">Gruppi assenti o misurati peggio</text>
   <text class="t-piccolo t-tenue" x="312" y="172">Poche immagini di pelle scura negli archivi di dermatologia;</text>
   <text class="t-piccolo t-tenue" x="312" y="190">un pulsossimetro meno preciso su alcuni pazienti.</text>
   <rect class="box" x="56" y="224" width="192" height="60" rx="6"/>
@@ -28,10 +28,10 @@
   <line class="linea-ambra" x1="290" y1="254" x2="254" y2="254" marker-end="url(#freccia-ambra)"/>
   <text class="t-forte" x="312" y="240">La risposta «giusta» è già distorta</text>
   <text class="t-piccolo t-tenue" x="312" y="260">Se in un gruppo la diagnosi di riferimento è meno accurata,</text>
-  <text class="t-piccolo t-tenue" x="312" y="278">il modello impara lo stesso errore.</text>
+  <text class="t-piccolo t-tenue" x="312" y="278">il modello riproduce l’errore.</text>
   <rect class="box" x="56" y="312" width="192" height="60" rx="6"/>
   <text class="t-titolo centro" x="152" y="339">Addestramento</text>
-  <text class="t-piccolo t-tenue centro" x="152" y="359">e prova del modello</text>
+  <text class="t-piccolo t-tenue centro" x="152" y="359">e valutazione</text>
   <line class="linea" x1="152" y1="375" x2="152" y2="395" marker-end="url(#freccia)"/>
   <circle class="pieno-ambra" cx="296" cy="342" r="5"/>
   <line class="linea-ambra" x1="290" y1="342" x2="254" y2="342" marker-end="url(#freccia-ambra)"/>
@@ -44,7 +44,7 @@
   <circle class="pieno-ambra" cx="296" cy="430" r="5"/>
   <line class="linea-ambra" x1="290" y1="430" x2="254" y2="430" marker-end="url(#freccia-ambra)"/>
   <text class="t-forte" x="312" y="416">I pazienti non sono quelli dello sviluppo</text>
-  <text class="t-piccolo t-tenue" x="312" y="436">Un modello nato in un ospedale universitario e usato altrove,</text>
+  <text class="t-piccolo t-tenue" x="312" y="436">Un modello sviluppato in un policlinico e usato in altre sedi,</text>
   <text class="t-piccolo t-tenue" x="312" y="454">su persone diverse per età, origine, malattie.</text>
   <path class="linea tratteggio vuoto" d="M 56 430 H 28 V 166 H 50" marker-end="url(#freccia)"/>
   <line class="linea tratteggio" x1="28" y1="488" x2="52" y2="488"/>

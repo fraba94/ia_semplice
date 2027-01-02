@@ -1,5 +1,5 @@
 <svg class="schema" viewBox="0 0 760 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ce-t ce-d">
-  <title id="ce-t">Cento persone con un rischio previsto del 30%: tre modelli a confronto</title>
+  <title id="ce-t">Cento persone con un rischio stimato del 30%: tre modelli a confronto</title>
   <desc id="ce-d">Tre griglie di cento punti. Ogni modello ha previsto 30 eventi. Con il modello calibrato gli eventi osservati sono 30. Con il modello che sovrastima sono 15: la metà di quelli previsti. Con il modello che sottostima sono 45: quindici in più dei previsti.</desc>
   <text class="t-mono" x="36" y="24">Modello calibrato</text>
   <rect class="linea tratteggio vuoto sottile" x="36" y="48" width="200" height="60" rx="6"/>
@@ -210,7 +210,7 @@
   <circle class="box" cx="470" cy="238" r="5.8"/>
   <text class="t-grande t-numero t-ambra" x="280" y="284.5">15</text>
   <text class="t-forte" x="320" y="274.5">eventi osservati</text>
-  <text class="t-piccolo t-tenue" x="320" y="293.5">15 previsti e mai avvenuti</text>
+  <text class="t-piccolo t-tenue" x="320" y="293.5">15 previsti e non avvenuti</text>
   <text class="t-mono" x="524" y="24">Modello che sottostima</text>
   <rect class="linea tratteggio vuoto sottile" x="524" y="48" width="200" height="60" rx="6"/>
   <circle class="pieno" cx="534" cy="58" r="6.5"/>

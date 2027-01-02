@@ -1,17 +1,17 @@
 <svg class="schema" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="st-t st-d">
   <title id="st-t">Che cosa confronta lo studio prospettico sul sistema di allerta per la sepsi</title>
-  <desc id="st-d">Dei 590.736 pazienti sorvegliati dal sistema in cinque ospedali, l'analisi riguarda 6.877 pazienti con sepsi segnalati dall'allarme prima dell'antibiotico. In 4.220, il 61%, un clinico ha confermato l'allarme entro tre ore: mortalità in ospedale 14,6%. Negli altri 2.657, il 39%, no: mortalità 19,2%. Dopo l'aggiustamento la differenza è di 3,3 punti percentuali. Non c'è un gruppo curato senza il sistema.</desc>
+  <desc id="st-d">Dei 590.736 pazienti monitorati dal sistema in cinque ospedali, l'analisi riguarda 6.877 pazienti con sepsi segnalati dall'alert prima dell'antibiotico. In 4.220, il 61%, un clinico ha confermato l'alert entro tre ore: mortalità in ospedale 14,6%. Negli altri 2.657, il 39%, no: mortalità 19,2%. Dopo l'aggiustamento la differenza è di 3,3 punti percentuali. Non c'è un gruppo curato senza il sistema.</desc>
   <rect class="sfondo" x="220" y="20" width="320" height="60" rx="6"/>
-  <text class="t-forte centro" x="380" y="46">590.736 pazienti sorvegliati</text>
+  <text class="t-forte centro" x="380" y="46">590.736 pazienti monitorati</text>
   <text class="t-piccolo t-tenue centro" x="380" y="66">cinque ospedali, dal 2018 al 2020</text>
   <line class="linea" x1="380" y1="80" x2="380" y2="104" marker-end="url(#freccia)"/>
   <rect class="box-blu" x="180" y="108" width="400" height="60" rx="6"/>
   <text class="t-forte centro" x="380" y="134">6.877 pazienti con sepsi</text>
-  <text class="t-piccolo centro" x="380" y="154">segnalati dall'allarme prima dell'antibiotico</text>
+  <text class="t-piccolo centro" x="380" y="154">segnalati dall'alert prima dell'antibiotico</text>
   <path class="linea" fill="none" d="M300 168 L300 184 L202 184 L202 204" marker-end="url(#freccia)"/>
   <path class="linea" fill="none" d="M460 168 L460 184 L558 184 L558 204" marker-end="url(#freccia)"/>
   <rect class="box-verde" x="40" y="208" width="324" height="140" rx="6"/>
-  <text class="t-forte centro" x="202" y="238">Allarme confermato entro 3 ore</text>
+  <text class="t-forte centro" x="202" y="238">Alert confermato entro 3 ore</text>
   <text class="t-piccolo t-tenue centro" x="202" y="258">4.220 pazienti (61%)</text>
   <text class="t-mono" x="64" y="292">Mortalità osservata</text>
   <rect class="pieno-verde" x="64" y="304" width="116.8" height="24" rx="3"/>

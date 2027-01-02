@@ -1,15 +1,15 @@
 ---
-titolo: "Tre modi di imparare"
-sottotitolo: "Con le risposte, senza risposte, per tentativi: come un algoritmo impara dai dati, e perché in medicina conta soprattutto chi ha scritto le risposte."
+titolo: "Apprendimento supervisionato, non supervisionato e per rinforzo"
+sottotitolo: "Le principali modalità di addestramento di un algoritmo, con esempi dalla retinopatia diabetica alla sepsi, e il ruolo delle etichette diagnostiche: la loro qualità condiziona quella del modello."
 percorso: fondamenta
 ordine: 2
 livello: base
 data: 2026-12-29
 inBreve:
-  - "Nell'apprendimento supervisionato ogni esempio ha la sua risposta, l'<em>etichetta</em>; in quello non supervisionato il modello cerca gruppi da solo; in quello per rinforzo procede per tentativi, guidato da un punteggio."
-  - "La maggior parte dei modelli predittivi usati in sanità è supervisionata: impara le etichette, compresi i loro errori."
-  - "Le etichette costano e non sono mai del tutto sicure. Nei casi dubbi anche gli specialisti sono in disaccordo: servono più lettori e un arbitro."
-  - "I modelli linguistici aggirano il costo delle etichette ricavandole dal testo stesso: è l'apprendimento auto-supervisionato."
+  - "Nell'apprendimento supervisionato ogni caso è associato alla risposta corretta (<em>etichetta</em>); in quello non supervisionato il modello individua gruppi di casi simili; in quello per rinforzo apprende da una ricompensa."
+  - "La maggior parte dei modelli predittivi usati in sanità è supervisionata: apprende a riprodurre le etichette, compresi i loro errori."
+  - "Le etichette sono costose e non sono infallibili. Nei casi dubbi anche gli specialisti sono in disaccordo: servono più lettori indipendenti e una procedura per risolvere le discordanze."
+  - "Nel pre-addestramento i modelli linguistici ricavano le etichette dal testo stesso, senza annotazione manuale: è l'apprendimento auto-supervisionato."
 prerequisiti: [ia-machine-learning-deep-learning]
 fonti:
   - testo: "Gulshan V, Peng L, Coram M, et al. Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs. JAMA. 2016;316(22):2402-2410."
@@ -32,116 +32,116 @@ import etichetta from './etichetta.svg?raw';
 import profili from './profili.svg?raw';
 import parolaNascosta from './parola-nascosta.svg?raw';
 
-Uno specializzando impara a riconoscere la retinopatia diabetica in tre modi. Guarda centinaia di fotografie della retina accanto a un tutor, che per ciascuna gli dice la diagnosi. Sfoglia da solo un archivio di immagini mai refertate e comincia a notare che alcune si somigliano. In ambulatorio prende decisioni e, visita dopo visita, vede come vanno i suoi pazienti.
+Uno specializzando impara a riconoscere la retinopatia diabetica in tre modi. Esamina centinaia di fotografie della retina con un tutor, che per ciascuna gli comunica la diagnosi. Consulta da solo un archivio di immagini non refertate e comincia a notare che alcune si somigliano. In ambulatorio prende decisioni e, al follow-up, ne verifica gli esiti.
 
-Un algoritmo impara in modi che somigliano a questi tre. Ma non sceglie da quale materiale partire: che cosa può imparare dipende da ciò che riceve insieme ai dati. Le risposte giuste, nessuna risposta, oppure un punteggio.
+Le modalità di apprendimento di un algoritmo sono analoghe. L'algoritmo però non sceglie il materiale di partenza: ciò che può apprendere dipende da che cosa riceve insieme ai dati, cioè le risposte corrette, nessuna risposta oppure una ricompensa.
 
-## Risposte, nessuna risposta, un punteggio
+## Le tre modalità di apprendimento
 
-Nell'**apprendimento supervisionato** (*supervised learning*) ogni esempio arriva con la risposta corretta, detta **etichetta** (*label*): questa fotografia mostra una lesione, questa no. Il modello cerca la regola che separa meglio gli esempi, per applicarla poi ai casi nuovi. Impara così la maggior parte dei modelli predittivi usati in sanità, da quelli che leggono immagini a quelli che stimano un rischio.
+Nell'**apprendimento supervisionato** (*supervised learning*) ogni esempio è associato alla risposta corretta, detta **etichetta** (*label*): una fotografia mostra una lesione, un'altra no. Il modello ricava la regola che separa meglio gli esempi, per applicarla poi ai nuovi casi. È addestrata così la maggior parte dei modelli predittivi usati in sanità, da quelli che analizzano immagini a quelli che stimano un rischio.
 
-Nell'**apprendimento non supervisionato** le etichette non ci sono. Il modello riceve soltanto i dati e vi cerca una struttura: casi che si somigliano, da raccogliere in gruppi (*clustering*), oppure casi che non somigliano a nessun altro.
+Nell'**apprendimento non supervisionato** le etichette mancano. Il modello riceve soltanto i dati e vi cerca una struttura: casi simili, da riunire in gruppi (*clustering*), oppure casi anomali, diversi da tutti gli altri.
 
-Nell'**apprendimento per rinforzo** (*reinforcement learning*) il modello, che qui si chiama **agente**, non riceve risposte: compie azioni. Dopo ogni azione la situazione cambia e arriva un punteggio, la **ricompensa**. Per tentativi, l'agente impara quali azioni ne accumulano di più.
+Nell'**apprendimento per rinforzo** (*reinforcement learning*) il modello, che qui si chiama **agente**, non riceve risposte: compie azioni. Dopo ogni azione la situazione cambia e l'agente riceve un valore numerico, la **ricompensa**. Per tentativi, apprende quali azioni ne massimizzano il totale.
 
-<Figura svg={treModi} didascalia="Tre situazioni di partenza. A sinistra ogni punto ha un colore, cioè un'etichetta, e il modello traccia un confine (mai perfetto: due punti restano dal lato sbagliato). Al centro i colori mancano e il modello può solo raccogliere i punti vicini. A destra non ci sono esempi, ma un ciclo di azioni e ricompense." />
+<Figura svg={treModi} didascalia="Le tre modalità di apprendimento. A sinistra ogni punto ha un colore, cioè un'etichetta, e il modello traccia un confine (mai perfetto: due punti restano dal lato sbagliato). Al centro i colori mancano e il modello può solo raggruppare i punti vicini. A destra non ci sono esempi, ma un ciclo di azioni e ricompense." />
 
-## Chi scrive le risposte
+## L'origine delle etichette
 
-Il primo modo è il più usato e il più esigente, perché qualcuno deve aver scritto la risposta di ogni esempio. Nel 2016 un gruppo di ricercatori ha addestrato una rete neurale a riconoscere la retinopatia diabetica su 128.175 fotografie della retina. Per etichettarle hanno lavorato 54 tra oculisti e specializzandi in oculistica, e ogni immagine è stata letta da 3 a 7 volte.
+L'apprendimento supervisionato è il più usato e il più oneroso, perché richiede l'annotazione di ogni esempio. Nel 2016 un gruppo di ricercatori ha addestrato una rete neurale a riconoscere la retinopatia diabetica su 128.175 fotografie della retina. Per etichettarle hanno lavorato 54 tra oculisti e specializzandi in oculistica, e ogni immagine è stata letta da 3 a 7 volte.
 
-Il modello non impara che cos'è una retinopatia: impara a riprodurre le etichette. Se sono sbagliate impara l'errore, e se l'errore è sistematico aggiungere altri dati non lo corregge. Conviene quindi chiedersi sempre da dove vengono. Le fonti sono tre, con costi e punti deboli diversi.
+Il modello non apprende che cosa sia una retinopatia: apprende a riprodurre le etichette. Se sono errate riproduce l'errore e, se l'errore è sistematico, aggiungere altri dati non lo corregge. È quindi essenziale conoscerne l'origine. Le fonti sono tre, con costi e limiti diversi.
 
 <Confronto
   colonne={[
-    { etichetta: 'Esito', titolo: 'Un fatto registrato', colore: 'blu', punti: [
+    { etichetta: 'Esito', titolo: 'Evento registrato', colore: 'blu', punti: [
       '<strong>Esempio.</strong> Decesso o nuovo ricovero entro 30 giorni.',
-      '<strong>Costo.</strong> Basso, se il dato è già negli archivi.',
-      '<strong>Punto debole.</strong> Gli archivi nascono per altri scopi: codici e date possono essere incompleti.',
+      '<strong>Costo.</strong> Basso, se il dato è già nei flussi informativi.',
+      '<strong>Limite.</strong> Gli archivi nascono per altri scopi: codici e date possono essere incompleti.',
     ] },
-    { etichetta: 'Esame di riferimento', titolo: 'Un esame che fa da giudice', colore: 'blu', punti: [
+    { etichetta: 'Esame di riferimento', titolo: 'Standard di riferimento', colore: 'blu', punti: [
       '<strong>Esempio.</strong> L’esame istologico dopo una biopsia.',
       '<strong>Costo.</strong> Alto, e l’esame può essere invasivo.',
-      '<strong>Punto debole.</strong> Spesso lo ha fatto solo chi aveva già un sospetto: degli altri non si sa nulla.',
+      '<strong>Limite.</strong> Spesso è eseguito solo in presenza di un sospetto: degli altri pazienti non si sa nulla.',
     ] },
-    { etichetta: 'Giudizio di esperti', titolo: 'Uno specialista che legge', colore: 'blu', punti: [
+    { etichetta: 'Giudizio di esperti', titolo: 'Lettura specialistica', colore: 'blu', punti: [
       '<strong>Esempio.</strong> L’oculista che classifica una fotografia della retina.',
       '<strong>Costo.</strong> Ore di lavoro specialistico per migliaia di casi.',
-      '<strong>Punto debole.</strong> Nei casi dubbi gli esperti non sono d’accordo tra loro.',
+      '<strong>Limite.</strong> Nei casi dubbi gli esperti sono in disaccordo tra loro.',
     ] },
   ]}
-  didascalia="Da dove può venire un'etichetta. Nessuna fonte è gratuita e nessuna è infallibile: cambia il tipo di errore che il modello erediterà."
+  didascalia="Le possibili fonti di un'etichetta. Tutte hanno un costo e nessuna è infallibile: cambia il tipo di errore trasmesso al modello."
 />
 
-## Quando gli esperti non concordano
+## La discordanza tra lettori
 
-Perché far leggere la stessa immagine fino a sette volte? Perché due specialisti, davanti allo stesso caso, non danno sempre la stessa risposta.
+La lettura ripetuta, fino a sette volte per la stessa immagine, ha una ragione precisa: di fronte allo stesso caso due specialisti non formulano sempre la stessa diagnosi.
 
-Uno studio statunitense lo ha misurato sulle biopsie della mammella. Hanno partecipato 115 patologi, ciascuno con 60 vetrini da leggere, e le loro diagnosi sono state confrontate con una diagnosi di riferimento fissata da tre esperti. Nel complesso tre letture su quattro (75,3%) coincidevano con il riferimento. La media, però, nasconde la parte più istruttiva.
+Uno studio statunitense ha misurato il fenomeno sulle biopsie della mammella. Hanno partecipato 115 patologi, ciascuno con 60 vetrini da leggere, e le loro diagnosi sono state confrontate con una diagnosi di riferimento fissata da tre esperti. Nel complesso tre letture su quattro (75,3%) coincidevano con il riferimento. Il dato medio, però, nasconde differenze rilevanti tra le categorie diagnostiche.
 
 <Figura svg={accordo} didascalia="Le 6.900 letture dello studio, divise secondo la diagnosi di riferimento. Agli estremi l'accordo è alto; sull'atipia meno di una lettura su due coincide con il riferimento. Dati di Elmore e colleghi, 2015." />
 
-L'accordo è alto dove la diagnosi è netta e scende sulle lesioni di confine, proprio quelle in cui un aiuto servirebbe di più. Anche il riferimento è meno solido di quanto sembri: prima di discuterne tra loro, i tre esperti erano tutti dello stesso parere solo nel 75% dei casi.
+L'accordo è alto dove la diagnosi è netta e scende sulle lesioni di confine, proprio quelle in cui un supporto sarebbe più utile. Anche la diagnosi di riferimento è meno solida di quanto sembri: prima della discussione collegiale, i tre esperti erano unanimi solo nel 75% dei casi.
 
-Per questo le etichette di buona qualità non vengono da una persona sola. Si costruiscono con una procedura: più lettori indipendenti e, quando non concordano, un arbitro o una discussione collegiale (*adjudication*).
+Per questo le etichette di buona qualità non dipendono da un solo lettore, ma da una procedura: più lettori indipendenti e, in caso di discordanza, un terzo lettore o una discussione collegiale (*adjudication*).
 
-<Figura svg={etichetta} didascalia="Tre immagini, due lettori. Dove concordano, la risposta comune diventa l'etichetta. Dove divergono decide un terzo specialista. Il modello riceve solo la colonna di destra: del dubbio sul terzo caso non resta traccia." />
+<Figura svg={etichetta} didascalia="Tre immagini, due lettori. Dove concordano, la risposta comune diventa l'etichetta. Dove sono discordi decide un terzo lettore. Il modello riceve solo la colonna di destra: dell'incertezza sul terzo caso non resta traccia." />
 
-La procedura conta. Lo stesso gruppo di ricerca dello studio sulla retina ha poi confrontato due modi di fissare la risposta: il voto a maggioranza degli oculisti e la decisione concordata da specialisti della retina dopo una discussione. Dove le due risposte divergevano, la causa più frequente era un microaneurisma, una lesione molto piccola, sfuggito alla maggioranza. Mettere a punto il modello con poche etichette concordate, insieme a immagini a risoluzione più alta, ne ha migliorato le prestazioni.
+La procedura incide sul risultato. Lo stesso gruppo di ricerca dello studio sulla retina ha poi confrontato due metodi per definire il riferimento: il voto a maggioranza degli oculisti e la decisione concordata da specialisti della retina dopo una discussione. Quando i due metodi erano discordanti, la causa più frequente era un microaneurisma, una lesione molto piccola, sfuggito alla maggioranza. Mettere a punto il modello con poche etichette concordate, insieme a immagini a risoluzione più alta, ne ha migliorato le prestazioni.
 
 <Nota tipo="clinica" titolo="Tre domande sulle etichette">
-Davanti a un modello supervisionato conviene chiedere: chi ha scritto le etichette? Quanti lettori per ogni caso, e chi ha deciso quando erano in disaccordo? L'esame di riferimento è stato fatto a tutti, o solo a chi aveva già un sospetto? Le risposte contano due volte, perché anche le prestazioni dichiarate sono misurate contro etichette.
+Nella valutazione di un modello supervisionato conviene chiedere: chi ha definito le etichette? Quanti lettori hanno valutato ogni caso, e come sono state risolte le discordanze? L'esame di riferimento è stato eseguito su tutti i pazienti o solo in presenza di un sospetto? Le risposte sono doppiamente rilevanti, perché anche le prestazioni dichiarate sono misurate rispetto a etichette.
 </Nota>
 
-## Senza etichette: cercare gruppi
+## Clustering: l'esempio dei fenotipi di sepsi
 
-Il secondo modo serve quando le categorie non si conoscono ancora. Nel 2019 un gruppo di ricercatori ha applicato un algoritmo di raggruppamento a 29 variabili cliniche e di laboratorio di oltre 20.000 casi di sepsi. Nessuno aveva indicato all'algoritmo quali tipi di sepsi esistano. Ne sono usciti quattro profili.
+L'apprendimento non supervisionato è utile quando le categorie non sono ancora note. Nel 2019 un gruppo di ricercatori ha applicato un algoritmo di raggruppamento a 29 variabili cliniche e di laboratorio di oltre 20.000 casi di sepsi. All'algoritmo non era stata fornita alcuna classificazione della sepsi. Ne sono emersi quattro profili clinici.
 
 <Figura svg={profili} didascalia="I quattro profili di sepsi emersi dal raggruppamento. La mortalità non ha guidato la formazione dei gruppi: è stata confrontata dopo. Dati di Seymour e colleghi, 2019." />
 
-Il risultato colpisce, ma va letto con cautela. Un algoritmo di raggruppamento restituisce gruppi comunque, anche quando nei dati non ci sono confini naturali, e il loro numero dipende in parte dalle scelte di chi conduce l'analisi. Che i gruppi abbiano un significato clinico va dimostrato a parte: gli stessi autori scrivono che servono altre ricerche per capire se questi profili siano utili nella cura. L'apprendimento non supervisionato genera ipotesi, non decisioni.
+Il risultato è interessante, ma va interpretato con cautela. Un algoritmo di raggruppamento restituisce comunque dei gruppi, anche quando nei dati non esistono confini naturali, e il loro numero dipende in parte dalle scelte di chi conduce l'analisi. Il significato clinico dei gruppi va dimostrato separatamente: gli stessi autori scrivono che servono altre ricerche per stabilire se questi profili siano utili nella pratica clinica. L'apprendimento non supervisionato genera ipotesi, non indicazioni cliniche.
 
-## Per tentativi, con una ricompensa
+## Apprendimento per rinforzo su dati storici
 
-Il terzo modo funziona dove si può sbagliare senza danno e riprovare moltissime volte, come in un gioco o in una simulazione. Sui pazienti non si impara per tentativi. Gli studi in medicina usano perciò dati storici: l'agente non prova nulla, ma ricostruisce il ciclo dalle decisioni che i medici hanno già preso e da ciò che ne è seguito.
+L'apprendimento per rinforzo è adatto ai contesti in cui si può sbagliare senza danno e riprovare moltissime volte, come un gioco o una simulazione. Sui pazienti non si può procedere per tentativi. Gli studi in medicina usano perciò dati storici: l'agente non interviene, ma ricostruisce il ciclo dalle decisioni già prese dai medici e dagli esiti che ne sono seguiti.
 
 <Flusso
   passi={[
-    { titolo: 'Stato', testo: 'L’agente legge i parametri del paziente in quel momento.' },
+    { titolo: 'Stato', testo: 'L’agente riceve i parametri clinici del paziente in quel momento.' },
     { titolo: 'Azione', testo: 'Sceglie una dose, per esempio di liquidi e di vasopressori.' },
-    { titolo: 'Nuovo stato', testo: 'Dopo qualche ora i parametri sono cambiati, e il ciclo riparte.' },
-    { titolo: 'Ricompensa', testo: 'Un punteggio, deciso da chi progetta il sistema, premia l’esito.', colore: 'verde' },
+    { titolo: 'Nuovo stato', testo: 'Dopo qualche ora i parametri sono cambiati e il ciclo ricomincia.' },
+    { titolo: 'Ricompensa', testo: 'Un valore numerico, definito da chi progetta il sistema, premia l’esito.', colore: 'verde' },
   ]}
-  didascalia="Il ciclo dell'apprendimento per rinforzo tradotto, come esempio, nella terapia della sepsi. I passi si ripetono molte volte; la ricompensa può arrivare solo alla fine."
+  didascalia="Il ciclo dell'apprendimento per rinforzo applicato, come esempio, alla terapia della sepsi. I passi si ripetono molte volte; la ricompensa può arrivare solo alla fine."
 />
 
-Nel 2018 un agente è stato addestrato in questo modo, sui dati di pazienti di terapia intensiva, per suggerire le dosi di liquidi e di vasopressori nella sepsi. In una coorte indipendente la mortalità era più bassa tra i pazienti che avevano ricevuto dosi vicine a quelle scelte dall'agente. È un'associazione osservata a posteriori: non dimostra che seguire l'agente riduca la mortalità.
+Nel 2018 un agente è stato addestrato in questo modo, sui dati di pazienti di terapia intensiva, per suggerire le dosi di liquidi e di vasopressori nella sepsi. In una coorte indipendente la mortalità era più bassa tra i pazienti che avevano ricevuto dosi vicine a quelle scelte dall'agente. È un'associazione osservata retrospettivamente: non dimostra che seguire l'agente riduca la mortalità.
 
-C'è poi un limite di principio. L'agente massimizza la ricompensa che gli è stata assegnata, e nient'altro. Se il punteggio premiasse, poniamo, una pressione arteriosa nella norma dopo un'ora, l'agente imparerebbe a ottenerla per la via più rapida, anche quando non giova al paziente. Gli informatici lo chiamano aggiramento della specifica: scrivere bene la ricompensa è difficile quanto scrivere bene le etichette.
+Esiste poi un limite di principio: l'agente massimizza soltanto la ricompensa che gli è stata assegnata. Se questa premiasse, per esempio, una pressione arteriosa nella norma dopo un'ora, l'agente apprenderebbe a ottenerla per la via più rapida, anche senza beneficio clinico. In informatica si parla di aggiramento della specifica (*specification gaming*): definire bene la ricompensa è difficile quanto definire bene le etichette.
 
-## Le etichette ricavate dai dati
+## Apprendimento auto-supervisionato
 
-Le etichette costano ore di lavoro specialistico. I dati senza etichetta, invece, abbondano: testi, immagini, tracciati. L'**apprendimento auto-supervisionato** (*self-supervised learning*) sfrutta questa abbondanza con un espediente: nella versione più semplice, nasconde una parte del dato e chiede al modello di ricostruirla. La risposta giusta esiste già, è il pezzo nascosto, e nessuno deve scriverla.
+Le etichette richiedono ore di lavoro specialistico, mentre i dati non annotati abbondano: testi, immagini, tracciati. L'**apprendimento auto-supervisionato** (*self-supervised learning*) sfrutta questa disponibilità: nella versione più semplice si nasconde una parte del dato e si addestra il modello a ricostruirla. La risposta corretta è la parte nascosta, e non serve alcuna annotazione manuale.
 
-<Figura svg={parolaNascosta} didascalia="L'espediente applicato a un testo. Il modello vede l'inizio della frase e deve indovinare la parola che segue; poi la frase si allunga di una parola e il gioco ricomincia." />
+<Figura svg={parolaNascosta} didascalia="Il metodo applicato a un testo. Il modello riceve l'inizio della frase e deve prevedere la parola successiva; poi la frase si allunga di una parola e la procedura si ripete." />
 
-Nasce così un modello linguistico. Nella fase di **pre-addestramento** impara a prevedere la parola successiva (più precisamente il *token*, un frammento di parola) su enormi raccolte di testi, come racconta l'articolo su [come funziona un modello linguistico](/articoli/come-funziona-un-llm/). L'idea è adattarlo poi a un compito preciso con pochi esempi etichettati, invece di partire da zero. I modi, inoltre, si combinano: dopo il pre-addestramento i modelli linguistici attraversano in genere una fase in cui i giudizi di valutatori umani fanno da ricompensa.
+È il metodo con cui si addestra un modello linguistico (*large language model*, LLM). Nella fase di **pre-addestramento** il modello apprende a prevedere la parola successiva (più precisamente il *token*, un frammento di parola) su enormi raccolte di testi, come descritto nell'articolo sul [funzionamento dei modelli linguistici](/articoli/come-funziona-un-llm/). In seguito può essere adattato a un compito specifico con pochi esempi etichettati, invece di partire da zero. I diversi approcci, inoltre, si combinano: dopo il pre-addestramento i modelli linguistici attraversano in genere una fase in cui i giudizi di valutatori umani fungono da ricompensa.
 
-Le etichette, però, non spariscono. Per sapere se un modello funziona servono comunque casi con una risposta affidabile contro cui misurarlo, come si vede nella [matrice di confusione](/articoli/matrice-di-confusione/).
+Le etichette restano comunque necessarie per la valutazione: le prestazioni di un modello si misurano su casi con uno standard di riferimento affidabile, come mostra la [matrice di confusione](/articoli/matrice-di-confusione/).
 
 <Tabella
-  colonne={['Modo di imparare', 'Che dati servono', 'Esempio sanitario', 'Rischio tipico']}
+  colonne={['Approccio', 'Dati necessari', 'Esempio sanitario', 'Rischio tipico']}
   righe={[
-    ['Supervisionato', 'Esempi con la risposta giusta (etichetta)', 'Riconoscere la retinopatia diabetica su fotografie già lette da oculisti', 'Imparare anche gli errori di chi ha etichettato'],
-    ['Non supervisionato', 'Dati senza risposte', 'Raggruppare i casi di sepsi in profili clinici simili', 'Trovare gruppi senza significato clinico'],
-    ['Per rinforzo', 'Sequenze di azioni e un punteggio che le premia', 'Suggerire dosi di liquidi e vasopressori a partire da dati storici', 'Inseguire il punteggio invece dell’obiettivo clinico'],
+    ['Supervisionato', 'Esempi con la risposta corretta (etichetta)', 'Riconoscere la retinopatia diabetica su fotografie già lette da oculisti', 'Riprodurre anche gli errori di annotazione'],
+    ['Non supervisionato', 'Dati senza etichette', 'Raggruppare i casi di sepsi in profili clinici simili', 'Individuare gruppi senza significato clinico'],
+    ['Per rinforzo', 'Sequenze di azioni con la relativa ricompensa', 'Suggerire dosi di liquidi e vasopressori a partire da dati storici', 'Massimizzare la ricompensa anziché l’obiettivo clinico'],
     ['Auto-supervisionato', 'Molti dati grezzi: la risposta si ricava dal dato stesso', 'Pre-addestrare un modello linguistico su grandi raccolte di testi', 'Ereditare lacune e distorsioni dei dati di partenza'],
   ]}
-  didascalia="I modi di imparare a confronto. La seconda colonna dice che cosa bisogna procurarsi, l'ultima che cosa controllare."
+  didascalia="Gli approcci a confronto. La seconda colonna indica i dati da raccogliere, l'ultima il rischio da controllare."
 />
 
 ## In sintesi
 
-Un algoritmo impara da esempi con la risposta, da dati senza risposta o da un punteggio che premia le sue azioni; i modelli linguistici aggiungono un quarto modo, in cui la risposta si ricava dai dati stessi. In medicina il primo resta il più diffuso, e la sua qualità si decide prima dell'addestramento: quando qualcuno, con un esame di riferimento o con il proprio giudizio, scrive le etichette. Di un modello conviene quindi sapere non solo quanti dati ha visto, ma chi ha detto che cosa c'era in quei dati.
+Un algoritmo apprende da esempi etichettati, da dati senza etichette o da una ricompensa associata alle sue azioni; con i modelli linguistici si aggiunge un quarto approccio, in cui l'etichetta si ricava dai dati stessi. In medicina l'apprendimento supervisionato resta il più diffuso, e la sua qualità dipende da una fase che precede l'addestramento: la definizione delle etichette, con un esame di riferimento o con il giudizio di esperti. Di un modello conviene quindi sapere non solo su quanti dati è stato addestrato, ma anche chi li ha annotati e con quale procedura.
 
-Resta da capire com'è fatta, dentro il modello, la «regola» che separa gli esempi. È il tema dell'articolo sulla [rete neurale](/articoli/rete-neurale/).
+La struttura matematica della «regola» che separa gli esempi è il tema dell'articolo sulle [reti neurali](/articoli/rete-neurale/).

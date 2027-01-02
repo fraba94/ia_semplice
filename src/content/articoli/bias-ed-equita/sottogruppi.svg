@@ -1,9 +1,9 @@
 <svg class="schema" viewBox="0 0 760 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sg-t sg-d">
   <title id="sg-t">La sensibilità media nasconde la differenza tra due gruppi</title>
   <desc id="sg-d">Esempio inventato. A sinistra una sola barra: sensibilità del 90 per cento su 1.000 malati, 100 sfuggiti. A destra gli stessi malati divisi in due gruppi: nel gruppo A, 800 malati, la sensibilità è del 95 per cento e sfuggono 40 persone; nel gruppo B, 200 malati, è del 70 per cento e ne sfuggono 60. La media resta 90 per cento.</desc>
-  <text class="t-mono" x="64" y="24">Il numero dichiarato</text>
+  <text class="t-mono" x="64" y="24">Dato complessivo</text>
   <text class="t-piccolo t-tenue" x="64" y="44">sensibilità su tutti i 1.000 malati</text>
-  <text class="t-mono" x="424" y="24">Lo stesso numero, aperto</text>
+  <text class="t-mono" x="424" y="24">Analisi per sottogruppi</text>
   <text class="t-piccolo t-tenue" x="424" y="44">sensibilità nei due gruppi</text>
   <line class="asse" x1="64" y1="300.0" x2="344" y2="300.0"/>
   <line class="griglia" x1="64" y1="190.0" x2="344" y2="190.0"/>

@@ -1,8 +1,8 @@
 <svg class="schema" viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vc-t vc-d">
-  <title id="vc-t">Esempio inventato di monitoraggio: la discriminazione resta stabile mentre la calibrazione deriva</title>
-  <desc id="vc-d">Due grafici sugli stessi 36 mesi. In alto l'AUC resta vicina a 0,80. In basso il rapporto tra eventi osservati ed eventi previsti parte da 1 e scende lentamente: al mese 25 passa sotto la soglia di allarme fissata a 0,80. Al mese 27 il modello viene ricalibrato e il rapporto torna vicino a 1.</desc>
+  <title id="vc-t">Esempio ipotetico di monitoraggio: la discriminazione resta stabile mentre la calibrazione deriva</title>
+  <desc id="vc-d">Due grafici sugli stessi 36 mesi. In alto l'AUC resta vicina a 0,80. In basso il rapporto tra eventi osservati ed eventi previsti parte da 1 e scende lentamente: al mese 25 passa sotto la soglia di intervento fissata a 0,80. Al mese 27 il modello viene ricalibrato e il rapporto torna vicino a 1.</desc>
   <text class="t-mono" x="24" y="28">Discriminazione · AUC</text>
-  <text class="t-mono fine" x="736" y="28">Esempio inventato</text>
+  <text class="t-mono fine" x="736" y="28">Esempio ipotetico</text>
   <line class="griglia" x1="72" y1="132" x2="724" y2="132"/>
   <text class="t-piccolo t-numero t-tenue fine" x="64" y="136">0,70</text>
   <line class="griglia" x1="72" y1="96" x2="724" y2="96"/>
@@ -20,7 +20,7 @@
   <line class="griglia" x1="72" y1="196" x2="724" y2="196"/>
   <text class="t-piccolo t-numero t-tenue fine" x="64" y="200">1,20</text>
   <line class="linea-rosso tratteggio" x1="72" y1="302.7" x2="724" y2="302.7"/>
-  <text class="t-piccolo t-rosso" x="84" y="322.7">soglia di allarme</text>
+  <text class="t-piccolo t-rosso" x="84" y="322.7">soglia</text>
   <text class="t-piccolo t-tenue" x="84" y="239.3">1 = tanti eventi quanti previsti; sotto 1 il modello sovrastima il rischio</text>
   <line class="linea tratteggio sottile" x1="546.3" y1="190" x2="546.3" y2="356"/>
   <text class="t-piccolo" x="554.3" y="204">ricalibrazione</text>

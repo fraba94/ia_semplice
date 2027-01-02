@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 404" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vc-t vc-d">
-  <title id="vc-t">La domanda e i pezzi più vicini nello spazio degli embedding</title>
-  <desc id="vc-d">Ogni punto è un pezzo di documento; i pezzi che parlano dello stesso argomento stanno vicini e formano gruppi. La domanda cade vicino al gruppo sulla catena del freddo. I tre pezzi più vicini vengono recuperati: due sono paragrafi della procedura in vigore, il terzo è lo stesso paragrafo in una versione del 2019 ormai superata.</desc>
+  <title id="vc-t">La domanda e i frammenti più vicini nello spazio degli embedding</title>
+  <desc id="vc-d">Ogni punto è un frammento di documento; i frammenti che parlano dello stesso argomento stanno vicini e formano gruppi. La domanda cade vicino al gruppo sulla catena del freddo. I tre frammenti più vicini vengono recuperati: due sono paragrafi della procedura in vigore, il terzo è lo stesso paragrafo in una versione del 2019 ormai superata.</desc>
   <rect class="sfondo" x="24" y="16" width="712" height="336" rx="6"/>
   <text class="t-mono centro" x="122" y="42">Reazioni avverse</text>
   <text class="t-mono centro" x="118" y="248">Igiene delle mani</text>
@@ -64,5 +64,5 @@
   <circle class="pieno-ambra" cx="348" cy="380" r="6"/>
   <text class="t-piccolo" x="362" y="385">recuperato, ma superato</text>
   <circle class="pieno-tenue" cx="548" cy="380" r="6"/>
-  <text class="t-piccolo" x="562" y="385">altri pezzi della raccolta</text>
+  <text class="t-piccolo" x="562" y="385">altri chunk della raccolta</text>
 </svg>

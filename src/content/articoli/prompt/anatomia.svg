@@ -1,8 +1,8 @@
 <svg class="schema" viewBox="0 0 760 524" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="an-t an-d">
   <title id="an-t">Anatomia di un prompt: sei blocchi e il materiale</title>
-  <desc id="an-d">Un prompt per riscrivere una circolare sulle ondate di calore, diviso in blocchi: ruolo, contesto, compito, vincoli, formato, esempi e, in fondo, il testo su cui lavorare. Solo il compito è indispensabile; gli altri blocchi tolgono al modello qualcosa da indovinare.</desc>
+  <desc id="an-d">Un prompt per riscrivere una circolare sulle ondate di calore, diviso in blocchi: ruolo, contesto, compito, vincoli, formato, esempi e, in fondo, il testo su cui lavorare. Solo il compito è indispensabile; gli altri blocchi riducono ciò che il modello deve ipotizzare.</desc>
   <text class="t-mono" x="24" y="22">Il prompt</text>
-  <text class="t-mono" x="524" y="22">A che cosa serve</text>
+  <text class="t-mono" x="524" y="22">Funzione</text>
   <rect class="box" x="24" y="36" width="468" height="472" rx="6"/>
   <rect class="pieno-tenue" x="46" y="52" width="4" height="42" rx="2"/>
   <text x="60" y="69">Sei un medico di sanità pubblica esperto di</text>
@@ -40,7 +40,7 @@
   <text x="60" y="420">il curante», ma «chiamate il vostro medico».</text>
   <line class="linea-tenue sottile" x1="498" y1="394" x2="516" y2="394"/>
   <text class="t-forte" x="524" y="399">Esempi</text>
-  <text class="t-piccolo t-tenue" x="524" y="419">un campione di ciò che si vuole</text>
+  <text class="t-piccolo t-tenue" x="524" y="419">un modello del testo atteso</text>
   <rect class="linea-tenue tratteggio vuoto sottile" x="46" y="448" width="424" height="40" rx="6"/>
   <text class="t-corsivo t-tenue" x="60" y="473">qui si incolla il testo della circolare</text>
   <line class="linea-tenue sottile" x1="498" y1="468" x2="516" y2="468"/>

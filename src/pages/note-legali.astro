@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITO, url } from '../lib/sito';
+import { CREDITI } from '../lib/crediti';
+const indirizzo = new URL(url('/'), Astro.site).href;
+const sezioni = [
+  ['autore', 'Autore e responsabilità'],
+  ['licenza', 'Licenza e riuso'],
+  ['citare', 'Come citare'],
+  ['uso-ia', 'Uso dell’IA nella redazione'],
+  ['indipendenza', 'Indipendenza e conflitti di interesse'],
+  ['avvertenza', 'Avvertenza sull’uso dei contenuti'],
+  ['segnalazioni', 'Errori e aggiornamenti'],
+  ['marchi', 'Marchi e nomi di prodotti'],
+  ['natura', 'Natura del sito'],
+  ['crediti-tecnici', 'Crediti tecnici'],
+];
+---
+<Base titolo="Crediti e note legali" descrizione="Autore, licenza dei contenuti, modalità di citazione, uso dell’IA nella redazione, conflitti di interesse e avvertenze sull’uso di IA semplice.">
+  <div class="contenitore">
+    <header class="intestazione-pagina">
+      <span class="mono">Note legali</span>
+      <h1>Crediti e note legali</h1>
+      <p>Chi cura il sito, a quali condizioni si possono riutilizzare i contenuti e con quali limiti vanno letti.</p>
+    </header>
+
+    <nav class="sommario" aria-label="Sezioni della pagina">
+      <ul>{sezioni.map(([id, nome]) => <li><a href={`#${id}`}>{nome}</a></li>)}</ul>
+    </nav>
+
+    <div class="prosa note">
+      <h2 id="autore">Autore e responsabilità dei contenuti</h2>
+      <p>{SITO.nome} è ideato e curato da <a href={CREDITI.profilo}>{CREDITI.autore}</a>, autore dei contenuti e responsabile della loro revisione. I contenuti esprimono il punto di vista dell’autore e non impegnano alcun ente di appartenenza.</p>
+
+      <h2 id="licenza">Licenza e riuso</h2>
+      <p>Salvo diversa indicazione, i testi e gli schemi del sito sono distribuiti con licenza <a href={CREDITI.licenza.url} rel="license">{CREDITI.licenza.nome} ({CREDITI.licenza.sigla})</a>. Si possono riprodurre, distribuire e modificare, anche a fini commerciali, a condizione di riconoscere la paternità dell’opera. L’attribuzione comprende:</p>
+      <ul>
+        <li>il nome dell’autore, «{CREDITI.autore}»;</li>
+        <li>il titolo dell’articolo o dello schema e il collegamento alla pagina di origine;</li>
+        <li>l’indicazione della licenza, con il relativo collegamento;</li>
+        <li>la segnalazione delle eventuali modifiche, comprese traduzioni e adattamenti.</li>
+      </ul>
+      <p>Per esempio:</p>
+      <p class="citazione">{CREDITI.autore}, «Calibrazione dei modelli predittivi», {SITO.nome} (collegamento all’articolo), licenza {CREDITI.licenza.sigla} (collegamento alla licenza). Schema tradotto e adattato.</p>
+      <p>L’attribuzione non deve suggerire che l’autore approvi chi riutilizza i contenuti o l’uso che ne viene fatto. La licenza non si estende alle opere di terzi citate nelle fonti. Il codice del sito è distribuito separatamente, con <a href={`${SITO.repo}/blob/main/LICENSE`}>licenza MIT</a>.</p>
+
+      <h2 id="citare">Come citare</h2>
+      <p>Per il sito nel suo insieme:</p>
+      <p class="citazione">{CREDITI.autore}. {SITO.nome}; {CREDITI.annoInizio}. {indirizzo} (consultato il giorno mese anno).</p>
+      <p>Per un singolo articolo, con l’anno indicato nell’intestazione:</p>
+      <p class="citazione">{CREDITI.autore}. Titolo dell’articolo. {SITO.nome}; anno. Indirizzo dell’articolo (consultato il giorno mese anno).</p>
+      <p>La data di consultazione è necessaria perché gli articoli possono essere aggiornati. Per un dato o un risultato scientifico è preferibile citare direttamente la fonte originale, riportata in fondo all’articolo.</p>
+
+      <h2 id="uso-ia">Uso dell’intelligenza artificiale nella redazione</h2>
+      <p>Testi e schemi sono stati preparati con strumenti di intelligenza artificiale generativa e rivisti dall’autore, che ne resta responsabile.</p>
+
+      <h2 id="indipendenza">Indipendenza e conflitti di interesse</h2>
+      <p>Il sito non riceve finanziamenti e non ospita pubblicità. L’autore non ha rapporti con i produttori dei sistemi citati.</p>
+
+      <h2 id="avvertenza">Avvertenza sull’uso dei contenuti</h2>
+      <p>I contenuti hanno scopo informativo e formativo e sono rivolti in primo luogo ai professionisti sanitari. Non sostituiscono il giudizio clinico, le linee guida, la documentazione dei dispositivi né il parere di un professionista, e non contengono indicazioni rivolte al singolo paziente. Chi ha un problema di salute deve rivolgersi al proprio medico.</p>
+      <p>Il sito non è un dispositivo medico: non elabora dati clinici e non va usato per formulare diagnosi o decidere trattamenti. Gli esempi numerici costruiti a scopo didattico non descrivono casi reali.</p>
+      <p>Le norme sono riportate alla data indicata nell’articolo e vanno verificate sui testi ufficiali. Nonostante la revisione, non si può garantire che i contenuti siano privi di errori, completi o aggiornati in ogni momento.</p>
+
+      <h2 id="segnalazioni">Segnalazione di errori e aggiornamenti</h2>
+      <p>Errori, imprecisioni e proposte di aggiornamento si possono segnalare nelle <a href={CREDITI.segnalazioni}><em>issue</em> del repository su GitHub</a>, indicando l’articolo, il passaggio e, se possibile, una fonte. Per scrivere serve un account GitHub. Le segnalazioni sono pubbliche: non devono contenere dati personali, tanto meno dati di pazienti. La cronologia delle modifiche è consultabile nello stesso <a href={SITO.repo}>repository</a>.</p>
+
+      <h2 id="marchi">Marchi e nomi di prodotti</h2>
+      <p>Marchi, nomi di prodotti e nomi di aziende appartengono ai rispettivi titolari. Sono citati solo a scopo informativo, quando sono oggetto di studi o servono a identificare il sistema di cui si parla. La citazione non implica rapporti con i titolari, né approvazione o raccomandazione d’uso.</p>
+
+      <h2 id="natura">Natura del sito</h2>
+      <p>{SITO.nome} non è una testata giornalistica e viene aggiornato senza periodicità. Non ricorre quindi la «periodicità regolare» alla quale l’articolo 1, comma 3, della legge 7 marzo 2001, n. 62, collega gli obblighi previsti per le testate dall’articolo 5 della legge 8 febbraio 1948, n. 47 (il testo è riportato nelle note alla <a href="https://www.gazzettaufficiale.it/eli/id/2016/10/31/16G00211/sg">legge 26 ottobre 2016, n. 198</a>, che lo ha modificato).</p>
+
+      <h2 id="crediti-tecnici">Crediti tecnici</h2>
+      <p>Il sito è realizzato con software e caratteri a licenza aperta:</p>
+      <ul>
+        <li><a href="https://astro.build">Astro</a>, per la generazione delle pagine: licenza MIT;</li>
+        <li><a href="https://katex.org">KaTeX</a>, per la composizione delle formule: licenza MIT;</li>
+        <li><a href="https://pagefind.app">Pagefind</a>, per la ricerca nel sito: licenza MIT;</li>
+        <li>i caratteri <a href="https://github.com/rsms/inter">Inter</a>, <a href="https://github.com/adobe-fonts/source-serif">Source Serif 4</a> e <a href="https://github.com/IBM/plex">IBM Plex Mono</a>: licenza SIL Open Font License 1.1.</li>
+      </ul>
+      <p>Il sito è ospitato su GitHub Pages. Il trattamento dei dati di chi lo visita è descritto nella pagina <a href={url('/privacy/')}>Dati personali e cookie</a>.</p>
+
+      <p class="aggiornamento">Ultimo aggiornamento: <time datetime="2027-01-02">2 gennaio 2027</time>.</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .sommario { max-width: var(--colonna); margin-top: 2rem; padding: 1rem 0; border-block: 1px solid var(--linea); font-size: 0.93rem; }
+  .sommario ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; }
+  .sommario li { margin: 0; padding: 0.2rem 0; break-inside: avoid; }
+  .note { padding-top: 0.5rem; }
+  .note > * { margin-inline: 0; }
+  .note > h2 { font-size: 1.45rem; margin-top: 2.5rem; }
+  .citazione { padding: 0.8rem 1rem; background: var(--superficie-2); border-radius: var(--raggio); font-size: 0.95rem; overflow-wrap: anywhere; }
+  .aggiornamento { margin-top: 2.5rem; font-size: 0.9rem; color: var(--inchiostro-2); }
+  @media (max-width: 36rem) { .sommario ul { columns: 1; } }
+</style>

@@ -8,7 +8,8 @@ import Tabella from '../../components/Tabella.astro';
 import Nota from '../../components/Nota.astro';
 import Formula from '../../components/Formula.astro';
 import { articoliOrdinati, minutiDiLettura } from '../../lib/articoli';
-import { percorso, LIVELLI, url, dataEstesa } from '../../lib/sito';
+import { percorso, LIVELLI, url, dataEstesa, SITO } from '../../lib/sito';
+import { CREDITI } from '../../lib/crediti';
 
 export async function getStaticPaths() {
   const articoli = await articoliOrdinati();
@@ -27,6 +28,20 @@ const i = delPercorso.findIndex((a) => a.id === articolo.id);
 const prima = delPercorso[i - 1];
 const dopo = delPercorso[i + 1] ?? tutti[tutti.findIndex((a) => a.id === articolo.id) + 1];
 const prerequisiti = d.prerequisiti.map((id) => tutti.find((a) => a.id === id)).filter(Boolean);
+const indirizzo = new URL(Astro.url.pathname, Astro.site).href;
+const datiStrutturati = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.titolo,
+  description: d.sottotitolo,
+  inLanguage: 'it',
+  datePublished: d.data.toISOString().slice(0, 10),
+  author: { '@type': 'Person', name: CREDITI.autore, url: CREDITI.profilo },
+  publisher: { '@type': 'Person', name: CREDITI.autore, url: CREDITI.profilo },
+  license: CREDITI.licenza.url,
+  mainEntityOfPage: indirizzo,
+  isPartOf: { '@type': 'WebSite', name: SITO.nome, url: new URL(url('/'), Astro.site).href },
+};
 ---
 <Base titolo={d.titolo} descrizione={d.sottotitolo} tipo="article">
   <article data-colore={p.colore} data-pagefind-body>
@@ -36,6 +51,7 @@ const prerequisiti = d.prerequisiti.map((id) => tutti.find((a) => a.id === id)).
         <h1>{d.titolo}</h1>
         <p class="sottotitolo">{d.sottotitolo}</p>
         <div class="articolo-meta" data-pagefind-ignore>
+          <span class="firma">di <a href={url('/note-legali/#autore')}>{CREDITI.autore}</a></span>
           <span>Livello {LIVELLI[d.livello].toLowerCase()}</span>
           <span>{minutiDiLettura(articolo)} minuti di lettura</span>
           <time datetime={d.data.toISOString().slice(0, 10)}>{dataEstesa(d.data)}</time>
@@ -69,6 +85,9 @@ const prerequisiti = d.prerequisiti.map((id) => tutti.find((a) => a.id === id)).
         <ol class="fonti">
           {d.fonti.map((f) => <li>{f.testo}{f.url && <> <a href={f.url} rel="noopener">{new URL(f.url).hostname.replace(/^www\./, '')}</a></>}</li>)}
         </ol>
+        <h2>Come citare</h2>
+        <p class="come-citare">{CREDITI.autore}. {d.titolo}. {SITO.nome}; {d.data.getFullYear()}. <span class="indirizzo">{indirizzo}</span></p>
+        <p class="licenza-articolo">Testo e schemi sono distribuiti con licenza <a href={CREDITI.licenza.url} rel="license noopener">{CREDITI.licenza.sigla}</a>: si possono riutilizzare citando l’autore e la fonte. <a href={url('/note-legali/')}>Crediti e note legali</a>.</p>
         <nav class="vicini" aria-label="Altri articoli del percorso">
           {prima && <a class="vicino prima" href={url(`/articoli/${prima.id}/`)}><span class="mono">← Precedente</span><strong>{prima.data.titolo}</strong></a>}
           {dopo && <a class="vicino dopo" href={url(`/articoli/${dopo.id}/`)}><span class="mono">Successivo →</span><strong>{dopo.data.titolo}</strong></a>}
@@ -76,4 +95,5 @@ const prerequisiti = d.prerequisiti.map((id) => tutti.find((a) => a.id === id)).
       </footer>
     </div>
   </article>
+  <script type="application/ld+json" set:html={JSON.stringify(datiStrutturati)} />
 </Base>

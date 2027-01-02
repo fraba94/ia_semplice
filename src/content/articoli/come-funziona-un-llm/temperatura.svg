@@ -2,7 +2,7 @@
   <title id="tm-t">La stessa distribuzione di probabilità a temperatura bassa e alta</title>
   <desc id="tm-d">Partendo dalla distribuzione dell’esempio (64% per «sinistro»), a temperatura bassa «sinistro» sale al 96% e dieci risposte su dieci sono uguali. A temperatura alta «sinistro» scende al 36%, i token rari guadagnano peso e sei risposte su dieci sono diverse dalla più probabile.</desc>
   <text class="t-titolo" x="24" y="34">Temperatura bassa (0,5)</text>
-  <text class="t-piccolo t-tenue" x="24" y="54">La distribuzione si fa più appuntita.</text>
+  <text class="t-piccolo t-tenue" x="24" y="54">La distribuzione si concentra.</text>
   <text class="t-piccolo fine t-forte" x="114" y="82">«sinistro»</text>
   <rect class="pieno-blu" x="124" y="70" width="212" height="14" rx="2"/>
   <text class="t-numero t-piccolo t-forte t-blu" x="344" y="82">96%</text>

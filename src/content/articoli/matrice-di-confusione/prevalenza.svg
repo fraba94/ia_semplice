@@ -1,7 +1,7 @@
 <svg class="schema" viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pv-t pv-d">
   <title id="pv-t">Lo stesso test in tre popolazioni con prevalenza diversa</title>
   <desc id="pv-d">Con sensibilità e specificità del 90%, su 1.000 persone il valore predittivo positivo è 8% se la prevalenza è 1%, 50% se è 10% e 79% se è 30%.</desc>
-  <text class="t-mono" x="24" y="22">Chi viene esaminato</text>
+  <text class="t-mono" x="24" y="22">Popolazione</text>
   <text class="t-mono" x="250" y="22">Su 1.000 persone, chi risulta positivo</text>
   <text class="t-mono fine" x="736" y="22">VPP</text>
   <line class="griglia" x1="24" y1="36" x2="736" y2="36"/>
@@ -13,7 +13,7 @@
   <text class="t-piccolo t-ambra fine" x="622" y="106">99 falsi positivi</text>
   <text class="t-grande t-numero fine" x="736" y="82">8%</text>
   <line class="griglia" x1="24" y1="126" x2="736" y2="126"/>
-  <text class="t-forte" x="24" y="166">Screening dei diabetici</text>
+  <text class="t-forte" x="24" y="166">Screening nel diabete</text>
   <text class="t-piccolo t-tenue" x="24" y="188">prevalenza 10%</text>
   <rect class="pieno-verde" x="250" y="150" width="184" height="26" rx="3"/>
   <rect class="box-ambra" x="438" y="150" width="184" height="26" rx="3"/>
@@ -28,5 +28,5 @@
   <text class="t-piccolo t-verde" x="250" y="286">270 veri positivi</text>
   <text class="t-piccolo t-ambra fine" x="622" y="286">70 falsi positivi</text>
   <text class="t-grande t-numero fine" x="736" y="262">79%</text>
-  <text class="t-piccolo t-tenue" x="24" y="318">Sensibilità 90% e specificità 90% in tutti e tre i casi: cambia solo quanti malati ci sono in partenza.</text>
+  <text class="t-piccolo t-tenue" x="24" y="318">Sensibilità 90% e specificità 90% in tutti e tre i casi: cambia solo la prevalenza.</text>
 </svg>

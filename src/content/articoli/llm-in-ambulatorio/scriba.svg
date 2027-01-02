@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sv-t sv-d">
-  <title id="sv-t">La visita con lo scriba: chi fa che cosa, e in quale momento</title>
-  <desc id="sv-d">Linea del tempo su due corsie. Durante la visita il medico visita il paziente, dopo averlo informato, mentre lo scriba ascolta. Subito dopo lo scriba trascrive l’audio e scrive la bozza della nota: tre passaggi automatici in cui può entrare un errore. Prima della firma il medico legge e corregge la bozza: è l’unico controllo. La nota firmata entra in cartella e ne risponde chi firma.</desc>
+  <title id="sv-t">La visita con l'ambient scribe: chi fa che cosa, e in quale momento</title>
+  <desc id="sv-d">Linea del tempo su due corsie. Durante la visita il medico visita il paziente, dopo averlo informato, mentre l'ambient scribe registra. Subito dopo il software trascrive l’audio e scrive la bozza della nota: tre passaggi automatici in cui può entrare un errore. Prima della firma il medico legge e corregge la bozza: è l’unico controllo. La nota firmata entra in cartella e ne risponde chi firma.</desc>
   <text class="t-mono" x="24" y="20">Durante la visita</text>
   <text class="t-mono" x="206" y="20">Subito dopo</text>
   <text class="t-mono" x="570" y="20">Prima della firma</text>
@@ -16,8 +16,8 @@
   <text class="t-forte t-bianco centro" x="653" y="99">Legge e corregge</text>
   <text class="t-piccolo t-bianco centro" x="653" y="119">è l’unico controllo</text>
   <text class="t-piccolo t-tenue centro" x="289" y="99">Tre passaggi automatici:</text>
-  <text class="t-piccolo t-tenue centro" x="289" y="118">nessuno li guarda</text>
-  <text class="t-mono t-blu" x="24" y="178">Lo scriba</text>
+  <text class="t-piccolo t-tenue centro" x="289" y="118">senza controllo</text>
+  <text class="t-mono t-blu" x="24" y="178">Software</text>
   <rect class="box-blu" x="24" y="188" width="166" height="64" rx="6"/>
   <text class="t-forte centro" x="107" y="215">Ascolta</text>
   <text class="t-piccolo t-tenue centro" x="107" y="235">registra la visita</text>
@@ -41,7 +41,7 @@
   <text class="t-mono t-rosso" x="36" y="292">Dove può entrare un errore</text>
   <text class="t-piccolo centro" x="107" y="314">Coglie solo ciò che</text>
   <text class="t-piccolo centro" x="107" y="332">viene detto a voce</text>
-  <text class="t-piccolo centro" x="289" y="314">Può capire male</text>
+  <text class="t-piccolo centro" x="289" y="314">Può confondere</text>
   <text class="t-piccolo centro" x="289" y="332">un nome o una dose</text>
   <text class="t-piccolo centro" x="471" y="314">Può omettere un dato</text>
   <text class="t-piccolo centro" x="471" y="332">o aggiungerne uno</text>

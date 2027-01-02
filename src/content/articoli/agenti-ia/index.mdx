@@ -1,15 +1,15 @@
 ---
-titolo: "Agenti: quando il modello usa strumenti"
-sottotitolo: "Un modello linguistico, alcuni strumenti e un ciclo che si ripete: che cosa cambia quando l'IA, oltre a rispondere, agisce, e quali limiti fissare prima di lasciarla fare."
+titolo: "Agenti di IA: strumenti, autonomia e supervisione"
+sottotitolo: "Un agente non si limita a generare testo: interroga archivi, esegue calcoli, compie azioni. Architettura, livelli di autonomia e misure di sicurezza, con l'esempio di un bollettino epidemiologico."
 percorso: linguaggio
 ordine: 7
 livello: intermedio
 data: 2026-12-29
 inBreve:
-  - "Un agente è un modello linguistico messo in un ciclo: decide un passo, chiama uno strumento, legge il risultato e ricomincia, finché l'obiettivo è raggiunto."
-  - "Il modello non tocca mai i sistemi reali: scrive una richiesta, e il programma che lo circonda la esegue solo dove esiste un permesso."
-  - "Quanta autonomia concedere è una scelta di progetto, distinta dalla capacità del modello, e va proporzionata al rischio del compito."
-  - "Un agente legge testi scritti da altri e può scambiarli per ordini: servono permessi minimi, conferma umana per le azioni irreversibili e un registro di ogni passo."
+  - "Un agente è un modello linguistico inserito in un ciclo: decide il passo successivo, richiede l'uso di uno strumento, ne valuta il risultato e prosegue fino all'obiettivo."
+  - "Il modello non accede direttamente ai sistemi informativi: formula una richiesta, che il programma esegue soltanto entro i permessi concessi."
+  - "Il livello di autonomia è una scelta di progetto, distinta dalle capacità del modello, e va commisurato al rischio del compito."
+  - "Un agente può interpretare come istruzioni i testi che legge (<em>prompt injection</em>): servono privilegi minimi, conferma umana per le azioni irreversibili e tracciamento di ogni passaggio."
 prerequisiti: [come-funziona-un-llm, prompt]
 fonti:
   - testo: "Yao S, Zhao J, Yu D, Du N, Shafran I, Narasimhan K, Cao Y. ReAct: synergizing reasoning and acting in language models. arXiv. 2022;2210.03629."
@@ -35,101 +35,101 @@ import parti from './parti.svg?raw';
 import autonomia from './autonomia.svg?raw';
 import iniezione from './iniezione.svg?raw';
 
-Lunedì mattina, in un servizio di epidemiologia, c'è da preparare il bollettino settimanale delle malattie infettive. Il lavoro è sempre lo stesso: scaricare le notifiche, togliere i duplicati, calcolare l'incidenza per distretto, aggiornare tabelle e grafici, scrivere mezza pagina di commento. È un esempio inventato, e ci accompagnerà per tutto l'articolo.
+In un servizio di epidemiologia, ogni lunedì, si prepara il bollettino settimanale delle malattie infettive. Le operazioni sono sempre le stesse: scaricare le notifiche, eliminare i duplicati, calcolare l'incidenza per distretto, aggiornare tabelle e grafici, scrivere mezza pagina di commento. È un esempio inventato, che sarà ripreso in tutto l'articolo.
 
-Con un chatbot l'epidemiologa può farsi aiutare a scrivere il commento, ma i dati deve portarglieli lei, con copia e incolla, e ogni passo lo decide lei. Un **agente** lavora in un altro modo: riceve un obiettivo («prepara la bozza del bollettino»), va a prendere i dati, fa i conti, salva la bozza e si ferma. Il [modello linguistico](/articoli/come-funziona-un-llm/) può essere lo stesso nei due casi. Cambia ciò che gli sta intorno.
+Con un chatbot l'epidemiologa può farsi assistere nella stesura del commento, ma deve fornire lei i dati, con copia e incolla, e decidere ogni passaggio. Un **agente** opera in modo diverso: riceve un obiettivo («prepara la bozza del bollettino»), acquisisce i dati, esegue i calcoli, salva la bozza e si ferma. Il [modello linguistico](/articoli/come-funziona-un-llm/) (*large language model*, LLM) può essere lo stesso nei due casi. Cambia l'architettura in cui è inserito.
 
 <Confronto
   colonne={[
     { etichetta: 'Chatbot', titolo: 'Risponde', colore: 'blu', punti: [
       'Produce un testo, che la persona legge',
-      'Un passo per volta: una domanda, una risposta',
-      'I dati glieli porta la persona, con copia e incolla',
-      'Un errore resta sulla pagina finché qualcuno non lo usa',
+      'Un passaggio per volta: una domanda, una risposta',
+      'I dati sono forniti dalla persona, con copia e incolla',
+      'Un errore resta nel testo finché qualcuno non lo utilizza',
     ] },
     { etichetta: 'Agente', titolo: 'Agisce', colore: 'viola', punti: [
       'Compie azioni, attraverso strumenti',
-      'Molti passi di seguito, scelti dal modello',
-      'I dati li va a prendere da solo, dove ha il permesso',
+      'Molti passaggi in sequenza, scelti dal modello',
+      'I dati sono acquisiti dall’agente, entro i permessi concessi',
       'Un errore può diventare subito un’azione: un file modificato, un messaggio inviato',
     ] },
   ]}
-  didascalia="Lo stesso modello linguistico, usato in due modi. La differenza sta nel programma che lo circonda e in ciò che gli è permesso fare."
+  didascalia="Lo stesso modello linguistico in due modalità d'uso. La differenza sta nel programma in cui è inserito e nei permessi concessi."
 />
 
-## Un modello, degli strumenti, un ciclo
+## Strumenti e ciclo dell'agente
 
-Un modello linguistico sa fare una cosa sola: produrre testo. Per farlo agire lo si inserisce in un programma che gli mette a disposizione degli **strumenti** (*tools*), cioè funzioni già pronte: «interroga l'archivio delle notifiche», «esegui questo calcolo», «salva un file». Il modello riceve l'elenco degli strumenti, ciascuno con la sua descrizione. Quando gliene serve uno non lo esegue: scrive una richiesta in un formato concordato, con il nome dello strumento e i parametri. È il programma a eseguirla e a restituirgli il risultato, di nuovo sotto forma di testo.
+Un modello linguistico produce soltanto testo. Perché possa compiere azioni lo si inserisce in un programma che gli mette a disposizione degli **strumenti** (*tools*), cioè funzioni predefinite: «interroga l'archivio delle notifiche», «esegui questo calcolo», «salva un file». Il modello riceve l'elenco degli strumenti, ciascuno con la sua descrizione. Quando deve usarne uno non lo esegue direttamente: formula una richiesta in un formato prestabilito, con il nome dello strumento e i parametri. È il programma a eseguirla e a restituire il risultato, di nuovo sotto forma di testo.
 
-Da qui nasce il **ciclo dell'agente**. Il modello pensa, cioè decide il prossimo passo; agisce, chiedendo uno strumento; osserva il risultato; poi torna a pensare, con un'informazione in più.
+Su questo meccanismo si basa il **ciclo dell'agente**. Il modello decide il passaggio successivo; agisce, richiedendo uno strumento; osserva il risultato; poi torna a decidere, con un'informazione in più.
 
-<Figura svg={ciclo} didascalia="Il ciclo dell'agente. La riga in alto è ciò che fa anche un chatbot: una richiesta, un'elaborazione, una risposta. L'agente aggiunge il giro. In corsivo, un passaggio dell'esempio del bollettino." />
+<Figura svg={ciclo} didascalia="Il ciclo dell'agente. La riga in alto corrisponde al funzionamento di un chatbot: una richiesta, un'elaborazione, una risposta. L'agente aggiunge il ciclo. In corsivo, un passaggio dell'esempio del bollettino." />
 
-L'idea di alternare ragionamento e azioni è stata descritta nel 2022 con il nome di ReAct. Nelle prove degli autori, un modello che tra un ragionamento e l'altro poteva consultare un'enciclopedia inventava meno di uno che ragionava soltanto. Il ciclo ha però un costo. Uno sbaglio fatto a un giro passa ai successivi, che ci costruiscono sopra; e se nulla dice all'agente quando fermarsi, i giri si moltiplicano. Per questo gli si dà un traguardo controllabile («la bozza contiene tutti i distretti») e un tetto al numero di passi.
+L'alternanza di ragionamento e azioni è stata descritta nel 2022 con il nome di ReAct. Nelle prove degli autori, un modello che tra un ragionamento e l'altro poteva consultare un'enciclopedia produceva meno informazioni inventate di uno che ragionava soltanto. Il ciclo comporta però dei rischi. Un errore commesso in un'iterazione si trasmette alle successive; e senza un criterio di arresto le iterazioni si moltiplicano. Per questo si definiscono un obiettivo verificabile («la bozza contiene tutti i distretti») e un numero massimo di passaggi.
 
-## Che cosa c'è intorno al modello
+## Architettura: strumenti, memoria, vincoli
 
-Il programma che circonda il modello ha quattro parti: strumenti, memoria, barriere e l'ambiente in cui tutto questo gira.
+Il programma in cui è inserito il modello comprende quattro componenti: strumenti, memoria, vincoli di sicurezza e ambiente di esecuzione.
 
-Gli **strumenti** possono cambiare molto il risultato. In uno studio su 20 casi oncologici simulati, un modello linguistico da solo forniva il 30,3% delle risposte che gli esperti si aspettavano; lo stesso modello, collegato a strumenti specialistici per le immagini, a banche dati e a una raccolta di linee guida, ne forniva l'87,2%. Lo stesso studio ne mostra il limite: su 245 affermazioni dell'agente, 16 erano sbagliate e 6 potenzialmente dannose. Per collegare gli strumenti esiste uno standard aperto, il *Model Context Protocol* (MCP): un modo uniforme di esporre dati e funzioni a un modello, così che lo stesso collegamento serva ad assistenti diversi.
+Gli **strumenti** possono modificare molto le prestazioni. In uno studio su 20 casi oncologici simulati, un modello linguistico da solo forniva il 30,3% delle risposte che gli esperti si aspettavano; lo stesso modello, collegato a strumenti specialistici per le immagini, a banche dati e a una raccolta di linee guida, ne forniva l'87,2%. Lo stesso studio ne documenta anche i limiti: su 245 affermazioni dell'agente, 16 erano errate e 6 potenzialmente dannose. Per collegare gli strumenti esiste uno standard aperto, il *Model Context Protocol* (MCP): un'interfaccia uniforme per rendere dati e funzioni disponibili a un modello, così che lo stesso collegamento sia utilizzabile da assistenti diversi.
 
-<Figura svg={parti} didascalia="Le parti dell'agente del bollettino. Il modello non raggiunge mai i sistemi reali: lo fanno gli strumenti, e solo dove un permesso apre un varco. Lo strumento per inviare email non è stato concesso." />
+<Figura svg={parti} didascalia="I componenti dell'agente del bollettino. Il modello non accede mai direttamente ai sistemi reali: vi accedono gli strumenti, e solo entro i permessi concessi. Lo strumento per inviare email non è stato concesso." />
 
-La **memoria** ha due livelli. Quella di lavoro è la finestra di contesto: ciò che il modello ha davanti in questo momento, risultati degli strumenti compresi. Quella duratura è fatta di note che il programma salva e ripresenta nelle sessioni successive. In un ambiente di prova costruito come una cartella clinica elettronica, un agente ha portato a termine il 91,0% dei compiti; quando ha ricevuto anche le note ricavate dai propri errori precedenti, il 98,0%. Sono compiti simulati, con istruzioni più esplicite di quelle della pratica: lo avvertono gli stessi autori, che chiedono anche di far controllare le note a un medico. Una memoria, poi, può conservare dati personali: va deciso che cosa ricorda e per quanto tempo.
+La **memoria** ha due livelli. Quella di lavoro è la finestra di contesto: il testo che il modello sta elaborando, risultati degli strumenti compresi. Quella persistente è costituita da note che il programma salva e ripresenta nelle sessioni successive. In un ambiente di prova che simulava una cartella clinica elettronica, un agente ha portato a termine il 91,0% dei compiti; quando ha ricevuto anche le note ricavate dai propri errori precedenti, il 98,0%. Si tratta di compiti simulati, con istruzioni più esplicite di quelle della pratica clinica: lo precisano gli stessi autori, che raccomandano anche la revisione delle note da parte di un medico. La memoria può inoltre contenere dati personali: occorre stabilire che cosa viene conservato e per quanto tempo.
 
-Le **barriere** (*guardrail*) stabiliscono che cosa l'agente può toccare: quali strumenti riceve, quali azioni richiedono una conferma, dopo quanti passi deve fermarsi, che cosa viene registrato. Lo schema mostra un punto essenziale per la sicurezza: tra il modello e il mondo c'è sempre uno strumento, e ogni strumento è una scelta di chi configura l'agente. Per questo un agente va giudicato tutto insieme, modello e contorno. Come nello studio oncologico, cambiando gli strumenti lo stesso modello dà risultati molto diversi.
+I **vincoli di sicurezza** (*guardrail*) stabiliscono i limiti d'azione dell'agente: quali strumenti riceve, quali azioni richiedono una conferma, dopo quanti passaggi deve fermarsi, che cosa viene registrato. Lo schema mostra un punto essenziale per la sicurezza: tra il modello e i sistemi reali c'è sempre uno strumento, e ogni strumento è una scelta di chi configura l'agente. Per questo un agente va valutato nel suo insieme, modello e componenti. Come nello studio oncologico, al variare degli strumenti lo stesso modello ha prestazioni molto diverse.
 
-## Quanta autonomia
+## Livelli di autonomia
 
-Un agente può chiedere conferma a ogni passo, oppure lavorare a lungo senza interpellare nessuno. Una proposta del 2025 ordina queste possibilità in cinque livelli, che prendono il nome dal ruolo lasciato alla persona. Gli autori insistono su un punto: l'autonomia è una decisione di progetto, separata dalla capacità del modello. Un modello molto capace si può tenere al primo livello.
+Un agente può chiedere conferma a ogni passaggio, oppure operare a lungo senza richiedere interventi. Una proposta del 2025 ordina queste possibilità in cinque livelli, che prendono il nome dal ruolo lasciato alla persona. Gli autori sottolineano che l'autonomia è una decisione di progetto, distinta dalle capacità del modello: anche un modello molto avanzato può essere mantenuto al primo livello.
 
-<Figura svg={autonomia} didascalia="I cinque livelli di autonomia proposti da Feng e colleghi. Verso destra la persona decide sempre meno. Le proporzioni della fascia colorata sono indicative." />
+<Figura svg={autonomia} didascalia="I cinque livelli di autonomia proposti da Feng e colleghi. Da sinistra a destra si riduce il ruolo decisionale della persona. Le proporzioni della fascia colorata sono indicative." />
 
-Il livello si sceglie in base al rischio del compito. Per i sistemi che classifica ad alto rischio, il regolamento europeo sull'IA chiede una sorveglianza umana commisurata ai rischi, al livello di autonomia e al contesto d'uso, compresa la possibilità di interrompere il sistema (articolo 14). Al quarto livello c'è un'insidia, che gli stessi autori della scala lasciano tra le questioni aperte. Se le richieste di approvazione sono troppe, o arrivano a chi non ha il tempo di leggerle, la conferma diventa un gesto automatico: è una forma di [automation bias](/articoli/automation-bias/), e svuota il controllo proprio dove serve.
+Il livello si sceglie in base al rischio del compito. Per i sistemi che classifica ad alto rischio, il regolamento europeo sull'IA chiede una sorveglianza umana commisurata ai rischi, al livello di autonomia e al contesto d'uso, compresa la possibilità di interrompere il sistema (articolo 14). Il quarto livello presenta una criticità, che gli stessi autori della classificazione lasciano tra le questioni aperte. Se le richieste di approvazione sono troppe, o arrivano a chi non ha il tempo di esaminarle, la conferma diventa automatica: è una forma di [automation bias](/articoli/automation-bias/), che rende inefficace il controllo proprio dove è necessario.
 
-## Che cosa può andare storto
+## Rischi e misure di sicurezza
 
-Un chatbot che sbaglia produce un testo sbagliato, che qualcuno legge prima di usarlo. Un agente che sbaglia compie un'azione. Una bozza salvata male si butta e si rifà. Un bollettino già spedito, o un archivio sovrascritto, non si riprendono. La prima cosa da chiarire, quando si configura un agente, è quindi l'elenco delle azioni senza ritorno: quelle spettano a una persona.
+Un errore di un chatbot produce un testo sbagliato, che qualcuno legge prima di usarlo. Un errore di un agente può tradursi in un'azione. Una bozza errata si elimina e si rifà; un bollettino già inviato, o un archivio sovrascritto, non si recuperano. Il primo elemento da definire, quando si configura un agente, è quindi l'elenco delle azioni irreversibili, che restano di competenza di una persona.
 
-Il secondo rischio è meno intuitivo. Un agente legge testi scritti da altri: pagine web, email, allegati. Per il modello tutto ciò che entra nel contesto è testo, e nessun confine certo separa i dati da leggere dagli ordini da eseguire. Chi nasconde un'istruzione in un documento può quindi dirottare l'agente senza mai rivolgergli la parola. È la **_prompt injection_ indiretta**, dimostrata nel 2023 su applicazioni reali. In medicina, uno studio del 2025 ha nascosto istruzioni dentro immagini diagnostiche, in forma poco visibile all'occhio: tutti e quattro i modelli provati si sono rivelati vulnerabili, fino a dare risposte dannose.
+Il secondo rischio è meno intuitivo. Un agente elabora testi scritti da terzi: pagine web, email, allegati. Per il modello tutto ciò che entra nel contesto è testo, senza una distinzione certa tra i dati da leggere e le istruzioni da eseguire. Chi nasconde un'istruzione in un documento può quindi alterare il comportamento dell'agente senza interagire direttamente con esso. È la **_prompt injection_ indiretta**, dimostrata nel 2023 su applicazioni reali. In medicina, uno studio del 2025 ha nascosto istruzioni dentro immagini diagnostiche, in forma poco visibile a occhio nudo: tutti e quattro i modelli valutati sono risultati vulnerabili, fino a fornire risposte dannose.
 
-<Figura svg={iniezione} didascalia="Un'istruzione nascosta in un documento entra nel contesto insieme alla richiesta legittima. Il modello può obbedirle; il danno si ferma solo se l'azione richiesta non è tra quelle permesse." />
+<Figura svg={iniezione} didascalia="Un'istruzione nascosta in un documento entra nel contesto insieme alla richiesta legittima. Il modello può eseguirla; il danno si evita solo se l'azione richiesta non è tra quelle permesse." />
 
-Gli autori dello studio del 2023 scrivevano che rimedi efficaci non ce n'erano ancora. Finché un modello non distingue con certezza un dato da un ordine, la protezione si costruisce intorno. La prima misura è il **privilegio minimo**: l'agente riceve soltanto ciò che il compito richiede, in termini di strumenti, dati e autorizzazioni. Se lo strumento per spedire non esiste, l'istruzione nascosta può anche convincere il modello: l'invio non parte. Si aggiungono l'**ambiente isolato** (*sandbox*), in cui l'agente lavora su copie e non può danneggiare i sistemi veri, e il **tracciamento**, cioè la registrazione di ogni richiesta, strumento chiamato, risultato e approvazione. Per i sistemi ad alto rischio il [regolamento europeo](/articoli/ai-act-e-regole/) prevede la registrazione automatica degli eventi e, per chi li usa, la conservazione dei registri per almeno sei mesi (articoli 12 e 26).
+Secondo gli autori dello studio del 2023, contromisure efficaci non erano ancora disponibili. Finché un modello non distingue con certezza un dato da un'istruzione, la protezione va affidata all'architettura del sistema. La prima misura è il principio dei **privilegi minimi**: l'agente riceve soltanto ciò che il compito richiede, in termini di strumenti, dati e autorizzazioni. Se manca lo strumento per l'invio, l'invio non avviene, anche quando il modello segue l'istruzione nascosta. Si aggiungono l'**ambiente isolato** (*sandbox*), in cui l'agente lavora su copie e non può danneggiare i sistemi reali, e il **tracciamento**, cioè la registrazione di ogni richiesta, strumento utilizzato, risultato e approvazione. Per i sistemi ad alto rischio il [regolamento europeo](/articoli/ai-act-e-regole/) prevede la registrazione automatica degli eventi e, per chi li usa, la conservazione dei registri per almeno sei mesi (articoli 12 e 26).
 
 <Tabella
-  colonne={['Che cosa può andare storto', 'Nell’esempio del bollettino', 'Che cosa lo limita']}
+  colonne={['Rischio', 'Nell’esempio del bollettino', 'Misura di contenimento']}
   righe={[
-    ['Azione irreversibile', 'Il bollettino parte per posta con un tasso sbagliato', 'Conferma di una persona prima di ogni azione che non si può annullare'],
-    ['Istruzione nascosta', 'Un allegato ricevuto contiene un ordine rivolto all’agente', 'Privilegio minimo: ciò che l’agente non può fare, nessuno può farglielo fare'],
-    ['Errori che si sommano', 'Un filtro sbagliato al primo passo falsa tutti i calcoli successivi', 'Controlli intermedi, limite ai passi, verifica finale'],
-    ['Permessi troppo ampi', 'L’agente può leggere l’intera anagrafe sanitaria', 'Solo i dati e gli strumenti del compito, in un ambiente isolato'],
-    ['Nessuna traccia', 'Un numero non torna e non si sa da quale passaggio viene', 'Registro di richieste, strumenti usati, risultati e approvazioni'],
+    ['Azione irreversibile', 'Il bollettino viene inviato con un tasso errato', 'Conferma di una persona prima di ogni azione irreversibile'],
+    ['Istruzione nascosta', 'Un allegato ricevuto contiene un comando rivolto all’agente', 'Privilegi minimi: un’azione non permessa non può essere indotta dall’esterno'],
+    ['Propagazione degli errori', 'Un filtro errato al primo passaggio altera tutti i calcoli successivi', 'Controlli intermedi, limite ai passaggi, verifica finale'],
+    ['Permessi troppo ampi', 'L’agente può leggere l’intera anagrafe sanitaria', 'Solo i dati e gli strumenti necessari, in un ambiente isolato'],
+    ['Assenza di tracciamento', 'Un valore è incongruente e non si può risalire al passaggio che lo ha generato', 'Registro di richieste, strumenti usati, risultati e approvazioni'],
   ]}
-  didascalia="I rischi propri degli agenti e le misure che li contengono. Nessuna misura basta da sola."
+  didascalia="I rischi propri degli agenti e le misure che li contengono. Nessuna misura è sufficiente da sola."
 />
 
-## Il bollettino, passo per passo
+## Configurazione di un agente per il bollettino
 
-Torniamo all'esempio e proviamo a configurare l'agente del bollettino. È uno scenario costruito per spiegare, non la descrizione di un sistema in uso.
+Consideriamo la configurazione dell'agente per il bollettino. È uno scenario costruito a scopo esplicativo, non la descrizione di un sistema in uso.
 
 <Flusso
   passi={[
-    { titolo: 'Legge le notifiche', testo: 'Accesso in sola lettura all’archivio; nessun dato esce.', colore: 'viola' },
-    { titolo: 'Controlla e calcola', testo: 'Duplicati, dati mancanti, incidenza per distretto: tutto su una copia.', colore: 'viola' },
-    { titolo: 'Scrive la bozza', testo: 'Testo, tabelle e grafici nella cartella delle bozze, con le anomalie.', colore: 'viola' },
-    { titolo: 'Si ferma e chiede', testo: 'Non può pubblicare né inviare: attende l’approvazione.', colore: 'ambra' },
-    { titolo: 'L’epidemiologa decide', testo: 'Rilegge, corregge, firma e pubblica. Ogni passo resta nel registro.', colore: 'verde' },
+    { titolo: 'Lettura delle notifiche', testo: 'Accesso in sola lettura all’archivio; nessun trasferimento di dati all’esterno.', colore: 'viola' },
+    { titolo: 'Controlli e calcoli', testo: 'Duplicati, dati mancanti, incidenza per distretto: tutto su una copia.', colore: 'viola' },
+    { titolo: 'Stesura della bozza', testo: 'Testo, tabelle e grafici nella cartella delle bozze, con le anomalie segnalate.', colore: 'viola' },
+    { titolo: 'Attesa di conferma', testo: 'L’agente non può pubblicare né inviare: si ferma e chiede l’approvazione.', colore: 'ambra' },
+    { titolo: 'Decisione finale', testo: 'L’epidemiologa rivede, corregge, firma e pubblica. Ogni passaggio resta nel registro.', colore: 'verde' },
   ]}
-  didascalia="Dove si ferma l'agente dell'esempio. I primi tre passi li compie da solo; la pubblicazione non è tra le azioni che gli sono permesse."
+  didascalia="I limiti dell'agente dell'esempio. I primi tre passaggi sono svolti in autonomia; la pubblicazione non è tra le azioni permesse."
 />
 
-Tre scelte reggono lo schema. L'agente legge l'archivio ma non lo modifica; scrive solo nella cartella delle bozze; non ha alcuno strumento per pubblicare o spedire. L'approvazione, poi, serve solo se è vera. La bozza arriva con l'elenco delle anomalie (un distretto senza dati, un picco insolito) e l'epidemiologa ha il tempo di verificarle, con il registro dei passi sotto mano.
+Lo schema si basa su tre scelte. L'agente legge l'archivio ma non lo modifica; scrive solo nella cartella delle bozze; non dispone di strumenti per pubblicare o inviare. L'approvazione, inoltre, è utile solo se comporta un controllo effettivo. La bozza è accompagnata dall'elenco delle anomalie (un distretto senza dati, un picco insolito) e l'epidemiologa ha il tempo di verificarle, consultando il registro dei passaggi.
 
-<Nota tipo="clinica" titolo="Cinque domande prima di adottare un agente">
-Quali strumenti ha, e quali dati può leggere? Quali delle sue azioni non si possono annullare, e chi le approva? Legge documenti che arrivano dall'esterno? Lavora sui sistemi reali o su copie? Che cosa resta nel registro, e chi lo guarda davvero?
+<Nota tipo="clinica" titolo="Valutazione prima dell'adozione di un agente">
+Di quali strumenti dispone l'agente, e quali dati può leggere? Quali azioni sono irreversibili, e chi le approva? Elabora documenti provenienti dall'esterno? Opera sui sistemi reali o su copie? Che cosa viene registrato, e chi controlla il registro?
 </Nota>
 
 ## In sintesi
 
-Un agente è un modello linguistico messo in un ciclo e dotato di strumenti: pensa, agisce, osserva, ripete. Gli strumenti lo rendono più utile e, per la stessa ragione, più pericoloso: un errore, o un'istruzione nascosta in un documento, può diventare un'azione. La sicurezza non si affida al solo modello: si costruisce intorno, con pochi permessi, un ambiente isolato, la conferma di una persona per ciò che non si può annullare e un registro di tutto. Quanta autonomia concedere si decide compito per compito, in proporzione al rischio, e si scrive nero su bianco.
+Un agente è un modello linguistico inserito in un ciclo e dotato di strumenti: decide, agisce, osserva, ripete. Gli strumenti ne aumentano l'utilità e, per la stessa ragione, i rischi: un errore, o un'istruzione nascosta in un documento, può tradursi in un'azione. La sicurezza non può dipendere dal solo modello: richiede privilegi minimi, un ambiente isolato, la conferma di una persona per le azioni irreversibili e il tracciamento di ogni passaggio. Il livello di autonomia si stabilisce per ciascun compito, in proporzione al rischio, e va documentato.

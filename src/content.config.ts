@@ -9,7 +9,7 @@ const articoli = defineCollection({
     generateId: ({ entry }) => entry.split('/')[0],
   }),
   schema: z.object({
-    titolo: z.string().max(90),
+    titolo: z.string().max(70),
     sottotitolo: z.string().max(220),
     percorso: z.enum(['fondamenta', 'linguaggio', 'valutazione', 'pratica', 'regole']),
     ordine: z.number().int().positive(),

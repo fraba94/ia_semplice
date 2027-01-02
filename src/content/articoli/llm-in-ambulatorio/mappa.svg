@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mp-t mp-d">
-  <title id="mp-t">Tre usi dei modelli linguistici per rischio e solidità delle prove</title>
-  <desc id="mp-d">Grafico a due assi, con posizioni indicative. In orizzontale le prove di beneficio nella pratica, in verticale il rischio per il paziente se un errore non viene fermato. Lo scriba in visita sta in basso a destra: prove più solide, il medico rilegge prima della firma. Le bozze di risposta ai messaggi stanno al centro. Il chatbot usato da solo dal cittadino sta in alto a sinistra: nessun vantaggio dimostrato e nessuno che rilegge.</desc>
+  <title id="mp-t">Tre impieghi dei modelli linguistici per rischio e solidità delle prove</title>
+  <desc id="mp-d">Grafico a due assi, con posizioni indicative. In orizzontale le prove di beneficio nella pratica, in verticale il rischio per il paziente se un errore non viene fermato. L'ambient scribe sta in basso a destra: prove più solide, il medico rivede la nota prima della firma. Le bozze di risposta ai messaggi stanno al centro. Il chatbot a uso diretto del cittadino sta in alto a sinistra: nessun vantaggio dimostrato e nessuna revisione professionale.</desc>
   <text class="t-mono" x="24" y="22">Rischio se l’errore non viene fermato</text>
   <text class="t-piccolo t-tenue fine" x="108" y="64">alto</text>
   <text class="t-piccolo t-tenue fine" x="108" y="330">basso</text>
@@ -11,7 +11,7 @@
   <text class="t-mono fine" x="716" y="376">Prove di beneficio nella pratica</text>
   <circle class="velo-ambra" cx="191.5" cy="100.2" r="20"/>
   <circle class="pieno-ambra" cx="191.5" cy="100.2" r="9"/>
-  <text class="t-forte" x="221.5" y="86.2">Chatbot usato da solo dal cittadino</text>
+  <text class="t-forte" x="221.5" y="86.2">Chatbot a uso diretto del cittadino</text>
   <text class="t-piccolo" x="221.5" y="105.2">nessun vantaggio nello studio randomizzato</text>
   <text class="t-piccolo t-tenue" x="221.5" y="123.2">controllo: nessuno</text>
   <circle class="velo-viola" cx="334.6" cy="185.7" r="20"/>
@@ -21,8 +21,8 @@
   <text class="t-piccolo t-tenue" x="364.6" y="208.7">controllo: il medico, prima dell’invio</text>
   <circle class="velo-blu" cx="477.6" cy="268.5" r="20"/>
   <circle class="pieno-blu" cx="477.6" cy="268.5" r="9"/>
-  <text class="t-forte" x="507.6" y="254.5">Scriba in visita</text>
+  <text class="t-forte" x="507.6" y="254.5">Ambient scribe</text>
   <text class="t-piccolo" x="507.6" y="273.5">due studi randomizzati</text>
   <text class="t-piccolo t-tenue" x="507.6" y="291.5">controllo: il medico, prima della firma</text>
-  <text class="t-piccolo t-tenue" x="24" y="400">Posizioni indicative: una sintesi di chi scrive a partire dagli studi citati, non una misura.</text>
+  <text class="t-piccolo t-tenue" x="24" y="400">Posizioni indicative: sintesi redazionale a partire dagli studi citati, non una misura.</text>
 </svg>

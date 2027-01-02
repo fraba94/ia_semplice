@@ -1,15 +1,15 @@
 ---
-titolo: "La matrice di confusione"
-sottotitolo: "Sensibilità, specificità e valori predittivi: quattro numeri per capire quanto sbaglia un algoritmo, e perché lo stesso algoritmo sbaglia in modo diverso da un ambulatorio all'altro."
+titolo: "Matrice di confusione: sensibilità, specificità e valori predittivi"
+sottotitolo: "Le misure di accuratezza diagnostica applicate agli algoritmi di classificazione, la corrispondenza con la terminologia informatica e l'effetto della prevalenza sul valore predittivo nei diversi setting."
 percorso: valutazione
 ordine: 1
 livello: base
 data: 2026-12-29
 inBreve:
-  - "Ogni risposta di un classificatore cade in una di quattro caselle: vero positivo, falso positivo, falso negativo, vero negativo."
-  - "Sensibilità e specificità descrivono il test; i valori predittivi descrivono che cosa significa un risultato per la persona che abbiamo davanti."
-  - "I valori predittivi dipendono dalla prevalenza: un algoritmo ottimo in ospedale può generare soprattutto falsi allarmi nello screening di popolazione."
-  - "Gli informatici usano altri nomi per le stesse misure: <em>recall</em> è la sensibilità, <em>precision</em> è il valore predittivo positivo."
+  - "La matrice di confusione classifica ogni risposta di un algoritmo come vero positivo, falso positivo, falso negativo o vero negativo, rispetto a un esame di riferimento."
+  - "Sensibilità e specificità descrivono le caratteristiche del test; i valori predittivi indicano quanto è affidabile un risultato positivo o negativo nel singolo paziente."
+  - "I valori predittivi dipendono dalla prevalenza: un algoritmo con buone prestazioni in ambito specialistico può generare soprattutto falsi positivi nello screening di popolazione."
+  - "In informatica le stesse misure hanno nomi diversi: <em>recall</em> corrisponde alla sensibilità, <em>precision</em> al valore predittivo positivo."
 prerequisiti: []
 fonti:
   - testo: "Altman DG, Bland JM. Diagnostic tests 1: sensitivity and specificity. BMJ. 1994;308:1552."
@@ -24,97 +24,97 @@ import matrice from './matrice.svg?raw';
 import quattroMisure from './quattro-misure.svg?raw';
 import prevalenza from './prevalenza.svg?raw';
 
-Un algoritmo guarda la fotografia di una retina e risponde: «retinopatia diabetica, da inviare all'oculista» oppure «nessun segno, controllo tra un anno». Prima di fidarci dobbiamo sapere quanto spesso sbaglia e, soprattutto, **in che modo** sbaglia. Perdere un malato e allarmare un sano sono errori diversi, con conseguenze diverse.
+Un algoritmo analizza la fotografia di una retina e restituisce uno di due risultati: «retinopatia diabetica, invio all'oculista» oppure «nessun segno, controllo tra un anno». Prima di adottarlo occorre sapere quanto spesso sbaglia e, soprattutto, **in che modo** sbaglia. Non riconoscere un malato e inviare allo specialista una persona sana sono errori diversi, con conseguenze diverse.
 
-Lo strumento per contarli è lo stesso che si usa da decenni per gli esami di laboratorio: una tabella con due righe e due colonne. Chi lavora con i dati la chiama **matrice di confusione**, perché mostra dove il modello confonde una classe con l'altra.
+Lo strumento per quantificarli è lo stesso che si usa da decenni per i test diagnostici: una tabella a due righe e due colonne. Nel *machine learning* prende il nome di **matrice di confusione**, perché mostra dove il modello confonde una classe con l'altra.
 
-## Quattro caselle
+## Costruzione della matrice
 
-Per riempire la tabella servono due informazioni per ogni persona: che cosa ha detto l'algoritmo e come stanno davvero le cose. La seconda viene da un **esame di riferimento**, cioè dal miglior metodo disponibile per stabilire la diagnosi; nel nostro esempio, la lettura delle immagini da parte di oculisti esperti.
+Per compilare la tabella servono due informazioni per ogni persona: il risultato dell'algoritmo e l'effettiva presenza della malattia. La seconda viene da un **esame di riferimento** (*gold standard*), cioè dal miglior metodo disponibile per stabilire la diagnosi; in questo esempio, la lettura delle immagini da parte di oculisti esperti.
 
-Immaginiamo di provare l'algoritmo su 1.000 persone con diabete, 100 delle quali hanno una retinopatia.
+Consideriamo l'applicazione dell'algoritmo a 1.000 persone con diabete, 100 delle quali hanno una retinopatia.
 
-<Figura svg={matrice} didascalia="La matrice di confusione dell'esempio. Le colonne dicono come stanno le cose, le righe che cosa ha risposto l'algoritmo. Le caselle verdi sono le risposte giuste." />
+<Figura svg={matrice} didascalia="La matrice di confusione dell'esempio. Le colonne riportano l'esito dell'esame di riferimento, le righe quello dell'algoritmo. Le caselle verdi sono le classificazioni corrette." />
 
-Le risposte giuste stanno su una diagonale: 90 **veri positivi** e 810 **veri negativi**. Sull'altra diagonale stanno i due tipi di errore.
+Le classificazioni corrette si trovano su una diagonale: 90 **veri positivi** e 810 **veri negativi**. Sull'altra diagonale si trovano i due tipi di errore.
 
-- I **falsi negativi** sono malati che l'algoritmo non ha visto. Qui sono 10: persone che tornano a casa rassicurate e che invece avrebbero bisogno di cure.
-- I **falsi positivi** sono sani segnalati per errore. Qui sono 90: persone che faranno una visita inutile, con l'ansia e i costi che ne derivano.
+- I **falsi negativi** sono malati che l'algoritmo non ha riconosciuto. Qui sono 10: persone rassicurate a torto, che avrebbero invece bisogno di una presa in carico.
+- I **falsi positivi** sono sani segnalati per errore. Qui sono 90: persone inviate a una visita non necessaria, con l'ansia e i costi che ne derivano.
 
-<Nota tipo="attenzione" titolo="L'accuratezza da sola inganna">
-L'algoritmo dell'esempio risponde bene 900 volte su 1.000: la sua **accuratezza** è del 90%. Ma un programma che rispondesse sempre «negativo», senza nemmeno guardare l'immagine, avrebbe la stessa accuratezza, perché i sani sono 900. Quando la malattia è rara, l'accuratezza premia chi non la cerca. Per questo servono misure che guardino i due errori separatamente.
+<Nota tipo="attenzione" titolo="I limiti dell'accuratezza complessiva">
+L'algoritmo dell'esempio classifica correttamente 900 persone su 1.000: la sua **accuratezza** è del 90%. Un programma che rispondesse sempre «negativo», senza nemmeno analizzare l'immagine, avrebbe però la stessa accuratezza, perché i sani sono 900. Quando la malattia è rara, un'accuratezza elevata è compatibile con una sensibilità nulla. Per questo servono misure che considerino separatamente i due errori.
 </Nota>
 
-## Due domande sul test
+## Sensibilità e specificità
 
-Le prime due misure si leggono **per colonne**: si parte da come stanno le cose e ci si chiede che cosa fa l'algoritmo.
+Le prime due misure si leggono **per colonne**: si parte dallo stato di malattia e si valuta il risultato dell'algoritmo.
 
-La **sensibilità** è la quota di malati che l'algoritmo trova. La **specificità** è la quota di sani che l'algoritmo riconosce come tali.
+La **sensibilità** è la quota di malati che l'algoritmo identifica come positivi. La **specificità** è la quota di sani che classifica come negativi.
 
 <Formula tex="\text{sensibilità} = \frac{VP}{VP + FN} \qquad\qquad \text{specificità} = \frac{VN}{VN + FP}" legenda="VP veri positivi, FN falsi negativi, VN veri negativi, FP falsi positivi" />
 
-Nell'esempio valgono entrambe 90%: l'algoritmo trova 90 malati su 100 e riconosce 810 sani su 900. Sono caratteristiche del test, che restano abbastanza stabili quando il test viene usato su persone simili a quelle dello studio.
+Nell'esempio valgono entrambe 90%: l'algoritmo identifica 90 malati su 100 e classifica correttamente 810 sani su 900. Sono caratteristiche del test, che restano abbastanza stabili quando il test viene applicato a una popolazione simile a quella dello studio.
 
-## Due domande sul risultato
+## Valore predittivo positivo e negativo
 
-In ambulatorio, però, la domanda arriva al contrario. Non sappiamo chi è malato: abbiamo in mano un risultato e vogliamo sapere quanto fidarci. Le due misure che rispondono si leggono **per righe**.
+In ambulatorio, però, il problema si pone in senso inverso. Lo stato di malattia non è noto: si dispone di un risultato e occorre stabilire quanto sia affidabile. Le due misure che rispondono a questa domanda si leggono **per righe**.
 
-Il **valore predittivo positivo** (VPP) è la quota di risultati positivi che corrisponde a un malato vero. Il **valore predittivo negativo** (VPN) è la quota di risultati negativi che corrisponde a un sano vero.
+Il **valore predittivo positivo** (VPP) è la quota di risultati positivi che corrisponde a persone malate. Il **valore predittivo negativo** (VPN) è la quota di risultati negativi che corrisponde a persone sane.
 
 <Figura svg={quattroMisure} didascalia="Le quattro misure sulla stessa tabella. Sensibilità e specificità usano una colonna, i valori predittivi una riga. La casella piena è il numeratore, il tratteggio racchiude il denominatore." />
 
-Il risultato sorprende quasi sempre: con sensibilità e specificità del 90%, **un positivo su due è un falso allarme**. I positivi sono 180 e solo 90 sono malati. Il risultato negativo, invece, è molto affidabile: su 820 negativi, 810 sono davvero sani.
+Il risultato è spesso controintuitivo: con sensibilità e specificità del 90%, **un positivo su due è un falso positivo**. I positivi sono 180 e solo 90 sono malati. Il risultato negativo, invece, è molto affidabile: su 820 negativi, 810 sono effettivamente sani.
 
-## Il peso della prevalenza
+## L'effetto della prevalenza
 
-Il valore predittivo non appartiene al test: appartiene al test **usato in una certa popolazione**. Cambia con la **prevalenza**, cioè con la quota di malati tra le persone esaminate.
+Il valore predittivo non è una proprietà del solo test, ma del test **applicato a una determinata popolazione**. Varia con la **prevalenza**, cioè con la quota di malati tra le persone esaminate.
 
-Portiamo lo stesso algoritmo in tre luoghi diversi, senza toccarlo.
+Consideriamo lo stesso algoritmo, senza alcuna modifica, in tre setting assistenziali diversi.
 
-<Figura svg={prevalenza} didascalia="Stesso algoritmo, tre popolazioni. Più la malattia è rara, più i positivi sono fatti di falsi allarmi." />
+<Figura svg={prevalenza} didascalia="Stesso algoritmo, tre popolazioni. Più la malattia è rara, maggiore è la quota di falsi positivi tra i positivi." />
 
-Dove la malattia è rara i sani sono tantissimi, e anche un piccolo tasso di errore su di loro produce molti falsi positivi. In una popolazione con prevalenza dell'1%, più di nove positivi su dieci sono persone sane. Nell'ambulatorio specialistico, dove tre pazienti su dieci hanno la malattia, quasi quattro positivi su cinque sono veri.
+Dove la malattia è rara i sani sono la grande maggioranza, e anche un tasso di errore contenuto produce molti falsi positivi. In una popolazione con prevalenza dell'1%, più di nove positivi su dieci sono persone sane. Nell'ambulatorio specialistico, dove tre pazienti su dieci hanno la malattia, quasi quattro positivi su cinque sono veri.
 
-<Nota tipo="clinica" titolo="Che cosa chiedere a chi propone un algoritmo">
-Un VPP dichiarato vale solo per la prevalenza dello studio che lo ha misurato. Prima di adottare uno strumento conviene chiedere: su quali pazienti è stato provato? Con quale prevalenza? Quella dei miei pazienti è simile? Se lo studio è stato fatto in un centro di riferimento e lo strumento sarà usato in medicina generale, i falsi positivi saranno molti di più di quelli attesi.
+<Nota tipo="clinica" titolo="Domande da porre al fornitore di un algoritmo">
+Un VPP dichiarato vale solo per la prevalenza dello studio che lo ha misurato. Prima dell'adozione conviene chiedere: in quale popolazione è stato validato lo strumento? Con quale prevalenza? È simile a quella della popolazione a cui è destinato? Se lo studio è stato condotto in un centro di riferimento e l'impiego è previsto in medicina generale, i falsi positivi saranno molti di più di quelli attesi.
 </Nota>
 
-## Lo stesso concetto, due vocabolari
+## Terminologia clinica e informatica
 
-Chi sviluppa i modelli viene dall'informatica e usa nomi diversi da quelli dell'epidemiologia. Leggendo un articolo tecnico o la scheda di un prodotto conviene avere sotto mano la corrispondenza.
+Chi sviluppa i modelli ha spesso una formazione informatica e usa termini diversi da quelli dell'epidemiologia. Per leggere un articolo tecnico o la scheda di un prodotto è utile conoscere la corrispondenza.
 
 <Tabella
-  colonne={['In clinica', 'In informatica', 'Come si calcola', 'Che cosa dice']}
+  colonne={['In clinica', 'In informatica', 'Come si calcola', 'Significato']}
   righe={[
-    ['Sensibilità', '<em>Recall</em>', 'VP / (VP + FN)', 'Quanti malati vengono trovati'],
-    ['Specificità', '<em>True negative rate</em>', 'VN / (VN + FP)', 'Quanti sani vengono riconosciuti'],
-    ['Valore predittivo positivo', '<em>Precision</em>', 'VP / (VP + FP)', 'Quanto fidarsi di un positivo'],
-    ['Valore predittivo negativo', '(nessun nome d’uso comune)', 'VN / (VN + FN)', 'Quanto fidarsi di un negativo'],
-    ['(poco usata)', '<em>F1 score</em>', 'media armonica di <em>precision</em> e <em>recall</em>', 'Un solo numero che riassume i positivi'],
+    ['Sensibilità', '<em>Recall</em>', 'VP / (VP + FN)', 'Quota di malati identificati'],
+    ['Specificità', '<em>True negative rate</em>', 'VN / (VN + FP)', 'Quota di sani classificati come tali'],
+    ['Valore predittivo positivo', '<em>Precision</em>', 'VP / (VP + FP)', 'Affidabilità di un risultato positivo'],
+    ['Valore predittivo negativo', '(nessun nome d’uso comune)', 'VN / (VN + FN)', 'Affidabilità di un risultato negativo'],
+    ['(poco usata)', '<em>F1 score</em>', 'media armonica di <em>precision</em> e <em>recall</em>', 'Sintesi delle due misure in un solo valore'],
   ]}
-  didascalia="Le stesse misure, con i nomi dell'epidemiologia e quelli dell'apprendimento automatico."
+  didascalia="Le stesse misure, con i nomi dell'epidemiologia e quelli del <em>machine learning</em>."
 />
 
-Una differenza merita attenzione. Gli articoli di informatica riportano spesso *precision* e *recall* e trascurano la specificità, perché nascono in contesti (la ricerca di documenti, per esempio) in cui i «negativi» sono milioni e nessuno li conta. In medicina i veri negativi sono persone, e la specificità serve.
+Una differenza merita attenzione. Gli articoli di informatica riportano spesso *precision* e *recall* e trascurano la specificità, perché queste misure nascono in contesti, come la ricerca di documenti, in cui i «negativi» sono milioni e non vengono conteggiati. In medicina i veri negativi sono persone, e la specificità è un'informazione necessaria.
 
-## Un caso reale
+## Lo screening della retinopatia diabetica
 
-Nel 2018 la Food and Drug Administration degli Stati Uniti ha autorizzato il primo sistema di IA capace di dare un risultato diagnostico senza la supervisione di uno specialista: un algoritmo per lo screening della retinopatia diabetica negli studi di medicina generale. Lo studio registrativo lo ha confrontato con l'esame di riferimento su 819 persone con diabete: la sensibilità è stata dell'87,2% e la specificità del 90,7%.
+Nel 2018 la Food and Drug Administration degli Stati Uniti ha autorizzato il primo sistema di IA in grado di fornire un risultato diagnostico senza la supervisione di uno specialista: un algoritmo per lo screening della retinopatia diabetica negli studi di medicina generale. Lo studio registrativo lo ha confrontato con l'esame di riferimento su 819 persone con diabete: la sensibilità è stata dell'87,2% e la specificità del 90,7%.
 
-Con numeri simili a quelli del nostro esempio valgono le stesse considerazioni: il risultato negativo rassicura, il risultato positivo è un invito ad approfondire. Lo strumento infatti non fa diagnosi definitive: decide chi deve essere visto dall'oculista.
+Con valori simili a quelli dell'esempio valgono le stesse considerazioni: il risultato negativo è rassicurante, quello positivo richiede un approfondimento. Lo strumento infatti non pone una diagnosi definitiva: seleziona le persone da inviare all'oculista.
 
 <Flusso
   passi={[
-    { titolo: 'Fotografia della retina', testo: 'Scattata in ambulatorio da personale formato, senza oculista.' },
-    { titolo: 'Lettura dell’algoritmo', testo: 'Risposta in pochi minuti: positivo o negativo.', colore: 'verde' },
-    { titolo: 'Se negativo', testo: 'Nuovo controllo tra dodici mesi. Pochi malati sfuggono.' },
-    { titolo: 'Se positivo', testo: 'Visita oculistica: molti positivi risulteranno sani.', colore: 'ambra' },
+    { titolo: 'Fotografia della retina', testo: 'Acquisita in ambulatorio da personale formato, senza oculista.' },
+    { titolo: 'Analisi dell’algoritmo', testo: 'Risultato in pochi minuti: positivo o negativo.', colore: 'verde' },
+    { titolo: 'Se negativo', testo: 'Nuovo controllo tra dodici mesi. I falsi negativi sono pochi.' },
+    { titolo: 'Se positivo', testo: 'Visita oculistica: molti positivi non avranno la malattia.', colore: 'ambra' },
   ]}
-  didascalia="Dove si colloca l'algoritmo nel percorso di screening: smista, non conclude."
+  didascalia="La collocazione dell'algoritmo nel percorso di screening: seleziona chi inviare allo specialista, non pone la diagnosi."
 />
 
 ## In sintesi
 
-La matrice di confusione separa i due errori possibili, il malato sfuggito e il sano allarmato. Sensibilità e specificità dicono quanto è bravo il test; i valori predittivi dicono quanto vale un risultato, e cambiano con la prevalenza. Davanti a un algoritmo che dichiara «accuratezza del 95%» la domanda giusta è sempre la stessa: quali sono le quattro caselle, e su quali pazienti sono state contate?
+La matrice di confusione distingue i due errori possibili, il falso negativo e il falso positivo. Sensibilità e specificità descrivono l'accuratezza del test; i valori predittivi indicano quanto è affidabile un risultato, e variano con la prevalenza. Davanti a un algoritmo che dichiara «accuratezza del 95%» occorre sempre chiedere la matrice completa e le caratteristiche della popolazione in cui è stata calcolata.
 
-Resta un punto in sospeso. Un algoritmo di solito non risponde «sì» o «no»: produce un numero tra 0 e 1, e qualcuno decide sopra quale **soglia** il risultato diventa positivo. Spostando la soglia si scambia sensibilità con specificità. È il tema dell'articolo sulla [curva ROC](/articoli/curva-roc-e-auc/).
+Resta un aspetto da considerare. Un algoritmo di solito non restituisce direttamente «positivo» o «negativo»: produce un punteggio tra 0 e 1, che diventa un risultato positivo sopra un **valore soglia** (*cut-off*) scelto da chi sviluppa o adotta il sistema. Spostando la soglia si guadagna sensibilità a scapito della specificità, o viceversa. È il tema dell'articolo sulla [curva ROC](/articoli/curva-roc-e-auc/).

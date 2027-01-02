@@ -1,15 +1,15 @@
 ---
-titolo: "Validazione esterna e deriva del modello"
-sottotitolo: "Le prestazioni di un modello sono misurate su certi pazienti, in un certo luogo, in un certo momento. Che cosa succede quando lo si porta altrove, e quando il tempo passa."
+titolo: "Validazione esterna e deriva dei modelli"
+sottotitolo: "Le prestazioni di un modello valgono per i pazienti, il contesto e il periodo in cui sono state misurate. Come verificarne la trasferibilità prima dell'adozione e come monitorarle nel tempo."
 percorso: valutazione
 ordine: 4
 livello: intermedio
 data: 2026-12-29
 inBreve:
-  - "La validazione interna prova il modello su dati della stessa fonte tenuti da parte; quella esterna su pazienti di un altro luogo o di un altro contesto di cura."
-  - "Lontano dai dati di sviluppo le prestazioni di solito calano: cambiano i pazienti, cambia il modo di raccogliere i dati, e le scorciatoie che il modello ha imparato smettono di funzionare."
-  - "Un diffuso modello per la sepsi, valutato da ricercatori indipendenti su 38.455 ricoveri, ha avuto un'AUC di 0,63 e non ha segnalato due sepsi su tre."
-  - "Anche un modello che funziona invecchia, perché i dati cambiano: è la <em>deriva</em>. Dopo l'introduzione servono misure periodiche, soglie di allarme e qualcuno che risponda."
+  - "La validazione interna usa dati della stessa fonte, tenuti separati dall'addestramento; quella esterna, pazienti di un'altra sede o di un altro setting assistenziale."
+  - "Nella validazione esterna le prestazioni di solito peggiorano: cambiano la casistica e le modalità di raccolta dei dati, e vengono meno le associazioni spurie apprese durante lo sviluppo."
+  - "Un modello per la sepsi in uso in centinaia di ospedali, valutato da ricercatori indipendenti su 38.455 ricoveri, ha avuto un'AUC di 0,63 e non ha segnalato due sepsi su tre."
+  - "Le prestazioni possono ridursi nel tempo perché cambiano i dati (<em>deriva</em>): dopo l'introduzione servono misure periodiche, soglie di intervento e responsabilità definite."
 prerequisiti: [overfitting, curva-roc-e-auc, calibrazione]
 fonti:
   - testo: "Ramspek CL, Jager KJ, Dekker FW, Zoccali C, van Diepen M. External validation of prognostic models: what, why, how, when and where? Clinical Kidney Journal. 2021;14(1):49-58."
@@ -36,105 +36,105 @@ import sepsi from './sepsi-mille-ricoveri.svg?raw';
 import allerte from './allerte-pandemia.svg?raw';
 import monitoraggio from './monitoraggio.svg?raw';
 
-La direzione di un ospedale valuta un modello che sorveglia i ricoverati e avvisa quando il rischio di sepsi sale. La scheda tecnica riporta buone prestazioni, misurate dal produttore qualche anno prima sui dati di altri ospedali.
+La direzione sanitaria di un ospedale valuta l'acquisizione di un modello che monitora i pazienti ricoverati e genera un *alert* quando il rischio di sepsi aumenta. La scheda tecnica riporta buone prestazioni, misurate dal produttore qualche anno prima sui dati di altri ospedali.
 
-Prima di accenderlo in reparto restano due domande, e quella scheda non risponde a nessuna delle due. La prima riguarda lo spazio: il modello funzionerà con i nostri pazienti, i nostri strumenti, il nostro modo di compilare la cartella? La seconda riguarda il tempo: se oggi funziona, funzionerà ancora tra tre anni? Alla prima risponde la **validazione esterna**. La seconda ha un nome meno noto: **deriva**.
+Prima dell'attivazione in reparto restano due domande, alle quali la scheda non risponde. La prima riguarda il contesto: il modello manterrà le stesse prestazioni con altri pazienti, altre apparecchiature e un altro modo di compilare la cartella clinica? La seconda riguarda il tempo: se oggi funziona, funzionerà ancora tra tre anni? Alla prima risponde la **validazione esterna**. La seconda rimanda a un concetto meno noto, la **deriva** (*drift*).
 
-## Tre distanze dai dati di sviluppo
+## Validazione interna, temporale ed esterna
 
-Validare un modello significa confrontare ciò che prevede con ciò che poi accade, in persone che non sono servite a costruirlo. Da una validazione all'altra cambia una cosa sola: quanto queste persone sono lontane dai dati di partenza.
+Validare un modello significa confrontarne le previsioni con gli esiti osservati, in persone che non sono servite a svilupparlo. I diversi tipi di validazione si distinguono per un solo aspetto: quanto queste persone differiscono da quelle dei dati di partenza.
 
-Nella **validazione interna** la distanza è minima. Si lavora con un solo archivio: una parte dei casi addestra il modello, il resto viene tenuto da parte e serve per la prova. Una variante che spreca meno dati è la **validazione incrociata** (*cross-validation*): l'archivio si divide in parti uguali, per esempio dieci, e a turno ciascuna fa da prova mentre le altre nove addestrano. La validazione interna serve a riconoscere l'[*overfitting*](/articoli/overfitting/), cioè a capire se il modello ha imparato una regola o ha memorizzato i suoi dati. Su ciò che accadrà altrove non dice nulla.
+Nella **validazione interna** la distanza è minima. Si lavora con un solo archivio: una parte dei casi serve ad addestrare il modello, il resto, tenuto separato dall'addestramento, a valutarlo. Una variante che utilizza meglio i dati è la **validazione incrociata** (*cross-validation*): l'archivio si divide in parti uguali, per esempio dieci, e a turno ciascuna serve per la valutazione mentre le altre nove servono per l'addestramento. La validazione interna permette di riconoscere l'[*overfitting*](/articoli/overfitting/), cioè di capire se il modello ha appreso una regola generale o ha memorizzato i dati. Non informa sulle prestazioni in altre sedi.
 
 <Figura svg={mappa} didascalia="I tipi di validazione, ordinati per distanza dai dati di sviluppo. Dividere a caso un archivio in due parti resta una validazione interna, anche quando la seconda parte viene chiamata «indipendente»." />
 
-Nella **validazione temporale** l'ospedale è lo stesso, ma i pazienti sono arrivati dopo: è una via di mezzo. Nella validazione esterna vera e propria cambia il luogo, o il contesto di cura. Nella sua forma più solida cambiano anche le persone che conducono lo studio: ricercatori diversi da quelli che hanno costruito il modello.
+Nella **validazione temporale**, di livello intermedio, l'ospedale è lo stesso ma i pazienti sono stati ricoverati in un periodo successivo. Nella validazione esterna vera e propria cambia la sede, o il setting assistenziale. Nella sua forma più solida cambia anche il gruppo di ricerca, indipendente da quello che ha sviluppato il modello.
 
-È una prova che si fa di rado. Una rassegna di 127 nuovi modelli predittivi ha trovato almeno una validazione esterna solo per uno su quattro, e una validazione fatta da autori del tutto diversi per circa uno su sei. Dove una validazione esterna c'era, l'AUC (la misura di discriminazione spiegata nell'articolo sulla [curva ROC](/articoli/curva-roc-e-auc/)) era in mediana più bassa di 0,05 rispetto allo studio di sviluppo.
+La validazione esterna è poco frequente. Una rassegna di 127 nuovi modelli predittivi ne ha trovata almeno una solo per uno su quattro, e una condotta da autori del tutto diversi per circa uno su sei. Dove era disponibile, l'AUC (la misura di discriminazione spiegata nell'articolo sulla [curva ROC](/articoli/curva-roc-e-auc/)) era in mediana più bassa di 0,05 rispetto allo studio di sviluppo.
 
-## Perché lontano da casa si peggiora
+## Cause del calo di prestazioni in altre sedi
 
-Un modello non impara la medicina: impara le regolarità statistiche dei dati che ha visto. Alcune valgono ovunque, altre appartengono al luogo in cui i dati sono stati raccolti.
+Un modello non apprende conoscenze mediche, ma le regolarità statistiche dei dati di addestramento. Alcune hanno validità generale, altre sono proprie della sede in cui i dati sono stati raccolti.
 
 <Confronto
   colonne={[
-    { etichetta: 'Chi', titolo: 'Pazienti diversi', colore: 'blu', punti: ['Età, gravità e malattie associate non sono le stesse.', 'La malattia è più rara, o più frequente.', 'Alcuni gruppi erano poco presenti nei dati di sviluppo.'] },
-    { etichetta: 'Come', titolo: 'Dati raccolti in altro modo', colore: 'viola', punti: ['Apparecchi e metodi di laboratorio sono di altro tipo.', 'Codici e campi della cartella si compilano diversamente.', 'Gli esami si chiedono con altri criteri e altri tempi.'] },
-    { etichetta: 'Che cosa', titolo: 'Scorciatoie imparate', colore: 'ambra', punti: ['Il modello ha legato l’esito a un indizio locale.', 'L’indizio non riguarda la malattia, ma il luogo o lo strumento.', 'Altrove l’indizio manca, oppure inganna.'] },
+    { etichetta: 'Casistica', titolo: 'Pazienti diversi', colore: 'blu', punti: ['Età, gravità e comorbilità non sono le stesse.', 'La malattia è più rara, o più frequente.', 'Alcuni gruppi erano poco presenti nei dati di sviluppo.'] },
+    { etichetta: 'Dati', titolo: 'Modalità di raccolta diverse', colore: 'viola', punti: ['Apparecchiature e metodi di laboratorio sono differenti.', 'Codifica e compilazione della cartella clinica seguono altre abitudini.', 'Gli esami si richiedono con altri criteri e altri tempi.'] },
+    { etichetta: 'Modello', titolo: 'Associazioni spurie apprese', colore: 'ambra', punti: ['Il modello ha associato l’esito a un elemento locale.', 'L’elemento non riguarda la malattia, ma la sede o lo strumento.', 'In altre sedi è assente o fuorviante.'] },
   ]}
-  didascalia="Tre ragioni per cui le prestazioni misurate durante lo sviluppo non si ritrovano altrove. Spesso agiscono insieme."
+  didascalia="Tre ragioni per cui le prestazioni misurate durante lo sviluppo non si confermano in altre sedi. Spesso coesistono."
 />
 
-La terza ragione è la più insidiosa, e c'è uno studio che la mostra bene. I ricercatori hanno addestrato reti neurali a riconoscere la polmonite su 158.323 radiografie del torace di tre sistemi ospedalieri statunitensi. In uno dei tre la polmonite era molto più frequente: 34% delle radiografie, contro circa l'1% negli altri due. E una rete addestrata apposta riconosceva da quale dei due ospedali maggiori veniva un'immagine in più del 99,9% dei casi.
+La terza ragione è la più insidiosa, ed è ben illustrata da uno studio sul riconoscimento della polmonite con reti neurali, addestrate su 158.323 radiografie del torace di tre sistemi ospedalieri statunitensi. In uno dei tre la polmonite era molto più frequente: 34% delle radiografie, contro circa l'1% negli altri due. Inoltre una rete addestrata a questo scopo riconosceva da quale dei due ospedali maggiori proveniva un'immagine in più del 99,9% dei casi.
 
-<Figura svg={dentroFuori} didascalia="Lo studio sulle radiografie del torace. La rete addestrata su due ospedali perde terreno nel terzo. In basso il risultato che si ottiene, negli ospedali di partenza, ordinando le immagini per provenienza senza guardarle." />
+<Figura svg={dentroFuori} didascalia="Lo studio sulle radiografie del torace. La rete addestrata su due ospedali ha prestazioni inferiori nel terzo. In basso il risultato che si ottiene, negli ospedali di partenza, ordinando le immagini solo per provenienza." />
 
-La rete addestrata sui dati di due ospedali ha avuto un'AUC di 0,931 su nuove immagini degli stessi ospedali e di 0,815 nel terzo. Il terzo dato della figura suggerisce una spiegazione. Tra i due ospedali di partenza la frequenza della polmonite era così diversa che sapere da dove veniva un'immagine, senza guardare i polmoni, bastava per un'AUC di 0,861. Un modello che impara a riconoscere il luogo sembra bravo finché resta in quei luoghi.
+La rete addestrata sui dati di due ospedali ha avuto un'AUC di 0,931 su nuove immagini degli stessi ospedali e di 0,815 nel terzo. Il terzo dato della figura suggerisce una spiegazione. Tra i due ospedali di partenza la frequenza della polmonite era così diversa che la sola provenienza dell'immagine, senza alcuna informazione sui polmoni, bastava per un'AUC di 0,861. Un modello che apprende a riconoscere la sede mostra buone prestazioni soltanto finché è impiegato in quelle sedi.
 
-## Un caso: l'allerta per la sepsi
+## L'esempio di un modello per la sepsi
 
 Nel 2021 un gruppo dell'Università del Michigan ha pubblicato la validazione esterna dell'Epic Sepsis Model, un modello proprietario per la previsione della sepsi in uso in centinaia di ospedali statunitensi. Gli autori, che non lo avevano sviluppato, lo hanno valutato su 38.455 ricoveri del proprio sistema ospedaliero. La sepsi è comparsa in 2.552 ricoveri, il 7%.
 
-L'AUC è risultata di 0,63 (intervallo di confidenza al 95% da 0,62 a 0,64): molto peggiore, scrivono gli autori, di quella riportata dallo sviluppatore. Per capire che cosa significa in corsia conviene riportare i risultati a 1.000 ricoveri.
+L'AUC è risultata di 0,63 (intervallo di confidenza al 95% da 0,62 a 0,64): molto peggiore, scrivono gli autori, di quella riportata dallo sviluppatore. Per coglierne il significato clinico conviene riportare i risultati a 1.000 ricoveri.
 
-<Figura svg={sepsi} didascalia="I risultati dello studio in proporzione, su 1.000 ricoveri (quelli reali sono 38.455, con 2.552 sepsi). Due sepsi su tre non vengono segnalate, e la maggior parte delle allerte riguarda pazienti senza sepsi." />
+<Figura svg={sepsi} didascalia="I risultati dello studio in proporzione, su 1.000 ricoveri (quelli reali sono 38.455, con 2.552 sepsi). Due sepsi su tre non vengono segnalate, e la maggior parte degli alert riguarda pazienti senza sepsi." />
 
-Il modello non ha segnalato 1.709 sepsi su 2.552, cioè due su tre. Intanto, con la soglia di allerta esaminata nello studio, ha generato allerte in 6.971 ricoveri, il 18% del totale: circa sette su otto riguardavano pazienti senza sepsi. E i pazienti con sepsi segnalati dal modello che non avevano già ricevuto l'antibiotico in tempo erano 183, il 7% di tutte le sepsi: rispetto alla pratica clinica corrente l'aiuto è stato piccolo.
+Il modello non ha segnalato 1.709 sepsi su 2.552, cioè due su tre. Con la soglia esaminata nello studio ha inoltre generato alert in 6.971 ricoveri, il 18% del totale: circa sette su otto riguardavano pazienti senza sepsi. I pazienti con sepsi segnalati dal modello che non avevano già ricevuto l'antibiotico in tempo erano 183, il 7% di tutte le sepsi: il vantaggio rispetto alla pratica clinica corrente è stato modesto.
 
-<Nota tipo="attenzione" titolo="Che cosa non dice questo studio">
-Lo studio riguarda un solo sistema ospedaliero e un periodo di circa dieci mesi. Non dimostra che i modelli per la sepsi siano inutili. Mostra che un modello può diffondersi in centinaia di ospedali senza che la sua capacità di riconoscere la malattia sia stata valutata in modo adeguato.
+<Nota tipo="attenzione" titolo="I limiti dello studio">
+Lo studio riguarda un solo sistema ospedaliero e un periodo di circa dieci mesi. Non dimostra che i modelli per la sepsi siano inutili. Mostra che un modello può diffondersi in centinaia di ospedali senza che la sua accuratezza sia stata valutata in modo adeguato.
 </Nota>
 
-## Anche un buon modello invecchia
+## La deriva: il calo di prestazioni nel tempo
 
-Superare una validazione esterna non chiude la questione. Il modello resta quello del giorno in cui è stato addestrato; l'ospedale intorno cambia. Quando i dati su cui il modello lavora si allontanano da quelli su cui è stato costruito, le prestazioni peggiorano: è la **deriva** (*model drift* o *dataset shift*). È lo stesso problema della validazione esterna, spostato sull'asse del tempo.
+Una validazione esterna favorevole non è definitiva. Il modello resta quello del momento in cui è stato addestrato, mentre il contesto ospedaliero cambia. Quando i dati in ingresso si discostano da quelli di sviluppo, le prestazioni possono peggiorare: è la **deriva** (*model drift* o *dataset shift*), l'equivalente nel tempo del problema che la validazione esterna affronta tra sedi diverse.
 
 <Tabella
-  colonne={['Che cosa cambia', 'Esempi', 'Che cosa succede']}
+  colonne={['Che cosa cambia', 'Esempi', 'Effetto sui dati']}
   righe={[
-    ['Gli strumenti', 'Un dosaggio più sensibile della troponina; il passaggio da ICD-9 a ICD-10; un aggiornamento della cartella clinica elettronica', 'Lo stesso dato non significa più la stessa cosa, o arriva al modello in un’altra forma'],
-    ['I pazienti e le cure', 'Una terapia nuova entrata nella pratica; la stagione influenzale; un’epidemia', 'Cambiano la frequenza della malattia e il legame tra i segni e l’esito'],
+    ['Gli strumenti', 'Un dosaggio più sensibile della troponina; il passaggio da ICD-9 a ICD-10; un aggiornamento della cartella clinica elettronica', 'Lo stesso dato assume un altro significato, o arriva al modello in un’altra forma'],
+    ['I pazienti e le cure', 'Una terapia nuova entrata nella pratica; la stagione influenzale; un’epidemia', 'Cambiano la frequenza della malattia e l’associazione tra i segni e l’esito'],
     ['I comportamenti', 'Regole di rimborso che modificano la codifica; nuovi criteri diagnostici', 'La stessa diagnosi viene registrata più spesso, o con altri criteri'],
   ]}
-  didascalia="Le cause più comuni della deriva, raggruppate come in una lettera pubblicata sul New England Journal of Medicine nel 2021. In nessuno di questi casi qualcuno ha toccato il modello."
+  didascalia="Le cause più comuni della deriva, raggruppate come in una lettera pubblicata sul New England Journal of Medicine nel 2021. In nessuno di questi casi il modello è stato modificato."
 />
 
-Il caso più brusco è stato la pandemia. Lo stesso modello per la sepsi è stato seguito in 24 ospedali di quattro sistemi sanitari statunitensi tra novembre 2019 e aprile 2020.
+L'esempio più netto è quello della pandemia. Lo stesso modello per la sepsi è stato seguito in 24 ospedali di quattro sistemi sanitari statunitensi tra novembre 2019 e aprile 2020.
 
-<Figura svg={allerte} didascalia="La quota di ricoverati che in un giorno generano un'allerta di sepsi, settimana per settimana, in 24 ospedali statunitensi. La fascia azzurra copre i valori delle otto settimane prima del primo caso di COVID-19. Sotto, i pazienti ricoverati." />
+<Figura svg={allerte} didascalia="La quota giornaliera di ricoverati con un alert di sepsi, settimana per settimana, in 24 ospedali statunitensi. La fascia azzurra copre i valori delle otto settimane prima del primo caso di COVID-19. Sotto, i pazienti ricoverati." />
 
-Tre settimane prima del primo caso di COVID-19 generava un'allerta, in un giorno, il 9% dei ricoverati; tre settimane dopo, il 21%. I ricoverati erano diminuiti del 35%: secondo gli autori gli interventi programmati erano stati rinviati e chi restava in ospedale era in media più grave. Le allerte al giorno sono comunque aumentate del 43%. All'Università del Michigan, dopo le segnalazioni degli infermieri, sono state sospese nell'aprile 2020. Lo studio non ha misurato quante di quelle allerte fossero corrette. Mostra che i pazienti erano cambiati, e con loro il comportamento del modello.
+Tre settimane prima del primo caso di COVID-19 generava un alert, in un giorno, il 9% dei ricoverati; tre settimane dopo, il 21%. I ricoverati erano diminuiti del 35%: secondo gli autori gli interventi programmati erano stati rinviati e chi restava in ospedale era in media più grave. Gli alert giornalieri sono comunque aumentati del 43%. All'Università del Michigan, dopo le segnalazioni degli infermieri, sono stati sospesi nell'aprile 2020. Lo studio non ha misurato quanti di quegli alert fossero corretti. Mostra che la casistica era cambiata, e con essa il comportamento del modello.
 
-## Sorvegliare dopo l'introduzione
+## Il monitoraggio dopo l'introduzione
 
-La deriva di rado fa rumore come una pandemia. Più spesso è lenta, e si vede solo se qualcuno misura. Il **monitoraggio dopo l'introduzione** consiste nel ripetere a intervalli regolari, sui pazienti del proprio ospedale, le misure fatte durante la validazione, e nel fissare in anticipo i valori oltre i quali si interviene.
+La deriva è raramente così evidente. Più spesso è graduale, e si riconosce solo con misure sistematiche. Il **monitoraggio dopo l'introduzione** consiste nel ripetere a intervalli regolari, sui pazienti del proprio ospedale, le misure della validazione, e nel fissare in anticipo i valori oltre i quali intervenire.
 
-Conta anche che cosa si misura. L'articolo sulla [calibrazione](/articoli/calibrazione/) racconta di sette modelli per il danno renale acuto, costruiti sui ricoveri del 2003 negli ospedali dei veterani statunitensi e seguiti per nove anni. La discriminazione si è mantenuta, mentre la calibrazione è peggiorata: i modelli hanno finito per sovrastimare il rischio. Chi avesse controllato solo l'AUC non si sarebbe accorto di nulla.
+È importante anche la scelta delle misure. L'articolo sulla [calibrazione](/articoli/calibrazione/) descrive sette modelli per il danno renale acuto, sviluppati sui ricoveri del 2003 negli ospedali dei veterani statunitensi e seguiti per nove anni. La discriminazione si è mantenuta, mentre la calibrazione è peggiorata: i modelli hanno finito per sovrastimare il rischio. Il controllo della sola AUC non avrebbe rilevato il problema.
 
-<Figura svg={monitoraggio} didascalia="Un esempio inventato di monitoraggio. L'AUC resta stabile, mentre il rapporto tra eventi osservati ed eventi previsti scende piano fino a passare la soglia di allarme. Dopo la ricalibrazione torna vicino a 1." />
+<Figura svg={monitoraggio} didascalia="Un esempio ipotetico di monitoraggio. L'AUC resta stabile, mentre il rapporto tra eventi osservati ed eventi previsti si riduce gradualmente fino a scendere sotto la soglia di intervento. Dopo la ricalibrazione torna vicino a 1." />
 
-Quando una soglia viene superata si cerca la causa, e la risposta dipende da quella. Si può correggere un dato che arriva nel formato sbagliato, **ricalibrare** il modello (cioè ritoccare le probabilità che produce, lasciando intatto il resto), **riaddestrarlo** su dati recenti, oppure sospenderlo. Un modello aggiornato in modo esteso va validato di nuovo prima di sostituire il precedente.
+Quando una soglia viene superata si ricerca la causa, da cui dipende la risposta. Si può correggere un dato che arriva nel formato sbagliato, **ricalibrare** il modello (cioè correggere le probabilità stimate, lasciando intatto il resto), **riaddestrarlo** su dati recenti, oppure sospenderlo. Un modello aggiornato in modo esteso va validato di nuovo prima di sostituire il precedente.
 
 <Flusso
   passi={[
-    { titolo: 'Misurare', testo: 'Dati in ingresso, allerte, discriminazione e calibrazione, a scadenze fisse.', colore: 'blu' },
-    { titolo: 'Confrontare', testo: 'Con le soglie decise prima e con le segnalazioni dei clinici.', colore: 'ambra' },
+    { titolo: 'Misurare', testo: 'Dati in ingresso, alert, discriminazione e calibrazione, a scadenze fisse.', colore: 'blu' },
+    { titolo: 'Confrontare', testo: 'Con le soglie prefissate e con le segnalazioni dei clinici.', colore: 'ambra' },
     { titolo: 'Indagare', testo: 'Che cosa è cambiato: strumenti, pazienti o comportamenti?' },
-    { titolo: 'Correggere', testo: 'Ricalibrare, riaddestrare o sospendere. Poi si misura di nuovo.', colore: 'verde' },
+    { titolo: 'Correggere', testo: 'Ricalibrare, riaddestrare o sospendere. Poi misurare di nuovo.', colore: 'verde' },
   ]}
-  didascalia="Il ciclo del monitoraggio. Non ha un ultimo passo: dopo ogni correzione si ricomincia dalle misure."
+  didascalia="Il ciclo del monitoraggio. È un processo continuo: dopo ogni correzione si riprende dalle misure."
 />
 
-Il ciclo conviene avviarlo prima dell'uso: per un periodo il modello lavora «in silenzio», senza mostrare nulla ai clinici, e intanto se ne misurano le prestazioni sui pazienti del posto, anche per sottogruppi. Poi servono cose che un software non porta con sé: i dati sugli esiti, che non sempre sono disponibili subito; persone con il compito e l'autorità di guardare i numeri e decidere; un modo semplice, per chi usa il modello, di segnalare che qualcosa non torna.
+Il ciclo dovrebbe iniziare prima dell'impiego clinico: per un periodo il modello opera in modalità silente, senza mostrare i risultati ai clinici, e intanto se ne misurano le prestazioni sui pazienti locali, anche con analisi per sottogruppi. Servono poi risorse che il software non fornisce: i dati sugli esiti, che non sempre sono disponibili subito; persone con il compito e l'autorità di esaminare i risultati e decidere; una procedura semplice con cui chi utilizza il modello possa segnalare le anomalie.
 
 Nell'Unione europea, per i sistemi di IA ad alto rischio, il monitoraggio è anche un obbligo di legge: l'AI Act chiede ai fornitori un sistema di monitoraggio successivo all'immissione sul mercato, che raccolga e analizzi i dati sulle prestazioni per tutta la vita del sistema.
 
-<Nota tipo="clinica" titolo="Che cosa chiedere prima di adottare un modello">
-Chi lo ha validato, oltre a chi lo ha costruito? Su pazienti simili ai nostri, in un contesto di cura come il nostro, e quando? Si può provarlo qui in modo silenzioso prima di usarlo? Chi lo sorveglierà, con quali misure e quali soglie? Chi ha l'autorità di spegnerlo?
+<Nota tipo="clinica" titolo="Domande da porre prima dell'adozione">
+Il modello è stato validato da un gruppo indipendente da chi lo ha sviluppato? Su una casistica simile a quella locale, in un setting assistenziale analogo, e quando? È possibile un periodo di prova in modalità silente? Chi ne curerà il monitoraggio, con quali misure e quali soglie? Chi ha l'autorità di sospenderlo?
 </Nota>
 
 ## In sintesi
 
-Le prestazioni di un modello valgono per i pazienti, il luogo e il momento in cui sono state misurate. La validazione interna dice se il modello ha imparato qualcosa; quella esterna dice se ciò che ha imparato vale altrove, e di solito vale un po' meno. La deriva ricorda che anche il luogo di partenza cambia: strumenti, pazienti e abitudini si spostano, il modello resta fermo. Adottare un modello vuol dire quindi prendersi un impegno che continua: misurare, confrontare, correggere.
+Le prestazioni di un modello valgono per i pazienti, la sede e il periodo in cui sono state misurate. La validazione interna verifica che il modello abbia appreso regolarità generalizzabili ai dati della stessa fonte; quella esterna, che restino valide in altre sedi, dove le prestazioni sono di solito un po' inferiori. Anche nella sede di origine, però, strumenti, pazienti e comportamenti cambiano, mentre il modello resta invariato. L'adozione comporta quindi un impegno continuativo: misurare, confrontare, correggere.
 
-Resta la domanda più importante. Un modello ben validato e ben sorvegliato migliora davvero la salute dei pazienti? Un'AUC, per quanto solida, non lo dice. È il tema dell'articolo [Dall'AUC al letto del paziente](/articoli/dalle-metriche-all-impatto/).
+Resta la questione più importante: se un modello ben validato e monitorato migliori gli esiti clinici. Un'AUC, per quanto solida, non lo dimostra. È il tema dell'articolo [Valutazione clinica dell'IA](/articoli/dalle-metriche-all-impatto/).

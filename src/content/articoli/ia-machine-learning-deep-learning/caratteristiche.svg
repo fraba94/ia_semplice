@@ -1,7 +1,7 @@
 <svg class="schema" viewBox="0 0 760 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cr-t cr-d">
   <title id="cr-t">Machine learning classico e deep learning davanti alla stessa fotografia della retina</title>
-  <desc id="cr-d">Due righe. Nel machine learning classico una persona sceglie e misura alcune variabili della fotografia (microaneurismi, emorragie, essudati) e un modello semplice, per esempio un albero decisionale, le usa per rispondere. Nel deep learning la rete riceve i pixel e trova da sola, strato dopo strato, le caratteristiche utili: prima bordi e macchie, poi forme complesse.</desc>
-  <text class="t-mono" x="24" y="28">Machine learning classico · che cosa misurare lo decide una persona</text>
+  <desc id="cr-d">Due righe. Nel machine learning classico una persona sceglie e misura alcune variabili della fotografia (microaneurismi, emorragie, essudati) e un modello semplice, per esempio un albero decisionale, le usa per rispondere. Nel deep learning la rete riceve i pixel e ricava, strato dopo strato, le caratteristiche utili: prima bordi e macchie, poi forme complesse.</desc>
+  <text class="t-mono" x="24" y="28">Machine learning classico · una persona sceglie le variabili</text>
   <rect class="box" x="24" y="62" width="96" height="96" rx="6"/>
   <circle class="velo" cx="72" cy="110" r="40"/>
   <circle class="pieno-tenue" cx="92" cy="106" r="7"/>
@@ -45,7 +45,7 @@
   <rect class="sfondo" x="640" y="74" width="96" height="72" rx="6"/>
   <text class="t-mono centro" x="688" y="102">Risposta</text>
   <text class="t-titolo centro" x="688" y="128">sì o no</text>
-  <text class="t-mono" x="24" y="228">Deep learning · che cosa guardare lo trova la rete</text>
+  <text class="t-mono" x="24" y="228">Deep learning · la rete ricava le caratteristiche</text>
   <rect class="sfondo" x="24" y="262" width="7" height="7"/>
   <rect class="sfondo" x="32" y="262" width="7" height="7"/>
   <rect class="sfondo" x="40" y="262" width="7" height="7"/>

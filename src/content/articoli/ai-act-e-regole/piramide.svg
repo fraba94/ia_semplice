@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pr-t pr-d">
   <title id="pr-t">I quattro livelli di rischio del regolamento europeo sull'IA</title>
-  <desc id="pr-d">Piramide a quattro piani. In cima il rischio inaccettabile, con le pratiche vietate. Sotto l'alto rischio, con requisiti e controlli. Poi gli obblighi di trasparenza. Alla base, la più larga, il rischio minimo o nullo, senza obblighi specifici. I modelli per finalità generali seguono regole a parte.</desc>
+  <desc id="pr-d">Piramide a quattro livelli. In cima il rischio inaccettabile, con le pratiche vietate. Sotto l'alto rischio, con requisiti e controlli. Poi gli obblighi di trasparenza. Alla base, la più larga, il rischio minimo o nullo, senza obblighi specifici. I modelli per finalità generali seguono regole a parte.</desc>
   <text class="t-mono" x="24" y="22">Livello</text>
   <text class="t-mono" x="316" y="22">Che cosa chiede il regolamento</text>
   <polygon class="box-rosso" points="150,40 150,40 180.3,113 119.7,113"/>
@@ -16,7 +16,7 @@
   <polygon class="box" points="85.8,195 214.2,195 243.3,265 56.7,265"/>
   <line class="griglia" x1="236.8" y1="230" x2="304" y2="230"/>
   <text class="t-forte" x="316" y="216">Rischio di trasparenza</text>
-  <text class="t-piccolo" x="316" y="236">Dire alle persone che hanno davanti una macchina (articolo 50).</text>
+  <text class="t-piccolo" x="316" y="236">Informare chi interagisce con un sistema di IA (articolo 50).</text>
   <text class="t-piccolo t-tenue" x="316" y="255">Es. chatbot che risponde ai cittadini.</text>
   <polygon class="sfondo" points="54.3,271 245.7,271 276,344 24,344"/>
   <line class="griglia" x1="268.9" y1="307.5" x2="304" y2="307.5"/>

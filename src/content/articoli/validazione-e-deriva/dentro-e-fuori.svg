@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vz-t vz-d">
   <title id="vz-t">Una rete per la polmonite, negli ospedali di partenza e in un terzo ospedale</title>
-  <desc id="vz-d">Grafico a barre orizzontali dell'AUC, su una scala da 0,5 a 1. La rete addestrata sulle radiografie di due ospedali ha un'AUC di 0,931 su immagini nuove degli stessi ospedali e di 0,815 in un terzo ospedale. Ordinare le immagini dei due ospedali di partenza solo per provenienza, senza guardarle, dà un'AUC di 0,861.</desc>
+  <desc id="vz-d">Grafico a barre orizzontali dell'AUC, su una scala da 0,5 a 1. La rete addestrata sulle radiografie di due ospedali ha un'AUC di 0,931 su immagini nuove degli stessi ospedali e di 0,815 in un terzo ospedale. Ordinare le immagini dei due ospedali di partenza solo per provenienza, senza analizzarle, dà un'AUC di 0,861.</desc>
   <text class="t-mono" x="24" y="28">La rete addestrata su due ospedali</text>
   <line class="griglia" x1="316" y1="44" x2="316" y2="292"/>
   <line class="griglia" x1="388" y1="44" x2="388" y2="292"/>
@@ -9,20 +9,20 @@
   <line class="griglia" x1="604" y1="44" x2="604" y2="292"/>
   <line class="griglia" x1="676" y1="44" x2="676" y2="292"/>
   <line class="griglia" x1="24" y1="178" x2="736" y2="178"/>
-  <text class="t-mono" x="24" y="204">La scorciatoia, senza nessuna rete</text>
+  <text class="t-mono" x="24" y="204">Scorciatoia, senza alcuna rete</text>
   <text class="t-forte" x="24" y="76">Negli ospedali di partenza</text>
   <text class="t-piccolo t-tenue" x="24" y="96">radiografie nuove degli stessi due ospedali</text>
   <rect class="pieno-blu" x="316" y="62" width="310.3" height="28" rx="3"/>
   <text class="t-titolo t-numero t-blu" x="636.3" y="82">0,931</text>
   <text class="t-forte" x="24" y="140">In un terzo ospedale</text>
-  <text class="t-piccolo t-tenue" x="24" y="160">mai visto durante l'addestramento</text>
+  <text class="t-piccolo t-tenue" x="24" y="160">non incluso nell'addestramento</text>
   <rect class="pieno-viola" x="316" y="126" width="226.8" height="28" rx="3"/>
   <text class="t-titolo t-numero t-viola" x="552.8" y="146">0,815</text>
   <line class="linea" x1="492.4" y1="162" x2="593.2" y2="162"/>
   <line class="linea" x1="492.4" y1="158" x2="492.4" y2="166"/>
   <line class="linea" x1="593.2" y1="158" x2="593.2" y2="166"/>
   <text class="t-piccolo t-tenue" x="603.2" y="166">IC 95%</text>
-  <text class="t-forte" x="24" y="238">Senza guardare i polmoni</text>
+  <text class="t-forte" x="24" y="238">Solo la provenienza</text>
   <text class="t-piccolo t-tenue" x="24" y="258">immagini dei due ospedali di partenza,</text>
   <text class="t-piccolo t-tenue" x="24" y="276">ordinate solo per provenienza</text>
   <rect class="pieno-ambra" x="316" y="224" width="259.9" height="28" rx="3"/>
@@ -40,7 +40,7 @@
   <text class="t-piccolo t-numero t-tenue centro" x="604" y="314">0,9</text>
   <line class="asse sottile" x1="676" y1="292" x2="676" y2="297"/>
   <text class="t-piccolo t-numero t-tenue centro" x="676" y="314">1,0</text>
-  <text class="t-piccolo t-tenue centro" x="316" y="334">come tirare a sorte</text>
+  <text class="t-piccolo t-tenue centro" x="316" y="334">scelta casuale</text>
   <text class="t-piccolo t-tenue centro" x="676" y="334">perfetto</text>
   <text class="t-mono fine" x="736" y="314">AUC</text>
 </svg>

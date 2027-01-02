@@ -1,5 +1,5 @@
 <svg class="schema" viewBox="0 0 760 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fp-t fp-d">
-  <title id="fp-t">Fuga di informazione: dividere per immagine o dividere per paziente</title>
+  <title id="fp-t">Data leakage: divisione per immagine e divisione per paziente</title>
   <desc id="fp-d">Schema con sei pazienti e otto sezioni di risonanza ciascuno. A sinistra le sezioni sono divise a caso tra addestramento e test: ogni paziente finisce da entrambe le parti. A destra si dividono i pazienti: quattro in addestramento e due nel test, ciascuno con tutte le sue sezioni. In uno studio su risonanze cerebrali con diagnosi assegnate a caso, la prima divisione dava circa il 95% di risposte giuste nel test, la seconda circa il 50%.</desc>
   <text class="t-mono" x="24" y="24">Sbagliato</text>
   <text class="t-titolo" x="24" y="50">Divisione per immagine</text>
@@ -128,7 +128,7 @@
   <text class="t-mono" x="400" y="382">Prova con diagnosi assegnate a caso</text>
   <text class="t-grande t-numero" x="400" y="420">≈50%</text>
   <text class="t-piccolo" x="484" y="408">di risposte giuste nel test:</text>
-  <text class="t-piccolo" x="484" y="426">come tirando una moneta</text>
+  <text class="t-piccolo" x="484" y="426">quanto atteso per caso</text>
   <line class="griglia" x1="380" y1="16" x2="380" y2="428"/>
   <rect class="box-blu" x="24" y="448" width="14" height="14" rx="3"/>
   <text class="t-piccolo" x="46" y="460">sezione usata per l’addestramento</text>

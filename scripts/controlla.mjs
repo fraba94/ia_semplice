@@ -74,7 +74,7 @@ for (const id of elenco) {
     if (typeof d[k] !== 'string' || !d[k].trim()) errori.push(`«${k}» manca`);
     else if (d[k].length > max) errori.push(`«${k}» è lungo ${d[k].length} caratteri, il massimo è ${max}`);
   };
-  testo('titolo', 90);
+  testo('titolo', 70);
   testo('sottotitolo', 220);
   if (!PERCORSI.includes(d.percorso)) errori.push(`«percorso» deve essere uno tra: ${PERCORSI.join(', ')}`);
   if (!Number.isInteger(d.ordine) || d.ordine < 1) errori.push('«ordine» deve essere un numero intero');

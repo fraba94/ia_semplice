@@ -11,12 +11,15 @@ import '../styles/schemi.css';
 import Marchio from '../components/Marchio.astro';
 import Punte from '../components/Punte.astro';
 import { SITO, PERCORSI, url } from '../lib/sito';
+import { CREDITI } from '../lib/crediti';
 
 interface Props { titolo?: string; descrizione?: string; tipo?: 'website' | 'article' }
 const { titolo, descrizione = SITO.descrizione, tipo = 'website' } = Astro.props;
 const titoloPagina = titolo ? `${titolo} · ${SITO.nome}` : `${SITO.nome} · ${SITO.motto}`;
 const canonico = new URL(Astro.url.pathname, Astro.site);
 const qui = Astro.url.pathname;
+const anno = new Date().getFullYear();
+const anni = anno > CREDITI.annoInizio ? `${CREDITI.annoInizio}-${anno}` : `${CREDITI.annoInizio}`;
 const voci = [
   { href: url('/articoli/'), testo: 'Articoli' },
   { href: url('/percorsi/'), testo: 'Percorsi' },
@@ -30,7 +33,9 @@ const voci = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titoloPagina}</title>
     <meta name="description" content={descrizione} />
+    <meta name="author" content={CREDITI.autore} />
     <link rel="canonical" href={canonico} />
+    <link rel="license" href={CREDITI.licenza.url} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={SITO.nome} href={url('/rss.xml')} />
     <meta property="og:type" content={tipo} />
@@ -79,7 +84,7 @@ const voci = [
       <div class="contenitore piede-griglia">
         <div>
           <a class="marchio" href={url('/')}><Marchio /><span>{SITO.nome}</span></a>
-          <p class="avviso">{SITO.motto} I contenuti hanno scopo divulgativo e formativo: non sostituiscono il giudizio clinico, le linee guida né il parere di un professionista.</p>
+          <p class="avviso">{SITO.motto} I contenuti hanno finalità informative e formative: non sostituiscono le linee guida, il giudizio clinico né il parere di un professionista.</p>
         </div>
         <div>
           <h2>Percorsi</h2>
@@ -91,11 +96,19 @@ const voci = [
             <li><a href={url('/articoli/')}>Tutti gli articoli</a></li>
             <li><a href={url('/cerca/')}>Cerca</a></li>
             <li><a href={url('/informazioni/')}>Informazioni e fonti</a></li>
+            <li><a href={url('/note-legali/')}>Crediti e note legali</a></li>
+            <li><a href={url('/privacy/')}>Dati personali e cookie</a></li>
+            <li><a href={CREDITI.segnalazioni}>Segnala un errore</a></li>
             <li><a href={url('/rss.xml')}>Feed RSS</a></li>
             <li><a href={SITO.repo}>Codice su GitHub</a></li>
           </ul>
         </div>
       </div>
+      <div class="contenitore"><p class="piede-crediti">
+        <span>© {anni} <a href={url('/note-legali/#autore')}>{CREDITI.autore}</a></span>
+        <span>Testi e schemi con licenza <a href={CREDITI.licenza.url} rel="license noopener">{CREDITI.licenza.sigla}</a></span>
+        <span>Codice con licenza <a href={`${SITO.repo}/blob/main/LICENSE`}>MIT</a></span>
+      </p></div>
     </footer>
 
     <script is:inline>

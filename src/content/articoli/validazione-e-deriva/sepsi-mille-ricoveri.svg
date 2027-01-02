@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vs-t vs-d">
   <title id="vs-t">La validazione esterna di un modello per la sepsi, riportata a 1.000 ricoveri</title>
-  <desc id="vs-d">Mille punti, uno per ricovero. 44 sono ricoveri con sepsi che il modello non ha segnalato, 22 ricoveri con sepsi segnalati, 159 ricoveri segnalati senza sepsi, 775 ricoveri senza sepsi e senza allerta. Il modello trova una sepsi su tre e circa un'allerta su otto corrisponde a una sepsi.</desc>
+  <desc id="vs-d">Mille punti, uno per ricovero. 44 sono ricoveri con sepsi che il modello non ha segnalato, 22 ricoveri con sepsi segnalati, 159 ricoveri segnalati senza sepsi, 775 ricoveri senza sepsi e senza alert. Il modello trova una sepsi su tre e circa un alert su otto corrisponde a una sepsi.</desc>
   <text class="t-mono" x="24" y="26">1.000 ricoveri · un punto, un ricovero</text>
   <circle class="pieno-rosso" cx="30" cy="52" r="4"/>
   <circle class="pieno-rosso" cx="30" cy="63" r="4"/>
@@ -1004,21 +1004,21 @@
   <circle class="pieno-tenue" cx="459" cy="316" r="4"/>
   <circle class="pieno-rosso" cx="506" cy="56" r="6"/>
   <text class="t-titolo t-numero t-rosso fine" x="560" y="62">44</text>
-  <text x="572" y="62">sepsi senza allerta</text>
+  <text x="572" y="62">sepsi senza alert</text>
   <circle class="pieno-verde" cx="506" cy="88" r="6"/>
   <text class="t-titolo t-numero t-verde fine" x="560" y="94">22</text>
-  <text x="572" y="94">sepsi con allerta</text>
+  <text x="572" y="94">sepsi con alert</text>
   <circle class="pieno-ambra" cx="506" cy="120" r="6"/>
   <text class="t-titolo t-numero t-ambra fine" x="560" y="126">159</text>
-  <text x="572" y="126">allerte senza sepsi</text>
+  <text x="572" y="126">alert senza sepsi</text>
   <circle class="pieno-tenue" cx="506" cy="152" r="6"/>
   <text class="t-titolo t-numero t-tenue fine" x="560" y="158">775</text>
-  <text x="572" y="158">né sepsi né allerta</text>
+  <text x="572" y="158">né sepsi né alert</text>
   <line class="griglia" x1="500" y1="180" x2="736" y2="180"/>
   <text class="t-mono" x="500" y="206">Sepsi trovate</text>
   <text class="t-grande t-numero" x="500" y="236">22 su 66</text>
   <text class="t-piccolo t-tenue" x="500" y="256">una su tre</text>
-  <text class="t-mono" x="500" y="288">Allerte con una sepsi</text>
+  <text class="t-mono" x="500" y="288">Alert con una sepsi</text>
   <text class="t-grande t-numero" x="500" y="318">22 su 181</text>
-  <text class="t-piccolo t-tenue" x="500" y="338">circa una su otto</text>
+  <text class="t-piccolo t-tenue" x="500" y="338">circa uno su otto</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rp-t rp-d">
   <title id="rp-t">Andata e ritorno: la previsione e la retropropagazione dell’errore</title>
-  <desc id="rp-d">Due copie della stessa piccola rete. In alto i dati attraversano la rete da sinistra a destra e producono la previsione 0,30, mentre la risposta giusta è 1. In basso l’errore torna indietro da destra a sinistra: i collegamenti che hanno contribuito di più all’errore sono disegnati più spessi e ricevono la correzione più grande.</desc>
+  <desc id="rp-d">Due copie della stessa piccola rete. In alto i dati attraversano la rete da sinistra a destra e producono la previsione 0,30, mentre la risposta corretta è 1. In basso l’errore torna indietro da destra a sinistra: i collegamenti che hanno contribuito di più all’errore sono disegnati più spessi e ricevono la correzione più grande.</desc>
   <text class="t-mono" x="24" y="58">1 · Andata</text>
   <text class="t-titolo" x="24" y="86">Dai dati</text>
   <text class="t-titolo" x="24" y="108">alla previsione</text>
@@ -65,9 +65,9 @@
   <circle class="box" cx="556" cy="344" r="13"/>
   <line class="linea-ambra" x1="556" y1="432" x2="242" y2="432" marker-end="url(#freccia-ambra)"/>
   <line class="linea-ambra spessa" x1="592" y1="396" x2="620" y2="396"/>
-  <text class="t-piccolo" x="628" y="400">molta colpa</text>
+  <text class="t-piccolo" x="628" y="400">contributo alto</text>
   <line class="linea-ambra" x1="592" y1="416" x2="620" y2="416"/>
-  <text class="t-piccolo" x="628" y="420">un po’</text>
+  <text class="t-piccolo" x="628" y="420">medio</text>
   <line class="linea-tenue sottile" x1="592" y1="436" x2="620" y2="436"/>
-  <text class="t-piccolo" x="628" y="440">quasi nessuna</text>
+  <text class="t-piccolo" x="628" y="440">minimo</text>
 </svg>

@@ -1,9 +1,9 @@
 <svg class="schema" viewBox="0 0 760 428" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cx-t cx-d">
-  <title id="cx-t">Che cosa legge il modello quando riceve un prompt</title>
+  <title id="cx-t">Il testo fornito al modello insieme al prompt</title>
   <desc id="cx-d">Quattro strati impilati: le istruzioni di sistema, scritte dall’ente o dal fornitore; la conversazione precedente; i documenti allegati o incollati e l’ultimo messaggio, scritti dall’utente. Il modello li legge come un unico testo e produce la risposta. Ciò che l’utente sa ma non ha scritto resta fuori.</desc>
-  <text class="t-mono" x="24" y="22">Chi scrive</text>
-  <text class="t-mono" x="224" y="22">Che cosa legge il modello</text>
-  <text class="t-mono" x="568" y="22">Che cosa produce</text>
+  <text class="t-mono" x="24" y="22">Autore</text>
+  <text class="t-mono" x="224" y="22">Testo fornito al modello</text>
+  <text class="t-mono" x="568" y="22">Risultato</text>
   <rect class="box-viola" x="224" y="36" width="296" height="68" rx="6"/>
   <text class="t-forte" x="240" y="65">Istruzioni di sistema</text>
   <text class="t-piccolo t-tenue" x="240" y="86">ruolo, tono e limiti dello strumento</text>
@@ -43,6 +43,6 @@
   <text class="t-forte t-tenue" x="240" y="378">Fuori dalla finestra</text>
   <text class="t-piccolo t-tenue" x="240" y="398">ciò che l’utente sa ma non ha scritto</text>
   <text class="t-forte t-tenue" x="24" y="374">Nessuno</text>
-  <text class="t-piccolo t-tenue" x="24" y="393">resta nella testa</text>
-  <text class="t-piccolo t-tenue" x="24" y="410">di chi chiede</text>
+  <text class="t-piccolo t-tenue" x="24" y="393">informazioni</text>
+  <text class="t-piccolo t-tenue" x="24" y="410">non fornite</text>
 </svg>

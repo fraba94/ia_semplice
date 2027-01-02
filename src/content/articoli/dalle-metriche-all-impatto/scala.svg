@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-t sc-d">
-  <title id="sc-t">La scala delle prove per un sistema di IA in sanità</title>
-  <desc id="sc-d">Cinque gradini dal basso verso l’alto: prestazioni su dati storici, accuratezza diagnostica, prova nel lavoro reale, studio randomizzato, impatto sul servizio. Per ciascuno la domanda a cui risponde e che cosa si misura. I primi due riguardano il modello alla prova dei dati, il terzo il modello usato dalle persone, gli ultimi due gli effetti su pazienti e servizio.</desc>
+  <title id="sc-t">Le fasi della valutazione di un sistema di IA in sanità</title>
+  <desc id="sc-d">Cinque livelli dal basso verso l’alto: prestazioni su dati storici, accuratezza diagnostica, prova clinica iniziale, studio randomizzato, impatto sul servizio. Per ciascuno la domanda a cui risponde e che cosa si misura. I primi due riguardano il modello valutato sui dati, il terzo il modello nell’uso clinico, gli ultimi due gli effetti su pazienti e servizio.</desc>
   <text class="t-mono fine" x="720" y="26">Che cosa si misura</text>
   <rect class="box-blu" x="24" y="296" width="712" height="58" rx="6"/>
   <circle class="pieno-blu" cx="52" cy="325" r="14"/>
@@ -17,14 +17,14 @@
   <rect class="box-ambra" x="136" y="168" width="600" height="58" rx="6"/>
   <circle class="pieno-ambra" cx="164" cy="197" r="14"/>
   <text class="t-forte t-bianco centro" x="164" y="202">3</text>
-  <text class="t-forte" x="188" y="193">Prova nel lavoro reale</text>
-  <text class="t-piccolo" x="188" y="213">Nel lavoro di ogni giorno, viene usato bene e senza rischi?</text>
+  <text class="t-forte" x="188" y="193">Prova clinica iniziale</text>
+  <text class="t-piccolo" x="188" y="213">Nella pratica clinica, è usato bene e senza rischi?</text>
   <text class="t-piccolo t-tenue fine" x="720" y="193">errori, uso effettivo, sicurezza</text>
   <rect class="box-verde" x="192" y="104" width="544" height="58" rx="6"/>
   <circle class="pieno-verde" cx="220" cy="133" r="14"/>
   <text class="t-forte t-bianco centro" x="220" y="138">4</text>
   <text class="t-forte" x="244" y="129">Studio randomizzato</text>
-  <text class="t-piccolo" x="244" y="149">Con il sistema, i pazienti stanno meglio che senza?</text>
+  <text class="t-piccolo" x="244" y="149">Con il sistema, gli esiti clinici migliorano?</text>
   <text class="t-piccolo t-tenue fine" x="720" y="129">esiti clinici</text>
   <rect class="box-verde" x="248" y="40" width="488" height="58" rx="6"/>
   <circle class="pieno-verde" cx="276" cy="69" r="14"/>
@@ -32,14 +32,14 @@
   <text class="t-forte" x="300" y="65">Impatto sul servizio</text>
   <text class="t-piccolo" x="300" y="85">Per il servizio sanitario, i benefici valgono i costi?</text>
   <text class="t-piccolo t-tenue fine" x="720" y="65">costi, organizzazione, equità</text>
-  <text class="t-piccolo t-tenue" x="24" y="58">Salendo, gli studi diventano</text>
-  <text class="t-piccolo t-tenue" x="24" y="77">più lunghi e costosi, ma dicono</text>
-  <text class="t-piccolo t-tenue" x="24" y="96">di più sulla vita dei pazienti</text>
+  <text class="t-piccolo t-tenue" x="24" y="58">Nei livelli alti gli studi</text>
+  <text class="t-piccolo t-tenue" x="24" y="77">sono più lunghi e costosi, ma</text>
+  <text class="t-piccolo t-tenue" x="24" y="96">informano sugli esiti clinici</text>
   <line class="linea-tenue" x1="52" y1="284" x2="52" y2="116" marker-end="url(#freccia-tenue)"/>
   <rect class="pieno-blu" x="24" y="373" width="12" height="12" rx="3"/>
-  <text class="t-piccolo t-tenue" x="44" y="384">il modello alla prova dei dati</text>
+  <text class="t-piccolo t-tenue" x="44" y="384">il modello valutato sui dati</text>
   <rect class="pieno-ambra" x="268" y="373" width="12" height="12" rx="3"/>
-  <text class="t-piccolo t-tenue" x="288" y="384">il modello tra le persone</text>
+  <text class="t-piccolo t-tenue" x="288" y="384">il modello nell’uso clinico</text>
   <rect class="pieno-verde" x="484" y="373" width="12" height="12" rx="3"/>
   <text class="t-piccolo t-tenue" x="504" y="384">gli effetti su pazienti e servizio</text>
 </svg>

@@ -18,13 +18,13 @@ const recenti = inEvidenza.length >= 3 ? inEvidenza : articoli.slice(0, 6);
   <div class="contenitore">
     <section class="eroe">
       <div class="eroe-testo">
-        <span class="mono">Intelligenza artificiale in medicina</span>
-        <h1>Capire l’IA,<br />uno schema alla volta.</h1>
-        <p>Spiegazioni brevi e illustrate per medici, professionisti sanitari e studenti: come funzionano i modelli, come si valutano, dove aiutano e dove sbagliano. Senza formule inutili e senza promesse.</p>
+        <span class="mono">Per medici e professionisti sanitari</span>
+        <h1>L’intelligenza artificiale in medicina</h1>
+        <p>Articoli brevi e illustrati per la pratica clinica e la sanità pubblica: come funzionano i modelli, come si valutano gli studi, quali applicazioni sono sostenute da evidenze e con quali limiti.</p>
         <div class="eroe-azioni">
-          {primo && <a class="bottone" href={url(`/articoli/${primo.id}/`)}>Inizia dal primo articolo
+          {primo && <a class="bottone" href={url(`/articoli/${primo.id}/`)}>Leggi il primo articolo
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4" /></svg></a>}
-          <a class="bottone secondario" href={url('/percorsi/')}>Scegli un percorso</a>
+          <a class="bottone secondario" href={url('/percorsi/')}>Consulta i percorsi</a>
         </div>
         <dl class="eroe-numeri">
           <div><dt>{articoli.length}</dt><dd>articoli illustrati</dd></div>
@@ -35,7 +35,7 @@ const recenti = inEvidenza.length >= 3 ? inEvidenza : articoli.slice(0, 6);
       <div class="eroe-figura" aria-hidden="true"><Fragment set:html={eroe} /></div>
     </section>
 
-    <div class="titolo-sezione"><h2>Cinque percorsi</h2><a href={url('/percorsi/')}>Vedi l’ordine di lettura →</a></div>
+    <div class="titolo-sezione"><h2>Percorsi tematici</h2><a href={url('/percorsi/')}>Ordine di lettura →</a></div>
     <ul class="percorsi-griglia">
       {perPercorso.map((p) => (
         <li>
@@ -49,7 +49,7 @@ const recenti = inEvidenza.length >= 3 ? inEvidenza : articoli.slice(0, 6);
       ))}
     </ul>
 
-    <div class="titolo-sezione"><h2>Da dove cominciare</h2><a href={url('/articoli/')}>Tutti gli articoli →</a></div>
+    <div class="titolo-sezione"><h2>Articoli introduttivi</h2><a href={url('/articoli/')}>Tutti gli articoli →</a></div>
     <ul class="griglia-schede">
       {recenti.map((a) => <li><Scheda articolo={a} /></li>)}
     </ul>
@@ -57,14 +57,14 @@ const recenti = inEvidenza.length >= 3 ? inEvidenza : articoli.slice(0, 6);
     <section class="fascia">
       <div>
         <span class="mono">Ricerca</span>
-        <h2>Una parola, e gli articoli che la spiegano</h2>
-        <p>Da <em>token</em> a <em>automation bias</em>: la ricerca attraversa il testo di tutti gli articoli e porta al punto in cui il termine viene spiegato.</p>
+        <h2>Ricerca per termine</h2>
+        <p>Da <em>token</em> a <em>automation bias</em>: la ricerca comprende il testo completo di tutti gli articoli e rimanda alle sezioni in cui il termine è trattato.</p>
         <a class="bottone secondario" href={url('/cerca/')}>Cerca nel sito</a>
       </div>
       <div>
-        <span class="mono">Come lavoriamo</span>
-        <h2>Fonti dichiarate, niente entusiasmo a buon mercato</h2>
-        <p>Ogni articolo indica le sue fonti e distingue ciò che è dimostrato da ciò che è promesso: studi pubblicati, documenti delle istituzioni sanitarie, testi delle norme.</p>
+        <span class="mono">Metodo</span>
+        <h2>Fonti verificabili e limiti dichiarati</h2>
+        <p>Ogni articolo riporta le fonti utilizzate (studi pubblicati, documenti di istituzioni sanitarie, testi normativi) e distingue i risultati dimostrati da quelli ancora da confermare.</p>
         <a class="bottone secondario" href={url('/informazioni/')}>Informazioni e fonti</a>
       </div>
     </section>

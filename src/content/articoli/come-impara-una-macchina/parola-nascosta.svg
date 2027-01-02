@@ -1,7 +1,7 @@
 <svg class="schema" viewBox="0 0 760 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pn-t pn-d">
   <title id="pn-t">Apprendimento auto-supervisionato: la parola successiva fa da etichetta</title>
-  <desc id="pn-d">La stessa frase clinica mostrata tre volte, interrotta in punti diversi. Il modello vede le prime parole e deve indovinare la successiva, che è già scritta nel testo: toracico, poi irradiato, poi sinistro.</desc>
-  <text class="t-mono" x="24" y="24">Ciò che il modello vede</text>
+  <desc id="pn-d">La stessa frase clinica mostrata tre volte, interrotta in punti diversi. Il modello riceve le prime parole e deve prevedere la successiva, che è già scritta nel testo: toracico, poi irradiato, poi sinistro.</desc>
+  <text class="t-mono" x="24" y="24">Testo in ingresso</text>
   <text class="t-mono fine" x="736" y="24">La risposta, presa dal testo</text>
   <rect class="box" x="24" y="46" width="32" height="32" rx="4"/>
   <text class="t-piccolo centro" x="40" y="66">Il</text>

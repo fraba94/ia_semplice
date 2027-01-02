@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cic-t cic-d">
   <title id="cic-t">Il ciclo di lavoro di un agente</title>
-  <desc id="cic-d">La persona fissa un obiettivo. Il modello pensa, cioè decide che cosa fare; agisce, chiamando uno strumento; osserva, cioè legge il risultato; poi torna a pensare. Il giro si ripete finché l'obiettivo è raggiunto o scatta un limite di passi; a quel punto l'agente si ferma e restituisce il lavoro. In corsivo, un giro dell'esempio del bollettino settimanale.</desc>
+  <desc id="cic-d">La persona fissa un obiettivo. Il modello decide il passo successivo; agisce, chiamando uno strumento; osserva, cioè legge il risultato; poi torna a decidere. Il ciclo si ripete finché l'obiettivo è raggiunto o scatta un limite di passi; a quel punto l'agente si ferma e restituisce il lavoro. In corsivo, un'iterazione dell'esempio del bollettino settimanale.</desc>
   <circle class="linea vuoto" cx="380" cy="196" r="140"/>
   <path class="linea" d="M488.8 107.9 A140 140 0 0 1 502.4 128.1" marker-end="url(#freccia)"/>
   <path class="linea" d="M401.9 334.3 A140 140 0 0 1 377.6 336" marker-end="url(#freccia)"/>
@@ -11,8 +11,8 @@
   <text class="t-piccolo t-tenue centro" x="104" y="72">lo fissa la persona</text>
   <line class="linea" x1="188" y1="56" x2="291" y2="56" marker-end="url(#freccia)"/>
   <rect class="box-blu" x="296" y="24" width="168" height="64" rx="6"/>
-  <text class="t-titolo centro" x="380" y="52">Pensa</text>
-  <text class="t-piccolo t-tenue centro" x="380" y="72">decide che cosa fare</text>
+  <text class="t-titolo centro" x="380" y="52">Decide</text>
+  <text class="t-piccolo t-tenue centro" x="380" y="72">sceglie il passo</text>
   <line class="linea" x1="468" y1="56" x2="571" y2="56" marker-end="url(#freccia)"/>
   <text class="t-piccolo t-tenue centro" x="520" y="46">se ha finito</text>
   <rect class="box-verde" x="576" y="24" width="160" height="64" rx="6"/>
@@ -26,7 +26,7 @@
   <text class="t-titolo centro" x="260" y="262">Osserva</text>
   <text class="t-piccolo t-tenue centro" x="260" y="282">legge il risultato</text>
 
-  <text class="t-forte centro" x="380" y="170">Il giro si ripete</text>
+  <text class="t-forte centro" x="380" y="170">Ciclo ripetuto</text>
   <text class="t-piccolo t-tenue centro" x="380" y="190">finché l’obiettivo è raggiunto</text>
   <text class="t-piccolo t-tenue centro" x="380" y="208">o scatta un limite di passi</text>
 

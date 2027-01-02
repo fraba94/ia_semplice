@@ -16,14 +16,14 @@
   <rect class="box-rosso" x="344" y="92" width="264" height="44" rx="6"/>
   <text class="t-forte" x="358" y="120">Febbre</text>
   <text class="t-forte t-rosso" x="624" y="111">Distorsione</text>
-  <text class="t-piccolo t-tenue" x="624" y="129">il «non» è caduto</text>
+  <text class="t-piccolo t-tenue" x="624" y="129">negazione persa</text>
   <rect class="box" x="24" y="146" width="264" height="44" rx="6"/>
   <text class="t-corsivo" x="38" y="174">«Prendo un anticoagulante»</text>
   <line class="linea-ambra tratteggio" x1="294" y1="168" x2="338" y2="168" marker-end="url(#freccia-ambra)"/>
   <rect class="linea-ambra tratteggio vuoto" x="344" y="146" width="264" height="44" rx="6"/>
   <text class="t-ambra" x="358" y="174">manca</text>
   <text class="t-forte t-ambra" x="624" y="165">Omissione</text>
-  <text class="t-piccolo t-tenue" x="624" y="183">un dato sparisce</text>
+  <text class="t-piccolo t-tenue" x="624" y="183">dato mancante</text>
   <rect class="box" x="24" y="200" width="264" height="44" rx="6"/>
   <text class="t-corsivo" x="38" y="228">«Ho smesso di fumare nel 2020»</text>
   <line class="linea-tenue" x1="294" y1="222" x2="338" y2="222" marker-end="url(#freccia-tenue)"/>
@@ -35,6 +35,6 @@
   <rect class="box-rosso" x="344" y="254" width="264" height="44" rx="6"/>
   <text class="t-forte" x="358" y="282">Allergia alla penicillina</text>
   <text class="t-forte t-rosso" x="624" y="273">Aggiunta</text>
-  <text class="t-piccolo t-tenue" x="624" y="291">un dato compare</text>
-  <text class="t-piccolo t-tenue" x="24" y="324">Esempio inventato. Leggendo solo il riassunto non si vede né ciò che manca né ciò che è di troppo.</text>
+  <text class="t-piccolo t-tenue" x="624" y="291">dato estraneo</text>
+  <text class="t-piccolo t-tenue" x="24" y="324">Esempio inventato. Dal solo riassunto non si riconoscono né le omissioni né le aggiunte.</text>
 </svg>

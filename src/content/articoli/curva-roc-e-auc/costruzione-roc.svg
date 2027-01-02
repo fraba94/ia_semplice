@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="croc-t croc-d">
   <title id="croc-t">Tre soglie sulle distribuzioni, tre punti sulla curva ROC</title>
-  <desc id="croc-d">A sinistra le stesse due distribuzioni con tre soglie: A bassa (sensibilità 98%, specificità 70%), B intermedia (90% e 90%), C alta (70% e 98%). A destra la curva ROC, che ha in verticale la sensibilità e in orizzontale 1 meno la specificità: ogni soglia è un punto della curva. La diagonale tratteggiata è il risultato di chi tira a sorte. L'area sotto la curva vale 0,97.</desc>
+  <desc id="croc-d">A sinistra le stesse due distribuzioni con tre soglie: A bassa (sensibilità 98%, specificità 70%), B intermedia (90% e 90%), C alta (70% e 98%). A destra la curva ROC, che ha in verticale la sensibilità e in orizzontale 1 meno la specificità: ogni soglia è un punto della curva. La diagonale tratteggiata corrisponde a una classificazione casuale. L'area sotto la curva vale 0,97.</desc>
   <circle class="pieno" cx="35" cy="30" r="11"/>
   <text class="t-piccolo t-forte t-bianco centro" x="35" y="34.5">A</text>
   <text class="t-forte" x="56" y="35">Soglia bassa (0,41)</text>
@@ -52,9 +52,9 @@
   <text class="t-piccolo t-numero t-tenue centro" x="411.2" y="436">10%</text>
   <text class="t-piccolo t-numero t-tenue centro" x="552" y="436">50%</text>
   <text class="t-piccolo t-numero t-tenue centro" x="728" y="436">100%</text>
-  <text class="t-mono" x="376" y="40">Sensibilità: malati trovati</text>
-  <text class="t-mono centro" x="552" y="460">1 − specificità: sani allarmati</text>
-  <text class="t-piccolo t-tenue" x="564" y="260">chi tira a sorte</text>
+  <text class="t-mono" x="376" y="40">Sensibilità: veri positivi</text>
+  <text class="t-mono centro" x="552" y="460">1 − specificità: falsi positivi</text>
+  <text class="t-piccolo t-tenue" x="564" y="260">scelta casuale</text>
   <text class="t-mono centro" x="608.3" y="342.1">Area sotto la curva</text>
   <text class="t-grande t-blu centro" x="608.3" y="372.1">AUC = 0,97</text>
   <circle class="pieno" cx="481.6" cy="71.3" r="4.5"/>

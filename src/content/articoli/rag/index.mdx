@@ -1,15 +1,15 @@
 ---
-titolo: "RAG: rispondere con le linee guida in mano"
-sottotitolo: "Un modello linguistico non conosce le procedure della nostra azienda e non è aggiornato. Con il RAG prima si cercano i paragrafi giusti in una raccolta scelta, poi il modello risponde su quelli e li cita."
+titolo: "Retrieval-augmented generation (RAG) su linee guida e procedure"
+sottotitolo: "La tecnica che fa rispondere un modello linguistico a partire da una raccolta di documenti selezionati, con citazione delle fonti. Funzionamento, evidenze disponibili e punti critici per un'azienda sanitaria."
 percorso: linguaggio
 ordine: 6
 livello: intermedio
 data: 2026-12-29
 inBreve:
-  - "Un modello linguistico non ha mai letto i documenti interni di un'azienda sanitaria, e la sua conoscenza si ferma al giorno in cui è finito l'addestramento."
-  - "Il RAG (<em>retrieval-augmented generation</em>) prima cerca i paragrafi pertinenti in una raccolta di documenti scelti, poi fa rispondere il modello su quelli, con le citazioni."
+  - "Un modello linguistico non conosce i documenti interni di un'azienda sanitaria e, da solo, non dispone di informazioni successive alla fine dell'addestramento."
+  - "Un sistema RAG recupera i paragrafi pertinenti da una raccolta di documenti selezionati e li fornisce al modello, che formula la risposta su quella base e cita le fonti."
   - "Il modello non viene modificato: per aggiornare il sistema si aggiornano i documenti. È la differenza principale rispetto al <em>fine-tuning</em>."
-  - "Gli errori diminuiscono ma non spariscono: il sistema può recuperare un documento superato o manipolato, e una citazione non garantisce che la fonte dica davvero quella cosa."
+  - "Gli errori si riducono ma non scompaiono: il sistema può recuperare un documento superato o manipolato, e la presenza di una citazione non garantisce che la fonte sostenga l'affermazione."
 prerequisiti: [token-ed-embedding, allucinazioni]
 fonti:
   - testo: "Lewis P, Perez E, Piktus A, Petroni F, Karpukhin V, Goyal N, et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. In: Advances in Neural Information Processing Systems 33 (NeurIPS 2020). arXiv:2005.11401."
@@ -30,103 +30,103 @@ import dueTempi from './due-tempi.svg?raw';
 import pezzi from './pezzi.svg?raw';
 import vicinanza from './vicinanza.svg?raw';
 
-Lunedì mattina, centro vaccinale. Nella notte il frigorifero dei vaccini è rimasto senza corrente, e nessuno sa per quanto. L'infermiera apre l'assistente che l'azienda sanitaria ha messo a disposizione del personale e scrive: «Frigorifero dei vaccini spento stanotte: che cosa prevede la nostra procedura?».
+In un centro vaccinale, il lunedì mattina, si scopre che durante la notte il frigorifero dei vaccini è rimasto senza corrente, non si sa per quanto tempo. L'infermiera apre l'assistente che l'azienda sanitaria ha messo a disposizione del personale e scrive: «Frigorifero dei vaccini spento stanotte: che cosa prevede la nostra procedura?».
 
-Un modello linguistico lasciato a sé stesso risponderebbe con buone pratiche generiche, scritte bene. La procedura aziendale però non l'ha mai letta: è un documento interno, che non faceva parte dei testi su cui è stato addestrato. Non sa nemmeno che a marzo è stata rivista, perché la sua conoscenza si ferma al giorno in cui l'addestramento è finito. E un modello che non sa di solito non tace: può comporre una risposta plausibile e sbagliata, come racconta l'articolo sulle [allucinazioni](/articoli/allucinazioni/).
+Un modello linguistico (*large language model*, LLM) usato da solo risponderebbe con buone pratiche generiche, ben formulate. La procedura aziendale, però, è un documento interno, che non faceva parte dei testi di addestramento. Il modello non dispone nemmeno della revisione di marzo, perché le sue conoscenze si fermano alla fine dell'addestramento. E quando l'informazione manca, di solito non lo segnala: può generare una risposta plausibile ma sbagliata, come descritto nell'articolo sulle [allucinazioni](/articoli/allucinazioni/).
 
-Il rimedio oggi più usato si chiama **RAG** (*retrieval-augmented generation*, generazione aumentata dal recupero), un nome proposto nel 2020 da un gruppo di ricercatori. L'idea è quella dell'esame a libro aperto: non si chiede al modello di ricordare, gli si mettono davanti le pagine giuste e gli si chiede di rispondere su quelle.
+La soluzione oggi più usata si chiama **RAG** (*retrieval-augmented generation*, generazione aumentata dal recupero), un nome proposto nel 2020 da un gruppo di ricercatori. Il principio è semplice: invece di affidarsi alle conoscenze apprese dal modello, gli si forniscono i documenti pertinenti e gli si chiede di rispondere su quella base.
 
-## Prima cercare, poi rispondere
+## Le due fasi: indicizzazione e risposta
 
-Un sistema RAG lavora in due tempi. Il primo si svolge prima che arrivi qualsiasi domanda: qualcuno sceglie i documenti ammessi (linee guida, circolari, procedure in vigore), poi il sistema li divide in pezzi e li ordina in un **indice**, cioè in un archivio costruito per trovare in fretta. Il secondo tempo si ripete a ogni domanda: il sistema cerca nell'indice i pezzi che c'entrano e li consegna al modello insieme alla domanda; il modello scrive la risposta e indica da dove ha preso ogni cosa.
+Un sistema RAG opera in due fasi. La prima precede qualsiasi domanda: un responsabile seleziona i documenti ammessi (linee guida, circolari, procedure in vigore), poi il sistema li divide in frammenti (*chunk*) e li organizza in un **indice**, cioè in un archivio costruito per la ricerca rapida. La seconda fase si ripete a ogni domanda: il sistema cerca nell'indice i frammenti pertinenti e li fornisce al modello insieme alla domanda; il modello formula la risposta e indica la fonte di ogni affermazione.
 
-<Figura svg={dueTempi} didascalia="I due tempi di un sistema RAG. L'indice, in verde, è la cerniera: si costruisce prima e si interroga a ogni domanda. Il modello linguistico entra in scena solo nel secondo tempo e legge soltanto ciò che il recupero gli passa." />
+<Figura svg={dueTempi} didascalia="Le due fasi di un sistema RAG. L'indice, in verde, le collega: si costruisce prima e si interroga a ogni domanda. Il modello linguistico interviene solo nella seconda fase ed elabora soltanto i frammenti recuperati." />
 
-Da questo schema discendono le due proprietà che rendono il RAG interessante in sanità. La prima: il modello resta com'è. Quando una circolare cambia non si riaddestra nulla, si sostituisce il documento e si rifà l'indice. La seconda: ogni frase della risposta può rimandare a un paragrafo preciso, che chi legge può aprire. Questo legame tra affermazione e fonte si chiama ***grounding***, ancoraggio alle fonti.
+Da questo schema derivano le due proprietà che rendono il RAG interessante in sanità. La prima è che il modello non viene modificato: quando una circolare cambia non occorre un nuovo addestramento, si sostituisce il documento e si aggiorna l'indice. La seconda è che ogni frase della risposta può rimandare a un paragrafo preciso, consultabile da chi legge. Questo legame tra affermazione e fonte si chiama ***grounding***, ancoraggio alle fonti.
 
-## Dal documento ai pezzi
+## La suddivisione dei documenti (chunking)
 
-I documenti non entrano interi, per due ragioni. Un modello legge una quantità limitata di testo per volta, la sua finestra di contesto, e non avrebbe senso riempirla con duecento pagine per una domanda che riguarda dieci righe. Inoltre la ricerca funziona meglio su brani brevi, che parlano di una cosa sola. La suddivisione si chiama ***chunking***. Ogni pezzo (*chunk*) conserva un'etichetta con il documento, il paragrafo e la data di revisione: sarà la sua citazione.
+I documenti non vengono forniti interi, per due ragioni. Un modello può elaborare una quantità limitata di testo per volta, la sua finestra di contesto, e non avrebbe senso occuparla con duecento pagine per una domanda che riguarda dieci righe. Inoltre la ricerca è più efficace su brani brevi, dedicati a un solo argomento. La suddivisione si chiama ***chunking***. Ogni frammento conserva un'etichetta con il documento, il paragrafo e la data di revisione, da cui si ricava la citazione.
 
-<Figura svg={pezzi} didascalia="Una procedura inventata per l'esempio, divisa lungo i paragrafi: ogni pezzo porta con sé il titolo e l'etichetta. In basso, lo stesso testo tagliato a metà paragrafo: l'istruzione finisce in un pezzo che non dice più a che cosa si riferisce." />
+<Figura svg={pezzi} didascalia="Una procedura inventata per l'esempio, divisa per paragrafi: ogni frammento (<em>chunk</em>) conserva il titolo e l'etichetta. In basso, lo stesso testo diviso a metà paragrafo: l'istruzione si trova in un frammento che non indica più a che cosa si riferisce." />
 
-Il punto in cui cade il taglio conta più di quanto sembri. Il metodo più sbrigativo, tagliare ogni tot caratteri, spezza il testo dove capita. Un pezzo che contiene una dose ma non il farmaco, o un'eccezione ma non la regola, verrà recuperato e letto come se fosse completo. Lo stesso vale per ciò che avviene prima del taglio, quando un PDF o una scansione diventano testo: se una tabella viene letta male, o una nota in fondo alla pagina va perduta, la risposta sarà sbagliata per quanto buono sia il modello. Molti errori di un sistema RAG nascono qui, prima che il modello abbia letto una parola.
+Il punto di divisione ha conseguenze rilevanti. Il metodo più semplice, dividere ogni dato numero di caratteri, interrompe il testo in punti arbitrari. Un frammento che contiene una dose ma non il farmaco, o un'eccezione ma non la regola, verrà recuperato ed elaborato come se fosse completo. Lo stesso vale per la fase precedente, in cui un PDF o una scansione vengono convertiti in testo: se una tabella è acquisita male, o se va perduta una nota in calce, la risposta sarà errata indipendentemente dalla qualità del modello. Molti errori di un sistema RAG hanno origine qui, prima dell'intervento del modello.
 
-## I pezzi più vicini alla domanda
+## Il recupero dei frammenti pertinenti
 
-Resta da trovare, tra migliaia di pezzi, quelli che servono. Cercare le stesse parole non basta: l'infermiera ha scritto «frigorifero spento», la procedura dice «catena del freddo interrotta». Serve una ricerca per significato, ed è il lavoro degli [embedding](/articoli/token-ed-embedding/): ogni testo viene trasformato in un vettore, cioè in una lista di numeri, in modo che testi dal significato simile abbiano vettori vicini. Nel primo tempo si calcola il vettore di ogni pezzo. Quando arriva la domanda si calcola il suo, e si prendono i pezzi che gli stanno più vicino.
+Tra migliaia di frammenti occorre individuare quelli pertinenti. La ricerca per parole identiche non è sufficiente: l'infermiera ha scritto «frigorifero spento», la procedura dice «catena del freddo interrotta». Serve una ricerca per significato, basata sugli [embedding](/articoli/token-ed-embedding/): ogni testo viene trasformato in un vettore, cioè in un elenco di numeri, in modo che testi dal significato simile abbiano vettori vicini. Nella prima fase si calcola il vettore di ogni frammento. Quando arriva la domanda si calcola il suo, e si selezionano i frammenti più vicini.
 
-<Figura svg={vicinanza} didascalia="Ogni punto è un pezzo, e la sua posizione è il suo embedding, ridotto qui a due dimensioni (quelle vere sono centinaia o migliaia). Il sistema recupera i tre pezzi più vicini alla domanda, dentro il cerchio. Uno dei tre è una versione superata della stessa procedura." />
+<Figura svg={vicinanza} didascalia="Ogni punto è un frammento, e la sua posizione è il suo embedding, ridotto qui a due dimensioni (quelle vere sono centinaia o migliaia). Il sistema recupera i tre frammenti più vicini alla domanda, dentro il cerchio. Uno dei tre è una versione superata della stessa procedura." />
 
-La figura mostra anche il limite del metodo. La vicinanza misura quanto due testi si somigliano, non quale dei due è valido. La versione del 2019 dello stesso paragrafo dice quasi le stesse cose con quasi le stesse parole, e quindi cade quasi nello stesso punto. Per questo molti sistemi affiancano alla ricerca per significato quella per parole esatte, utile per sigle, codici e nomi di farmaci, e filtrano i pezzi in base all'etichetta, scartando per esempio le versioni non più in vigore.
+La figura mostra anche il limite del metodo. La vicinanza misura la somiglianza tra due testi, non la loro validità. La versione del 2019 dello stesso paragrafo ha contenuto e formulazione quasi identici, e quindi occupa quasi la stessa posizione. Per questo molti sistemi affiancano alla ricerca per significato quella per parole esatte, utile per sigle, codici e nomi di farmaci, e filtrano i frammenti in base all'etichetta, scartando per esempio le versioni non più in vigore.
 
-<Nota tipo="esempio" titolo="Che cosa riceve davvero il modello">
-Il modello non consulta l'archivio. Riceve un unico testo, composto dal sistema, fatto più o meno così.
+<Nota tipo="esempio" titolo="Il testo fornito al modello">
+Il modello non consulta l'archivio. Riceve un unico testo, composto dal sistema, simile al seguente.
 
-**Istruzioni.** Rispondi usando solo i brani riportati sotto. Dopo ogni affermazione indica il numero del brano da cui viene. Se i brani non bastano per rispondere, dillo.
+**Istruzioni.** Rispondi usando solo i brani riportati sotto. Dopo ogni affermazione indica il numero del brano da cui è tratta. Se i brani non bastano per rispondere, segnalalo.
 
 **Brani.** [1] PV-07, § 4.2, rev. marzo 2026: «Catena del freddo interrotta. I vaccini esposti…» [2] PV-07, § 4.3, rev. marzo 2026: «Registrazione e segnalazione…»
 
 **Domanda.** Frigorifero dei vaccini spento stanotte: che cosa prevede la nostra procedura?
 </Nota>
 
-Quel testo è il *prompt*, e tutto il lavoro del RAG consiste nello scegliere che cosa metterci.
+Questo testo è il *prompt*: la funzione del RAG consiste nel selezionarne il contenuto.
 
-## Quanto aiuta, dove fallisce
+## Evidenze disponibili e punti critici
 
-Le prove disponibili dicono che il metodo aiuta. Una revisione sistematica ha riunito 20 studi di ambito biomedico che confrontavano uno stesso modello con e senza recupero: nel complesso il RAG migliorava le prestazioni, con un *odds ratio* di 1,35 (intervallo di confidenza al 95% da 1,19 a 1,53). In uno studio su 314 domande cliniche di nove specialità, un sistema che attingeva a fonti mediche selezionate ha dato risposte che un gruppo di clinici ha giudicato più corrette e più complete di quelle di tre assistenti generici. È un miglioramento, non una garanzia.
+Le prove disponibili sono favorevoli al metodo. Una revisione sistematica ha riunito 20 studi di ambito biomedico che confrontavano uno stesso modello con e senza recupero: nel complesso il RAG migliorava le prestazioni, con un *odds ratio* di 1,35 (intervallo di confidenza al 95% da 1,19 a 1,53). In uno studio su 314 domande cliniche di nove specialità, un sistema che attingeva a fonti mediche selezionate ha dato risposte che un gruppo di clinici ha giudicato più corrette e più complete di quelle di tre assistenti generici. Il miglioramento è documentato, ma non esclude l'errore.
 
-La catena infatti ha molti anelli, e ciascuno può cedere. Il modello non ha modo di accorgersene, perché lavora su ciò che riceve.
+Il processo comprende infatti molti passaggi, ciascuno dei quali può fallire. Il modello non è in grado di rilevarlo, perché elabora soltanto ciò che riceve.
 
 <Tabella
-  colonne={['Punto debole', 'Che cosa succede', 'Come ci si difende']}
+  colonne={['Punto critico', 'Conseguenza', 'Misura di controllo']}
   righe={[
-    ['Raccolta vecchia o incompleta', 'Il sistema cita con sicurezza una circolare superata, oppure non trova nulla e il modello riempie il vuoto.', 'Un responsabile della raccolta, date di revisione, ritiro delle versioni superate.'],
-    ['Lettura e taglio sbagliati', 'Una tabella letta male, una dose separata dal suo farmaco.', 'Controllare a campione i pezzi, non solo le risposte.'],
-    ['Recupero sbagliato', 'Arrivano pezzi simili alla domanda ma non pertinenti, e la risposta è costruita su quelli.', 'Provare il sistema con domande vere, di cui si conosce la risposta.'],
+    ['Raccolta non aggiornata o incompleta', 'Il sistema cita con sicurezza una circolare superata, oppure non trova nulla e il modello colma la lacuna.', 'Un responsabile della raccolta, date di revisione, ritiro delle versioni superate.'],
+    ['Acquisizione e suddivisione errate', 'Una tabella acquisita male, una dose separata dal suo farmaco.', 'Controllare a campione i frammenti, non solo le risposte.'],
+    ['Recupero errato', 'Vengono recuperati frammenti simili alla domanda ma non pertinenti, e la risposta si basa su quelli.', 'Valutare il sistema con domande reali, di cui si conosce la risposta.'],
     ['Documenti manipolati', 'Un testo falso, o con istruzioni nascoste, entra nella raccolta e viene citato come fonte.', 'Ammettere solo fonti autorizzate; controllare chi può aggiungere documenti.'],
-    ['Risposta infedele ai pezzi', 'Il modello aggiunge qualcosa di suo, o attribuisce alla fonte ciò che la fonte non dice.', 'Aprire il paragrafo citato e confrontarlo con la risposta.'],
-    ['Verifica solo formale', 'Chi legge vede le citazioni e si fida senza aprirle.', 'Tempo per verificare; controlli periodici a campione.'],
+    ['Risposta infedele ai frammenti', 'Il modello aggiunge contenuti propri, o attribuisce alla fonte affermazioni che non contiene.', 'Aprire il paragrafo citato e confrontarlo con la risposta.'],
+    ['Verifica solo formale', 'Chi legge vede le citazioni e le considera attendibili senza aprirle.', 'Tempo per verificare; controlli periodici a campione.'],
   ]}
-  didascalia="I punti deboli di un sistema RAG, dall'archivio alla persona che legge. Solo il quinto riguarda il modello in senso stretto."
+  didascalia="I punti critici di un sistema RAG, dalla raccolta dei documenti all'utente. Solo il quinto riguarda il modello in senso stretto."
 />
 
-Due di questi punti sono stati misurati. Sui documenti manipolati (*retrieval poisoning*, avvelenamento del recupero), in un esperimento sono bastati cinque testi costruiti ad arte per ciascuna domanda presa di mira, inseriti in una base di conoscenza di milioni di testi, perché nel 90% dei casi il sistema desse la risposta scelta da chi attaccava. Una raccolta chiusa è meno esposta del web aperto, ma solo se qualcuno controlla che cosa vi entra.
+Due di questi punti sono stati oggetto di studi quantitativi. Per i documenti manipolati (*retrieval poisoning*, avvelenamento del recupero), in un esperimento sono bastati cinque testi costruiti ad arte per ciascuna domanda bersaglio, inseriti in una base di conoscenza di milioni di testi, perché nel 90% dei casi il sistema desse la risposta voluta dall'autore dell'attacco. Una raccolta chiusa è meno esposta del web, ma solo se l'inserimento dei documenti è controllato.
 
-Sulla fedeltà alle fonti, uno studio ha esaminato sette modelli di uso comune su 800 domande mediche, confrontando ogni affermazione con la fonte citata. Tra il 50% e il 90% delle risposte non era pienamente sostenuto dalle fonti indicate. Anche in un modello dotato di ricerca sul web, circa il 30% delle singole affermazioni non trovava riscontro nella fonte citata. Erano assistenti generici e non raccolte chiuse, ma la lezione vale per entrambi: una citazione dice dove guardare, non che la frase sia vera.
+Per la fedeltà alle fonti, uno studio ha esaminato sette modelli di uso comune su 800 domande mediche, confrontando ogni affermazione con la fonte citata. Tra il 50% e il 90% delle risposte non era pienamente sostenuto dalle fonti indicate. Anche in un modello dotato di ricerca sul web, circa il 30% delle singole affermazioni non trovava riscontro nella fonte citata. Si trattava di assistenti generici e non di raccolte chiuse, ma l'indicazione vale per entrambi: una citazione permette la verifica, non la sostituisce.
 
-<Nota tipo="clinica" titolo="Aprire la fonte, non contarla">
-Una risposta con tre citazioni non è tre volte più affidabile. Il vantaggio del RAG è che la verifica diventa rapida: il paragrafo è a un clic. Se quel clic non si fa mai, il vantaggio si perde. Per ciò che ha conseguenze (una dose, una controindicazione, un obbligo di legge) si apre la fonte e si legge il paragrafo.
+<Nota tipo="clinica" titolo="Verifica delle fonti citate">
+Il numero di citazioni non è un indice di affidabilità. Il vantaggio del RAG è la rapidità della verifica, perché il paragrafo citato è direttamente accessibile; se nessuno lo consulta, il vantaggio si perde. Per le informazioni con conseguenze rilevanti (una dose, una controindicazione, un obbligo di legge) si apre la fonte e si legge il paragrafo.
 </Nota>
 
-## RAG o fine-tuning
+## Confronto con il fine-tuning
 
-Esiste un'altra strada per dare a un modello conoscenze che non ha: proseguirne l'addestramento sui propri documenti. Si chiama ***fine-tuning*** e, a differenza del RAG, modifica i parametri del modello. Le due tecniche fanno cose diverse.
+Un'alternativa per fornire a un modello nuove conoscenze è proseguirne l'addestramento sui propri documenti. Questa tecnica di adattamento si chiama ***fine-tuning*** e, a differenza del RAG, modifica i parametri del modello. Le due tecniche hanno finalità diverse.
 
 <Confronto
   colonne={[
-    { etichetta: 'Cambia ciò che il modello legge', titolo: 'RAG', colore: 'verde', punti: [
+    { etichetta: 'Cambia il testo fornito', titolo: 'RAG', colore: 'verde', punti: [
       'La conoscenza resta nei documenti, fuori dal modello.',
-      'Per aggiornare si sostituisce un documento e si rifà l’indice.',
-      'La risposta può citare il paragrafo da cui viene.',
-      'Richiede una raccolta curata e una buona ricerca.',
-      'Adatto ai fatti che cambiano: procedure, circolari, prontuari.',
+      'Per aggiornare si sostituisce un documento e si rigenera l’indice.',
+      'La risposta può citare il paragrafo da cui è tratta.',
+      'Richiede una raccolta curata e un recupero efficace.',
+      'Adatto a contenuti che cambiano: procedure, circolari, prontuari.',
     ] },
     { etichetta: 'Cambia il modello', titolo: 'Fine-tuning', colore: 'viola', punti: [
       'La conoscenza viene assorbita nei parametri del modello.',
-      'Per aggiornare bisogna addestrare di nuovo.',
+      'Per aggiornare occorre un nuovo addestramento.',
       'La risposta non è riconducibile a un documento preciso.',
       'Richiede esempi preparati, potenza di calcolo e competenze di addestramento.',
       'Adatto a un compito o a uno stile: il formato di un referto, il lessico di una specialità.',
     ] },
   ]}
-  didascalia="RAG e <em>fine-tuning</em> a confronto. Il primo dà al modello qualcosa da leggere, il secondo ne cambia il comportamento."
+  didascalia="RAG e <em>fine-tuning</em> a confronto. Il primo fornisce al modello i documenti, il secondo ne modifica il comportamento."
 />
 
-Quando lo scopo è fornire fatti nuovi, il confronto diretto favorisce il recupero: in uno studio che ha messo alla prova le due strade su domande di conoscenza, il RAG ha dato risultati costantemente migliori del *fine-tuning* sui documenti, sia per conoscenze già incontrate nell'addestramento sia per conoscenze del tutto nuove. Le due tecniche non si escludono: si può adattare un modello al linguaggio di un servizio e poi farlo rispondere sui documenti di quel servizio.
+Quando l'obiettivo è fornire nuove conoscenze, il confronto diretto favorisce il recupero: in uno studio che ha valutato le due tecniche su domande di conoscenza, il RAG ha dato risultati costantemente migliori del *fine-tuning* sui documenti, sia per conoscenze già presenti nell'addestramento sia per conoscenze del tutto nuove. Le due tecniche sono compatibili: si può adattare un modello al linguaggio di un servizio e poi farlo rispondere sui documenti di quel servizio.
 
 ## In sintesi
 
-Il RAG non rende il modello più sapiente: gli cambia il compito, da ricordare a leggere. Prima si prepara una raccolta di documenti autorizzati, divisi in pezzi e indicizzati; poi, a ogni domanda, si recuperano i pezzi più vicini e il modello risponde su quelli, citandoli. Il risultato vale quanto l'anello più debole della catena: la raccolta, il taglio, la ricerca, la lettura del modello, la verifica di chi usa la risposta. A chi propone un assistente di questo tipo conviene chiedere quali documenti contiene, chi li aggiorna, come si aprono le fonti citate e su quali domande è stato provato.
+Il RAG non amplia le conoscenze del modello: ne cambia il compito, che diventa rispondere sulla base di documenti forniti. Prima si prepara una raccolta di documenti autorizzati, divisi in frammenti e indicizzati; poi, a ogni domanda, si recuperano i frammenti più vicini e il modello formula la risposta su quella base, citandoli. La qualità del risultato dipende dal passaggio più debole: la raccolta, la suddivisione, il recupero, l'elaborazione del modello, la verifica da parte dell'utente. A chi propone un sistema di questo tipo conviene chiedere quali documenti contiene, chi li aggiorna, come si consultano le fonti citate e su quali domande è stato valutato.
 
-Fin qui è il sistema a decidere quando cercare, e cerca una volta sola. Il passo successivo è lasciare che sia il modello a scegliere se cercare, dove e quante volte, usando la ricerca come uno strumento tra altri: è il tema dell'articolo sugli [agenti](/articoli/agenti-ia/).
+Nella forma descritta è il sistema ad avviare la ricerca, una sola volta per domanda. In alternativa si può lasciare al modello la scelta se cercare, dove e quante volte, usando la ricerca come uno strumento tra altri: è il tema dell'articolo sugli [agenti di IA](/articoli/agenti-ia/).

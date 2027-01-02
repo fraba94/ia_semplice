@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fi-t fi-d">
   <title id="fi-t">Collegare due parole lontane: rete ricorrente e transformer a confronto</title>
-  <desc id="fi-d">Sopra, una rete ricorrente legge la frase un token alla volta e passa una memoria da un token al successivo: per portare «paziente» fino a «riferisce» servono cinque passaggi in fila, e a ogni passaggio la traccia rischia di sbiadire. Sotto, nel transformer «riferisce» guarda direttamente «paziente» con un solo passaggio, e nello stesso momento guarda tutti gli altri token.</desc>
+  <desc id="fi-d">Sopra, una rete ricorrente legge la frase un token alla volta e passa una memoria da un token al successivo: per portare «paziente» fino a «riferisce» servono cinque passaggi in fila, e a ogni passaggio l'informazione può attenuarsi. Sotto, nel transformer «riferisce» è collegato direttamente a «paziente» con un solo passaggio, e nello stesso momento a tutti gli altri token.</desc>
   <text class="t-mono" x="24" y="24">Rete ricorrente: un token alla volta</text>
   <rect class="box" x="18" y="40" width="40" height="32" rx="6"/>
   <text class="centro" x="38" y="61">La</text>
@@ -54,7 +54,7 @@
   <text class="t-piccolo t-numero t-blu centro" x="547" y="110.0">5</text>
   <line class="linea-tenue" x1="618" y1="118.0" x2="680" y2="118.0" marker-end="url(#freccia-tenue)"/>
   <text class="t-mono fine" x="56" y="156">Memoria</text>
-  <text class="t-piccolo t-tenue" x="108" y="156">Da «paziente» a «riferisce»: 5 passaggi, uno dopo l'altro. La traccia di «paziente» rischia di sbiadire.</text>
+  <text class="t-piccolo t-tenue" x="108" y="156">Da «paziente» a «riferisce»: 5 passaggi, uno dopo l'altro. L'informazione può attenuarsi.</text>
   <line class="griglia" x1="24" y1="184" x2="736" y2="184"/>
   <text class="t-mono" x="24" y="212">Transformer: tutti i token insieme</text>
   <path class="linea-blu spessa" d="M126 304 C126 268.08 231.21 238.96 361 238.96 C490.79 238.96 596 268.08 596 299" marker-end="url(#freccia-blu)"/>
@@ -81,5 +81,5 @@
   <path class="linea-tenue" d="M222 344 C222 368.73 306.84 388.78 411.5 388.78 C516.16 388.78 601 368.73 601 344"/>
   <path class="linea-tenue" d="M38 344 C38 374.41 166.27 399.06 324.5 399.06 C482.73 399.06 611 374.41 611 344"/>
   <path class="linea-tenue" d="M621 344 C621 355.57 639.58 364.95 662.5 364.95 C685.42 364.95 704 355.57 704 344"/>
-  <text class="t-piccolo t-tenue" x="108" y="422">Da «paziente» a «riferisce»: 1 passaggio. Intanto «riferisce» guarda anche tutti gli altri, in parallelo.</text>
+  <text class="t-piccolo t-tenue" x="108" y="422">Da «paziente» a «riferisce»: 1 passaggio. I pesi degli altri token si calcolano in parallelo.</text>
 </svg>

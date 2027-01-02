@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="st-t st-d">
   <title id="st-t">Che cosa può riconoscere un’unità della rete, dai primi strati ai più profondi</title>
-  <desc id="st-d">La stessa immagine, con una macchia tondeggiante, compare tre volte. Nei primi strati ogni unità guarda una finestra di pochi pixel e può riconoscere solo un tratto di bordo. Negli strati intermedi la finestra è più ampia e contiene una curva. Negli strati profondi la finestra copre gran parte dell’immagine e contiene la forma intera.</desc>
+  <desc id="st-d">La stessa immagine, con una macchia tondeggiante, compare tre volte. Nei primi strati ogni unità analizza una finestra di pochi pixel e può riconoscere solo un tratto di bordo. Negli strati intermedi la finestra è più ampia e contiene una curva. Negli strati profondi la finestra copre gran parte dell’immagine e contiene la forma intera.</desc>
   <text class="t-mono centro" x="140" y="32">Primi strati</text>
   <rect class="sfondo" x="56" y="52" width="168" height="168" rx="6"/>
   <circle class="velo" cx="146" cy="138" r="46"/>

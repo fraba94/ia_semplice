@@ -1,15 +1,15 @@
 ---
-titolo: "Modelli predittivi in corsia: quando un allarme serve"
-sottotitolo: "Dai punteggi di allerta precoce ai modelli che leggono la cartella elettronica: perché una buona previsione non basta, quanti allarmi sono veri e che cosa decidere prima di accenderne uno."
+titolo: "Modelli predittivi e sistemi di allerta precoce in ospedale"
+sottotitolo: "Dagli early warning score ai modelli integrati nella cartella clinica elettronica: valore predittivo degli alert, alert fatigue, evidenze sulla sepsi e aspetti organizzativi da definire prima dell'attivazione."
 percorso: pratica
 ordine: 2
 livello: intermedio
 data: 2026-12-29
 inBreve:
-  - "Un punteggio di allerta precoce somma punti assegnati a pochi parametri vitali; un modello appreso dai dati ricalcola da solo una probabilità a partire da molte variabili della cartella elettronica."
-  - "Un allarme è utile solo se arriva prima che il reparto si accorga da sé del problema e se chi lo riceve fa qualcosa che altrimenti non avrebbe fatto."
-  - "Quando l'evento è raro la maggior parte degli allarmi è falsa, e troppi falsi allarmi abituano a ignorarli: è la <em>stanchezza da allarmi</em>."
-  - "Sulla sepsi le prove sono miste: un modello molto diffuso ha mancato due casi su tre; un altro sistema è associato a una mortalità più bassa quando l'allarme viene raccolto presto, ma in uno studio non randomizzato."
+  - "Un <em>early warning score</em> assegna punti a pochi parametri vitali; un modello predittivo stima una probabilità a partire da molte variabili della cartella clinica elettronica e la aggiorna in automatico."
+  - "Un alert è utile se precede il riconoscimento clinico del peggioramento e se determina un intervento che altrimenti non sarebbe stato attuato."
+  - "Quando l'evento è raro la maggior parte degli alert è falsa, e un numero eccessivo di segnalazioni infondate induce a ignorarle: è la cosiddetta <em>alert fatigue</em>."
+  - "Sulla sepsi i risultati sono discordanti: un modello molto diffuso non ha segnalato due casi su tre; un altro è associato a una mortalità più bassa se l'alert è confermato entro tre ore, ma in uno studio non randomizzato."
 prerequisiti: [matrice-di-confusione, curva-roc-e-auc]
 fonti:
   - testo: "Royal College of Physicians. National Early Warning Score (NEWS) 2: standardising the assessment of acute-illness severity in the NHS. Updated report of a working party. London: RCP; 2017."
@@ -34,93 +34,93 @@ import lineaDelTempo from './linea-del-tempo.svg?raw';
 import centoAllarmi from './cento-allarmi.svg?raw';
 import studioProspettico from './studio-prospettico.svg?raw';
 
-Sono le tre di notte in un reparto di medicina interna. Due infermieri seguono ventotto pazienti, il medico di guardia copre tre reparti. Sullo schermo della cartella elettronica, accanto al letto 12, compare un avviso: rischio di peggioramento elevato. Il paziente dorme, e i parametri rilevati un'ora prima erano nella norma.
+Sono le tre di notte in un reparto di medicina interna. Due infermieri assistono ventotto pazienti, il medico di guardia copre tre reparti. Nella cartella clinica elettronica, accanto al letto 12, compare un alert: rischio di peggioramento elevato. Il paziente dorme, e i parametri rilevati un'ora prima erano nella norma.
 
-La scena è inventata, ma l'avviso esiste. Lo produce un **modello predittivo**: un programma che, dai dati già registrati, stima la probabilità che nelle ore successive accada qualcosa di grave, come una sepsi o un trasferimento in terapia intensiva. Che il calcolo sia buono è metà della questione. L'altra metà è che cosa succede dopo: chi legge l'avviso, che cosa fa, e se è ancora in tempo.
+La situazione è di fantasia, ma sistemi di questo tipo sono in uso. L'alert è generato da un **modello predittivo**, cioè un programma che, a partire dai dati già registrati, stima la probabilità che nelle ore successive si verifichi un evento grave, come una sepsi o un trasferimento in terapia intensiva. L'accuratezza della stima è solo una parte della questione. L'altra riguarda ciò che avviene dopo: chi riceve l'alert, come interviene e se è ancora in tempo.
 
-## Dai punti alle probabilità
+## Early warning score e modelli predittivi
 
-Riconoscere in anticipo il paziente che sta per peggiorare è un'idea più vecchia dell'IA. I **punteggi di allerta precoce** (*early warning scores*) lo fanno da anni. Il NEWS2, proposto dal Royal College of Physicians per il servizio sanitario britannico, considera sei parametri: frequenza respiratoria, saturazione di ossigeno, pressione sistolica, frequenza cardiaca, stato di coscienza e temperatura. A ciascuno assegna punti in base a quanto si allontana dalla norma, ne aggiunge due se il paziente ha bisogno di ossigeno, e somma.
+Il riconoscimento precoce del paziente a rischio di peggioramento è un obiettivo che precede l'IA. Gli ***early warning score*** (punteggi di allerta precoce) lo perseguono da anni. Il NEWS2, proposto dal Royal College of Physicians per il servizio sanitario britannico, considera sei parametri: frequenza respiratoria, saturazione di ossigeno, pressione sistolica, frequenza cardiaca, stato di coscienza e temperatura. A ciascuno assegna punti in base allo scostamento dalla norma, ne aggiunge due se il paziente è in ossigenoterapia e calcola il totale.
 
-I modelli più recenti hanno lo stesso scopo e un altro metodo. Le regole non le scrive un gruppo di esperti: si ricavano dai dati di ricoveri passati di cui si conosce l'esito, con l'[apprendimento supervisionato](/articoli/come-impara-una-macchina/). Il metodo può essere una regressione o una tecnica più complessa; ciò che cambia per il reparto è riassunto qui sotto.
+I modelli più recenti hanno lo stesso scopo, ma un metodo diverso. Le regole non sono definite da un gruppo di esperti: si ricavano dai dati di ricoveri precedenti di cui si conosce l'esito, con l'[apprendimento supervisionato](/articoli/come-impara-una-macchina/). La tecnica può essere una regressione o un algoritmo più complesso; le differenze rilevanti per il reparto sono riassunte nel confronto.
 
 <Confronto
   colonne={[
-    { etichetta: 'Regole', titolo: 'Punteggio di allerta precoce', colore: 'viola', punti: ['Pochi parametri vitali, rilevati al letto', 'Punti stabiliti da un gruppo di esperti', 'Si calcola a ogni rilevazione, anche a mano', 'Dà un punteggio: il conto si può rifare', 'È lo stesso in ogni ospedale'] },
-    { etichetta: 'Dati', titolo: 'Modello appreso dalla cartella', colore: 'blu', punti: ['Molte variabili: parametri, esami, età, malattie note', 'Pesi ricavati dai dati di ricoveri passati', 'Si ricalcola da solo, ogni ora o più spesso', 'Dà una probabilità: il conto non si vede', 'Dipende dai pazienti e dalle abitudini di chi ha fornito i dati'] },
+    { etichetta: 'Regole', titolo: 'Early warning score', colore: 'viola', punti: ['Pochi parametri vitali, rilevati dal personale', 'Punti stabiliti da un gruppo di esperti', 'Si calcola a ogni rilevazione, anche a mano', 'Fornisce un punteggio, con un calcolo verificabile', 'È lo stesso in ogni ospedale'] },
+    { etichetta: 'Dati', titolo: 'Modello predittivo', colore: 'blu', punti: ['Molte variabili: parametri, esami, età, comorbilità', 'Pesi ricavati dai dati di ricoveri precedenti', 'Si aggiorna in automatico, ogni ora o più spesso', 'Fornisce una probabilità, con un calcolo non visibile', 'Dipende dalla casistica e dalle prassi dei centri che hanno fornito i dati'] },
   ]}
-  didascalia="Due modi di stimare il rischio di peggioramento. Il secondo usa più informazione, ma è più difficile da controllare e da trasferire altrove."
+  didascalia="Due approcci alla stima del rischio di peggioramento. Il secondo usa più informazioni, ma è più difficile da verificare e da trasferire in altre sedi."
 />
 
-Più variabili e pesi su misura di solito ordinano meglio i pazienti. In uno studio su 269.999 ricoverati in cinque ospedali statunitensi, il migliore dei modelli appresi dai dati ha distinto chi sarebbe peggiorato con un'[AUC](/articoli/curva-roc-e-auc/) di 0,80, contro 0,70 di un punteggio a regole di uso comune. Il vantaggio è reale, ma riguarda la previsione. Sui pazienti non dice ancora nulla.
+Un numero maggiore di variabili e pesi stimati sui dati migliorano di solito la capacità discriminante. In uno studio su 269.999 ricoverati in cinque ospedali statunitensi, il migliore dei modelli appresi dai dati ha distinto i pazienti che sarebbero peggiorati con un'[AUC](/articoli/curva-roc-e-auc/) di 0,80, contro 0,70 di un punteggio a regole di uso comune. Il vantaggio è reale, ma riguarda la previsione: non documenta ancora un beneficio clinico.
 
-## Un allarme serve se cambia un'azione
+## Dall'alert all'intervento clinico
 
-Tra il dato in cartella e il beneficio per il paziente ci sono cinque passaggi. Il modello ne copre due.
+Tra il dato in cartella e il beneficio per il paziente si collocano cinque passaggi, due dei quali coperti dal modello.
 
 <Flusso
   passi={[
     { titolo: 'Dati in cartella', testo: 'Parametri, esami e terapie registrati durante il ricovero.' },
-    { titolo: 'Calcolo del rischio', testo: 'Il modello li rilegge a intervalli regolari e aggiorna la stima.', colore: 'blu' },
-    { titolo: 'Soglia', testo: 'Se il rischio supera un valore prefissato, parte l’allarme.', colore: 'blu' },
-    { titolo: 'Valutazione', testo: 'Qualcuno riceve l’allarme e va a vedere il paziente.' },
-    { titolo: 'Azione', testo: 'Si fa qualcosa che senza allarme non si sarebbe fatto.', colore: 'verde' },
+    { titolo: 'Calcolo del rischio', testo: 'Il modello li rielabora a intervalli regolari e aggiorna la stima.', colore: 'blu' },
+    { titolo: 'Soglia', testo: 'Se il rischio supera un valore prefissato, si genera l’alert.', colore: 'blu' },
+    { titolo: 'Valutazione', testo: 'Un professionista riceve l’alert e valuta il paziente.' },
+    { titolo: 'Intervento', testo: 'Si attua un intervento che senza alert non sarebbe stato attuato.', colore: 'verde' },
   ]}
-  didascalia="Dalla cartella all'esito. Il modello occupa i due passi in blu; il beneficio dipende dagli ultimi due, che sono affidati a persone."
+  didascalia="Dalla cartella clinica all'esito. Il modello occupa i due passaggi in blu; il beneficio dipende dagli ultimi due, affidati ai professionisti."
 />
 
-Perché l'allarme serva devono essere vere tre cose. Deve arrivare **prima** che il reparto si accorga da sé del problema: un avviso che ripete ciò che tutti hanno già visto aggiunge solo rumore. Deve arrivare a qualcuno che abbia il tempo e il ruolo per agire. E deve esistere un'azione che cambia il decorso: un controllo anticipato, un esame, una terapia iniziata prima.
+L'utilità di un alert dipende da tre condizioni. Deve **precedere** il riconoscimento clinico del problema: una segnalazione che conferma quanto è già evidente all'équipe aggiunge solo rumore. Deve raggiungere un professionista che abbia il tempo e il ruolo per intervenire. Infine deve esistere un intervento in grado di modificare il decorso: una rivalutazione anticipata, un esame, una terapia iniziata prima.
 
-La prima condizione si vede bene su una linea del tempo.
+La prima condizione si può rappresentare su una linea del tempo.
 
-<Figura svg={lineaDelTempo} didascalia="Un ricovero inventato. Ogni punto è un ricalcolo del rischio, uno all'ora. Il modello è utile per le ore che separano l'allarme dal momento in cui il peggioramento sarebbe stato riconosciuto comunque: se i due momenti coincidono, non aggiunge nulla." />
+<Figura svg={lineaDelTempo} didascalia="Un ricovero di fantasia. Ogni punto è un aggiornamento del rischio stimato, uno all'ora. L'utilità del modello sta nelle ore che separano l'alert dal momento in cui il peggioramento sarebbe stato comunque riconosciuto: se i due momenti coincidono, il modello non aggiunge nulla." />
 
-La soglia decide quanto è larga la fascia verde. Abbassandola l'allarme parte prima, ma scatta anche per molti pazienti che non peggioreranno. È lo scambio tra sensibilità e specificità di qualunque test, con una complicazione: qui l'evento è raro.
+Il valore soglia (*cut-off*) determina l'ampiezza della fascia verde. Con una soglia più bassa l'alert è più precoce, ma riguarda anche molti pazienti che non peggioreranno. È il compromesso tra sensibilità e specificità proprio di qualunque test, con una complicazione ulteriore: qui l'evento è raro.
 
-## Eventi rari, molti falsi allarmi
+## Eventi rari, valore predittivo e alert fatigue
 
-Facciamo un conto con numeri inventati. In un ospedale ci sono 1.000 ricoverati, e 20 peggioreranno nelle prossime 24 ore. Il modello ne segnala 15: una sensibilità del 75%. Dà l'allarme anche per 85 degli altri 980, cioè sbaglia su meno di un paziente stabile ogni dieci.
+Consideriamo un esempio con numeri inventati. In un ospedale ci sono 1.000 ricoverati, e 20 peggioreranno nelle prossime 24 ore. Il modello ne segnala 15: una sensibilità del 75%. Genera un alert anche per 85 degli altri 980, cioè per meno di un paziente stabile ogni dieci.
 
-<Figura svg={centoAllarmi} didascalia="Esempio inventato: i cento allarmi di una giornata. Solo quindici riguardano un paziente che peggiorerà. I falsi allarmi sono tanti non perché il modello sia scadente, ma perché i pazienti stabili sono quasi tutti." />
+<Figura svg={centoAllarmi} didascalia="Esempio inventato: i cento alert di una giornata. Solo quindici riguardano un paziente che peggiorerà. Gli alert falsi sono numerosi non perché il modello sia scadente, ma perché quasi tutti i pazienti sono stabili." />
 
-Il [valore predittivo positivo](/articoli/matrice-di-confusione/) è del 15%: 85 volte su 100 l'allarme porta un infermiere o un medico al letto di un paziente che non peggiorerà. Non dipende dai numeri scelti. Con eventi rari succede a qualunque test, anche buono, come mostra l'articolo sulla matrice di confusione.
+Il [valore predittivo positivo](/articoli/matrice-di-confusione/) è del 15%: in 85 casi su 100 l'alert richiede a un infermiere o a un medico di valutare un paziente che non peggiorerà. Il fenomeno non dipende dai numeri scelti: con eventi rari riguarda qualunque test, anche accurato, come mostra l'articolo sulla matrice di confusione.
 
-Chi riceve molti avvisi infondati impara a non guardarli. È la **stanchezza da allarmi** (*alarm fatigue*), descritta prima di tutto per i monitor. Nelle terapie intensive di un ospedale universitario statunitense, in 31 giorni, i monitor di 461 pazienti hanno emesso in media 187 allarmi sonori per letto al giorno; dei 12.671 allarmi di aritmia riesaminati uno per uno, l'88,8% era falso. Un modello predittivo che aggiunge avvisi a un ambiente simile rischia di essere ignorato proprio quando ha ragione.
+Chi riceve molte segnalazioni infondate tende progressivamente a ignorarle. È la cosiddetta ***alert fatigue***, analoga alla *alarm fatigue* descritta in precedenza per i monitor. Nelle terapie intensive di un ospedale universitario statunitense, in 31 giorni, i monitor di 461 pazienti hanno emesso in media 187 allarmi sonori per letto al giorno; dei 12.671 allarmi di aritmia riesaminati singolarmente, l'88,8% era falso. Un modello predittivo che aggiunge segnalazioni in un contesto simile rischia di essere ignorato proprio quando l'alert è corretto.
 
-## Che cosa mostrano gli studi sulla sepsi
+## Evidenze sulla sepsi
 
-La sepsi è il banco di prova più studiato: riconoscerla presto conta, e i primi segni sono sfumati. Due studi, letti insieme, danno la misura del problema.
+La sepsi è l'ambito più studiato, perché il riconoscimento precoce è determinante e i segni iniziali sono sfumati. Due studi, letti insieme, danno la misura del problema.
 
-Il primo è una [validazione esterna](/articoli/validazione-e-deriva/), cioè la prova di un modello su pazienti diversi da quelli su cui è nato. Nel 2021 ricercatori dell'Università del Michigan hanno valutato sui propri 38.455 ricoveri l'Epic Sepsis Model, un modello proprietario in uso in centinaia di ospedali statunitensi. L'AUC è stata di 0,63. Il modello non ha segnalato 1.709 sepsi su 2.552, due su tre, pur dando l'allarme nel 18% dei ricoveri: circa un allarme su otto riguardava davvero una sepsi. E i pazienti con sepsi segnalati dal modello che non avevano ricevuto l'antibiotico nei tempi dovuti erano 183, il 7%. Negli altri casi il modello non aveva segnalato nulla, oppure l'antibiotico era arrivato comunque in tempo.
+Il primo è una [validazione esterna](/articoli/validazione-e-deriva/), cioè la valutazione di un modello su pazienti diversi da quelli usati per svilupparlo. Nel 2021 ricercatori dell'Università del Michigan hanno valutato sui propri 38.455 ricoveri l'Epic Sepsis Model, un modello proprietario in uso in centinaia di ospedali statunitensi. L'AUC è stata di 0,63. Il modello non ha segnalato 1.709 sepsi su 2.552, due su tre, pur generando alert nel 18% dei ricoveri: circa un alert su otto corrispondeva a una sepsi. I pazienti con sepsi segnalati dal modello che non avevano ricevuto l'antibiotico nei tempi dovuti erano 183, il 7%. Negli altri casi il modello non aveva segnalato nulla, oppure l'antibiotico era stato comunque somministrato in tempo.
 
-Il secondo è uno studio prospettico del 2022 su un altro sistema, chiamato TREWS, in cinque ospedali. Qui l'allarme non si limita a comparire: chiede a un clinico di valutare il paziente e di confermare o escludere il sospetto. Secondo l'analisi che accompagna lo studio, in due anni l'89% degli allarmi è stato valutato e il 38% di quelli valutati è stato confermato; il sistema ha riconosciuto l'82% delle sepsi identificate a posteriori.
+Il secondo è uno studio prospettico del 2022 su un altro sistema, denominato TREWS, in cinque ospedali. In questo caso l'alert non si limita a comparire, ma chiede a un clinico di valutare il paziente e di confermare o escludere il sospetto. Secondo l'analisi che accompagna lo studio, in due anni l'89% degli alert è stato valutato e il 38% di quelli valutati è stato confermato; il sistema ha riconosciuto l'82% delle sepsi identificate a posteriori.
 
-<Figura svg={studioProspettico} didascalia="Che cosa confronta lo studio prospettico. I due gruppi sono fatti di pazienti con sepsi tutti sorvegliati dal sistema: cambia solo se un clinico ha confermato l'allarme entro tre ore. La mortalità osservata è quella non aggiustata." />
+<Figura svg={studioProspettico} didascalia="Il confronto dello studio prospettico. Entrambi i gruppi sono formati da pazienti con sepsi monitorati dal sistema: la differenza è solo la conferma dell'alert da parte di un clinico entro tre ore. La mortalità osservata è quella non aggiustata." />
 
-Dopo aver tenuto conto della gravità dei pazienti, dove l'allarme era stato confermato entro tre ore la mortalità in ospedale è risultata più bassa di 3,3 punti percentuali, e il tempo mediano alla prima prescrizione di antibiotico più breve di 1,85 ore. Il risultato è incoraggiante e va letto con i suoi limiti. Lo studio non è randomizzato. Chi risponde presto a un allarme può essere un'équipe più attenta o con più risorse, che avrebbe curato meglio comunque: lo osserva un commento uscito su un'altra rivista, che chiede studi randomizzati. Lo stesso commento nota che il sistema ha dato l'allarme in 42.089 episodi di cura, mentre quelli con i criteri di sepsi sono stati 13.680: anche qui gli allarmi superano di molto le sepsi. Infine, gli autori dichiarano un conflitto di interessi: l'università e due di loro ricevono compensi dalla società che ha in licenza il sistema.
+Dopo l'aggiustamento per la gravità dei pazienti, nei casi in cui l'alert era stato confermato entro tre ore la mortalità ospedaliera è risultata più bassa di 3,3 punti percentuali, e il tempo mediano alla prima prescrizione di antibiotico più breve di 1,85 ore. Il risultato è incoraggiante, ma ha limiti rilevanti. Lo studio non è randomizzato, e una risposta rapida all'alert può essere propria di un'équipe più attenta o con più risorse, che avrebbe ottenuto comunque esiti migliori: lo osserva un commento pubblicato su un'altra rivista, che chiede studi randomizzati. Lo stesso commento rileva che il sistema ha generato alert in 42.089 episodi di cura, mentre quelli con i criteri di sepsi sono stati 13.680: anche qui gli alert superano di molto le sepsi. Infine, gli autori dichiarano un conflitto di interessi: l'università e due di loro ricevono compensi dalla società che ha in licenza il sistema.
 
-## Prima di accendere il modello
+## Aspetti organizzativi prima dell'attivazione
 
-Il risultato dipende da come l'allarme entra nel lavoro del reparto almeno quanto dal modello. Un esempio viene da 19 ospedali della California del Nord, dove un modello stima ogni ora il rischio di peggioramento dei ricoverati fuori dalla terapia intensiva. Per non sommergere i reparti, gli allarmi non compaiono sugli schermi del personale. Li riceve un gruppo di infermieri che lavora a distanza, rivede la cartella e chiama l'infermiere della squadra di risposta rapida, che valuta il paziente e avvisa il medico.
+Il risultato dipende dall'integrazione dell'alert nell'organizzazione del reparto almeno quanto dal modello. Un esempio viene da 19 ospedali della California del Nord, dove un modello stima ogni ora il rischio di peggioramento dei ricoverati fuori dalla terapia intensiva. Per non sovraccaricare i reparti, gli alert non compaiono sugli schermi del personale: li riceve un gruppo di infermieri che lavora a distanza, rivede la cartella e contatta l'infermiere della squadra di risposta rapida, che valuta il paziente e avvisa il medico.
 
-Alla soglia scelta il modello produce un nuovo allarme al giorno ogni 35 pazienti e ha una sensibilità del 49%: metà dei peggioramenti non viene segnalata. Negli ospedali in cui il programma era attivo, la mortalità a 30 giorni dei pazienti segnalati è stata più bassa che tra i pazienti arrivati alla stessa soglia negli ospedali in cui non lo era ancora (rischio relativo aggiustato 0,84, intervallo di confidenza al 95% da 0,78 a 0,90). Anche questo studio non è randomizzato, e gli autori non escludono che abbia pesato un cambiamento più generale dell'organizzazione.
+Alla soglia scelta il modello genera un nuovo alert al giorno ogni 35 pazienti e ha una sensibilità del 49%: metà dei peggioramenti non viene segnalata. Negli ospedali in cui il programma era attivo, la mortalità a 30 giorni dei pazienti segnalati è stata più bassa che tra i pazienti arrivati alla stessa soglia negli ospedali in cui non lo era ancora (rischio relativo aggiustato 0,84, intervallo di confidenza al 95% da 0,78 a 0,90). Anche questo studio non è randomizzato, e gli autori non escludono l'effetto di un cambiamento organizzativo più generale.
 
-Prima di attivare un modello conviene quindi rispondere per iscritto ad alcune domande.
+Prima di attivare un modello è quindi opportuno definire per iscritto alcuni aspetti.
 
 <Tabella
-  colonne={['Domanda', 'Che cosa stabilire', 'Perché conta']}
+  colonne={['Aspetto', 'Che cosa stabilire', 'Motivazione']}
   righe={[
-    ['Chi riceve l’allarme?', 'Una figura precisa per ogni turno, con il tempo per rispondere', 'Un avviso rivolto a tutti non è di nessuno'],
-    ['Quando scatta?', 'La soglia, e quanti allarmi al giorno produce nel proprio reparto', 'Il carico va misurato sui propri pazienti, non letto sulla scheda tecnica'],
-    ['Che cosa deve fare chi lo riceve?', 'Un’azione definita: rivalutare il paziente, ripetere i parametri, chiamare il medico', 'Senza un’azione prevista l’allarme non cambia nulla'],
-    ['Quanto anticipa?', 'Di quante ore precede il riconoscimento clinico abituale', 'Se arriva insieme ai segni evidenti non fa guadagnare tempo'],
-    ['Come si verifica?', 'Allarmi veri e falsi, tempi di risposta, esiti: contati a scadenze fisse', 'Le prestazioni cambiano nel tempo e da un ospedale all’altro'],
+    ['Destinatario dell’alert', 'Una figura precisa per ogni turno, con il tempo per rispondere', 'Un alert rivolto a tutti non ha un responsabile'],
+    ['Soglia', 'Il valore, e quanti alert al giorno produce nel proprio reparto', 'Il carico va misurato sulla propria casistica, non ricavato dalla scheda tecnica'],
+    ['Risposta prevista', 'Un’azione definita: rivalutare il paziente, ripetere i parametri, chiamare il medico', 'Senza un’azione prevista l’alert non ha effetti'],
+    ['Anticipo', 'Di quante ore precede il riconoscimento clinico abituale', 'Un alert contemporaneo ai segni evidenti non offre vantaggi'],
+    ['Monitoraggio', 'Alert veri e falsi, tempi di risposta, esiti, rilevati a scadenze fisse', 'Le prestazioni cambiano nel tempo e da un ospedale all’altro'],
   ]}
-  didascalia="Cinque domande da chiudere prima dell'attivazione. Sono decisioni organizzative: spettano al reparto e alla direzione, non al fornitore."
+  didascalia="Cinque aspetti da definire prima dell'attivazione. Sono decisioni organizzative: spettano al reparto e alla direzione, non al fornitore."
 />
 
 ## In sintesi
 
-Un modello predittivo in corsia trasforma i dati della cartella in una stima del rischio aggiornata di continuo, e di solito ordina i pazienti meglio di un punteggio a regole. Il beneficio però non sta nella stima: sta nel tempo che l'allarme fa guadagnare e in ciò che qualcuno fa in quel tempo. Con eventi rari la maggior parte degli allarmi è falsa, e il loro numero va deciso in anticipo. Gli studi sulla sepsi mostrano le due facce: un modello diffuso che alla prova indipendente riconosce poco, e un sistema che, inserito in un percorso di risposta, si associa a esiti migliori in uno studio non randomizzato.
+Un modello predittivo trasforma i dati della cartella clinica elettronica in una stima del rischio aggiornata di continuo, con una capacità discriminante di solito superiore a quella di un punteggio a regole. Il beneficio clinico però non deriva dalla stima, ma dall'anticipo che l'alert consente e dagli interventi attuati in quel tempo. Con eventi rari la maggior parte degli alert è falsa, e il loro numero va stabilito in anticipo. Gli studi sulla sepsi danno risultati discordanti: un modello molto diffuso ha mostrato una bassa sensibilità alla validazione esterna, mentre un sistema inserito in un percorso di risposta si associa a esiti migliori, in uno studio non randomizzato.
 
-Resta un'avvertenza. Il silenzio del modello non rassicura: in tutti gli esempi di questo articolo una parte dei pazienti peggiora senza alcun avviso. Di che cosa accade quando ci si fida troppo, o troppo poco, di uno strumento simile parla l'articolo sull'[automation bias](/articoli/automation-bias/).
+Resta un'avvertenza: l'assenza di alert non è rassicurante, perché in tutti gli esempi di questo articolo una parte dei pazienti peggiora senza alcuna segnalazione. Gli effetti di una fiducia non proporzionata all'affidabilità del sistema sono trattati nell'articolo sull'[automation bias](/articoli/automation-bias/).
