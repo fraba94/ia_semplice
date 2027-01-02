@@ -12,7 +12,7 @@ inBreve:
   - "Negli studi i modelli locali più piccoli danno buoni risultati nella ricerca di informazioni semplici, insufficienti in compiti complessi come la sintesi o il supporto alla decisione clinica."
 prerequisiti: [come-funziona-un-llm, privacy-e-dati]
 fonti:
-  - testo: "Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio, del 27 aprile 2016 (regolamento generale sulla protezione dei dati), articoli 4, 24, 32 e 35. Gazzetta ufficiale dell'Unione europea, L 119, 4 maggio 2016."
+  - testo: "Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio, del 27 aprile 2016 (regolamento generale sulla protezione dei dati), articoli 4, 6, 9, 24, 32 e 35. Gazzetta ufficiale dell'Unione europea, L 119, 4 maggio 2016."
     url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
   - testo: "llama.cpp. Documentazione dello strumento di quantizzazione: requisiti di memoria e bit per peso. Consultata il 2 gennaio 2027."
     url: "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md"
@@ -36,11 +36,11 @@ import troncamento from './troncamento.svg?raw';
 
 La direzione sanitaria di un ospedale vuole stimare la frequenza delle infezioni del sito chirurgico nell'ultimo anno. Le informazioni ci sono, ma nel testo libero di alcune migliaia di lettere di dimissione. Un modello linguistico potrebbe proporre una prima classificazione; le lettere, però, contengono dati sanitari e l'ente non dispone di un servizio in rete autorizzato a riceverle.
 
-L'ufficio informatico propone di portare il modello in ospedale, anziché inviare le lettere all'esterno. La soluzione è praticabile, ma cambia che cosa ci si può attendere dal modello, come si scrive il *prompt* e chi risponde del funzionamento.
+L'ufficio informatico propone di portare il modello in ospedale, anziché inviare le lettere all'esterno. La soluzione è praticabile, ma cambia i risultati attesi, il modo di scrivere il *prompt* e le responsabilità sul funzionamento.
 
 ## Significato di «locale» e di «open-weight»
 
-I due termini vengono spesso confusi. Un modello è **a pesi aperti** (*open-weight*) quando chi lo ha sviluppato ne rende scaricabili i **pesi**, cioè i parametri numerici appresi durante l'addestramento. Di solito non sono pubblici i dati di addestramento, e la licenza può porre limiti d'uso. Un modello è **locale** quando viene eseguito su un computer o su un server controllato da chi lo usa. Il primo termine riguarda la distribuzione del modello, il secondo il luogo di esecuzione: un modello a pesi aperti può essere offerto anche come servizio in cloud, e in quel caso i testi escono dall'ente come con qualsiasi altro fornitore.
+Un modello è **a pesi aperti** (*open-weight*) quando chi lo ha sviluppato ne rende scaricabili i **pesi**, cioè i parametri numerici appresi durante l'addestramento. Di solito non sono pubblici i dati di addestramento, e la licenza può porre limiti d'uso. Un modello è **locale** quando viene eseguito su un computer o su un server controllato da chi lo usa. Il primo termine riguarda la distribuzione del modello, il secondo il luogo di esecuzione: un modello a pesi aperti può essere offerto anche come servizio in cloud, e in quel caso i testi escono dall'ente come con qualsiasi altro fornitore.
 
 <Figura svg={dove} didascalia="Percorso dei dati (in ambra) e posizione del modello (in blu). Nel servizio in cloud il testo supera il confine dell'ente; nell'esecuzione locale lo supera soltanto il modello, al momento dell'installazione." />
 
@@ -52,9 +52,9 @@ Per rispondere con tempi accettabili un modello va caricato per intero in memori
 
 <Figura svg={memoria} didascalia="Ordini di grandezza calcolati dai bit per peso indicati nella documentazione di llama.cpp a fine 2026 (16, 8,5 e 4,9). Al valore va aggiunta la memoria per il contesto, che cresce con la lunghezza del testo." />
 
-A fine 2026 un buon portatile può quindi eseguire modelli di pochi miliardi di parametri; quelli di alcune decine richiedono una workstation, quelli più grandi un server. I modelli più avanzati dei servizi commerciali di norma non sono scaricabili.
+Da questi calcoli si ricava un'indicazione di massima: a fine 2026 un buon portatile può eseguire modelli di pochi miliardi di parametri; quelli di alcune decine richiedono una workstation, i più grandi un server. I modelli più avanzati dei servizi commerciali di norma non sono scaricabili.
 
-La perdita dovuta alla quantizzazione va misurata sul proprio compito. In uno studio su circa 9.400 referti radiologici e di anatomia patologica l'effetto sull'accuratezza dell'estrazione è stato minimo, mentre contavano di più la dimensione del modello e la presenza di esempi nel *prompt*. Il risultato non si estende automaticamente ad altri compiti.
+La perdita dovuta alla quantizzazione va misurata sul proprio compito. In uno studio su circa 9.400 referti radiologici e di anatomia patologica l'effetto sull'accuratezza dell'estrazione è stato minimo, mentre contavano di più la dimensione del modello e la presenza di esempi nel *prompt*. Il risultato non si estende ad altri compiti senza verifica.
 
 In pratica si installa un programma che scarica i pesi, li carica in memoria e offre una finestra di dialogo o un collegamento per altri software. Tra i progetti *open source* più noti ci sono llama.cpp e Ollama. Occorre verificarne la configurazione: alcuni, tra cui Ollama, danno accesso anche a modelli in cloud, una funzione che si può disattivare.
 
@@ -66,7 +66,7 @@ Se il testo supera la finestra, il programma può eliminarne una parte e generar
 
 <Figura svg={troncamento} didascalia="Schema semplificato del comportamento di Ollama, ricavato dal codice sorgente a inizio 2027. Altri programmi, e alcuni modelli nello stesso programma, segnalano invece un errore." />
 
-Il sintomo è una risposta che ignora le istruzioni o la prima parte del documento. Nell'esempio iniziale una lettera lunga potrebbe essere classificata «senza infezione» perché il passaggio decisivo non è mai stato letto. Tre accorgimenti riducono il rischio:
+Una lettera lunga potrebbe così essere classificata «senza infezione» perché il passaggio decisivo non è mai stato letto. Tre accorgimenti riducono il rischio:
 
 - impostare in modo esplicito la finestra (in Ollama il parametro `num_ctx`), lasciando spazio per la risposta;
 - confrontare la lunghezza del testo con il numero di token elaborati, che il programma può riportare (in Ollama la voce `prompt_eval_count`);
@@ -74,13 +74,9 @@ Il sintomo è una risposta che ignora le istruzioni o la prima parte del documen
 
 ## Evidenze in ambito sanitario
 
-Gli studi riguardano soprattutto l'estrazione di informazioni da testi clinici, come quello tedesco citato nell'articolo sul [*prompt*](/articoli/prompt/), e mostrano che i risultati dipendono dal compito e dalla dimensione del modello.
+Gli studi riguardano soprattutto l'estrazione di informazioni da testi clinici, come quello tedesco citato nell'articolo sul [*prompt*](/articoli/prompt/). Su 1.000 referti ecocardiografici, due modelli a pesi aperti di circa 70 miliardi di parametri, a cui si chiedeva di ragionare per passi, hanno classificato la gravità delle valvulopatie con un'accuratezza vicina al 99%. I modelli più piccoli si sono fermati tra il 54% e l'86%, ma hanno riconosciuto la presenza di una protesi valvolare in oltre il 96% dei casi.
 
-Su 1.000 referti ecocardiografici, due modelli a pesi aperti di circa 70 miliardi di parametri hanno classificato la gravità delle valvulopatie con un'accuratezza vicina al 99%. I modelli più piccoli si sono fermati tra il 54% e l'86%, ma hanno riconosciuto la presenza di una protesi valvolare in oltre il 96% dei casi. Tra le cause di errore c'erano informazioni irrilevanti nel testo e istruzioni non rispettate.
-
-L'ospedale universitario di Losanna ha valutato sei modelli, da 8 a 24 miliardi di parametri, su testi clinici in francese. I risultati erano ottimi nella ricerca di una singola informazione, scarsi nella sintesi delle lettere di dimissione, nell'individuazione dei dati identificativi e nell'estrazione degli eventi avversi. Nel supporto alla decisione clinica nessun modello è stato giudicato stabilmente soddisfacente. Per l'italiano le prove sono ancora poche: in una competizione del 2026 un sistema basato su modelli locali, che doveva ricavare 134 variabili da note cliniche, ha ottenuto un punteggio F1 (la media armonica di sensibilità e valore predittivo positivo) del 63%.
-
-Esistono anche modelli a pesi aperti **di ambito medico**, ottenuti proseguendo l'addestramento su testi o immagini cliniche. L'aggettivo descrive i dati di addestramento, non una validazione. Gli autori di MedGemma, uno dei più noti, lo presentano come punto di partenza per sviluppatori: i risultati non sono destinati a orientare direttamente diagnosi o terapie, richiedono una verifica indipendente e le versioni quantizzate vanno validate a parte. Un modello non diventa un dispositivo medico perché è «medico»; può rientrare in quella normativa, invece, il software che lo impiega con una destinazione d'uso clinica. Né il vantaggio è garantito: nello studio sui referti radiologici il migliore era un modello adattato alla medicina, a Losanna un modello medico è stato il peggiore nella traduzione, con affermazioni inventate nel 55% dei testi esaminati.
+L'ospedale universitario di Losanna ha valutato sei modelli, da 8 a 24 miliardi di parametri, su testi clinici in francese. I risultati erano buoni in quattro modelli nella ricerca di un'informazione inserita nel testo, scarsi in tutti nella sintesi delle lettere di dimissione, nell'individuazione dei dati identificativi e nell'estrazione degli eventi avversi dell'immunoterapia. Nel supporto alla decisione clinica nessun modello è stato giudicato soddisfacente. Per l'italiano le prove sono ancora poche: in una competizione del 2026 un sistema basato su un modello locale, che doveva ricavare 134 variabili da note cliniche, ha ottenuto un F1 medio (la media armonica di sensibilità e valore predittivo positivo) del 63%.
 
 <Confronto
   colonne={[
@@ -102,9 +98,11 @@ Esistono anche modelli a pesi aperti **di ambito medico**, ottenuti proseguendo 
   didascalia="Confronto qualitativo. Nessuna delle due soluzioni è preferibile in assoluto: dipende dal compito, dai dati e dalle competenze disponibili."
 />
 
+Esistono anche modelli a pesi aperti **di ambito medico**, ottenuti proseguendo l'addestramento su testi o immagini cliniche. L'aggettivo descrive i dati di addestramento, non una validazione. Gli autori di MedGemma, uno dei più noti, lo presentano come punto di partenza per sviluppatori: i risultati non sono destinati a orientare direttamente diagnosi o terapie, richiedono una verifica indipendente e le versioni quantizzate vanno validate a parte. Può rientrare nella normativa sui dispositivi medici, invece, il software che lo impiega con una destinazione d'uso clinica. Il vantaggio non è garantito: nello studio sui referti radiologici il migliore era un modello adattato alla medicina, a Losanna un modello medico è stato il peggiore nella traduzione, con affermazioni inventate nel 55% dei testi esaminati.
+
 ## Il prompt per un modello piccolo
 
-Un modello piccolo tollera meno le richieste ambigue o composite. Le indicazioni che seguono derivano in parte dagli studi citati (esempi, divisione del compito, regole esplicite), in parte dalla pratica d'uso: vanno verificate sul modello scelto.
+Un modello piccolo tollera meno le richieste ambigue o composite. Le indicazioni che seguono si fondano solo in parte sugli studi citati: quelle su lingua e formato, per esempio, derivano dalla pratica d'uso. Vanno verificate sul modello scelto.
 
 <Tabella
   colonne={['Aspetto', 'Con un modello di grandi dimensioni', 'Con un modello piccolo']}
@@ -157,4 +155,4 @@ Criterio di giudizio: formato rispettato in dieci casi su dieci, frasi realmente
 
 ## In sintesi
 
-Eseguire un modello in locale significa portare il modello dove sono i dati. Si evita la trasmissione al fornitore e si può mantenere stabile la versione, in cambio di modelli di solito più piccoli e di una gestione a carico dell'ente; gli obblighi sulla protezione dei dati restano. Le evidenze sono favorevoli per compiti circoscritti, come la ricerca di un'informazione in un referto, e deboli per la sintesi e il supporto alla decisione clinica. Istruzioni brevi, un compito per volta e un formato rigido aiutano; l'affidabilità si stabilisce però soltanto misurandola su casi propri, dopo aver verificato che il modello abbia letto il testo per intero.
+Eseguire un modello in locale significa portare il modello dove sono i dati. Si evita la trasmissione al fornitore e si può mantenere stabile la versione, in cambio di modelli di solito più piccoli e di una gestione a carico dell'ente; gli obblighi sulla protezione dei dati restano. Le evidenze sono favorevoli per alcuni compiti circoscritti, come la ricerca di un'informazione in un referto, e deboli per la sintesi e il supporto alla decisione clinica. Istruzioni brevi, un compito per volta e un formato rigido aiutano; l'affidabilità si stabilisce però soltanto misurandola su casi propri, dopo aver verificato che il modello abbia letto il testo per intero.

@@ -38,31 +38,33 @@ import mappa from './mappa.svg?raw';
 
 Una direzione sanitaria deve aggiornare la procedura aziendale sull'isolamento dei pazienti colonizzati da germi multiresistenti. Un'infermiera addetta al controllo delle infezioni allega allo strumento autorizzato dall'ente la procedura in vigore, novanta pagine, e chiede in quali casi sia prevista una deroga alla stanza singola. Il modello risponde che il documento non prevede deroghe. La deroga invece esiste, a pagina 47.
 
-La situazione è ipotetica, ma l'errore è verosimile. Il file era stato caricato per intero e rientrava nella [finestra di contesto](/articoli/token-ed-embedding/), cioè nel numero massimo di token che il modello può considerare in una volta. La capienza, però, è solo una condizione necessaria. Occorre esaminare anche che cosa contiene il contesto e quale modello è in uso.
+La situazione è ipotetica ma verosimile. Il file era stato caricato per intero e rientrava nella [finestra di contesto](/articoli/token-ed-embedding/), cioè nel numero massimo di token che il modello può considerare in una volta. La capienza, però, è solo una condizione necessaria. Contano anche il contenuto del contesto e il modello in uso.
 
 ## Che cosa occupa il contesto
 
-In un'applicazione di chat la domanda è di solito la parte più piccola del testo elaborato. La precedono le istruzioni di sistema scritte dal fornitore o dall'ente, i documenti allegati e tutti gli scambi già avvenuti, che vengono riletti a ogni nuova richiesta. Se lo strumento esegue una ricerca sul web o apre un file, anche i risultati entrano nella finestra. Lo stesso vale per la risposta e, nei modelli che ragionano prima di rispondere, per il testo del ragionamento.
+In un'applicazione di chat la domanda è di solito la parte più piccola del testo elaborato. La precedono le istruzioni di sistema scritte dal fornitore o dall'ente, i documenti allegati e tutti gli scambi già avvenuti, che vengono riletti a ogni nuova richiesta. Se lo strumento esegue una ricerca sul web o apre un file, anche i risultati entrano nella finestra. Lo stesso vale per la risposta e, nei modelli che lo prevedono, per il ragionamento che la precede.
 
 <Figura svg={occupazione} didascalia="Una stessa conversazione in tre momenti. Il documento resta nel contesto a ogni richiesta; gli scambi e i risultati della ricerca si aggiungono, mentre la domanda occupa sempre una parte minima." />
 
-A fine 2026 le finestre dei principali modelli generalisti arrivano a circa un milione di token, che la documentazione di un fornitore paragona a otto romanzi in inglese di media lunghezza. Il limite, quindi, si raggiunge di rado con un solo documento. Si può raggiungere in una conversazione molto lunga: alcune applicazioni eliminano allora gli scambi più vecchi, altre li riassumono, e un'indicazione data all'inizio può andare perduta.
+A fine 2026 le finestre di molti modelli generalisti arrivano a circa un milione di token, che la documentazione di un fornitore paragona a otto romanzi in inglese di media lunghezza. Il limite, quindi, si raggiunge di rado con un solo documento. Si può raggiungere in una conversazione molto lunga: alcune applicazioni eliminano allora gli scambi più vecchi, altre li riassumono, e un'indicazione data all'inizio può andare perduta.
 
 ## Capienza e uso effettivo delle informazioni
 
-Lo studio più citato su questo tema, noto come *Lost in the middle*, ha sottoposto ai modelli domande accompagnate da venti documenti, uno solo dei quali conteneva la risposta, e ne ha variato la posizione. Con il documento utile al primo posto un modello rispondeva correttamente nel 75,8% dei casi; con il documento al decimo posto nel 53,8%, meno di quanto otteneva senza ricevere alcun documento (56,1%). La curva a U non era uguale per tutti: in un altro modello le differenze erano di pochi punti.
+Lo studio più citato su questo tema, noto come *Lost in the middle*, ha sottoposto ai modelli domande accompagnate da venti documenti, uno solo dei quali conteneva la risposta, e ne ha variato la posizione. Con il documento utile al primo posto un modello rispondeva correttamente nel 75,8% dei casi; con il documento al decimo posto nel 53,8%, meno di quanto otteneva senza ricevere alcun documento (56,1%). In un altro modello le differenze erano di pochi punti.
 
 <Figura svg={posizione} didascalia="Risposte corrette secondo la posizione del documento utile, in due dei modelli dello studio. Le informazioni all'inizio e alla fine del contesto sono usate meglio di quelle centrali, ma l'entità dell'effetto dipende dal modello." />
 
 Quei modelli sono superati e il dato non si può trasferire a quelli attuali. Il problema di fondo, tuttavia, è stato osservato anche in seguito. Uno studio del 2025 ha valutato tredici modelli dichiarati capaci di elaborare almeno 128.000 token con domande che non avevano parole in comune con il passo da trovare, come accade quando si chiede delle «deroghe» e la procedura scrive «in caso di indisponibilità di camere». Con 32.000 token di contesto, al massimo un quarto della capienza dichiarata, undici modelli su tredici scendevano sotto la metà della prestazione ottenuta con testi brevi.
 
-I produttori riconoscono il limite. Uno segnala nella propria documentazione che accuratezza e capacità di recupero diminuiscono al crescere dei token (*context rot*, «degrado del contesto»). Un altro dichiara risultati molto alti nella ricerca di una singola informazione, ma non altrettanto costanti quando le informazioni da trovare sono molte.
+I produttori riconoscono il limite. Uno segnala nella propria documentazione che accuratezza e capacità di recupero diminuiscono al crescere dei token (*context rot*, «degrado del contesto»). Un altro dichiara risultati molto alti nella ricerca di una singola informazione, ma inferiori e variabili quando le informazioni da trovare sono più d'una.
 
 ## Regole pratiche per documenti e conversazioni
 
+Le regole seguenti provengono in prevalenza dalle guide dei produttori e dalla pratica; gli studi, quando citati, sono indicati.
+
 **Selezionare prima di allegare.** Versioni superate, allegati amministrativi e capitoli estranei alla domanda occupano spazio e possono confondere la risposta. Restano esclusi, a monte, i documenti con dati di pazienti, se lo strumento non è [autorizzato dall'ente](/articoli/privacy-e-dati/).
 
-**Documenti prima, domanda alla fine.** Lo raccomandano le guide di almeno due produttori. Il sostegno viene soprattutto dalle loro prove interne; nello studio sulla posizione, ripetere la domanda anche prima dei documenti non modificava in modo sostanziale l'andamento. È una regola semplice da applicare, non una garanzia.
+**Documenti prima, domanda alla fine.** Lo raccomandano le guide di almeno due produttori, una delle quali cita proprie prove interne. Nello studio sulla posizione la domanda era già alla fine, e alcuni modelli usavano comunque peggio le informazioni centrali: è una regola semplice da applicare, non una garanzia.
 
 **Chiedere le citazioni prima della risposta.** La ricerca del passo diventa così un'operazione esplicita, e chi legge può controllarla. Il *prompt* iniziale si può riscrivere in questo modo.
 
@@ -83,7 +85,7 @@ Se i passi riportati non bastano per rispondere, scrivilo.
 
 Le citazioni vanno comunque aperte nell'originale: anche una frase tra virgolette può essere [inventata](/articoli/allucinazioni/) o incompleta.
 
-**Una conversazione per ogni compito.** In un ampio esperimento con conversazioni simulate, la stessa richiesta è stata presentata completa in un solo messaggio oppure suddivisa in più messaggi. Nel secondo caso la prestazione media diminuiva del 39%: i modelli formulavano ipotesi premature e poi non le abbandonavano. Riunendo le stesse informazioni in un solo messaggio si recuperava quasi tutta la differenza. Gli autori consigliano perciò di non insistere: si chiede un riepilogo di quanto stabilito, lo si controlla e lo si porta in una conversazione nuova.
+**Una conversazione per ogni compito.** Il sostegno è indiretto: nell'esperimento discusso a proposito della [revisione del *prompt*](/articoli/revisione-del-prompt/), le stesse indicazioni distribuite in più messaggi davano risultati peggiori in media del 39% rispetto a un solo messaggio completo. Gli autori consigliano di chiedere un riepilogo e di portarlo, dopo averlo controllato, in una conversazione nuova.
 
 <Confronto
   colonne={[
@@ -95,7 +97,7 @@ Le citazioni vanno comunque aperte nell'originale: anche una frase tra virgolett
     ] },
     { etichetta: 'Ricominciare', titolo: 'Nuova conversazione', colore: 'verde', punti: [
       'Il compito è cambiato, anche se l’argomento è vicino.',
-      'Un errore ritorna dopo una o due correzioni.',
+      'Lo stesso errore ritorna dopo due correzioni.',
       'Sono entrati documenti superati o non pertinenti.',
       'Il modello ignora indicazioni date all’inizio.',
     ] },
@@ -107,11 +109,11 @@ Quando i documenti diventano decine, disporli con cura non basta più: servono s
 
 ## Scelta del modello in base al compito
 
-Le applicazioni offrono di solito più modelli, dai più rapidi ed economici ai più capaci. Le classifiche generali aiutano poco, perché misurano compiti diversi dal proprio. È più utile partire dal modello rapido, controllare il risultato e passare a uno più capace solo se l'errore dipende dal modello, non da una richiesta incompleta.
+Le applicazioni offrono di solito più modelli, dai più rapidi ed economici ai più capaci. Le classifiche generali aiutano poco, perché misurano compiti diversi dal proprio. Come criterio pratico, conviene partire dal modello rapido, controllare il risultato e passare a uno più capace solo se l'errore dipende dal modello, non da una richiesta incompleta.
 
-Molti strumenti permettono anche di regolare il **livello di ragionamento** (*effort*), cioè quanto testo intermedio il modello elabora prima di rispondere. Un livello alto richiede più tempo e più token. Il beneficio dipende dalla difficoltà: in uno studio su 600 pubblicazioni di trial oncologici, lo stesso modello doveva stabilire dall'abstract quali pazienti fossero ammessi. Aumentando il livello di ragionamento, l'F1, un indice da 0 a 1 che combina sensibilità e valore predittivo positivo, saliva da 0,84 a 0,94 per la malattia localizzata; per la malattia metastatica, già riconosciuta bene, solo da 0,97 a 0,99.
+Molti strumenti permettono anche di regolare il **livello di ragionamento** (*effort*), cioè quanto testo intermedio il modello elabora prima di rispondere. Un livello alto richiede più tempo e più token. Il beneficio dipende dalla difficoltà: in uno studio su 600 pubblicazioni di trial oncologici, lo stesso modello doveva stabilire dall'abstract se fossero ammessi pazienti con malattia localizzata o metastatica. Aumentando il livello di ragionamento, l'F1, un indice da 0 a 1 che combina sensibilità e valore predittivo positivo, saliva da 0,84 a 0,94 per la malattia localizzata; per la malattia metastatica, già riconosciuta bene, solo da 0,97 a 0,99.
 
-Più ragionamento non significa però più sicurezza. In un confronto su cartelle cliniche reali tra sei coppie di modelli, con e senza ragionamento esteso, i primi indicavano diagnosi principali più accurate, ma producevano oltre il 34% in più di diagnosi false positive e risposte meno riproducibili.
+Più ragionamento non significa però più sicurezza. In un confronto retrospettivo su dati di cartelle cliniche reali tra sei coppie di modelli, con e senza ragionamento esteso, quelli con ragionamento indicavano diagnosi principali più accurate, ma producevano oltre il 34% in più di diagnosi false positive e risposte meno riproducibili.
 
 <Tabella
   colonne={['Compito', 'Modello da cui partire', 'Ragionamento', 'Controllo']}
@@ -125,7 +127,7 @@ Più ragionamento non significa però più sicurezza. In un confronto su cartell
   didascalia="Punti di partenza, non prescrizioni: sono indicazioni operative, non ricavate da studi comparativi, da correggere in base alle prove sul proprio materiale."
 />
 
-Anche il peso del *prompt* varia con il modello. In uno studio sull'estrazione delle dosi dei farmaci da una cartella clinica elettronica, riscrivere le istruzioni ha migliorato di 39 punti percentuali la concordanza (R²) tra dosi estratte e dosi annotate a mano per un modello leggero, e di pochi centesimi di punto per uno che partiva già dal 99,3%. I modelli differiscono inoltre per lunghezza delle risposte, aderenza letterale alle istruzioni e frequenza con cui ricorrono alla ricerca: per questo un produttore pubblica una guida distinta per ciascun modello. Un *prompt* che funziona su un modello è quindi solo un'ipotesi per un altro. Conviene conservare tre o quattro casi con la risposta corretta nota e ripeterli a ogni cambio di modello, di versione o di livello.
+Anche il peso del *prompt* varia con il modello. In uno studio sull'estrazione delle dosi dei farmaci da una cartella clinica elettronica, riscrivere le istruzioni ha migliorato di 39 punti percentuali la concordanza (R²) tra dosi estratte e dosi annotate a mano per un modello leggero, e di pochi centesimi di punto per uno che partiva già dal 99,3%; gli autori avvertono che le differenze possono dipendere anche dalla strategia di *prompt* adottata. I modelli differiscono inoltre per lunghezza delle risposte, aderenza letterale alle istruzioni e frequenza con cui ricorrono alla ricerca: per questo un produttore pubblica una guida distinta per ciascun modello. Un *prompt* che funziona su un modello è quindi solo un'ipotesi per un altro. Conviene conservare alcuni casi con la risposta corretta nota e ripeterli a ogni cambio di modello, di versione o di livello.
 
 ## Frontiera, piccolo, pesi aperti, locale
 
@@ -133,7 +135,7 @@ Questi quattro termini vengono spesso confusi, ma rispondono a domande diverse. 
 
 <Figura svg={mappa} didascalia="I quattro termini su due assi. L'esecuzione locale richiede pesi aperti; su un computer personale richiede anche un modello piccolo. Lo schema è semplificato: alcuni modelli grandi a pesi aperti si avvicinano a quelli di frontiera." />
 
-Chi sceglie l'esecuzione locale perché il testo non lasci l'ente restringe la scelta ai modelli a pesi aperti e deve verificare se quello che il proprio computer sostiene è adeguato al compito. Requisiti e limiti sono trattati nell'articolo sui [modelli locali](/articoli/modelli-locali/).
+Chi vuole che il testo non lasci l'ente deve verificare se il modello che il proprio computer riesce a eseguire è adeguato al compito. Requisiti e limiti sono trattati nell'articolo sui [modelli locali](/articoli/modelli-locali/).
 
 <Nota tipo="esempio" titolo="Esercizio guidato: un'informazione nascosta, due modelli">
 1. Scegliere un documento non riservato di almeno 30 pagine e annotare, prima di interrogare il modello, un'informazione che si trova verso la metà, con la pagina.
@@ -147,6 +149,6 @@ Chi sceglie l'esecuzione locale perché il testo non lasci l'ente restringe la s
 
 ## In sintesi
 
-Una risposta sbagliata può dipendere, oltre che dalla formulazione della domanda, da un contesto troppo pieno, da un passo collocato dove il modello lo utilizza peggio, da una conversazione che si trascina un errore o da un modello inadatto al compito. Le contromisure sono note: pochi documenti pertinenti, domanda alla fine, citazioni prima della risposta, una conversazione per compito, modello e ragionamento scelti su prove proprie. Riducono gli errori, ma non eliminano la verifica sull'originale, che resta a chi usa il risultato.
+Una risposta sbagliata può dipendere, oltre che dalla formulazione della domanda, da un contesto troppo pieno, da un passo collocato dove il modello lo utilizza peggio, da una conversazione che si trascina un errore o da un modello inadatto al compito. Pochi documenti pertinenti, domanda alla fine, citazioni prima della risposta, una conversazione per compito, modello e ragionamento scelti su prove proprie possono ridurre gli errori. La verifica sull'originale resta a chi usa il risultato.
 
 Molto dipende anche dalla forma in cui il documento arriva al modello: di file, tabelle e formati di risposta si occupa l'articolo su [documenti e formati](/articoli/documenti-e-formati/).

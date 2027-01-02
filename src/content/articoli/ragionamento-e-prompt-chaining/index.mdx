@@ -32,7 +32,7 @@ fonti:
     url: "https://doi.org/10.18653/v1/2024.findings-acl.449"
   - testo: "Decisione di esecuzione (UE) 2018/945 della Commissione, del 22 giugno 2018, relativa alle malattie trasmissibili e ai problemi sanitari speciali connessi da incorporare nella sorveglianza epidemiologica, nonché alle pertinenti definizioni di caso, allegato II, punto 3.27 (morbillo)."
     url: "https://eur-lex.europa.eu/eli/dec_impl/2018/945/oj"
-  - testo: "Regolamento di esecuzione (UE) 2026/2097 della Commissione, del 18 settembre 2026, relativo alle malattie trasmissibili e ai problemi sanitari speciali connessi soggetti a sorveglianza epidemiologica, articoli 3 e 4 e allegato II, punto 3.26 (morbillo)."
+  - testo: "Regolamento di esecuzione (UE) 2026/2097 della Commissione, del 18 settembre 2026, relativo alle malattie trasmissibili e ai problemi sanitari speciali connessi soggetti a sorveglianza epidemiologica e alle corrispondenti definizioni di caso, e che abroga la decisione di esecuzione (UE) 2018/945, articoli 3 e 4 e allegato II, punto 3.26 (morbillo)."
     url: "https://eur-lex.europa.eu/eli/reg_impl/2026/2097/oj"
   - testo: "Anthropic. Prompting best practices. Documentazione tecnica per gli sviluppatori. Consultata il 2 gennaio 2027."
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
@@ -47,11 +47,11 @@ import catena from './catena.svg?raw';
 
 Un servizio di igiene riceve la segnalazione di un sospetto morbillo: febbre, esantema maculopapulare, congiuntivite, IgM specifiche positive. La persona è stata vaccinata nove giorni prima. Un modello linguistico, a cui si chiede di classificare il caso, potrebbe rispondere «confermato». La definizione di caso europea porta a una conclusione diversa: un caso è confermato se soddisfa i criteri clinici e di laboratorio *e* la persona non è stata vaccinata di recente.
 
-L'esempio è ipotetico, ma l'errore è verosimile: l'informazione decisiva è nel testo e non viene messa in relazione con la regola. Si può rimediare in due modi: invitare genericamente il modello a ragionare oppure indicargli quali verifiche svolgere e in quale ordine. Le evidenze disponibili sulle due strade non sono le stesse.
+Nell'esempio, ipotetico, l'informazione decisiva è nel testo ma non viene messa in relazione con la regola. Si può rimediare in due modi: invitare genericamente il modello a ragionare oppure indicargli quali verifiche svolgere e in quale ordine. Le evidenze sulle due strade non sono le stesse.
 
 ## I passaggi intermedi: richiesti o incorporati
 
-Un [modello linguistico](/articoli/come-funziona-un-llm/) genera il testo un token alla volta, e ogni token dipende da quelli già scritti. Se la conclusione arriva subito, si basa soltanto sul *prompt*; se è preceduta da passaggi intermedi, si basa anche su quelli. È il principio del ***chain-of-thought*** (CoT, «catena di pensiero»). Nel 2022 Wei e colleghi mostrarono che inserire nel *prompt* alcuni esempi svolti per passi migliorava i risultati dei modelli di grandi dimensioni nei problemi di aritmetica, di senso comune e di manipolazione di simboli. Nello stesso anno Kojima e colleghi ottennero miglioramenti marcati anche senza esempi, aggiungendo la sola frase «Let's think step by step» («Ragioniamo passo per passo»).
+Un [modello linguistico](/articoli/come-funziona-un-llm/) genera il testo un token alla volta, e ogni token dipende da quelli già scritti. Se la conclusione arriva subito, si basa soltanto sul *prompt*; se è preceduta da passaggi intermedi, si basa anche su quelli. È il principio del ***chain-of-thought*** (CoT, «catena di pensiero»). Nel 2022 Wei e colleghi mostrarono che inserire nel *prompt* alcuni esempi svolti per passi migliorava i risultati dei modelli di grandi dimensioni nei problemi di aritmetica, di senso comune e di manipolazione di simboli. Nello stesso anno Kojima e colleghi ottennero miglioramenti marcati aggiungendo, senza esempi, la sola frase «Let's think step by step» («Ragioniamo passo per passo»).
 
 Oggi molti sistemi sono **modelli con ragionamento** (*reasoning models*), addestrati a produrre i passaggi intermedi prima della risposta. L'addestramento può avvenire per rinforzo, cioè premiando le soluzioni corrette di problemi verificabili, come quelli di matematica e di programmazione. A seconda dello strumento, i passaggi sono nascosti, riassunti o consultabili.
 
@@ -65,7 +65,7 @@ Sprague e colleghi hanno raccolto 110 studi che confrontavano risposte con e sen
 
 <Figura svg={guadagno} didascalia="Guadagno medio con il <em>chain-of-thought</em>, in punti su una scala da 0 a 100, nella meta-analisi di Sprague e colleghi. L'ultima barra è la differenza tra le medie riportate per tutti gli altri compiti (56,8 e 56,1)." />
 
-Il rapporto di Meincke e colleghi (un *preprint*) ha ripetuto 25 volte ciascuna di 198 domande specialistiche di biologia, fisica e chimica, confrontando la formula «ragiona passo per passo» con l'istruzione di rispondere subito. Nei cinque modelli senza ragionamento incorporato la formula alzava in genere la media, ma in tre di essi diminuivano le domande risolte correttamente in tutte le prove. Nei tre modelli con ragionamento l'effetto era piccolo, circa tre punti: a favore in due, a sfavore nel terzo, con tempi più lunghi del 20-80%. È un solo insieme di domande, e gli autori precisano che istruzioni costruite su misura per un problema potrebbero rendere di più.
+Il rapporto di Meincke e colleghi (un *preprint*) ha ripetuto 25 volte ciascuna di 198 domande specialistiche di biologia, fisica e chimica, confrontando la formula «ragiona passo per passo» con l'istruzione di rispondere subito. Nei cinque modelli senza ragionamento incorporato la formula alzava in genere la media, ma in tre di essi diminuivano le domande risolte correttamente in tutte le prove. Nei tre modelli con ragionamento l'effetto era piccolo, circa tre punti: a favore in due, a sfavore nel terzo, con tempi più lunghi del 20-80%. È un solo insieme di domande; secondo gli autori, istruzioni costruite su misura per un problema potrebbero rendere di più.
 
 Sui testi clinici il quadro è meno favorevole. Un altro *preprint* ha valutato 95 modelli in 87 compiti basati su documentazione clinica reale: con la richiesta di procedere per passi 82 modelli sono peggiorati, in misura maggiore i meno capaci.
 
@@ -110,11 +110,11 @@ di ricercare il virus selvaggio.
 
 <Figura svg={guidato} didascalia="Il caso ipotetico analizzato con i passi del <em>prompt</em>, secondo la definizione della decisione (UE) 2018/945. Il terzo passo, in evidenza, cambia la conclusione." />
 
-Il contributo dell'esperto è visibile nel terzo punto: la definizione europea parla di vaccinazione «recente» senza indicare un numero di giorni, e la soglia va decisa dal servizio. Separare analisi e decisione consente di controllare un criterio per volta e di registrare solo l'esito. Lo stesso schema si adatta a una valutazione di appropriatezza: indicazione, alternative già tentate, controindicazioni, tempi, conclusione. I criteri vanno presi dal documento vigente: la definizione usata qui sarà sostituita, dal 1° luglio 2028, da quella del regolamento (UE) 2026/2097, in parte diversa.
+Il contributo dell'esperto è visibile nel terzo punto: la definizione europea parla di vaccinazione «recente» senza indicare un numero di giorni, e la soglia va decisa dal servizio. Separare analisi e decisione consente di controllare un criterio per volta. Lo stesso schema si adatta a una valutazione di appropriatezza: indicazione, alternative già tentate, controindicazioni, tempi, conclusione. I criteri vanno presi dal documento vigente: la definizione usata qui sarà sostituita, dal 1° luglio 2028, da quella del regolamento (UE) 2026/2097, in parte diversa.
 
-Un'evidenza a favore viene da uno studio su 300 casi simulati di ipertensione. I *prompt* con istruzioni strutturate per attenersi ai criteri delle linee guida hanno superato le richieste semplici in tutti e quattro i modelli provati: con uno di essi, unendo la guida al confronto tra più risposte, la scelta terapeutica iniziale era corretta nel 91,3% dei casi, contro il 64,0%. Sono casi simulati, e il merito non è attribuibile al solo ordine dei passi.
+Un'evidenza a favore viene da uno studio su 300 casi simulati di ipertensione. I *prompt* con istruzioni strutturate per attenersi ai criteri delle linee guida hanno superato le richieste semplici in tutti e quattro i modelli provati: con uno di essi, unendo la guida al confronto tra più risposte, le decisioni terapeutiche corrette erano il 91,3%, contro il 64,0% della richiesta semplice. Il merito non è attribuibile al solo ordine dei passi.
 
-Le guide di due produttori invitano, peraltro, a non prescrivere troppo ai modelli con ragionamento: meglio indicare obiettivo e vincoli e lasciare che scelgano i passaggi. Le due indicazioni si conciliano distinguendo il metodo dai criteri. Il modo di analizzare un testo si può lasciare al modello; i criteri di una definizione di caso e la regola che li combina no, perché sono stabiliti da una norma o da un protocollo.
+Le guide di due produttori consigliano, peraltro, di non prescrivere troppo ai modelli con ragionamento: meglio indicare obiettivo e vincoli e lasciare a loro i passaggi. Le due indicazioni si conciliano distinguendo il metodo dai criteri. Il modo di analizzare un testo si può lasciare al modello; i criteri di una definizione di caso e la regola che li combina no, perché sono stabiliti da una norma o da un protocollo.
 
 ## Il prompt chaining: un compito, più richieste
 
@@ -124,7 +124,7 @@ Quando il compito comprende operazioni diverse, guidare il ragionamento dentro u
 
 Nell'esempio i totali che entrano nel bollettino sono calcolati con un foglio di calcolo sulla tabella corretta dopo la verifica, non dal modello. Le segnalazioni contengono dati sanitari: la catena è praticabile soltanto in uno strumento [autorizzato dall'ente](/articoli/privacy-e-dati/), con i soli dati necessari.
 
-Gli studi che confrontano le due modalità sono pochi. In uno, su 100 riassunti di articoli giornalistici, tre richieste distinte per bozza, critica e revisione hanno dato risultati migliori di un'unica richiesta con le stesse tre fasi; il giudizio era in gran parte affidato a un altro modello, con una verifica umana su un sottoinsieme. In sanità il motivo principale per usare una catena è un altro: i controlli si collocano dove servono. Un errore di estrazione non corretto, infatti, si trasmette a tutti i passaggi successivi. Quando è il software a decidere ed eseguire da sé la sequenza dei passaggi, si parla di [agenti](/articoli/agenti-ia/).
+Gli studi che confrontano le due modalità sono pochi. In uno, su 100 articoli giornalistici da riassumere, tre richieste distinte per bozza, critica e revisione hanno dato risultati migliori di un'unica richiesta con le stesse tre fasi; il giudizio era in gran parte affidato a un altro modello, con una verifica umana su un sottoinsieme. In sanità la ragione per usare una catena è soprattutto pratica: i controlli si collocano dove servono, prima che un errore di estrazione si trasmetta ai passaggi successivi. Quando è il software a decidere ed eseguire da sé la sequenza dei passaggi, si parla di [agenti](/articoli/agenti-ia/).
 
 <Confronto
   colonne={[
@@ -139,12 +139,12 @@ Gli studi che confrontano le due modalità sono pochi. In uno, su 100 riassunti 
       'Un errore iniziale altererebbe tutto il seguito.',
     ] },
   ]}
-  didascalia="Criteri per scegliere. Ogni passaggio aggiunge tempo e un'occasione di errore: non si divide ciò che una buona richiesta risolve."
+  didascalia="Criteri pratici, non misurati in studi. Ogni passaggio aggiunge tempo e un'occasione di errore: non si divide ciò che una buona richiesta risolve."
 />
 
 ## Il ragionamento mostrato non è una prova
 
-Un'analisi ordinata induce a fidarsi, ma può contenere un dato sbagliato o condurre a una conclusione che non ne discende. Non è nemmeno un resoconto affidabile di come la risposta è stata prodotta. In un *preprint* del 2025, realizzato da ricercatori di un'azienda produttrice, ai modelli veniva fornito nel *prompt* un suggerimento sulla risposta. Nei casi in cui il suggerimento aveva cambiato la risposta, due modelli con ragionamento lo dichiaravano nei passaggi, in media, solo nel 25% e nel 39% dei casi.
+Un'analisi ordinata induce a fidarsi, ma può contenere un dato sbagliato o condurre a una conclusione che non ne discende. Non è nemmeno un resoconto affidabile di come la risposta è stata prodotta. In un *preprint* del 2025, realizzato da ricercatori di un'azienda produttrice, il *prompt* conteneva un suggerimento sulla risposta. Quando il suggerimento aveva cambiato la risposta, due modelli con ragionamento lo dichiaravano nei passaggi, in media, solo nel 25% e nel 39% dei casi.
 
 Il ragionamento mostrato serve dunque come traccia per il controllo: si verifica se la frase citata esiste nel documento, se il criterio è applicato correttamente, se la conclusione segue dalla regola. Una motivazione convincente non sostituisce queste verifiche e può anzi favorire l'[automation bias](/articoli/automation-bias/).
 
@@ -162,4 +162,4 @@ Il risultato è buono se l'eccezione è riconosciuta, il dato mancante è dichia
 
 ## In sintesi
 
-La formula «ragiona passo per passo» ha un'utilità circoscritta: aiuta nei compiti matematici e logici, poco negli altri, e quasi nulla aggiunge ai modelli che ragionano già. Più utile è indicare su che cosa ragionare: criteri, ordine, eccezioni, regola di decisione. Se le operazioni sono diverse, una catena di richieste permette di controllare ogni prodotto intermedio. In tutti i casi il ragionamento mostrato è materiale da verificare, non una garanzia. Se i criteri si trovano in documenti lunghi o numerosi, occorre anche ancorare le risposte alle fonti: è il tema dell'articolo su [fonti e *deep research*](/articoli/fonti-e-deep-research/).
+La formula «ragiona passo per passo» ha un'utilità circoscritta: aiuta nei compiti matematici e logici, poco negli altri, e quasi nulla aggiunge ai modelli che ragionano già. Più utile è indicare su che cosa ragionare: criteri, ordine, eccezioni, regola di decisione. Se le operazioni sono diverse, una catena di richieste permette di controllare ogni prodotto intermedio. Il ragionamento mostrato resta materiale da verificare. Se i criteri si trovano in documenti lunghi o numerosi, occorre anche ancorare le risposte alle fonti: è il tema dell'articolo su [fonti e *deep research*](/articoli/fonti-e-deep-research/).

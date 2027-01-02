@@ -1,6 +1,6 @@
 <svg class="schema" viewBox="0 0 760 466" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gd-t gd-d">
   <title id="gd-t">Ragionamento guidato su un caso ipotetico di sospetto morbillo</title>
-  <desc id="gd-d">Cinque passi indicati dall’esperto e l’esito di ciascuno. Criteri clinici e di laboratorio sono soddisfatti, ma la vaccinazione recente impedisce la conferma e manca la correlazione epidemiologica: il caso è classificato come possibile.</desc>
+  <desc id="gd-d">Quattro verifiche indicate dall’esperto, l’esito di ciascuna e la decisione finale. Criteri clinici e di laboratorio sono soddisfatti, ma la vaccinazione recente impedisce la conferma e manca la correlazione epidemiologica: il caso è classificato come possibile.</desc>
   <rect class="box" x="24" y="16" width="712" height="64" rx="6"/>
   <text class="t-mono" x="40" y="38">Caso ipotetico</text>
   <text class="t-piccolo" x="40" y="62">Febbre, esantema maculopapulare, congiuntivite. IgM positive. Vaccinato 9 giorni prima. Nessun contatto.</text>
@@ -36,6 +36,6 @@
   <text class="t-piccolo" x="416" y="357">Nessun contatto noto</text>
   <line class="linea" x1="568" y1="370" x2="568" y2="388" marker-end="url(#freccia)"/>
   <rect class="box-verde" x="24" y="392" width="712" height="58" rx="6"/>
-  <text class="t-forte" x="40" y="417">5. Classificazione: caso possibile</text>
+  <text class="t-forte" x="40" y="417">Decisione: caso possibile</text>
   <text class="t-piccolo" x="40" y="437">Da segnalare: ricerca del virus selvaggio. Con il solo esito delle IgM sarebbe sembrato «confermato».</text>
 </svg>

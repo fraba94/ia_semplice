@@ -46,8 +46,8 @@
   <text class="t-piccolo t-forte t-bianco centro" x="124" y="80.5">2</text>
   <circle class="pieno-rosso" cx="124" cy="104" r="9"/>
   <text class="t-piccolo t-forte t-bianco centro" x="124" y="108.5">3</text>
-  <circle class="pieno-rosso" cx="317" cy="132" r="9"/>
-  <text class="t-piccolo t-forte t-bianco centro" x="317" y="136.5">4</text>
+  <circle class="pieno-rosso" cx="315" cy="132" r="9"/>
+  <text class="t-piccolo t-forte t-bianco centro" x="315" y="136.5">4</text>
   <circle class="pieno-rosso" cx="371.0" cy="160" r="9"/>
   <text class="t-piccolo t-forte t-bianco centro" x="371.0" y="164.5">5</text>
   <circle class="pieno-rosso" cx="94" cy="216" r="9"/>

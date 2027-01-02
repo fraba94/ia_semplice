@@ -37,15 +37,15 @@ import copertura from './copertura.svg?raw';
 
 Un servizio vaccinale deve aggiornare il documento regionale sull'offerta contro il virus respiratorio sinciziale (VRS) alle persone anziane. Servono tre cose: confrontare due versioni della stessa circolare, rispondere per alcune settimane ai dubbi degli ambulatori sulla base di cinque documenti, sapere che cosa raccomandano gli altri Paesi europei.
 
-Sono tre richieste a un modello linguistico e in tutte la risposta deve poggiare su fonti verificabili. Nella prima i testi sono due e si allegano; nella seconda la raccolta è definita e verrà interrogata molte volte; nella terza le fonti sono ancora da trovare. Ciascuna richiede uno strumento diverso.
+Sono tre richieste a un modello linguistico, e in tutte la risposta deve fondarsi su fonti verificabili. Nella prima i testi sono due; nella seconda la raccolta è definita e verrà interrogata molte volte; nella terza le fonti sono ancora da trovare. Ciascuna richiede uno strumento diverso.
 
 ## Le fonti determinano lo strumento
 
-Le soluzioni disponibili si distinguono per il modo in cui i documenti arrivano al modello. Con il **contesto lungo** si allegano i testi alla conversazione e il modello li elabora per intero, entro i limiti della sua [finestra di contesto](/articoli/contesto-e-scelta-del-modello/). Un **notebook ancorato alle fonti** è un'applicazione in cui l'utente carica una raccolta e pone domande; le risposte sono costruite su quei documenti e rimandano ai brani. Un sistema [RAG](/articoli/rag/) dell'ente applica lo stesso principio a un archivio ampio, curato da un responsabile. Un **agente di ricerca** cerca le fonti da sé.
+Le soluzioni si distinguono per il modo in cui i documenti arrivano al modello. Con il **contesto lungo** si allegano i testi alla conversazione e il modello li elabora per intero, entro i limiti della sua [finestra di contesto](/articoli/contesto-e-scelta-del-modello/). Un **notebook ancorato alle fonti** è un'applicazione in cui l'utente carica una raccolta e pone domande; le risposte sono costruite su quei documenti e rimandano ai brani. Un sistema [RAG](/articoli/rag/) dell'ente applica lo stesso principio a un archivio ampio. Un **agente di ricerca** cerca le fonti da sé.
 
 <Figura svg={scelta} didascalia="Tre domande sulle fonti e quattro soluzioni. Le categorie non sono esclusive: i documenti trovati da un agente, una volta controllati, possono diventare la raccolta di un notebook." />
 
-Il vantaggio del notebook è stato misurato su compiti circoscritti. In uno studio su 99 domande a risposta «sì o no», ricavate da linee guida sui traumi dentari, uno strumento di questo tipo con le linee guida caricate ha risposto correttamente nel 92,9% dei casi, contro l'83,8% di un assistente generico senza documenti: una differenza non statisticamente significativa (p = 0,076). Era invece netta la differenza di riproducibilità: interrogato da tre account diversi, il notebook ha dato sempre la stessa risposta, l'assistente nel 74,7% delle domande. Anche i sette errori del notebook, però, si sono ripetuti identici. Ripetere la domanda, quindi, non basta a scoprirli: occorre aprire la fonte.
+Il vantaggio del notebook è stato misurato su compiti circoscritti. In uno studio su 99 domande a risposta «sì o no», ricavate da linee guida sui traumi dentari e sottoposte nell'aprile 2025, uno strumento di questo tipo con le linee guida caricate ha risposto correttamente nel 92,9% dei casi, contro l'83,8% di un assistente generico senza documenti: una differenza non statisticamente significativa (p = 0,076). Interrogato da tre account diversi, invece, il notebook ha dato sempre la stessa risposta, l'assistente solo nel 74,7% delle domande. Anche i suoi sette errori, però, si sono ripetuti identici: per scoprirli non basta ripetere la domanda, occorre aprire la fonte.
 
 ## Recupero, precaricamento, collegamento a strumenti
 
@@ -53,7 +53,7 @@ Tre sigle vengono spesso confuse. Il RAG recupera, a ogni domanda, i brani più 
 
 <Figura svg={treModi} didascalia="Che cosa entra nel contesto del modello nei tre casi. Le fonti sono in verde, il modello in viola. Le soluzioni si possono combinare: uno strumento collegato può a sua volta interrogare un sistema RAG." />
 
-Nello studio che ha introdotto la CAG, su due raccolte di domande generali e con testi fino a circa 85.000 token, il precaricamento ha dato nella maggior parte delle prove risposte più simili a quelle di riferimento rispetto al RAG. Sulla raccolta più ampia ha generato la risposta in 2,3 secondi, contro i 92 necessari a rielaborare ogni volta tutti i testi. I limiti sono espliciti: un solo modello di piccole dimensioni, nessun contenuto sanitario, una misura di somiglianza e non di correttezza clinica. Gli autori stessi indicano la tecnica per raccolte di dimensioni contenute.
+Nello studio che ha introdotto la CAG, su due raccolte di domande generali e con testi fino a circa 85.000 token, il precaricamento ha dato nella maggior parte delle prove risposte più simili a quelle di riferimento rispetto al RAG. Sulla raccolta più ampia ha generato la risposta in 2,3 secondi, contro i 92 necessari a rielaborare ogni volta tutti i testi. I limiti sono chiari: un solo modello di piccole dimensioni, nessun contenuto sanitario, una misura di somiglianza e non di correttezza. Gli autori stessi indicano la tecnica per raccolte di dimensioni contenute.
 
 Per chi usa uno strumento già pronto, la sigla conta meno della domanda a cui risponde: il modello ha davanti tutta la raccolta o solo una parte? Nel secondo caso «non trovato» può significare soltanto «non recuperato», e prima di concludere che un'informazione manca conviene riformulare con i termini usati nei documenti.
 
@@ -70,7 +70,7 @@ Per chi usa uno strumento già pronto, la sigla conta meno della domanda a cui r
 
 ## Il lavoro con le fonti caricate
 
-Quando le fonti sono note, il lavoro si organizza in cinque passaggi, due dei quali servono a verificare.
+Quando le fonti sono note, il lavoro si può organizzare in cinque passaggi. È un metodo ragionevole, non una procedura validata da studi.
 
 <Flusso
   passi={[
@@ -98,7 +98,7 @@ alle persone anziane. Rispondi solo in base ai documenti caricati.
   intitolato «Fuori dalle fonti».
 ```
 
-Gli ultimi due punti rispondono a un rischio documentato. In uno studio del 2025, i modelli di maggiori dimensioni rispondevano bene quando il contesto conteneva l'informazione necessaria; quando non bastava, spesso davano una risposta sbagliata invece di astenersi. La presenza di documenti, anzi, riduceva la frequenza delle astensioni. Un'istruzione non elimina il problema: per questo serve la domanda di prova. Altri segnali che la risposta è uscita dalle fonti sono una frase senza citazione, una formula generica («di norma si raccomanda»), un numero assente dal brano citato.
+Gli ultimi due punti rispondono a un rischio documentato. In uno studio, i modelli di maggiori dimensioni rispondevano bene quando il contesto conteneva l'informazione necessaria; quando non bastava, spesso davano una risposta sbagliata invece di astenersi. La presenza di documenti, anzi, riduceva la frequenza delle astensioni. Un'istruzione non elimina il problema: per questo serve la domanda di prova. Sono segnali d'allarme anche una frase senza citazione, una formula generica («di norma si raccomanda»), un numero assente dal brano citato.
 
 <Figura svg={citazione} didascalia="Una citazione esatta nella forma può essere errata nella sostanza (esempio inventato). Il secondo controllo è possibile solo leggendo il brano." />
 
@@ -106,7 +106,7 @@ Con i servizi in rete anche i documenti caricati vengono trasmessi al fornitore:
 
 ## Il mandato per un agente di ricerca
 
-La funzione di ***deep research*** affida a un agente una ricerca in più passaggi: il sistema scompone la domanda, interroga il web, legge le pagine, decide se cercare ancora e scrive un rapporto con citazioni. La richiesta è un incarico: ciò che non è scritto, l'agente lo decide da sé.
+La funzione di ***deep research*** affida a un agente una ricerca in più passaggi: il sistema scompone la domanda, interroga il web, legge le pagine e scrive un rapporto con citazioni. Ciò che il mandato non precisa, l'agente lo decide da sé.
 
 ```text
 DOMANDA. Quali Paesi raccomandano la vaccinazione contro il VRS
@@ -127,19 +127,19 @@ frase originale | indirizzo. Poi 200 parole di sintesi.
 Includi solo documenti che hai aperto.
 ```
 
-La tabella rende il rapporto controllabile riga per riga. La voce sui risultati mancanti distingue «non esiste» da «non trovato», che in un testo discorsivo si confondono. Se lo strumento propone un piano prima di iniziare, conviene correggerlo in quel momento.
+La tabella rende il rapporto controllabile riga per riga. La voce sui risultati mancanti distingue «non esiste» da «non trovato». Se lo strumento propone un piano, conviene correggerlo prima dell'avvio.
 
 ## Citazioni e copertura: i limiti documentati
 
-Gli errori di citazione sono di due tipi. Il primo riguarda il **riferimento**: inesistente, o con dati sbagliati. In uno studio su 46 quesiti ortopedici, l'attivazione della ricerca approfondita ha portato le citazioni integre (esistenti, esatte, pertinenti e tratte da riviste con revisione tra pari) dal 64,6% al 98,6% in un assistente; in un altro, che partiva da circa il 97%, al 100%. Il risultato non è generalizzabile: in cento revisioni di oftalmologia prodotte nel settembre 2026 da due agenti più recenti, i riferimenti validi erano il 79,2% e il 91,4%.
+Gli errori di citazione sono di due tipi. Il primo riguarda il **riferimento**: inesistente, o con dati sbagliati. In uno studio su 46 quesiti ortopedici, l'attivazione della ricerca approfondita ha portato le citazioni integre (esistenti, esatte, pertinenti e tratte da riviste con revisione tra pari) dal 64,6% al 98,6% in un assistente; in un altro, che partiva da circa il 97%, al 100%. Il risultato non è generalizzabile: in cento revisioni di oftalmologia prodotte nel settembre 2026 da due agenti più recenti, i riferimenti giudicati validi erano il 79,2% e il 91,4%.
 
-Il secondo tipo riguarda il **sostegno**: la fonte esiste, ma non afferma ciò che le viene attribuito. In uno studio su sette modelli, tra il 50% e il 90% delle risposte a domande mediche non era pienamente sostenuto dalle fonti citate. Lo studio non ha valutato agenti di ricerca approfondita, ma l'errore può sfuggire a chi si limita a controllare che il collegamento funzioni.
+Il secondo tipo riguarda il **sostegno**: la fonte esiste, ma non afferma ciò che le viene attribuito. In uno studio su sette modelli, tra il 50% e il 90% delle risposte a domande mediche non era pienamente sostenuto dalle fonti citate. Lo studio non ha valutato agenti di ricerca; l'errore, però, sfugge a chi controlla soltanto che il collegamento funzioni.
 
 Resta la **copertura**, cioè la quota di studi pertinenti effettivamente trovata.
 
 <Figura svg={copertura} didascalia="Studi inclusi in revisioni pubblicate e rintracciati da ricercatori (blu) e da agenti di ricerca (viola). Due studi diversi, non confrontabili tra loro. Elaborazione su dati di Carrier e colleghi e di Taloni e colleghi, 2026." />
 
-Nello studio di chirurgia protesica l'agente impiegava in media 12 minuti per ricerca, contro 268 ore complessive di lavoro dei ricercatori, e ha segnalato anche studi idonei assenti dalle revisioni originali. Ha però incluso articoli che non rispettavano criteri espliciti, come la numerosità minima o la lingua. È utile per orientarsi, non per affermare che «non esistono altri studi».
+Nello studio di chirurgia protesica l'agente impiegava in media 12 minuti per ricerca, contro 268 ore complessive di lavoro dei ricercatori, e ha segnalato anche studi idonei assenti dalle revisioni originali. Ha però incluso articoli che non rispettavano criteri espliciti, come la numerosità minima o la lingua. Serve a orientarsi, non ad affermare che «non esistono altri studi».
 
 Una revisione sistematica applica metodi sistematici e replicabili a tutte le evidenze disponibili su una domanda. La presa di posizione comune di Cochrane, Campbell Collaboration, JBI e Collaboration for Environmental Evidence ammette l'IA a condizioni precise: gli autori restano responsabili, dimostrano che l'uso non compromette il rigore del metodo, mantengono la supervisione umana e dichiarano ogni impiego che formuli o suggerisca un giudizio. Il rapporto di un agente, da solo, non soddisfa questi requisiti.
 
@@ -157,6 +157,6 @@ Servono da tre a cinque documenti pubblici su un tema del proprio lavoro.
 
 ## In sintesi
 
-Prima di scrivere la richiesta conviene descrivere le fonti: se sono pochi testi si allegano; se sono una raccolta stabile da interrogare più volte si usa un notebook; se sono un archivio ampio e mutevole serve un sistema con recupero; se sono da trovare, un agente con un mandato scritto. In tutti i casi una citazione indica dove controllare e non sostituisce il controllo: il documento esiste, dice ciò che gli viene attribuito, è ancora valido. Per una sintesi delle evidenze che orienti decisioni, il rapporto di un agente è un punto di partenza, a cui deve seguire una ricerca condotta con metodo.
+Lo strumento si sceglie in base alle fonti: pochi testi si allegano; per una raccolta stabile da interrogare più volte si usa un notebook; per un archivio ampio e mutevole un sistema con recupero; per fonti da trovare un agente con un mandato scritto. In tutti i casi la citazione indica dove controllare: se il documento esiste, se dice ciò che gli viene attribuito, se è ancora valido. Per una sintesi delle evidenze che orienti decisioni, al rapporto di un agente deve seguire una ricerca condotta con metodo.
 
-Le istruzioni e le raccolte che si riutilizzano ogni settimana meritano una sede stabile: è il tema dell'articolo sul [context engineering](/articoli/context-engineering/).
+Istruzioni e raccolte che si riutilizzano richiedono una sede stabile: è il tema dell'articolo sul [context engineering](/articoli/context-engineering/).

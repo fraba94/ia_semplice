@@ -36,21 +36,21 @@ import calcolo from './calcolo.svg?raw';
 
 Un dipartimento di prevenzione deve confrontare le coperture vaccinali per morbillo, parotite e rosolia (MPR) di tre distretti. I dati sono in un bollettino in PDF: un'assistente sanitaria lo allega a uno strumento di IA autorizzato e chiede quali distretti siano sotto il 95%. La risposta arriva in pochi secondi, ben scritta, ma attribuisce a un distretto il valore di un altro.
 
-Il *prompt* era chiaro e il bollettino corretto. L'errore può essere nato prima che il modello cominciasse a rispondere, nel passaggio che trasforma il file in testo. La qualità del risultato dipende da come si preparano e si controllano i file in ingresso e dal formato che si chiede in uscita.
+L'errore può essere nato prima della risposta, nel passaggio che trasforma il file in testo. La qualità del risultato dipende anche da come si preparano e si controllano i file in ingresso e dal formato che si chiede in uscita.
 
 ## La conversione del file
 
-Un [modello linguistico](/articoli/come-funziona-un-llm/) non apre un PDF come fa una persona. L'applicazione lo affida a un programma di conversione (*parser*), che ne estrae il testo e, in alcuni strumenti, produce anche un'immagine di ogni pagina. Solo il risultato arriva al modello. In un PDF il testo è di solito memorizzato come un insieme di caratteri con la loro posizione sulla pagina: righe, colonne e ordine di lettura vanno ricostruiti, e la ricostruzione può fallire.
+Un [modello linguistico](/articoli/come-funziona-un-llm/) non apre un PDF come fa una persona. L'applicazione lo affida a un programma di conversione (*parser*), che ne estrae il testo e, in alcuni strumenti, produce anche un'immagine di ogni pagina: il modello riceve solo il risultato. In un PDF il testo è di solito memorizzato come un insieme di caratteri con la loro posizione sulla pagina: righe, colonne e ordine di lettura vanno ricostruiti, e la ricostruzione può fallire.
 
 <Figura svg={percorso} didascalia="Una tabella inventata e due possibili esiti della conversione. Nel testo in rosso il modello deve ipotizzare quale numero appartenga a quale distretto, e non sa che i dati di Sud escludono i non residenti." />
 
-Gli errori tipici sono riconoscibili: tabelle ridotte a una sequenza di numeri, colonne affiancate lette come una sola, celle unite che lasciano valori senza etichetta, note e intestazioni perdute o finite in mezzo al testo. Una **scansione** è un caso a parte: la pagina è una fotografia e non contiene testo. Serve il riconoscimento ottico dei caratteri (*optical character recognition*, OCR) oppure un modello in grado di elaborare immagini; altrimenti il contenuto non arriva affatto.
+Gli errori tipici sono tabelle ridotte a una sequenza di numeri, colonne affiancate lette come una sola, celle unite che lasciano valori senza etichetta, note e intestazioni perdute o finite in mezzo al testo. Una **scansione** è un caso a parte: la pagina è una fotografia e non contiene testo. Serve il riconoscimento ottico dei caratteri (*optical character recognition*, OCR) oppure un modello in grado di elaborare immagini.
 
-Il peso di questo passaggio si vede in uno studio del 2024, in cui due modelli hanno estratto dati prestabiliti da dieci articoli scientifici in PDF. Il primo ha raggiunto un'accuratezza del 96,3%. Il secondo, che per leggere i PDF dipendeva da un componente aggiuntivo, si è fermato al 68,8%, e la maggior parte degli errori era dovuta al componente. Quando i ricercatori hanno fornito direttamente i brani di testo pertinenti, l'accuratezza è stata rispettivamente del 98,7% e del 100%. Gli articoli erano pochi e i modelli oggi sono superati, ma il confronto distingue le due fonti di errore.
+Il peso di questo passaggio si vede in uno studio del 2024, in cui due modelli hanno estratto dati prestabiliti da dieci articoli scientifici in PDF. Il primo ha raggiunto un'accuratezza del 96,3%. Il secondo, che per leggere i PDF dipendeva da un componente aggiuntivo, si è fermato al 68,8%, e la maggior parte degli errori era dovuta al componente. Quando i ricercatori hanno fornito direttamente i brani di testo pertinenti, l'accuratezza è stata rispettivamente del 98,7% e del 100%. Gli articoli erano pochi, le istruzioni erano state messe a punto solo sul primo modello e i modelli oggi sono superati, ma il confronto distingue le due fonti di errore.
 
 ## Il formato da fornire
 
-Ogni tipo di file segue un percorso diverso. La regola generale è scegliere il formato in cui la struttura è scritta in modo esplicito: se del bollettino esiste il foglio di calcolo, è preferibile al PDF.
+Ogni tipo di file segue un percorso diverso. In generale è preferibile il formato in cui la struttura è esplicita: il foglio di calcolo del bollettino, se esiste, anziché il PDF.
 
 <Tabella
   colonne={['Tipo di file', 'Che cosa arriva al modello', 'Che cosa controllare']}
@@ -65,11 +65,11 @@ Ogni tipo di file segue un percorso diverso. La regola generale è scegliere il 
   didascalia="Percorso dei principali tipi di file. I dettagli cambiano da uno strumento all'altro e vanno verificati nella documentazione."
 />
 
-I limiti dello strumento possono restare ignoti all'utente. A inizio 2027 la documentazione per gli sviluppatori di due fornitori indica che dei PDF vengono trasmessi al modello sia il testo sia le immagini delle pagine. Uno dei due precisa che degli altri documenti passa solo il testo, senza le figure incorporate, e che dei fogli di calcolo si leggono al massimo le prime 1.000 righe per foglio: di un registro di 4.000 righe, un quarto. Le applicazioni di chat possono comportarsi in modo diverso.
+A inizio 2027 la documentazione per gli sviluppatori di due fornitori indica che dei PDF vengono trasmessi al modello sia il testo sia le immagini delle pagine. Uno dei due precisa che degli altri documenti passa solo il testo, senza le figure incorporate, e che dei fogli di calcolo si leggono al massimo le prime 1.000 righe per foglio: di un registro di 4.000 righe, un quarto. Le applicazioni di chat possono comportarsi in modo diverso.
 
 ## Il controllo prima della domanda
 
-Si chiede al modello di trascrivere ciò che ha ricevuto, si confronta la trascrizione con l'originale e solo dopo si pone la domanda.
+Si chiede al modello una trascrizione di ciò che ha ricevuto, la si confronta con l'originale e solo dopo si pone la domanda. È una cautela di buona pratica, non una procedura validata da studi.
 
 ```text
 In allegato: bollettino_coperture_2024.pdf
@@ -83,17 +83,17 @@ Non correggere e non completare i valori mancanti.
 Fermati qui: la domanda arriverà dopo il mio controllo.
 ```
 
-Il controllo ha due limiti. La trascrizione è a sua volta un testo generato, e il modello può «aggiustare» una tabella ricevuta male: va quindi confrontata con l'originale. Inoltre i modelli contano male: il numero di righe e di colonne è attendibile se lo calcola un programma; altrimenti è più sicuro chiedere la prima e l'ultima riga.
+Il controllo ha due limiti. La trascrizione è a sua volta un testo generato, e il modello può «aggiustare» una tabella ricevuta male. Inoltre i modelli contano male: il numero di righe è attendibile se lo calcola un programma; altrimenti è più sicuro chiedere la prima e l'ultima riga.
 
 ## La tabella leggibile da una macchina
 
-Molte tabelle sanitarie nascono per essere stampate: titoli su più colonne, celle unite, colori, totali. Un lettore ne ricava subito il senso, un programma no. Il riferimento è il lavoro di Hadley Wickham sui **dati ordinati** (*tidy data*): ogni variabile è una colonna, ogni osservazione è una riga, ogni tipo di unità osservata ha la propria tabella. Hertz e McNeill, che lo richiamano, propongono undici consigli pratici per i fogli di calcolo.
+Molte tabelle sanitarie nascono per essere stampate, con celle unite, colori e totali che un lettore comprende e un programma no. Il riferimento sono i **dati ordinati** (*tidy data*) di Hadley Wickham: ogni variabile è una colonna, ogni osservazione è una riga, ogni tipo di unità osservata ha la propria tabella. Hertz e McNeill propongono undici consigli pratici per i fogli di calcolo.
 
 <Figura svg={primaDopo} didascalia="Gli stessi dati, inventati, prima e dopo la sistemazione. I numeri collegano ogni difetto alla sua correzione. In alto il totale del 2024 sembra confrontabile con quello del 2023, ma manca un distretto." />
 
-Alla struttura si aggiungono alcune convenzioni: date nella forma AAAA-MM-GG (2024-06-03 non è ambiguo, 03/06/24 sì), unità di misura nel nome della colonna (`temperatura_C`), una sola grafia per ogni categoria, file originale conservato in sola lettura. I valori mancanti richiedono un codice dichiarato, perché una cella vuota non dice se il dato è zero, non rilevato o non ancora trasmesso. Queste definizioni si raccolgono in un **dizionario dei dati**, un breve testo da allegare alla tabella con significato, tipo e unità di ogni variabile.
+Alla struttura si aggiungono alcune convenzioni: date nella forma AAAA-MM-GG (2024-06-03 non è ambiguo, 03/06/24 sì), unità di misura nel nome della colonna (`temperatura_C`), una sola grafia per ogni categoria, file originale conservato in sola lettura. I valori mancanti richiedono un codice dichiarato, perché una cella vuota non dice se il dato è zero, non rilevato o non ancora trasmesso. Significato, tipo e unità di ogni variabile si raccolgono in un **dizionario dei dati**, un breve testo da allegare alla tabella.
 
-Per le tabelle il CSV è un formato adatto: è semplice testo e lo aprono quasi tutti i programmi. In un preprint del 2023, tra otto modi di scrivere una tabella nel *prompt*, il Markdown, che disegna le colonne con barre verticali, ha dato i risultati complessivi peggiori. Il modello valutato era però uno solo, oggi superato.
+Per le tabelle è adatto il CSV, semplice testo che quasi tutti i programmi aprono. In un *preprint* del 2023, su un solo modello oggi superato, dava risultati migliori del Markdown, che disegna le colonne con barre verticali.
 
 <Nota tipo="attenzione" titolo="Fogli nascosti e dati personali">
 Un foglio di calcolo può contenere colonne o fogli nascosti, commenti e versioni nominative dei dati aggregati. Esportare in CSV il solo foglio necessario riduce il rischio di trasmetterli per errore. I dati dei pazienti non si inseriscono in strumenti non autorizzati dall'ente: le regole sono nell'articolo su [dati sanitari e GDPR](/articoli/privacy-e-dati/).
@@ -101,15 +101,15 @@ Un foglio di calcolo può contenere colonne o fogli nascosti, commenti e version
 
 ## I calcoli a uno strumento di calcolo
 
-Un modello linguistico produce una cifra come produce una parola, scegliendo la prosecuzione più probabile. Uno studio su dati di pronto soccorso ha misurato le conseguenze con tabelle piccole, da 5 a 25 righe, chiedendo a nove modelli di contare le visite con certe caratteristiche. Con la domanda diretta l'accuratezza era bassa per tutti. Il ragionamento per passi aiutava, ma il modello migliore scendeva da circa il 95% con le tabelle più piccole a meno del 60% con le più grandi. Quando i modelli scrivevano un programma, poi eseguito sui dati, alcuni erano quasi sempre corretti; altri producevano spesso istruzioni non eseguibili.
+Un modello linguistico produce una cifra come produce una parola, scegliendo la prosecuzione più probabile. Uno studio su dati di pronto soccorso ha misurato le conseguenze con tabelle piccole, da 5 a 25 righe, chiedendo a nove modelli disponibili tra il 2024 e l'inizio del 2025 di contare le visite con certe caratteristiche. Con la domanda diretta l'accuratezza era bassa per tutti. Il ragionamento per passi aiutava, ma il modello migliore scendeva da circa il 95% con le tabelle più piccole a meno del 60% con le più grandi. Quando i modelli scrivevano un programma, poi eseguito sui dati, alcuni erano quasi sempre corretti; altri producevano spesso istruzioni non eseguibili.
 
 <Figura svg={calcolo} didascalia="Due modi di ottenere la copertura complessiva del 2023 dalla tabella precedente. L'errore in alto è un esempio: la media semplice ignora che i distretti hanno popolazioni diverse." />
 
-Molte applicazioni di chat possono eseguire codice. È opportuno richiederlo in modo esplicito («calcola con un programma, mostra il codice e le righe utilizzate») e controllare due cose: che il programma sia stato eseguito davvero e che la formula sia quella giusta.
+Molte applicazioni di chat possono eseguire codice, se richiesto in modo esplicito («calcola con un programma, mostra il codice e le righe utilizzate»); occorre poi verificare che il programma sia stato eseguito davvero e che la formula sia quella giusta.
 
 ## Il formato della risposta
 
-Il formato si sceglie in base all'uso successivo: un testo breve per leggere e decidere; un CSV per ordinare, filtrare e calcolare; un foglio con formule attive se i colleghi devono rivedere i conti. Per alimentare un registro o un programma si usa il **JSON**, un testo strutturato in coppie «campo: valore». In tutti i casi si indicano i campi, il codice per i dati assenti e la fonte di ogni valore.
+Il formato si sceglie in base all'uso successivo: un testo breve per leggere e decidere; un CSV per ordinare, filtrare e calcolare; un foglio con formule attive se i colleghi devono rivedere i conti. Per alimentare un registro o un programma si usa il **JSON**, un testo strutturato in coppie «campo: valore». Si indicano sempre i campi, il codice per i dati assenti e la fonte di ogni valore.
 
 ```text
 Gli allegati sono piani vaccinali regionali, un file per regione.
@@ -145,7 +145,7 @@ non indicato, illeggibile o ambiguo.
   didascalia="Output libero e strutturato a confronto. Il secondo rende gli errori più facili da trovare, non meno probabili."
 />
 
-Un formato corretto non garantisce infatti un contenuto corretto. Su 664 studi clinici randomizzati, un modello ha sbagliato il 6,6% degli oltre 23.000 dati estratti; più della metà degli errori consisteva nell'assegnare un dato al campo sbagliato. In una tabella ordinata un errore simile passa facilmente inosservato; la colonna con la citazione aiuta a scoprirlo. Anche la citazione, però, va cercata nel documento: può essere imprecisa o [inventata](/articoli/allucinazioni/).
+Un formato corretto non garantisce infatti un contenuto corretto. Su 664 studi randomizzati controllati di ambito pediatrico, un modello ha sbagliato il 6,6% degli oltre 23.000 dati estratti; più della metà degli errori consisteva nell'assegnare un dato al campo sbagliato. In una tabella ordinata un errore simile passa facilmente inosservato. La colonna con la citazione, un altro accorgimento pratico, può aiutare a scoprirlo, ma va cercata nel documento: può essere imprecisa o [inventata](/articoli/allucinazioni/).
 
 <Flusso
   passi={[
@@ -172,6 +172,6 @@ Il risultato è accettabile se la trascrizione coincide cella per cella e ogni r
 
 ## In sintesi
 
-Tra il file e la risposta c'è una conversione che l'utente non vede e che può perdere righe, colonne e note. Il rischio si riduce con formati a struttura esplicita, tabelle ordinate e una trascrizione di controllo prima della domanda. In uscita si chiede il formato adatto all'uso successivo, con il rimando alla pagina o alla riga di origine e si affidano i calcoli a un programma. La verifica a campione sull'originale resta a carico di chi utilizza i dati.
+Tra il file e la risposta c'è una conversione che l'utente non vede e che può perdere righe, colonne e note. Formati a struttura esplicita, tabelle ordinate e una trascrizione di controllo riducono il rischio. In uscita si chiede il formato adatto all'uso successivo, con il rimando alla pagina o alla riga di origine; i calcoli si affidano a un programma. La verifica a campione sull'originale resta a carico di chi utilizza i dati.
 
-Con dati in ordine si possono affrontare compiti più articolati: come dividerli in passaggi è il tema dell'articolo su [ragionamento e *prompt chaining*](/articoli/ragionamento-e-prompt-chaining/).
+Come dividere in passaggi i compiti più articolati è il tema dell'articolo su [ragionamento e *prompt chaining*](/articoli/ragionamento-e-prompt-chaining/).

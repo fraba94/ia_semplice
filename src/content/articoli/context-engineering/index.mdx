@@ -20,8 +20,8 @@ fonti:
     url: "https://agentskills.io/specification"
   - testo: "Model Context Protocol. Specification, versione 2026-07-28 (pagina consultata il 2 gennaio 2027)."
     url: "https://modelcontextprotocol.io/specification/2026-07-28"
-  - testo: "OWASP Gen AI Security Project. LLM06:2025 Excessive Agency. OWASP Top 10 for LLM Applications, edizione 2025 (pagina consultata il 2 gennaio 2027)."
-    url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+  - testo: "OWASP Gen AI Security Project. LLM03:2026 Excessive Agency. OWASP Top 10 for LLM Applications, edizione 2026 (pagina consultata il 2 gennaio 2027)."
+    url: "https://genai.owasp.org/llm2026/llm032026-excessive-agency/"
   - testo: "Homiar A, Thomas J, Ostinelli EG, et al. Development and evaluation of prompts for a large language model to screen titles and abstracts in a living systematic review. BMJ Mental Health. 2025;28:e301762."
     url: "https://doi.org/10.1136/bmjment-2025-301762"
   - testo: "Flemyng E, Noel-Storr A, Macura B, et al. Position statement on artificial intelligence (AI) use in evidence synthesis across Cochrane, the Campbell Collaboration, JBI and the Collaboration for Environmental Evidence 2025. Environmental Evidence. 2025;14:20."
@@ -35,9 +35,9 @@ import caricamento from './caricamento.svg?raw';
 import mandato from './mandato.svg?raw';
 import triage from './triage.svg?raw';
 
-Un'epidemiologa di un dipartimento di prevenzione cura una rassegna sugli interventi per aumentare l'adesione allo screening colorettale. Ogni lunedì riceve gli avvisi automatici di PubMed, apre una nuova conversazione con lo strumento di IA dell'azienda sanitaria e riscrive le stesse cose: chi è, quali studi cerca, in quale formato vuole la tabella. Una settimana dimentica un criterio e la tabella risulta diversa dalle precedenti. L'esempio, ipotetico, accompagna tutto l'articolo.
+Un'epidemiologa di un dipartimento di prevenzione cura una rassegna sugli interventi per aumentare l'adesione allo screening colorettale. Ogni lunedì riceve gli avvisi automatici di PubMed, apre una nuova conversazione con lo strumento di IA dell'azienda sanitaria e riscrive ruolo, criteri e formato della tabella. Una settimana dimentica un criterio e il risultato è diverso dai precedenti. L'esempio, ipotetico, accompagna tutto l'articolo.
 
-Un [*prompt*](/articoli/prompt/) più accurato non risolve il problema: occorre decidere che cosa il modello debba avere a disposizione in modo stabile. Quando poi il compito è affidato a un [agente](/articoli/agenti-ia/), che lavora da solo per alcuni minuti, occorre anche stabilire per iscritto entro quali limiti.
+Un [*prompt*](/articoli/prompt/) più accurato non risolve il problema: occorre decidere che cosa il modello debba avere a disposizione in modo stabile. Quando poi il compito è affidato a un [agente](/articoli/agenti-ia/), che lavora da solo per alcuni minuti, occorre anche stabilirne per iscritto i limiti.
 
 ## Gli strati del contesto
 
@@ -45,7 +45,7 @@ Il messaggio è solo una parte di ciò che il modello elabora. Il **contesto** c
 
 <Figura svg={strati} didascalia="Gli strati del contesto, dal più stabile al più variabile. In blu ciò che l'utente può scrivere e organizzare; in ambra la memoria, compilata dall'applicazione e quindi da controllare. Il messaggio è soltanto l'ultimo strato." />
 
-Aggiungere materiale non è sempre un vantaggio. La guida tecnica di Anthropic (un produttore di modelli) osserva che al crescere del testo diminuisce la capacità del modello di recuperare con precisione le informazioni che contiene, e raccomanda di cercare l'insieme più piccolo di informazioni davvero utili. Il tema è trattato nell'articolo su [finestra di contesto e scelta del modello](/articoli/contesto-e-scelta-del-modello/).
+Aggiungere materiale non sempre giova. La guida tecnica di Anthropic (un produttore di modelli) osserva che al crescere del testo diminuisce la capacità del modello di recuperare con precisione le informazioni che contiene, e raccomanda di cercare l'insieme più piccolo di informazioni davvero utili. Se ne parla nell'articolo su [contesto e scelta del modello](/articoli/contesto-e-scelta-del-modello/).
 
 ## Lo spazio di lavoro per un'attività ricorrente
 
@@ -69,7 +69,7 @@ Molte applicazioni consentono di creare uno spazio dedicato a un'attività, chia
   didascalia="Due modi di svolgere la stessa attività settimanale. Lo spazio di lavoro rende uniformi le condizioni di partenza, non garantisce risposte identiche né corrette."
 />
 
-Nelle istruzioni persistenti va ciò che vale sempre e che il modello non può ricavare dai documenti. Per la rassegna bastano poche righe.
+Nelle istruzioni persistenti va ciò che vale sempre e che il modello non può ricavare dai documenti. Per la rassegna basta poco.
 
 ```text
 Attività: rassegna sugli interventi per aumentare l'adesione
@@ -100,18 +100,18 @@ I criteri non sono ricopiati: il testo rimanda al protocollo. Una regola scritta
   didascalia="Criterio di collocazione: ogni informazione sta in un solo posto, quello che corrisponde alla sua durata."
 />
 
-Le **procedure riutilizzabili** (*skill*) sono istruzioni scritte per un compito specifico. Un formato aperto, *Agent Skills*, prevede che all'avvio l'agente legga soltanto il nome e la descrizione di ciascuna, e carichi il testo completo quando la richiesta lo rende pertinente. È la divulgazione progressiva (***progressive disclosure***). In alternativa, si allega la procedura quando serve.
+Le **procedure riutilizzabili** (*skill*) sono istruzioni scritte per un compito specifico. Un formato aperto, *Agent Skills*, prevede che all'avvio l'agente legga soltanto il nome e la descrizione di ciascuna, e carichi il testo completo quando la richiesta lo rende pertinente. È la divulgazione progressiva (***progressive disclosure***). In alternativa, si allega la procedura al bisogno.
 
 <Figura svg={caricamento} didascalia="Quattro procedure fornite per intero, oppure richiamate quando servono. In blu chiaro l'unica pertinente alla richiesta. Le proporzioni sono indicative." />
 
-Anche le istruzioni vanno riviste e ridotte. Nel luglio 2026 Anthropic ha riferito di aver eliminato oltre l'80% delle istruzioni di sistema del proprio strumento di programmazione, per i modelli più recenti, senza perdite misurabili nelle valutazioni interne. È il resoconto di un produttore su compiti informatici, non estendibile senza verifica al lavoro sanitario. Suggerisce però una prova semplice: togliere una riga e vedere se, a parità di richieste, il risultato cambia.
+Anche le istruzioni vanno riviste e ridotte. Nel luglio 2026 Anthropic ha riferito di aver eliminato oltre l'80% delle istruzioni di sistema del proprio strumento di programmazione, per i modelli più recenti, senza perdite misurabili nelle valutazioni interne. È il resoconto di un produttore su compiti informatici, non estendibile senza verifica al lavoro sanitario. La prova da fare è semplice: togliere una riga e vedere se, a parità di richieste, il risultato cambia.
 
 ## Memoria tra le sessioni e riservatezza
 
-Alcune applicazioni conservano di propria iniziativa note sull'utente e sul suo lavoro, e le ripresentano nelle conversazioni successive. Questa **memoria** differisce dalle istruzioni persistenti in un punto essenziale: la scrive il sistema, non l'utente. Una nota superata può quindi influenzare le risposte senza che se ne veda la causa. Prima di un lavoro importante conviene chiedere al modello che cosa ricordi dell'attività, controllare l'elenco delle note nelle impostazioni e correggerlo.
+Alcune applicazioni conservano di propria iniziativa note sull'utente e sul suo lavoro, e le ripresentano nelle conversazioni successive. Questa **memoria** differisce dalle istruzioni persistenti in un punto essenziale: la scrive il sistema, non l'utente. Una nota superata può quindi influenzare le risposte senza che se ne veda la causa. Prima di un lavoro importante conviene controllare l'elenco delle note nelle impostazioni e correggerlo.
 
 <Nota tipo="attenzione" titolo="Dati personali in memoria, istruzioni e documenti">
-Ciò che entra nella memoria o nello spazio di lavoro può restarvi oltre la singola conversazione ed essere visibile ai colleghi con cui lo spazio è condiviso. I dati dei pazienti non vanno inseriti in strumenti non autorizzati dall'ente; in quelli autorizzati occorre sapere che cosa viene conservato, per quanto tempo e come si cancella. Le regole sono nell'articolo su [dati sanitari e GDPR](/articoli/privacy-e-dati/).
+Ciò che entra nella memoria o nello spazio di lavoro può restarvi oltre la singola conversazione ed essere visibile ai colleghi con cui lo spazio è condiviso. I dati dei pazienti non vanno inseriti in strumenti non autorizzati dall'ente; in quelli autorizzati occorre sapere che cosa si conserva, per quanto tempo e come si cancella. Le regole sono nell'articolo su [dati sanitari e GDPR](/articoli/privacy-e-dati/).
 </Nota>
 
 ## Il mandato di un agente
@@ -122,7 +122,7 @@ A un agente si affida un lavoro di cui non si vedranno tutti i passaggi. Agli el
 
 Il **criterio di completamento** deve essere verificabile: «ogni articolo dell'elenco ha un'etichetta» lo è, «fai un lavoro accurato» no. La regola sugli **ostacoli** stabilisce se, davanti a un documento che non si apre o a un criterio ambiguo, l'agente debba fermarsi o segnalare e proseguire.
 
-Un divieto scritto nel mandato resta un'istruzione, che il modello può interpretare male. Un permesso non concesso è invece un vincolo del sistema. La scheda dell'organizzazione OWASP sull'eccesso di autonomia (edizione 2025) raccomanda di limitare al minimo strumenti e permessi, di richiedere l'approvazione umana per le azioni ad alto impatto e di far controllare le autorizzazioni ai sistemi collegati, non al modello.
+Un divieto scritto nel mandato resta un'istruzione, che il modello può interpretare male. Un permesso non concesso è invece un vincolo del sistema. La scheda dell'organizzazione OWASP sull'eccesso di autonomia (edizione 2026) raccomanda di limitare al minimo strumenti e permessi, di richiedere l'approvazione umana per le azioni ad alto impatto e di far controllare le autorizzazioni agli strumenti o ai sistemi collegati, non al modello.
 
 Lo stesso vale per i collegamenti basati sul *Model Context Protocol* (MCP), lo standard aperto per connettere modelli, dati e strumenti. La specifica prevede il consenso esplicito dell'utente prima dell'uso di qualsiasi strumento, ma precisa che il protocollo non può imporlo: dipende dall'applicazione. Prima di attivare un collegamento va quindi verificato se consente solo la lettura o anche la scrittura.
 
@@ -158,15 +158,15 @@ Chiudi con i conteggi, i PMID non recuperati
 e l'elenco delle azioni svolte.
 ```
 
-La citazione testuale rende possibile il controllo: chi rivede cerca la frase nell'abstract e giudica se sostiene l'etichetta.
+Grazie alla citazione testuale chi rivede può cercare la frase nell'abstract e giudicare se sostiene l'etichetta.
 
 <Figura svg={triage} didascalia="Il flusso dell'esempio. L'agente propone, la persona decide: nessuna riga entra nel foglio prima del punto di controllo. Gli esclusi si ricontrollano perché uno studio escluso per errore non ricompare più." />
 
-Quanto è affidabile questa selezione? In uno studio su una revisione sistematica continuamente aggiornata (*living systematic review*), istruzioni messe a punto su 1.045 articoli hanno poi riconosciuto tutti gli studi inclusi alla fine nella revisione. Rispetto agli articoli che i revisori avevano ammesso alla lettura integrale, però, la sensibilità variava dal 58% al 100% tra un aggiornamento e l'altro. Il risultato, ottenuto con istruzioni sviluppate con cura, non si trasferisce a un mandato appena scritto.
+Quanto è affidabile questa selezione? In uno studio su una revisione sistematica continuamente aggiornata (*living systematic review*), istruzioni messe a punto su 1.045 articoli hanno poi riconosciuto tutti gli studi inclusi alla fine nella revisione. Rispetto agli articoli che i revisori avevano ammesso alla lettura integrale, però, la sensibilità era del 91% nella revisione di base (290 articoli) e del 58% nel secondo aggiornamento, dove gli articoli erano soltanto 12. Il risultato non si trasferisce a un mandato appena scritto.
 
-In una revisione sistematica, inoltre, l'agente non modifica il metodo previsto dal protocollo, compresa l'eventuale doppia valutazione indipendente. Cochrane, Campbell, JBI e CEE chiedono supervisione umana e dichiarazione trasparente di ogni uso dell'IA che formuli o suggerisca giudizi, compresi quelli sull'eleggibilità degli studi, con nome, versione e data dello strumento. Ogni settimana si archiviano quindi mandato, versione del protocollo, modello e risultato.
+In una revisione sistematica, inoltre, l'agente non modifica il metodo previsto dal protocollo, compresa l'eventuale doppia valutazione indipendente. Le [organizzazioni che producono revisioni](/articoli/fonti-e-deep-research/), tra cui Cochrane, chiedono di dichiarare anche l'IA usata per giudicare l'eleggibilità degli studi, con nome, versione e data dello strumento. Ogni settimana si archiviano quindi mandato, versione del protocollo, modello e risultato.
 
-Le evidenze sugli agenti in sanità restano limitate. Una revisione sistematica del 2026 sui sistemi multimodali e ad agenti ha classificato 78 studi su 87 come prove di fattibilità tecnica, test su *benchmark* o analisi retrospettive; uno solo disponeva di evidenze da uno studio randomizzato o di implementazione. Le indicazioni di questo articolo su istruzioni e mandati derivano soprattutto dalle guide dei produttori e da principi di sicurezza informatica, non da studi che ne abbiano misurato l'effetto nei servizi sanitari.
+Una revisione sistematica del 2026 sui sistemi multimodali e ad agenti ha classificato 78 studi su 87 come prove di fattibilità tecnica, test su *benchmark* o analisi retrospettive; uno solo disponeva di evidenze da uno studio randomizzato o di implementazione. Le indicazioni di questo articolo su istruzioni e mandati derivano soprattutto dalle guide dei produttori e da principi di sicurezza informatica, non da studi che ne abbiano misurato l'effetto nei servizi sanitari.
 
 <Nota tipo="esempio" titolo="Esercizio guidato: dallo spazio di lavoro al mandato">
 
@@ -182,4 +182,4 @@ Le evidenze sugli agenti in sanità restano limitate. Una revisione sistematica 
 
 ## In sintesi
 
-Il *context engineering* sposta l'attenzione dal singolo messaggio all'insieme di ciò che il modello riceve. Per un'attività ricorrente servono istruzioni persistenti brevi, documenti aggiornati e una memoria controllata; per un agente, un mandato che ne definisca traguardo, limiti e prove per la verifica. I limiti essenziali vanno però imposti con i permessi, e la decisione resta a chi ne risponde. Quando i dati non possono uscire dall'ente, una possibilità da valutare è l'uso di [modelli locali](/articoli/modelli-locali/), tema dell'articolo successivo.
+Per un'attività ricorrente servono istruzioni persistenti brevi, documenti aggiornati e una memoria controllata; per un agente, un mandato che ne definisca traguardo, limiti e prove per la verifica. I limiti essenziali vanno però imposti con i permessi, e la decisione resta a chi ne risponde. Quando i dati non possono uscire dall'ente, una possibilità da valutare è l'uso di [modelli locali](/articoli/modelli-locali/), tema dell'articolo successivo.

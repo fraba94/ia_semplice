@@ -37,15 +37,15 @@ import prove from './prove.svg?raw';
 
 Un medico del dipartimento di prevenzione deve ricavare dalla relazione annuale sugli screening oncologici una sintesi per i medici di medicina generale. La prima bozza prodotta dal modello linguistico è di una pagina e mezza. Il medico chiede di accorciarla; la seconda è breve, ma confronta l'adesione del 2024 con quella del 2025 senza dire quale sia quale. Nella terza gli anni sono separati e il testo è di nuovo lungo.
 
-A quel punto si può sistemare il testo a mano, e per un documento unico è spesso la scelta più rapida. Ma la relazione esce ogni anno, e il collega che la riceverà dovrà ricominciare da capo. Se il compito si ripete, è la richiesta (il *prompt*) che conviene correggere, con un metodo simile a quello che si usa per una procedura: individuare il difetto, risalire alla causa, modificare, riprovare.
+Per un documento unico conviene spesso sistemare il testo a mano. La relazione, però, esce ogni anno. Quando il compito si ripete va corretta la richiesta (il *prompt*), con un metodo simile a quello che si usa per una procedura: individuare il difetto, risalire alla causa, modificare, riprovare.
 
 ## Dal difetto alla causa
 
-Il punto di partenza sono i criteri con cui la risposta verrà giudicata, da scrivere prima di leggerla: per la sintesi, al massimo cinque punti, ogni dato con la pagina di origine, nessuna informazione estranea alla relazione. Senza criteri la revisione insegue impressioni.
+Si parte dai criteri con cui la risposta verrà giudicata, da scrivere prima di leggerla: per la sintesi, al massimo cinque punti, ogni dato con la pagina di origine, nessuna informazione estranea. Senza criteri la revisione si affida alle impressioni.
 
 <Figura svg={ciclo} didascalia="Il ciclo di revisione. La correzione riguarda il prompt, non la singola risposta; una risposta conforme non conclude il lavoro, perché il prompt va provato su altri casi." />
 
-Davanti a un difetto la domanda utile è quale indicazione mancava o si prestava a più letture. Le cause ricorrenti sono poche.
+Davanti a un difetto ci si chiede quale indicazione mancasse o si prestasse a più letture.
 
 <Tabella
   colonne={['Difetto osservato', 'Causa probabile', 'Correzione della richiesta']}
@@ -60,33 +60,33 @@ Davanti a un difetto la domanda utile è quale indicazione mancava o si prestava
   didascalia="Dal difetto alla correzione. L'ultima riga ricorda che non ogni errore si risolve riformulando la richiesta."
 />
 
-Due accorgimenti facilitano la diagnosi. Il primo è modificare un elemento alla volta, altrimenti non si capisce che cosa abbia prodotto l'effetto. Il secondo è chiedere al modello quali istruzioni ha trovato ambigue o incomplete. La sua risposta è un'ipotesi da provare e non il resoconto di ciò che è avvenuto: le [spiegazioni di un modello](/articoli/prompt/) possono essere plausibili e infondate.
+Due accorgimenti, dettati dal buon senso e non da studi, facilitano la diagnosi. Il primo è modificare un elemento alla volta, altrimenti non si capisce che cosa abbia prodotto l'effetto. Il secondo è chiedere al modello quali istruzioni ha trovato ambigue o incomplete. La sua risposta è un'ipotesi da provare e non il resoconto di ciò che è avvenuto: le [spiegazioni di un modello](/articoli/prompt/) possono essere plausibili e infondate.
 
 ## Correggere in conversazione o ricominciare
 
 Nelle applicazioni di chat la correzione più immediata è un nuovo messaggio. Funziona per ritocchi circoscritti, se indica il punto e il problema: «Il terzo punto unisce i dati del 2024 e del 2025: separali e riporta la pagina di ciascuno» dà al modello un'istruzione, «Non va bene, riprova» no.
 
-Le bozze precedenti restano però nel testo che il modello elabora, insieme alle correzioni. Uno studio presentato nel 2026 ha simulato oltre 200.000 conversazioni fornendo le stesse indicazioni in un solo messaggio oppure un po' per volta. Nel secondo caso i risultati peggioravano in media del 39%: i modelli formulavano presto una soluzione basata su supposizioni e vi restavano legati. Le prove comprendevano programmazione, calcolo e sintesi di documenti, non compiti sanitari, e riguardavano indicazioni aggiunte via via, non la correzione di errori: la situazione è affine, non identica.
+Le bozze precedenti restano però nel testo che il modello elabora, insieme alle correzioni. Uno studio presentato nel 2026 ha simulato oltre 200.000 conversazioni fornendo le stesse indicazioni in un solo messaggio oppure un po' per volta. Nel secondo caso i risultati peggioravano in media del 39%: i modelli formulavano presto una soluzione basata su supposizioni e vi restavano legati. Le prove comprendevano programmazione, calcolo e sintesi di documenti, non compiti sanitari, e riguardavano indicazioni aggiunte via via, non la correzione di errori: la situazione è affine, ma non identica.
 
 <Figura svg={conversazione} didascalia="La stessa revisione condotta in due modi. A sinistra le indicazioni valide sono disperse tra le bozze errate; a destra sono riunite in un solo messaggio." />
 
-Gli autori consigliano di riunire le indicazioni in un'unica richiesta e di aprire una conversazione nuova. Il riepilogo si può chiedere allo stesso modello («Riunisci in un'unica richiesta tutte le indicazioni che ti ho dato finora»), purché lo si rilegga. Come criterio pratico, non ricavato da studi, conviene ripartire quando lo stesso difetto ricompare dopo due correzioni o quando si scopre che mancava un'informazione di base.
+Gli autori consigliano di aprire una conversazione nuova con un'unica richiesta completa, che si può far riepilogare allo stesso modello («Riunisci tutte le indicazioni che ti ho dato finora»), purché la si rilegga. Come criterio pratico, non ricavato da studi, conviene ripartire quando lo stesso difetto ricompare dopo due correzioni o quando si scopre che mancava un'informazione di base.
 
 ## Ripetere la richiesta per misurarne la stabilità
 
-Poiché il testo viene generato con una componente casuale, [la stessa domanda può ricevere risposte diverse](/articoli/come-funziona-un-llm/). La variabilità si può sfruttare: si pone la stessa richiesta più volte, in conversazioni separate, e si confrontano gli esiti. È il principio della ***self-consistency***, cioè coerenza tra risposte indipendenti. Nello studio originale del 2022 la scelta della risposta più frequente migliorava i risultati in problemi di aritmetica e di senso comune, e un accordo basso si associava a un'accuratezza minore.
+La generazione ha una componente casuale: [la stessa domanda può ricevere risposte diverse](/articoli/come-funziona-un-llm/). Si può allora ripetere la richiesta in conversazioni separate e confrontare gli esiti. È il principio della ***self-consistency***, la coerenza tra risposte indipendenti. Nello studio originale del 2022 la scelta della risposta più frequente migliorava i risultati in problemi di aritmetica e di senso comune, e un accordo basso si associava a un'accuratezza minore.
 
-Anche in ambito clinico l'accordo è un indizio. In uno studio su scenari di diagnosi e terapia distingueva le risposte corrette da quelle errate meglio della sicurezza dichiarata dal modello, sistematicamente eccessiva. La capacità discriminante restava comunque moderata, con un'[area sotto la curva ROC](/articoli/curva-roc-e-auc/) tra 0,68 e 0,79 per il metodo migliore.
+Anche in ambito clinico l'accordo è un indizio. In uno studio su quattro modelli e scenari di diagnosi e terapia, l'accordo distingueva le risposte corrette da quelle errate meglio della sicurezza dichiarata dal modello, sistematicamente eccessiva. La capacità discriminante restava comunque moderata, con un'[area sotto la curva ROC](/articoli/curva-roc-e-auc/) tra 0,68 e 0,79 per il metodo migliore.
 
 <Figura svg={concordanza} didascalia="Esempio ipotetico: tre segnalazioni di eventi avversi da classificare come caduta, farmaco o identità (errore di identificazione del paziente). L'accordo misura la stabilità della risposta, non la sua correttezza." />
 
-Il confronto è agevole quando la risposta è un'etichetta o un numero. Per un testo si confrontano i singoli contenuti: un dato che compare in una versione e cambia in un'altra va controllato per primo.
+Per un testo, anziché un'etichetta o un numero, si confrontano i singoli contenuti: un dato che cambia da una versione all'altra va controllato per primo.
 
 ## Autocritica con criteri espliciti
 
-Si può chiedere al modello di rivedere la propria bozza, ma il modo conta. In un esperimento del 2023 su dieci modelli, una replica come «Sei sicuro?» li induceva a cambiare risposta in media nel 46% dei casi, con un calo medio di accuratezza del 17%: la domanda non contiene informazioni nuove, e il modello tende ad assecondare il dubbio.
+Si può chiedere al modello di rivedere la propria bozza, ma il modo conta. In un esperimento del 2023 su dieci modelli, una replica come «Sei sicuro?» li induceva a cambiare risposta in media nel 46% dei casi, con un calo medio di accuratezza del 17%: la domanda non contiene informazioni nuove e il modello tende ad assecondare il dubbio.
 
-Diverso è il ciclo di bozza, critica e revisione (***self-refine***). Nello studio che lo ha proposto le versioni riviste erano preferite a quelle iniziali in compiti come la scrittura di dialoghi. Nei problemi matematici il vantaggio era quasi nullo, perché il modello di rado riconosceva i propri errori. L'autocritica serve quindi a verificare requisiti osservabili, molto meno a stabilire se un'affermazione è vera.
+Diverso è il ciclo di bozza, critica e revisione (***self-refine***). Nello studio che lo ha proposto, in cui lo stesso modello criticava e correggeva il proprio testo, le versioni riviste erano preferite a quelle iniziali in compiti come la scrittura di dialoghi. Nei problemi matematici il vantaggio era quasi nullo, perché il modello di rado riconosceva i propri errori. L'autocritica serve quindi a verificare requisiti osservabili, molto meno a stabilire se un'affermazione è vera.
 
 <Flusso
   passi={[
@@ -95,7 +95,7 @@ Diverso è il ciclo di bozza, critica e revisione (***self-refine***). Nello stu
     { titolo: 'Selezione', testo: 'Una persona decide quali rilievi sono fondati.' },
     { titolo: 'Revisione', testo: 'Si correggono solo i difetti confermati.', colore: 'blu' },
   ]}
-  didascalia="Critica e riscrittura separate. Il revisore riceve la bozza, il documento di origine e la griglia, non la conversazione in cui la bozza è nata."
+  didascalia="Critica e riscrittura separate. Il revisore riceve la bozza, il documento di origine e la griglia, non la conversazione in cui la bozza è nata. La separazione è una scelta pratica, che lo studio citato non ha valutato."
 />
 
 Un *prompt* per la seconda fase può essere questo.
@@ -120,11 +120,11 @@ passo della relazione. Se un criterio è rispettato, scrivi
 <sintesi> [testo] </sintesi>
 ```
 
-L'elenco orienta il controllo e non lo sostituisce: «nessun difetto» è a sua volta una risposta generata.
+L'elenco orienta il controllo, non lo sostituisce: anche «nessun difetto» è una risposta generata.
 
 ## Meta-prompting: far scrivere la richiesta al modello
 
-Con il ***meta-prompting*** si descrive l'obiettivo e si chiede al modello di scrivere o migliorare il *prompt*. È utile chiedergli prima alcune domande, che possono far emergere casi non previsti.
+Con il ***meta-prompting*** si descrive l'obiettivo e si chiede al modello di scrivere o migliorare il *prompt*. Conviene farsi porre prima alcune domande, che possono far emergere casi non previsti.
 
 ```text
 Mi serve un prompt riutilizzabile per sintetizzare la relazione
@@ -135,17 +135,17 @@ Dopo le mie risposte scrivi il prompt, con il formato di uscita
 e una regola per i dati mancanti.
 ```
 
-In uno studio del 2022 le istruzioni generate da un modello hanno eguagliato o superato quelle scritte da persone nella maggior parte di 24 compiti linguistici. Il metodo, però, ne produceva molte e sceglieva la migliore misurandone i risultati: la prova a favore riguarda generazione e selezione insieme, non un singolo *prompt* accettato alla prima lettura. Il modello, inoltre, non conosce destinatari e consuetudini dell'ente e può aggiungere regole superflue o non volute. Il testo va letto, sfoltito e provato come qualsiasi altro.
+In uno studio del 2022 le istruzioni generate da un modello hanno eguagliato o superato quelle scritte da persone nella maggior parte di 24 compiti linguistici. Il metodo, però, ne produceva molte e sceglieva la migliore misurandone i risultati: la prova a favore riguarda generazione e selezione insieme, non un singolo *prompt* accettato alla prima lettura. Il modello, inoltre, non conosce le consuetudini dell'ente e può aggiungere regole superflue: il testo va letto, sfoltito e provato.
 
 ## Prova su più casi prima dell'adozione
 
-Un *prompt* messo a punto su un solo documento può dipendere dalle sue particolarità, come accade a un modello predittivo in [sovradattamento](/articoli/overfitting/). Prima di adottarlo si raccolgono alcuni casi con l'esito atteso: quelli tipici, quelli difficili (un dato mancante, una tabella ambigua) e qualcuno tenuto da parte, mai usato durante la revisione. Anche per le prove vale la regola generale: i dati dei pazienti si inseriscono soltanto negli [strumenti autorizzati dall'ente](/articoli/privacy-e-dati/).
+Un *prompt* messo a punto su un solo documento può dipendere dalle sue particolarità, come accade a un modello predittivo in [sovradattamento](/articoli/overfitting/). Prima di adottarlo si raccolgono alcuni casi con l'esito atteso: quelli tipici, quelli difficili (un dato mancante, una tabella ambigua) e qualcuno tenuto da parte, mai usato durante la revisione. Anche nelle prove i dati dei pazienti si inseriscono soltanto negli [strumenti autorizzati dall'ente](/articoli/privacy-e-dati/).
 
 <Figura svg={prove} didascalia="Esempio ipotetico di registro delle prove. Ogni modifica si valuta su tutti i casi; l'ultima riga di prova documenta un limite noto, da affidare al controllo umano." />
 
-Una decina di casi può rivelare i difetti grossolani, non stimare un'accuratezza. Se il risultato influisce su decisioni cliniche, la prova diventa una valutazione vera e propria, con uno standard di riferimento e un campione adeguato. Uno studio del 2026 su 300 casi simulati di ipertensione mostra quanto pesi la scelta: lo stesso modello passava dal 64,0% al 91,3% di decisioni corrette tra la richiesta più semplice e quella con istruzioni strutturate e voto di maggioranza. Con la combinazione peggiore di modello e *prompt*, i sei medici coinvolti sceglievano regimi inappropriati più spesso che da soli (35,2% contro 26,6%).
+Una decina di casi, numero indicativo, può rivelare i difetti grossolani, non stimare un'accuratezza. Se il risultato influisce su decisioni cliniche serve una valutazione vera e propria, con uno standard di riferimento e un campione adeguato. Uno studio del 2026 su 300 casi simulati di ipertensione mostra quanto pesi la scelta: lo stesso modello passava dal 64,0% al 91,3% di decisioni corrette tra la richiesta più semplice e quella con istruzioni strutturate e voto di maggioranza. Assistiti dalla combinazione peggiore di modello e *prompt*, i sei medici coinvolti, un campione che gli autori stessi giudicano piccolo, sceglievano terapie inappropriate più spesso che da soli (35,2% contro 26,6%).
 
-Un caso descritto in una rassegna del 2024 dà la misura del lavoro: per riconoscere un segno di rischio suicidario nei messaggi di un forum, un esperto ha impiegato 47 passaggi e circa 20 ore, e modifiche in apparenza irrilevanti cambiavano i risultati. Per questo si conservano il *prompt*, la data, il modello e l'esito delle prove, da ripetere quando il fornitore aggiorna il modello.
+Una rassegna del 2024 descrive il lavoro richiesto in un caso: per riconoscere un segno di rischio suicidario nei messaggi di un forum, un esperto ha impiegato 47 passaggi e circa 20 ore, e modifiche in apparenza irrilevanti cambiavano i risultati. Si conservano perciò *prompt*, data, modello ed esito delle prove, da ripetere a ogni aggiornamento del modello.
 
 <Nota tipo="esempio" titolo="Esercizio guidato: tre versioni a confronto">
 Si sceglie un documento proprio, non riservato e privo di dati personali, da sintetizzare per un destinatario preciso.
@@ -161,6 +161,6 @@ Si conserva il *prompt* che mantiene il punteggio sul secondo documento, non que
 
 ## In sintesi
 
-Rivedere un *prompt* significa risalire dal difetto all'indicazione mancante, correggere la richiesta e riprovarla. Quando le correzioni si accumulano senza esito, si riuniscono le indicazioni e si riparte. La ripetizione misura la stabilità, l'autocritica con criteri espliciti controlla i requisiti osservabili, il *meta-prompting* fornisce una prima stesura: nessuna delle tre garantisce che il contenuto sia corretto, e le evidenze vengono in gran parte da modelli precedenti e da compiti non sanitari. La decisione di adottare un *prompt* si basa su prove ripetute su più casi, e ogni risultato va verificato da chi lo usa.
+Rivedere un *prompt* significa risalire dal difetto all'indicazione mancante, correggere la richiesta e riprovarla. Quando le correzioni si accumulano senza esito, si riuniscono le indicazioni e si riparte. Ripetizione, autocritica con criteri espliciti e *meta-prompting* aiutano, ma non garantiscono che il contenuto sia corretto, e le evidenze vengono in gran parte da modelli precedenti e da compiti non sanitari. La decisione di adottare un *prompt* si basa su prove ripetute su più casi, e ogni risultato va verificato da chi lo usa.
 
 Se la richiesta è ben formulata e i difetti restano, la causa può essere nella quantità di testo fornito o nel modello: è il tema dell'articolo su [contesto e scelta del modello](/articoli/contesto-e-scelta-del-modello/).

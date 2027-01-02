@@ -6,10 +6,10 @@ ordine: 2
 livello: base
 data: 2027-01-02
 inBreve:
-  - "Una richiesta specifica indica che cosa produrre, per chi, con quali vincoli e in quale forma. Il motivo di un vincolo aiuta il modello ad applicarlo anche ai casi non previsti."
+  - "Una richiesta specifica indica che cosa produrre, per chi, con quali vincoli e in quale forma. Spiegare il motivo di un vincolo, come consiglia la guida di un produttore, può estenderne l'applicazione ai casi non previsti."
   - "I delimitatori separano le istruzioni dal materiale da elaborare e riducono gli equivoci. Non bastano a proteggere da istruzioni ostili nascoste in un documento."
   - "Il ruolo orienta tono e punto di vista. Negli studi su domande a risposta verificabile, attribuire al modello il ruolo di esperto non ha migliorato in modo costante l'accuratezza."
-  - "Dichiarare che una risposta può mancare aumenta la capacità del modello di riconoscerlo, ma molti casi sfuggono comunque: la verifica sulle fonti resta necessaria."
+  - "Dichiarare che una risposta può mancare ha aumentato, negli studi disponibili, la capacità del modello di riconoscerlo, ma molti casi sfuggono comunque: la verifica sulle fonti resta necessaria."
 prerequisiti: [prompt]
 fonti:
   - testo: "Anthropic. Prompting best practices. Documentazione per gli sviluppatori. Consultata il 2 gennaio 2027."
@@ -48,11 +48,11 @@ Conviene aprire con un verbo e un prodotto («scrivi una lettera di 200 parole»
 
 Anche il livello di approfondimento va dichiarato. La guida di Anthropic consiglia di chiedere in modo esplicito ciò che va oltre lo stretto necessario, anziché contare sul fatto che il modello lo deduca, e propone una prova: mostrare il *prompt* a un collega che conosce poco il compito. Se il collega resta incerto, lo sarà anche il modello.
 
-Specifico non significa lungo. Un'indicazione è utile se cambia il risultato atteso; le altre si possono togliere.
+Specifico non significa lungo. Come criterio pratico, un'indicazione è utile se cambia il risultato atteso; le altre si possono togliere.
 
 ## Il motivo di un vincolo
 
-Un vincolo dice che cosa fare; il motivo dice a che cosa serve. Chi conosce il motivo può applicare la regola anche a un caso che la regola non nomina, e lo stesso principio vale per le istruzioni a un modello.
+Un vincolo dice che cosa fare; il motivo dice a che cosa serve. Chi conosce il motivo può applicare la regola anche a un caso che la regola non nomina, e lo stesso principio si può applicare alle istruzioni per un modello.
 
 <Confronto
   colonne={[
@@ -70,7 +70,7 @@ Un vincolo dice che cosa fare; il motivo dice a che cosa serve. Chi conosce il m
   didascalia="Nella colonna di destra il motivo copre anche casi non elencati: una tabella letta ad alta voce, un termine d'ufficio che non è una sigla, un numero di telefono interno che identifica il reparto."
 />
 
-Le informazioni più utili sono lo scopo del testo, chi lo leggerà, come sarà usato e quale decisione deve sostenere. Il consiglio di motivare le istruzioni proviene dalle guide dei produttori: è ragionevole e costa una riga, ma qui non si citano studi che ne misurino l'effetto in ambito sanitario.
+Le informazioni più utili sono lo scopo del testo, chi lo leggerà, come sarà usato e quale decisione deve sostenere. Il consiglio di motivare le istruzioni proviene dalla guida di Anthropic: è ragionevole e richiede una sola riga, ma tra le fonti di questo articolo nessuno studio ne misura l'effetto.
 
 ## Istruzioni e materiale: i delimitatori
 
@@ -86,12 +86,21 @@ Le misure disponibili riguardano un problema più circoscritto: le istruzioni os
 
 Molti modelli di *prompt* iniziano con «Sei un esperto di…». Due studi hanno verificato se questa formula renda le risposte più corrette. Nel primo, 162 ruoli sono stati provati su quattro famiglie di modelli con 2.410 domande fattuali: rispetto all'assenza di ruolo non è emerso un miglioramento. Nel secondo, un *preprint* del 2025 su sei modelli e domande difficili di scienze, ingegneria e diritto, il ruolo di esperto non ha dato benefici costanti; ruoli poco competenti, come quello di un bambino, hanno spesso peggiorato i risultati. Entrambi misurano la correttezza delle risposte, non la qualità di un testo.
 
-Il ruolo resta utile per ciò che orienta davvero: registro, lessico, aspetti a cui prestare attenzione. Conviene quindi descrivere un punto di vista e un lettore, anziché elencare titoli di merito:
+Il ruolo può comunque orientare registro, lessico e aspetti a cui prestare attenzione. Conviene quindi descrivere un punto di vista e un lettore, anziché elencare titoli di merito.
 
-- «Rileggi la lettera come farebbe una persona di 80 anni che vive sola: quali frasi non capirebbe?»
-- «Esamina il protocollo come un revisore metodologico: elenca i punti in cui manca il criterio di inclusione.»
-
-Il primo è una simulazione e non sostituisce la prova del testo con lettori reali.
+<Confronto
+  colonne={[
+    { etichetta: 'Ruolo generico', titolo: 'Titolo di merito', colore: 'ambra', punti: [
+      '«Sei il massimo esperto di comunicazione sanitaria. Migliora la lettera.»',
+      '«Sei un epidemiologo di fama. Controlla il protocollo.»',
+    ] },
+    { etichetta: 'Ruolo descritto', titolo: 'Punto di vista e compito', colore: 'verde', punti: [
+      '«Rileggi la lettera come farebbe una persona di 80 anni che vive sola: quali frasi non capirebbe?»',
+      '«Esamina il protocollo come un revisore metodologico: elenca i punti in cui manca il criterio di inclusione.»',
+    ] },
+  ]}
+  didascalia="Nella colonna di destra il ruolo indica che cosa osservare. La lettura simulata di un assistito anziano non sostituisce la prova del testo con lettori reali."
+/>
 
 ## Autorizzare il «non so»
 
@@ -99,20 +108,20 @@ Se nel documento un dato manca, il modello tende a fornirne comunque uno plausib
 
 Uno studio del 2025 ha misurato quanto conti la formulazione. A GPT-4o sono stati sottoposti quesiti di medicina a scelta multipla, alcuni dei quali senza risposta possibile; l'opzione «non lo so o non posso rispondere» era sempre presente.
 
-<Figura svg={nonso} didascalia="Quota di domande senza risposta riconosciute come tali e accuratezza complessiva, con quattro istruzioni (testi tradotti e abbreviati). Il ruolo e il richiamo alla prudenza cambiano poco; dichiarare il limite cambia molto. Dati di Griot e colleghi, 2025: un solo modello, del 2024." />
+<Figura svg={nonso} didascalia="Quota di domande senza risposta riconosciute come tali e accuratezza complessiva, in quattro delle otto condizioni provate (testi tradotti e abbreviati). Il ruolo e il richiamo alla prudenza cambiano poco; dichiarare il limite cambia molto. Dati di Griot e colleghi, 2025: un solo modello, del 2024." />
 
-Anche nella condizione più favorevole della figura, più di metà delle domande impossibili non è stata riconosciuta come tale. Un secondo studio porta alla stessa conclusione. In 300 casi clinici simulati era stato inserito un dettaglio inventato, e sei modelli lo hanno trattato come reale in media nel 66% delle risposte. Con un *prompt* che chiedeva di usare solo informazioni validate e di riconoscere l'incertezza la quota è scesa al 44%: un miglioramento netto, lontano dall'affidabilità.
+Con l'istruzione più efficace tra quelle provate, non riportata nella figura, la quota è arrivata al 51,8%: circa metà delle domande impossibili non è stata riconosciuta come tale. Un secondo studio riguarda un problema affine, le informazioni false contenute nella richiesta. In 300 casi clinici simulati era stato inserito un dettaglio inventato, e sei modelli lo hanno trattato come reale in media nel 66% delle risposte. Con un *prompt* che chiedeva di usare solo informazioni validate e di riconoscere l'incertezza la quota è scesa al 44%: un miglioramento netto, ma non sufficiente.
 
-Oltre alla frase di astensione si può chiedere di elencare in fondo le informazioni mancanti, di riportare il passo del documento su cui si fonda ogni dato, o di porre domande prima di iniziare se qualcosa non è chiaro. Va controllato anche l'errore opposto: un dato presente nel documento e dichiarato assente.
+Oltre alla frase di astensione si può chiedere di elencare in fondo le informazioni mancanti, di riportare il passo del documento su cui si fonda ogni dato, o di porre domande prima di iniziare se qualcosa non è chiaro. È prudente controllare anche l'errore opposto: un dato presente nel documento e dichiarato assente.
 
 <Tabella
   colonne={['Tecnica', 'Quando serve', 'Rischio', 'Sostegno']}
   righe={[
     ['Specificità', 'Sempre; soprattutto se il testo ha un destinatario preciso', 'Dettagli superflui o in contraddizione tra loro', 'Guide dei produttori'],
-    ['Motivo del vincolo', 'Regole con eccezioni o casi non prevedibili', 'Motivi generici, che non aggiungono informazioni', 'Guide dei produttori'],
+    ['Motivo del vincolo', 'Regole con eccezioni o casi non prevedibili', 'Motivi generici, che non aggiungono informazioni', 'Guida di un produttore'],
     ['Delimitatori', 'Documenti incollati, più documenti insieme, email', 'Considerarli una protezione dalle istruzioni ostili', 'Guide; un <em>preprint</em> sulle istruzioni ostili'],
     ['Ruolo', 'Tono, punto di vista, simulazioni', 'Attribuire al modello una competenza che il ruolo non conferisce', 'Studi: nessun beneficio costante sull’accuratezza'],
-    ['Autorizzazione al «non so»', 'Estrazione di dati, sintesi, domande su un documento', 'Fidarsi delle risposte fornite; dati presenti dichiarati assenti', 'Studi: effetto favorevole, parziale'],
+    ['Autorizzazione al «non so»', 'Estrazione di dati, sintesi, domande su un documento', 'Fidarsi delle risposte fornite; dati presenti dichiarati assenti', 'Due studi: effetto favorevole, parziale'],
   ]}
   didascalia="Le cinque tecniche a confronto. L'ultima colonna indica su che cosa si fonda la raccomandazione tra le fonti di questo articolo."
 />
@@ -146,7 +155,7 @@ Dopo la lettera elenca ciò che manca o non è chiaro.
 
 </Nota>
 
-Per non dimenticare un elemento esistono sigle mnemoniche. Una rassegna rivolta ai neurologi ne propone due: RTF (*Role, Task, Format*: ruolo, compito, formato) per l'uso ordinario e BRAIN (*Background, Role, Aim, Instructions, Next steps*: contesto, ruolo, obiettivo, istruzioni, passi successivi) per i compiti complessi. Sono promemoria, non formule: l'ordine delle lettere non ha un potere proprio, e nessuna delle due sigle ricorda di delimitare il materiale o di prevedere il dato mancante. Una lista di controllo personale, con le quattro domande e queste due aggiunte, svolge la stessa funzione.
+Per non dimenticare un elemento esistono sigle mnemoniche. Una rassegna rivolta ai neurologi ne propone due: RTF (*Role, Task, Format*: ruolo, compito, formato) per l'uso ordinario e BRAIN (*Background, Role, Aim, Instructions, Next steps*: contesto, ruolo, obiettivo, istruzioni, passi successivi) per i compiti complessi. Sono promemoria, non formule, e nessuna delle due sigle ricorda di delimitare il materiale o di prevedere il dato mancante. Una lista di controllo personale, con le quattro domande e queste due aggiunte, svolge la stessa funzione.
 
 <Nota tipo="esempio" titolo="Esercizio guidato: da una richiesta vaga a una specifica">
 
