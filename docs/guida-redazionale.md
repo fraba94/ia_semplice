@@ -50,16 +50,26 @@ In `inBreve` e nelle didascalie si può usare `<em>` e `<strong>`; nient'altro.
 
 Lunghezza: **900–1.500 parole**. Almeno **4 schemi**, di cui almeno **2 disegni SVG**. Tra uno schema e l'altro non più di 250–300 parole.
 
-### Lingua e tono
+### Registro e lessico
 
-- Italiano piano e preciso. Frasi brevi. Un'idea per frase. Verbi attivi.
-- Prima persona plurale o forma impersonale («immaginiamo», «si calcola»). Né «tu» né «voi».
-- Ogni termine tecnico si spiega la prima volta che compare, in grassetto: «la **prevalenza**, cioè la quota di malati tra le persone esaminate». I termini inglesi d'uso (*token*, *prompt*, *overfitting*) restano in inglese e in corsivo; dove esiste un equivalente italiano consolidato si usa quello e l'inglese si dà tra parentesi una volta.
-- Esempi sanitari veri o verosimili, con numeri tondi che il lettore può rifare a mente.
-- Niente enfasi e niente promozione: non «rivoluzionario», «straordinario», «incredibile», «il futuro è già qui». Si dice che cosa una tecnica fa, con quali prove e con quali limiti. Dove le prove sono deboli o contrastanti lo si dice.
-- Niente domande retoriche in serie, niente elenchi puntati dove serve un ragionamento, niente trattini lunghi usati come inciso. Virgolette caporali «…» per le citazioni e i modi di dire.
-- Numeri all'italiana: virgola decimale (0,82), punto per le migliaia (1.000), percentuali attaccate (90%).
-- Si scrive «IA», non «AI» (tranne nei nomi propri: AI Act, CONSORT-AI). «Modello linguistico» o LLM, «addestramento», «apprendimento automatico» o *machine learning*.
+Chi legge è un collega: medico, igienista, infermiere, farmacista, dirigente di un'azienda sanitaria, specializzando. Il registro è quello di una rubrica di aggiornamento di una rivista medica italiana, non quello di un blog di divulgazione: chiaro, sobrio, con le parole che si usano in reparto, in direzione sanitaria e nella letteratura.
+
+**Titoli.** Nominali e informativi: nominano il concetto con il termine tecnico che il professionista cercherebbe e, se serve, ne dicono l'ambito o l'uso dopo i due punti. Al massimo 70 caratteri.
+- Sì: «Calibrazione dei modelli predittivi», «Curva ROC e AUC: la capacità discriminante di un modello», «Validazione esterna e deriva dei modelli».
+- No: personificazioni e metafore («il modello impara a memoria», «come una rete "vede"», «aprire la scatola nera» come titolo), formule colloquiali («chi contiene chi», «in mano»), domande retoriche, «quando…» e «perché…» usati come formula fissa, virgolette d'enfasi.
+
+**Anteprime** (`sottotitolo`, `inBreve`). Una o due frasi che dicono di che cosa tratta l'articolo e perché interessa la pratica clinica o di sanità pubblica, con i termini del settore. Niente suspense («si scoprirà»), niente prima persona plurale («la nostra azienda»), niente immagini che chiedono di essere decodificate. L'`inBreve` elenca i messaggi chiave come li scriverebbe un abstract: affermazioni complete, verificabili, senza slogan.
+
+**Lessico.** Si usa il termine corrente tra i professionisti; l'equivalente meno usato si dà una volta tra parentesi, se aiuta.
+- Clinica e organizzazione: pratica clinica, reparto, setting assistenziale, presa in carico, percorso diagnostico-terapeutico, cartella clinica elettronica, fascicolo sanitario elettronico, medico di medicina generale, professionisti sanitari, azienda sanitaria, dipartimento di prevenzione, appropriatezza, esiti clinici (*outcome*), follow-up, triage, screening.
+- Metodo ed evidenze: accuratezza diagnostica, standard di riferimento (*gold standard*), valore soglia (*cut-off*), capacità discriminante, stratificazione del rischio, score di rischio, studio randomizzato controllato (RCT), studio osservazionale, validazione interna ed esterna, evidenze e prove di efficacia, confondimento, popolazione target, *performance* di un modello, valutazione delle tecnologie sanitarie (HTA).
+- Sistemi di allerta: *alert*, sistema di allerta precoce (*early warning score*), *alert fatigue*; «allarme» solo per gli allarmi dei dispositivi di monitoraggio.
+- IA: i termini d'uso restano in inglese e in corsivo alla prima occorrenza (*machine learning*, *deep learning*, *large language model* o LLM, *prompt*, *fine-tuning*, *dataset*, *training*, *black box*, *ambient scribe*), con la spiegazione italiana accanto. Si dice «supporto alla decisione clinica», «software come dispositivo medico», «supervisione umana» («sorveglianza umana» quando si cita il regolamento europeo), «spiegabilità», «allucinazioni», «deriva del modello (*drift*)».
+- Si scrive «IA», non «AI», tranne nei nomi propri (AI Act, CONSORT-AI, *explainable AI*).
+
+**Sintassi.** Forma impersonale o terza persona; la prima plurale solo per gli esempi guidati («consideriamo 1.000 persone»). Né «tu» né «voi». Frasi compiute, subordinazione dove serve al ragionamento: la brevità non è un fine. Niente calchi dall'inglese nella costruzione della frase, niente colloquialismi («a buon mercato», «sta in piedi da solo», «far viaggiare i dati»), niente burocratese («al fine di», «in relazione a», «effettuare»).
+
+**Restano valide** le regole di sobrietà: niente enfasi né promozione («rivoluzionario», «straordinario»); si dice che cosa una tecnica fa, con quali evidenze e con quali limiti; dove le evidenze sono deboli o contrastanti lo si dice. Ogni termine tecnico si spiega la prima volta che compare, in grassetto. Esempi sanitari verosimili, con numeri tondi. Virgolette caporali «…». Numeri all'italiana: 0,82; 1.000; 90%. Niente trattini lunghi usati come inciso.
 
 ### Fatti e fonti
 
