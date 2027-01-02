@@ -1,0 +1,129 @@
+---
+// Prova interattiva: sensibilità, specificità e prevalenza su 1.000 persone.
+// Tutto è calcolato nel browser; senza script resta visibile lo stato iniziale.
+interface Scelta { nome: string; prevalenza: number }
+interface Props {
+  titolo?: string;
+  prevalenza?: number; sensibilita?: number; specificita?: number;
+  scelte?: Scelta[];
+  didascalia?: string;
+}
+const {
+  titolo = 'Dalla prevalenza al valore predittivo',
+  prevalenza = 10, sensibilita = 90, specificita = 90,
+  scelte = [], didascalia,
+} = Astro.props;
+const N = 1000;
+const malati = Math.round((N * prevalenza) / 100);
+const sani = N - malati;
+const vp = Math.round((malati * sensibilita) / 100);
+const fn = malati - vp;
+const vn = Math.round((sani * specificita) / 100);
+const fp = sani - vn;
+const pct = (a: number, b: number) => (b === 0 ? '–' : `${Math.round((100 * a) / b)}%`);
+const id = `prev-${Math.random().toString(36).slice(2, 8)}`;
+---
+<figure class="schema-html interattivo" data-interattivo="prevalenza">
+  <div class="interattivo-tela">
+    <div class="interattivo-testa"><span class="interattivo-etichetta">Interattivo</span><span class="interattivo-titolo">{titolo}</span></div>
+    <div class="ia-griglia">
+      <div>
+        <div class="ia-cursore">
+          <div class="ia-cursore-testa"><label for={`${id}-p`}>Prevalenza</label><output for={`${id}-p`} data-v="prevalenza">{prevalenza}%</output></div>
+          <input id={`${id}-p`} type="range" min="1" max="50" step="1" value={prevalenza} data-c="prevalenza" />
+          <small>Quota di malati tra le persone esaminate.</small>
+        </div>
+        <div class="ia-cursore">
+          <div class="ia-cursore-testa"><label for={`${id}-s`}>Sensibilità</label><output for={`${id}-s`} data-v="sensibilita">{sensibilita}%</output></div>
+          <input id={`${id}-s`} type="range" min="50" max="100" step="1" value={sensibilita} data-c="sensibilita" />
+          <small>Quota di malati che risultano positivi.</small>
+        </div>
+        <div class="ia-cursore">
+          <div class="ia-cursore-testa"><label for={`${id}-e`}>Specificità</label><output for={`${id}-e`} data-v="specificita">{specificita}%</output></div>
+          <input id={`${id}-e`} type="range" min="50" max="100" step="1" value={specificita} data-c="specificita" />
+          <small>Quota di sani che risultano negativi.</small>
+        </div>
+        {scelte.length > 0 && (
+          <div>
+            <p class="ia-mono">Popolazioni dell'esempio</p>
+            <div class="ia-scelte">
+              {scelte.map((s) => (
+                <button type="button" class="ia-bottone" data-prevalenza={s.prevalenza} aria-pressed={s.prevalenza === prevalenza ? 'true' : 'false'}>{s.nome} · {s.prevalenza}%</button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+      <div>
+        <p class="ia-mono">Su 1.000 persone esaminate</p>
+        <table class="ia-matrice">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">Malati <span data-v="malati">{malati}</span></th>
+              <th scope="col">Sani <span data-v="sani">{sani}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Positivi <span data-v="positivi">{vp + fp}</span></th>
+              <td class="ia-casella" data-tono="verde"><strong data-v="vp">{vp}</strong><span>veri positivi</span></td>
+              <td class="ia-casella" data-tono="ambra"><strong data-v="fp">{fp}</strong><span>falsi positivi</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Negativi <span data-v="negativi">{vn + fn}</span></th>
+              <td class="ia-casella" data-tono="rosso"><strong data-v="fn">{fn}</strong><span>falsi negativi</span></td>
+              <td class="ia-casella" data-tono="verde"><strong data-v="vn">{vn}</strong><span>veri negativi</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div aria-live="polite">
+          <div class="ia-misura">
+            <div class="ia-misura-testa"><span>Valore predittivo positivo</span><strong data-v="vpp">{pct(vp, vp + fp)}</strong></div>
+            <div class="ia-barra" aria-hidden="true"><span class="verde" data-b="vpp" style={`width:${(100 * vp) / Math.max(1, vp + fp)}%`}></span><span class="ambra" data-b="vpp-resto" style={`width:${(100 * fp) / Math.max(1, vp + fp)}%`}></span></div>
+            <p data-v="frase-vpp">Su {vp + fp} positivi, {vp} sono malati.</p>
+          </div>
+          <div class="ia-misura">
+            <div class="ia-misura-testa"><span>Valore predittivo negativo</span><strong data-v="vpn">{pct(vn, vn + fn)}</strong></div>
+            <div class="ia-barra" aria-hidden="true"><span class="verde" data-b="vpn" style={`width:${(100 * vn) / Math.max(1, vn + fn)}%`}></span><span class="rosso" data-b="vpn-resto" style={`width:${(100 * fn) / Math.max(1, vn + fn)}%`}></span></div>
+            <p data-v="frase-vpn">Su {vn + fn} negativi, {vn} sono sani.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {didascalia && <figcaption><span class="n"></span><span set:html={didascalia} /></figcaption>}
+</figure>
+
+<script>
+  const N = 1000;
+  const pct = (a: number, b: number) => (b === 0 ? '–' : `${Math.round((100 * a) / b)}%`);
+  const frase = (tot: number, parte: number, tipo: string, uno: string, molti: string) =>
+    tot === 0 ? `Nessun risultato ${tipo}.` : `Su ${tot} ${tot === 1 ? tipo : tipo.replace(/o$/, 'i')}, ${parte} ${parte === 1 ? uno : molti}.`;
+
+  document.querySelectorAll<HTMLElement>('[data-interattivo="prevalenza"]').forEach((radice) => {
+    const cursore = (n: string) => radice.querySelector<HTMLInputElement>(`[data-c="${n}"]`)!;
+    const scrivi = (n: string, t: string | number) => { const e = radice.querySelector(`[data-v="${n}"]`); if (e) e.textContent = String(t); };
+    const barra = (n: string, w: number) => { const e = radice.querySelector<HTMLElement>(`[data-b="${n}"]`); if (e) e.style.width = `${w}%`; };
+    const bottoni = [...radice.querySelectorAll<HTMLButtonElement>('[data-prevalenza]')];
+
+    function aggiorna() {
+      const p = +cursore('prevalenza').value, s = +cursore('sensibilita').value, e = +cursore('specificita').value;
+      const malati = Math.round((N * p) / 100), sani = N - malati;
+      const vp = Math.round((malati * s) / 100), fn = malati - vp;
+      const vn = Math.round((sani * e) / 100), fp = sani - vn;
+      scrivi('prevalenza', `${p}%`); scrivi('sensibilita', `${s}%`); scrivi('specificita', `${e}%`);
+      scrivi('malati', malati); scrivi('sani', sani); scrivi('positivi', vp + fp); scrivi('negativi', vn + fn);
+      scrivi('vp', vp); scrivi('fp', fp); scrivi('fn', fn); scrivi('vn', vn);
+      scrivi('vpp', pct(vp, vp + fp)); scrivi('vpn', pct(vn, vn + fn));
+      barra('vpp', (100 * vp) / Math.max(1, vp + fp)); barra('vpp-resto', (100 * fp) / Math.max(1, vp + fp));
+      barra('vpn', (100 * vn) / Math.max(1, vn + fn)); barra('vpn-resto', (100 * fn) / Math.max(1, vn + fn));
+      scrivi('frase-vpp', frase(vp + fp, vp, 'positivo', 'è malato', 'sono malati'));
+      scrivi('frase-vpn', frase(vn + fn, vn, 'negativo', 'è sano', 'sono sani'));
+      bottoni.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.prevalenza! === p)));
+    }
+    radice.querySelectorAll('input[type="range"]').forEach((i) => i.addEventListener('input', aggiorna));
+    bottoni.forEach((b) => b.addEventListener('click', () => { cursore('prevalenza').value = b.dataset.prevalenza!; aggiorna(); }));
+    aggiorna();
+  });
+</script>

@@ -85,6 +85,19 @@ Un parametro chiamato **temperatura** regola quanto l'estrazione può allontanar
 
 <Figura svg={temperatura} didascalia="La distribuzione della prima figura a temperatura 0,5 e 1,5, con un esempio di dieci estrazioni per ciascuna. Le percentuali sono calcolate supponendo che gli «altri token» siano 26 candidati rari di pari probabilità." />
 
+<EsploraTemperatura
+  frase="Il paziente riferisce dolore toracico irradiato al braccio"
+  candidati={[
+    { token: 'sinistro', p: 0.64 },
+    { token: 'destro', p: 0.08 },
+    { token: 'e', p: 0.07 },
+    { token: ',', p: 0.05 },
+    { token: 'superiore', p: 0.03 },
+  ]}
+  altri={{ p: 0.13, quanti: 26, esempi: ['con', 'dopo', 'per', 'che', 'da', 'in'] }}
+  didascalia="Le probabilità di partenza sono quelle, inventate, della prima figura; il ricalcolo segue la stessa ipotesi sui token rari. L'estrazione avviene nel browser: nessun modello viene interrogato."
+/>
+
 Da qui deriva la **variabilità delle risposte**: nell'esempio iniziale la stessa domanda ha prodotto due estrazioni diverse. Poiché ogni token selezionato modifica il testo da cui parte il passo successivo, una piccola differenza iniziale può portare a risposte molto distanti tra loro.
 
 Il fenomeno è stato misurato. In uno studio sul triage di pronto soccorso, a ChatGPT è stato chiesto di assegnare un codice di priorità a 61 casi simulati, con sei formulazioni diverse della richiesta (il ***prompt***), ripetendo ogni prova 30 volte, per un totale di quasi 11.000 risposte. Il 21% della variabilità complessiva dei risultati dipendeva soltanto dalla ripetizione della stessa richiesta. Una temperatura bassa riduce il problema ma non lo elimina: in uno studio sulla scrittura di codice, nemmeno la temperatura 0 ha garantito risposte sempre identiche. Chi valuta un modello deve quindi ripetere le prove e dichiarare modello, versione, *prompt* e temperatura.

@@ -7,6 +7,9 @@ import Confronto from '../../components/Confronto.astro';
 import Tabella from '../../components/Tabella.astro';
 import Nota from '../../components/Nota.astro';
 import Formula from '../../components/Formula.astro';
+import EsploraPrevalenza from '../../components/EsploraPrevalenza.astro';
+import EsploraTemperatura from '../../components/EsploraTemperatura.astro';
+import ProvaPrompt from '../../components/ProvaPrompt.astro';
 import { articoliOrdinati, minutiDiLettura } from '../../lib/articoli';
 import { percorso, LIVELLI, url, dataEstesa, SITO } from '../../lib/sito';
 import { CREDITI } from '../../lib/crediti';
@@ -71,7 +74,7 @@ const datiStrutturati = {
       )}
 
       <div class="prosa">
-        <Content components={{ Figura, Flusso, Confronto, Tabella, Nota, Formula }} />
+        <Content components={{ Figura, Flusso, Confronto, Tabella, Nota, Formula, EsploraPrevalenza, EsploraTemperatura, ProvaPrompt }} />
       </div>
 
       <footer class="articolo-coda" data-pagefind-ignore>

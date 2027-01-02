@@ -75,6 +75,15 @@ Consideriamo lo stesso algoritmo, senza alcuna modifica, in tre setting assisten
 
 Dove la malattia è rara i sani sono la grande maggioranza, e anche un tasso di errore contenuto produce molti falsi positivi. In una popolazione con prevalenza dell'1%, più di nove positivi su dieci sono persone sane. Nell'ambulatorio specialistico, dove tre pazienti su dieci hanno la malattia, quasi quattro positivi su cinque sono veri.
 
+<EsploraPrevalenza
+  scelte={[
+    { nome: 'Popolazione generale', prevalenza: 1 },
+    { nome: 'Screening nel diabete', prevalenza: 10 },
+    { nome: 'Ambulatorio specialistico', prevalenza: 30 },
+  ]}
+  didascalia="I tre valori si possono modificare: la tabella e i valori predittivi sono ricalcolati su 1.000 persone, con i conteggi arrotondati all'unità."
+/>
+
 <Nota tipo="clinica" titolo="Domande da porre al fornitore di un algoritmo">
 Un VPP dichiarato vale solo per la prevalenza dello studio che lo ha misurato. Prima dell'adozione conviene chiedere: in quale popolazione è stato validato lo strumento? Con quale prevalenza? È simile a quella della popolazione a cui è destinato? Se lo studio è stato condotto in un centro di riferimento e l'impiego è previsto in medicina generale, i falsi positivi saranno molti di più di quelli attesi.
 </Nota>

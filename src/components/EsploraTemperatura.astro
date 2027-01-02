@@ -1,0 +1,106 @@
+---
+// Prova interattiva: temperatura ed estrazione del token successivo.
+// Le probabilità di partenza sono quelle dell'esempio; il ricalcolo e l'estrazione avvengono nel browser.
+interface Candidato { token: string; p: number }
+interface Props {
+  titolo?: string;
+  frase: string;
+  candidati: Candidato[];
+  /** Token rari raccolti in una sola voce: probabilità complessiva, quanti sono, alcuni esempi da mostrare nelle estrazioni. */
+  altri: { p: number; quanti: number; esempi: string[] };
+  didascalia?: string;
+}
+const { titolo = 'Temperatura ed estrazione del token', frase, candidati, altri, didascalia } = Astro.props;
+const righe = [...candidati.map((c) => ({ nome: `«${c.token}»`, p: c.p })), { nome: 'altri token', p: altri.p }];
+const mostra = (p: number) => (p > 0 && p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
+const id = `temp-${Math.random().toString(36).slice(2, 8)}`;
+---
+<figure class="schema-html interattivo" data-interattivo="temperatura" data-dati={JSON.stringify({ candidati, altri })}>
+  <div class="interattivo-tela">
+    <div class="interattivo-testa"><span class="interattivo-etichetta">Interattivo</span><span class="interattivo-titolo">{titolo}</span></div>
+    <div class="ia-griglia">
+      <div>
+        <p class="ia-frase">«{frase} <span style="white-space:nowrap"><span class="ia-buco">?</span>»</span></p>
+        <div class="ia-cursore">
+          <div class="ia-cursore-testa"><label for={id}>Temperatura</label><output for={id} data-v="t">1,0</output></div>
+          <input id={id} type="range" min="0" max="2" step="0.1" value="1" data-c="t" />
+        </div>
+        <p class="ia-stato" data-v="stato">La distribuzione è quella calcolata dal modello.</p>
+        <button type="button" class="ia-bottone pieno" data-estrai>Estrai dieci token</button>
+      </div>
+      <div>
+        <p class="ia-mono">Probabilità del token successivo</p>
+        <div class="ia-righe">
+          {righe.map((r, i) => (
+            <>
+              <span>{r.nome}</span>
+              <span class={`pista${i === 0 ? ' primo' : ''}`} aria-hidden="true"><span data-b={i} style={`width:${100 * r.p}%`}></span></span>
+              <span class="pct" data-p={i}>{mostra(r.p)}</span>
+            </>
+          ))}
+        </div>
+        <p class="ia-mono">Dieci risposte alla stessa domanda</p>
+        <div class="ia-gettoni" data-gettoni></div>
+        <p class="ia-riepilogo" data-v="riepilogo" aria-live="polite">Ogni estrazione simula una nuova risposta: il token viene scelto a sorte secondo le probabilità indicate.</p>
+      </div>
+    </div>
+  </div>
+  {didascalia && <figcaption><span class="n"></span><span set:html={didascalia} /></figcaption>}
+</figure>
+
+<script>
+  type Dati = { candidati: { token: string; p: number }[]; altri: { p: number; quanti: number; esempi: string[] } };
+  const mostra = (p: number) => (p > 0 && p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
+
+  document.querySelectorAll<HTMLElement>('[data-interattivo="temperatura"]').forEach((radice) => {
+    const dati: Dati = JSON.parse(radice.dataset.dati!);
+    const cursore = radice.querySelector<HTMLInputElement>('[data-c="t"]')!;
+    const scrivi = (n: string, t: string) => { const e = radice.querySelector(`[data-v="${n}"]`); if (e) e.textContent = t; };
+    const gettoni = radice.querySelector<HTMLElement>('[data-gettoni]')!;
+    const k = dati.candidati.length;
+    let prob: number[] = [];
+
+    // p_i(T) ∝ p_i^(1/T); i token rari sono trattati come «quanti» candidati di pari probabilità.
+    function distribuzione(t: number) {
+      if (t === 0) return [...dati.candidati.map((_, i) => (i === 0 ? 1 : 0)), 0];
+      const pesi = dati.candidati.map((c) => Math.pow(c.p, 1 / t));
+      pesi.push(dati.altri.quanti * Math.pow(dati.altri.p / dati.altri.quanti, 1 / t));
+      const somma = pesi.reduce((a, b) => a + b, 0);
+      return pesi.map((w) => w / somma);
+    }
+    function aggiorna() {
+      const t = +cursore.value;
+      prob = distribuzione(t);
+      prob.forEach((p, i) => {
+        radice.querySelector<HTMLElement>(`[data-b="${i}"]`)!.style.width = `${100 * p}%`;
+        radice.querySelector(`[data-p="${i}"]`)!.textContent = mostra(p);
+      });
+      scrivi('t', t.toFixed(1).replace('.', ','));
+      scrivi('stato', t === 0 ? 'Viene scelto sempre il candidato più probabile.'
+        : t < 1 ? 'La distribuzione si concentra sul primo candidato.'
+        : t === 1 ? 'La distribuzione è quella calcolata dal modello.'
+        : 'La distribuzione si appiattisce: aumentano i token rari.');
+    }
+    function estrai() {
+      let diversi = 0;
+      gettoni.replaceChildren();
+      for (let n = 0; n < 10; n++) {
+        let r = Math.random(), i = 0;
+        while (i < prob.length - 1 && r >= prob[i]) { r -= prob[i]; i++; }
+        const primo = i === 0;
+        if (!primo) diversi++;
+        const g = document.createElement('span');
+        g.className = `ia-gettone${primo ? ' primo' : ''}`;
+        g.textContent = i < k ? dati.candidati[i].token : dati.altri.esempi[Math.floor(Math.random() * dati.altri.esempi.length)];
+        gettoni.append(g);
+      }
+      const primo = `«${dati.candidati[0].token}»`;
+      scrivi('riepilogo', diversi === 0 ? `Dieci risposte uguali: sempre ${primo}.`
+        : diversi === 1 ? `Una risposta su dieci è diversa da ${primo}, la più probabile.`
+        : `${diversi} risposte su dieci sono diverse da ${primo}, la più probabile.`);
+    }
+    cursore.addEventListener('input', aggiorna);
+    radice.querySelector('[data-estrai]')!.addEventListener('click', estrai);
+    aggiorna();
+  });
+</script>

@@ -125,6 +125,47 @@ Due strumenti: i **componenti**, per gli schemi fatti di caselle e testo, che si
 - Colori: `blu`, `viola`, `verde`, `ambra`, `rosso`. Nei testi delle proprietà (`punti`, celle, didascalie) si possono usare `<em>` e `<strong>`.
 - Nelle proprietà scritte tra apici semplici l'apostrofo si scrive `’` (tipografico), non `'`.
 
+### Prove interattive
+
+Alcuni concetti si capiscono meglio modificando un valore e osservando l'effetto. Per questo esistono tre componenti interattivi, che compaiono nel testo come figure numerate con l'etichetta «Interattivo».
+
+```mdx
+<EsploraPrevalenza
+  scelte={[{ nome: 'Popolazione generale', prevalenza: 1 }, { nome: 'Ambulatorio specialistico', prevalenza: 30 }]}
+  didascalia="…"
+/>
+
+<EsploraTemperatura
+  frase="Il paziente riferisce dolore toracico irradiato al braccio"
+  candidati={[{ token: 'sinistro', p: 0.64 }, { token: 'destro', p: 0.08 }]}
+  altri={{ p: 0.28, quanti: 26, esempi: ['con', 'dopo'] }}
+  didascalia="…"
+/>
+
+<ProvaPrompt
+  compito="Riscrivi questa circolare in modo più semplice."
+  elenco="formato"
+  blocchi={[{ id: 'formato', nome: 'Formato', testo: 'Formato: …', senza: 'Forma non indicata: …', con: 'Forma fissata: …' }]}
+  frammenti={[
+    { se: '!formato', testo: 'Frase che compare se il blocco manca.' },
+    { se: 'formato', testo: 'Frase che compare se il blocco è attivo.', marca: 'nota breve', tono: 'verde' },
+  ]}
+  didascalia="…"
+/>
+```
+
+- `EsploraPrevalenza`: tre cursori (prevalenza, sensibilità, specificità) e la tabella 2 × 2 ricalcolata su 1.000 persone. Valori iniziali con `prevalenza`, `sensibilita`, `specificita`.
+- `EsploraTemperatura`: una distribuzione di probabilità sul token successivo, ricalcolata al variare della temperatura, e dieci estrazioni a sorte. Le probabilità di `candidati` e di `altri` devono sommare a 1.
+- `ProvaPrompt`: blocchi che si aggiungono a una richiesta e una risposta di esempio composta da `frammenti`. In `se` si scrivono gli identificativi dei blocchi separati da spazi, con `!` per «blocco assente»: il frammento compare quando valgono tutti. `elenco` indica il blocco che trasforma la risposta in elenco puntato.
+
+Regole:
+
+- **Tutto è predeterminato e avviene nel browser.** Nessuna chiamata a servizi esterni, nessun modello interrogato, nessun dato salvato. I calcoli sono formule dichiarate; i testi delle risposte sono scritti in anticipo.
+- **La didascalia lo dichiara.** Chi legge deve sapere che una risposta è un esempio scritto dalla redazione e che i numeri sono calcolati, non misurati.
+- **Stessi numeri del testo.** I valori iniziali sono quelli dell'esempio dell'articolo e delle sue figure; la prova non introduce dati nuovi né affermazioni senza fonte.
+- **Non sostituisce uno schema.** Al massimo una prova per articolo; non conta tra i quattro schemi richiesti e l'articolo deve restare comprensibile senza usarla (stampa, lettori di schermo, script disattivati: resta visibile lo stato iniziale).
+- Un componente nuovo va aggiunto in `src/components/`, in `src/pages/articoli/[id].astro` e nell'elenco `INTERATTIVI` di `scripts/controlla.mjs`; usa gli stili di `src/styles/interattivi.css`, comandi nativi (cursori, caselle, pulsanti) e i colori del sito.
+
 ### Disegni SVG
 
 Si importano in cima al testo e si mostrano con `Figura`:

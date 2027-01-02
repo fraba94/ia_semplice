@@ -1,0 +1,85 @@
+---
+// Prova interattiva: si aggiungono i blocchi a una richiesta e si osserva come cambia una risposta di esempio.
+// Le risposte sono scritte in anticipo (nessun modello viene interrogato): ogni frammento compare
+// quando la sua condizione «se» è soddisfatta. Condizione: identificativi di blocco separati da spazi,
+// con «!» davanti per «blocco assente»; devono valere tutti.
+interface Blocco { id: string; nome: string; testo: string; senza: string; con: string }
+interface Frammento { se?: string; testo: string; tipo?: 'titolo' | 'riga'; marca?: string; tono?: 'rosso' | 'verde' | 'ambra' }
+interface Props {
+  titolo?: string;
+  compito: string;
+  materiale?: string;
+  blocchi: Blocco[];
+  frammenti: Frammento[];
+  /** Blocco che, quando è attivo, fa comporre la risposta come elenco puntato. */
+  elenco?: string;
+  didascalia?: string;
+}
+const { titolo = 'La richiesta, un blocco alla volta', compito, materiale, blocchi, frammenti, elenco, didascalia } = Astro.props;
+// Stato iniziale: nessun blocco attivo.
+const vale = (se?: string) => !se || se.trim().split(/\s+/).every((t) => t.startsWith('!'));
+---
+<figure class="schema-html interattivo" data-interattivo="prompt" data-elenco={elenco}>
+  <div class="interattivo-tela">
+    <div class="interattivo-testa"><span class="interattivo-etichetta">Interattivo</span><span class="interattivo-titolo">{titolo}</span></div>
+    <p class="ia-mono">Blocchi da aggiungere alla richiesta</p>
+    <div class="ia-leve">
+      {blocchi.map((b) => (
+        <label class="ia-leva"><input type="checkbox" data-leva={b.id} /><span>{b.nome}</span></label>
+      ))}
+      <button type="button" class="ia-bottone" data-tutti>Aggiungi tutti</button>
+    </div>
+    <div class="ia-griglia pari">
+      <div>
+        <p class="ia-mono">Richiesta</p>
+        <div class="ia-riquadro ia-richiesta">
+          <div>{compito}</div>
+          {blocchi.map((b) => <div class="aggiunto" data-se={b.id} hidden>{b.testo}</div>)}
+          {materiale && <div class="materiale">{materiale}</div>}
+        </div>
+      </div>
+      <div>
+        <p class="ia-mono">Risposta di esempio</p>
+        <div class="ia-riquadro ia-risposta" data-risposta aria-live="polite">
+          {frammenti.map((f) => (
+            <><span class={`ia-fr${f.tipo === 'titolo' ? ' titolo' : ''}`} data-se={f.se} data-tono={f.tono} hidden={!vale(f.se)}><span class="testo">{f.testo}</span>{f.marca && <span class="ia-marca">← {f.marca}</span>}</span>{' '}</>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="ia-bilancio">
+      <div class="ia-bilancio-testa"><p class="ia-mono">Scelte lasciate al modello</p><strong data-v="conto">{blocchi.length} su {blocchi.length}</strong></div>
+      <ul>
+        {blocchi.map((b) => (
+          <li data-scelta={b.id}><span data-se={`!${b.id}`}>{b.senza}</span><span data-se={b.id} hidden>{b.con}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  {didascalia && <figcaption><span class="n"></span><span set:html={didascalia} /></figcaption>}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-interattivo="prompt"]').forEach((radice) => {
+    const leve = [...radice.querySelectorAll<HTMLInputElement>('[data-leva]')];
+    const risposta = radice.querySelector<HTMLElement>('[data-risposta]')!;
+    const tutti = radice.querySelector<HTMLButtonElement>('[data-tutti]')!;
+    const conto = radice.querySelector('[data-v="conto"]')!;
+
+    function aggiorna() {
+      const stato: Record<string, boolean> = {};
+      leve.forEach((l) => (stato[l.dataset.leva!] = l.checked));
+      radice.querySelectorAll<HTMLElement>('[data-se]').forEach((e) => {
+        e.hidden = !e.dataset.se!.trim().split(/\s+/).every((t) => (t.startsWith('!') ? !stato[t.slice(1)] : !!stato[t]));
+      });
+      radice.querySelectorAll<HTMLElement>('[data-scelta]').forEach((li) => li.classList.toggle('deciso', !!stato[li.dataset.scelta!]));
+      risposta.classList.toggle('elenco', !!radice.dataset.elenco && !!stato[radice.dataset.elenco]);
+      const spenti = leve.filter((l) => !l.checked).length;
+      conto.textContent = `${spenti} su ${leve.length}`;
+      tutti.textContent = spenti === 0 ? 'Togli tutti' : 'Aggiungi tutti';
+    }
+    leve.forEach((l) => l.addEventListener('change', aggiorna));
+    tutti.addEventListener('click', () => { const accendi = leve.some((l) => !l.checked); leve.forEach((l) => (l.checked = accendi)); aggiorna(); });
+    aggiorna();
+  });
+</script>

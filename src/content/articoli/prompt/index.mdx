@@ -102,6 +102,56 @@ Le etichette e le virgolette triple non sono obbligatorie. Servono a separare le
   didascalia="Le due richieste a confronto. La seconda lascia meno scelte al modello."
 />
 
+L'effetto di ciascun blocco si può osservare aggiungendoli uno alla volta.
+
+<ProvaPrompt
+  compito="Riscrivi questa circolare in modo più semplice."
+  materiale={'Circolare:\n"""\n[testo della circolare]\n"""'}
+  elenco="formato"
+  blocchi={[
+    { id: 'lettori', nome: 'Contesto e lettori',
+      testo: 'Contesto: l’avviso sarà affisso in farmacie e ambulatori.\nLettori: persone sopra i 75 anni e chi le assiste.',
+      senza: 'Destinatari non indicati: il modello scrive per un lettore generico.',
+      con: 'Destinatari indicati: persone sopra i 75 anni e chi le assiste.' },
+    { id: 'vincoli', nome: 'Vincoli',
+      testo: 'Vincoli: usa solo le informazioni della circolare. Se un dato manca, scrivi [DA VERIFICARE] e non inventare.',
+      senza: 'Fonti non delimitate: il modello può aggiungere consigli propri e completare un dato mancante.',
+      con: 'Fonti delimitate: solo la circolare; il dato mancante viene segnalato.' },
+    { id: 'formato', nome: 'Formato',
+      testo: 'Formato: un titolo e al massimo sei punti, con frasi sotto le 15 parole. In fondo, i numeri da chiamare.',
+      senza: 'Forma e lunghezza non indicate: le stabilisce il modello.',
+      con: 'Forma fissata: un titolo e al massimo sei punti brevi.' },
+    { id: 'stile', nome: 'Esempio di stile',
+      testo: 'Esempio di stile: non «si raccomanda di contattare il curante», ma «chiamate il vostro medico».',
+      senza: 'Tono non indicato: prevale quello amministrativo della circolare.',
+      con: 'Tono mostrato con un esempio: frasi dirette, rivolte al lettore.' },
+  ]}
+  frammenti={[
+    { se: '!formato', tipo: 'titolo', testo: 'Ondate di calore: indicazioni per la popolazione' },
+    { se: 'formato', tipo: 'titolo', testo: 'Caldo: come proteggersi' },
+    { se: '!formato', testo: 'In relazione alle temperature elevate previste per le prossime settimane, la Regione ha diramato una circolare che richiama l’attenzione dei cittadini sui comportamenti da adottare.' },
+    { se: '!lettori !stile', testo: 'Si raccomanda di evitare l’esposizione al sole nelle ore centrali della giornata.' },
+    { se: '!lettori stile', testo: 'Evitate di uscire nelle ore più calde.' },
+    { se: 'lettori !stile', testo: 'Alle persone anziane si raccomanda di non uscire nelle ore centrali della giornata.' },
+    { se: 'lettori stile', testo: 'Restate in casa nelle ore più calde.' },
+    { se: '!lettori !stile', testo: 'Si consiglia un’adeguata assunzione di liquidi.' },
+    { se: '!lettori stile', testo: 'Bevete spesso.' },
+    { se: 'lettori !stile', testo: 'Si consiglia di assumere liquidi con regolarità, anche in assenza di sete.' },
+    { se: 'lettori stile', testo: 'Bevete spesso, anche se non avete sete.' },
+    { se: '!lettori !stile', testo: 'In presenza di sintomi si raccomanda di contattare il medico curante.' },
+    { se: '!lettori stile', testo: 'Se state male, chiamate il vostro medico.' },
+    { se: 'lettori !stile', testo: 'Si raccomanda di non modificare le terapie senza aver consultato il medico curante.' },
+    { se: 'lettori stile', testo: 'Non cambiate le medicine da soli: chiamate il vostro medico.' },
+    { se: 'lettori !stile', testo: 'Si invitano familiari e assistenti a verificare ogni giorno le condizioni delle persone assistite.' },
+    { se: 'lettori stile', testo: 'Se assistete una persona anziana, sentitela ogni giorno.' },
+    { se: '!vincoli', testo: 'È utile assumere integratori di sali minerali.', marca: 'non è nella circolare', tono: 'rosso' },
+    { se: '!formato', testo: 'Seguiranno ulteriori aggiornamenti in base all’evoluzione della situazione.' },
+    { se: '!vincoli', testo: 'Per informazioni: numero verde regionale, attivo tutti i giorni dalle 8 alle 20.', marca: 'orario inventato', tono: 'rosso' },
+    { se: 'vincoli', testo: 'Per informazioni: numero verde regionale. Orario: [DA VERIFICARE].', marca: 'lacuna segnalata', tono: 'verde' },
+  ]}
+  didascalia="Le risposte sono esempi scritti in anticipo per mostrare l'effetto di ciascun blocco: nessun modello viene interrogato. Si suppone che la circolare non indichi l'orario del numero verde e non parli di integratori."
+/>
+
 Di rado la prima versione è sufficiente: si legge la risposta, si individua che cosa mancava nella richiesta e la si corregge. Quando un *prompt* funziona e il compito si ripete, conviene conservarlo. La guida della PAHO propone di trattare i *prompt* ricorrenti come «protocolli vivi», da provare, correggere nel tempo e raccogliere in una biblioteca dell'ente. La stessa guida ricorda che ogni testo prodotto dall'IA va letto e approvato da una persona prima dell'uso: l'avviso dell'esempio resta una bozza finché non è stato confrontato con la circolare.
 
 ## Istruzioni di sistema e finestra di contesto

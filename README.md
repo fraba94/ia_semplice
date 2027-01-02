@@ -9,7 +9,7 @@ Il sito è statico, costruito con [Astro](https://astro.build). Gli articoli son
 | Percorso | Contenuto |
 |---|---|
 | `src/content/articoli/<id>/` | un articolo: `index.mdx`, `copertina.svg`, un file SVG per ogni disegno |
-| `src/components/` | componenti per gli schemi (`Figura`, `Flusso`, `Confronto`, `Tabella`, `Nota`, `Formula`) e parti del sito |
+| `src/components/` | componenti per gli schemi (`Figura`, `Flusso`, `Confronto`, `Tabella`, `Nota`, `Formula`), prove interattive (`EsploraPrevalenza`, `EsploraTemperatura`, `ProvaPrompt`) e parti del sito |
 | `src/styles/` | `tokens.css` (colori e caratteri), `schemi.css` (classi degli schemi), `base.css` (pagine) |
 | `src/pages/` | pagina iniziale, archivio, percorsi, ricerca, informazioni, crediti e note legali, dati personali e cookie, feed RSS |
 | `src/lib/crediti.ts` | autore, contatto per le segnalazioni e licenza dei contenuti |

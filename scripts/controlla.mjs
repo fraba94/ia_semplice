@@ -45,6 +45,7 @@ function senzaComponenti(t) {
 }
 
 const PERCORSI = ['fondamenta', 'linguaggio', 'valutazione', 'pratica', 'regole', 'prompting'];
+const INTERATTIVI = ['EsploraPrevalenza', 'EsploraTemperatura', 'ProvaPrompt'];
 let totErrori = 0;
 
 for (const id of elenco) {
@@ -104,9 +105,13 @@ for (const id of elenco) {
   if (!svgInCartella.includes('copertina.svg')) errori.push('manca copertina.svg');
   const nFigure = (corpo.match(/<Figura\b/g) ?? []).length;
   const nSchemi = nFigure + (corpo.match(/<(Flusso|Confronto|Tabella)\b/g) ?? []).length;
+  // Le prove interattive non contano tra gli schemi richiesti: al massimo una per articolo, sempre con didascalia.
+  const prove = [...corpo.matchAll(new RegExp(`<(${INTERATTIVI.join('|')})\\b[^]*?\\/>`, 'g'))];
+  if (prove.length > 1) errori.push(`al massimo una prova interattiva per articolo, ce ne sono ${prove.length}`);
+  for (const p of prove) if (!/didascalia=/.test(p[0])) errori.push(`<${p[1]}> non ha la didascalia`);
   if (nFigure < 2) errori.push(`servono almeno 2 disegni SVG (<Figura>), ce ne sono ${nFigure}`);
   if (nSchemi < 4) errori.push(`servono almeno 4 schemi tra Figura, Flusso, Confronto e Tabella, ce ne sono ${nSchemi}`);
-  for (const t of corpo.matchAll(/<([A-Z]\w*)\b/g)) if (!['Figura', 'Flusso', 'Confronto', 'Tabella', 'Nota', 'Formula'].includes(t[1])) errori.push(`componente sconosciuto: <${t[1]}>`);
+  for (const t of corpo.matchAll(/<([A-Z]\w*)\b/g)) if (!['Figura', 'Flusso', 'Confronto', 'Tabella', 'Nota', 'Formula', ...INTERATTIVI].includes(t[1])) errori.push(`componente sconosciuto: <${t[1]}>`);
   for (const f of corpo.matchAll(/<Figura\b[^>]*?>/gs)) if (!/didascalia=/.test(f[0])) errori.push('una <Figura> non ha la didascalia');
   const h2 = [...corpo.matchAll(/^## (.+)$/gm)].map((x) => x[1].trim());
   if (h2.length < 3) errori.push('servono almeno 3 sezioni (titoli ##)');
